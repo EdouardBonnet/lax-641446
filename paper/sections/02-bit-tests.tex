@@ -158,23 +158,30 @@ For every time tuple, $(b-a)h$ has law $\mathsf D$. Consequently its
 law is independent of the mask multiplier, and the pair operator is
 the tensor product of $\mathsf T$ and the averaged mask permutation.
 
+% lax begin Lax641446Proofs.MaskMixing.weight_ratio
 For fixed distinct $a,b,c$, let $k=(b-c)/(a-c)$. Direct cancellation,
 using characteristic two, gives
 \[
  \frac{\alpha_a}{\alpha_b}
  =k\frac{b-d}{a-d}.
 \]
+% lax end
+% lax begin Lax641446Proofs.MaskMixing.ratio_bijection
 The fractional-linear map on the right sends the excluded projective
 arguments $a,b,c,\infty$ to $\infty,0,k^2,k$, respectively. It is
 one-to-one on the projective line. Thus, for allowed $d$, this ratio is
 uniform on $\F^*\setminus\{k,k^2\}$. Here $k\notin\{0,1\}$, so the two
 omitted values are distinct. The inverse ratio likewise omits exactly
 two nonzero values.
+% lax end
 
+% lax begin Lax641446Proofs.MaskMixing.squared_norm
 On mean-zero functions of the uniform mask, the sum of all $q-1$
 multiplicative permutations is zero. The average with two permutations
 removed therefore has norm at most $2/(q-3)$, since every permutation is
-an $L^2$ isometry. Averaging over $a,b,c$ preserves this bound. The
+an $L^2$ isometry.
+% lax end
+Averaging over $a,b,c$ preserves this bound. The
 orthogonal subspaces of functions spatially centered at each mask and
 of mask-only mean-zero functions are invariant under the tensor
 operator. The former has norm at most $\lambda_1$, and the latter has
@@ -558,6 +565,7 @@ set, of density at most $2\delta$, was changed.
 
 \subsection{Support gaps and exact bank affinity}
 
+% lax begin Lax641446.LineSupport
 \begin{lemma}\label{lem:line-support-gap}
 Suppose a scalar-invariant set of directions has
 $\mathsf D$-mass at least $1-\rho$, and $F:G\to\F$ has degree at most
@@ -568,6 +576,9 @@ identically or
 \]
 \end{lemma}
 
+% lax end
+
+% lax begin Lax641446Proofs.LineSupport.gap
 \begin{proof}
 From a point $x$ of the support, sample $h\sim\mathsf D$ and an
 independent uniform $a\in\F^*$. On a good direction, the nonzero
@@ -577,6 +588,7 @@ $1-\rho-D/(q-1)$. The law of $ah$ is the original direction law.
 Average over support points and apply
 Equation~\ref{eq:internal-edge-bound}.
 \end{proof}
+% lax end
 
 Suppose now that every ordinary binary test law fails with probability
 at most $\eta$. Decode the full mask vector to $P(A)$ wherever it is

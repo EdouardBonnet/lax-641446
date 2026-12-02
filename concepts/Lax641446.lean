@@ -5,6 +5,8 @@ import Lax641446.FiniteWeights
 import Lax641446.GapEstimates
 import Lax641446.GapReduction
 import Lax641446.KeyGraphs
+import Lax641446.LineSupport
+import Lax641446.MaskMixing
 import Lax641446.RationalTables
 import Lax641446.RepresentativeGap
 import Lax641446.ReweightedInstances

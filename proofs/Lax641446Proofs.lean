@@ -5,6 +5,8 @@ import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.GapEstimates
 import Lax641446Proofs.GapReduction
 import Lax641446Proofs.KeyGraphs
+import Lax641446Proofs.LineSupport
+import Lax641446Proofs.MaskMixing
 import Lax641446Proofs.RationalTables
 import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.ReweightedInstances
