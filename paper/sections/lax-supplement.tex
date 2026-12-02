@@ -1,0 +1,48 @@
+\section*{Supplement to the Lax port}
+
+The following lemma is due to \'Edouard Bonnet and appears as Lemma~3 of
+\emph{Constant-Factor Hardness of Treewidth and Related Parameters}.
+The bound on total capacity is used when taking a Cartesian power of the graph.
+
+% lax begin Lax641446.ReweightedInstances
+\paragraph{Lemma 3 (Bonnet).}
+\emph{For every fixed integer $h\geq 1$, a polynomial-time reduction maps
+a $3$-CNF formula to a graph $J$ on $n\geq 2$ vertices with unit demands
+and nonnegative rational capacities. Its total capacity is bounded by a
+constant depending only on $h$. If the formula is satisfiable, $J$ has a
+cut of capacity at most $1$ with at least $n/40000$ vertices on each side.
+If it is unsatisfiable, every nonempty proper cut has ratio at least $h/n^2$.}
+% lax end
+
+\begin{proof}
+% lax begin Lax641446.RepresentativeGap
+Apply the construction of Section~\ref{sec:finite-graph} with $C=22h$ and
+$C'=22h+1$. Keep the edges between representatives, including the tethers.
+Write $w$ for these capacities and $W_0$ for their total upper bound, which
+depends only on $h$. For a set $S$ of vertices write $D(S)=|S|(n-|S|)$.
+In the satisfiable case, some union of clusters has at least $n/40000$
+vertices on each side and cuts $w$-capacity at most $22$.
+In the unsatisfiable case, every union of clusters $U$ satisfies
+$w(\partial U)\geq 22hD(U)/n^2$.
+% lax end
+
+% lax begin Lax641446Proofs.ReweightedInstances.reduction
+Divide $w$ by $22$ and join each nonrepresentative to its representative
+by an edge of capacity $h/n$. These edges add at most $h$ to the total
+capacity, so $W_0/22+h$ is a bound for $J$. The change of capacities takes
+polynomial time. The balanced union cuts none of the new edges and now has
+capacity at most $1$.
+
+For any $S$ in an unsatisfiable instance, let $U$ be the union of the
+clusters whose representatives belong to $S$, and let $m=|S\mathbin{\triangle}U|$.
+Changing the side of one vertex changes the number of separated pairs by
+at most $n-1$, so $D(S)\leq D(U)+nm$. The representatives keep their
+sides and exactly $m$ new edges cross. Thus
+\[
+ w_J(\partial S)=\frac{w(\partial U)}{22}+\frac{h}{n}m
+ \ \geq\ \frac{h}{n^2}\bigl(D(U)+nm\bigr)
+ \ \geq\ \frac{h}{n^2}D(S).
+\]
+Dividing by $D(S)$ gives the claim for every nonempty proper cut.
+% lax end
+\end{proof}
