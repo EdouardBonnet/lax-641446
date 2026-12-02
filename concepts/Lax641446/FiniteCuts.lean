@@ -71,4 +71,7 @@ axiom unit_demands (G : Graph) (S : Finset (Fin G.n)) :
 /-- Every finite instance has an optimal proper cut. -/
 axiom attained (G : Graph) : ∃ S : Finset (Fin G.n), IsCut S ∧ G.cutRatio S = G.phi
 
+axiom strict_gap_iff (G : Graph) (r : ℚ) :
+    r < G.phi ↔ ∀ S : Finset (Fin G.n), IsCut S → r < G.cutRatio S
+
 end Lax641446.FiniteCuts

@@ -43,7 +43,11 @@ theorem Graph.phi_nonneg (G : Graph) : 0 ≤ G.phi := by
   rw [← hS]
   exact Graph.cutRatio_nonneg G S
 
-/-- In particular, strict soundness for every cut implies strict soundness for the minimum. -/
+/--
+---
+conclusion: Lax641446.FiniteCuts.strict_gap_iff
+---
+-/
 theorem Graph.lt_phi_iff (G : Graph) (r : ℚ) :
     r < G.phi ↔ ∀ S : Finset (Fin G.n), IsCut S → r < G.cutRatio S := by
   constructor

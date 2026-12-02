@@ -20,6 +20,11 @@ omit [Fintype ι] in
 theorem copies_zero (K : ℕ) : copies K 0 = 1 := by simp [copies]
 
 omit [Fintype ι] in
+/--
+---
+conclusion: Lax641446.WeightReplication.positive_copies
+---
+-/
 theorem copies_pos (K : ℕ) (hK : 0 < K) (p : ℝ) : 0 < copies K p := by
   by_cases hp : 0 < p
   · simpa [copies, hp] using Nat.ceil_pos.mpr (mul_pos (Nat.cast_pos.mpr hK) hp)

@@ -1,4 +1,5 @@
 import Lax641446.UniformHardness
+import Lax641446Proofs.FiniteCuts
 import Lax641446.RepresentativeGap
 import Lax641446.GapEstimates
 import Mathlib.Tactic
@@ -38,7 +39,7 @@ theorem hardness (C : ℝ) (hC : 1 < C) : HasGapReduction C := by
     have lemin : (R F).graph.phi ≤ (R F).graph.cutRatio S := Finset.min'_le _ _ (Finset.mem_image.mpr ⟨S,mem_cuts.mpr ok,rfl⟩)
     apply lemin.trans
     have hnr : (0:ℝ) < n := by exact_mod_cast hn
-    have hsle : S.card ≤ n := ok.2.le
+    have hsle : S.card ≤ n := Lax641446Proofs.FiniteCuts.cut_card_le _ S
     obtain ⟨lo,hi⟩ := bal
     change n ≤ _ at lo hi
     have hlo : (n:ℝ) ≤ 40000 * S.card := by exact_mod_cast lo
@@ -65,7 +66,7 @@ theorem hardness (C : ℝ) (hC : 1 < C) : HasGapReduction C := by
         (R F).graph.cutRatio S = (R F).graph.phi := attained (R F).graph
     obtain ⟨S,hS,he⟩ := att
     rw [← he]
-    have hD : 0 < demand S := mul_pos (Nat.cast_pos.mpr hS.1) (Nat.cast_pos.mpr (Nat.sub_pos_of_lt hS.2))
+    have hD : 0 < demand S := Lax641446Proofs.FiniteCuts.cut_denominator_pos (K F).graph hS
     have lower : (q:ℚ) * demand S / (n:ℚ)^2 < (R F).graph.cutCapacity S := by
       have eq : (R F).graph.cutCapacity S = (K F).graph.cutCapacity (rounded (K F) S) +
           2*q*moved (K F) S := by

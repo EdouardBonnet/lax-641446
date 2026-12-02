@@ -41,4 +41,6 @@ axiom auxiliary_counting_bound (K : ℕ) (hK : 0 < K) {p : ι → ℝ} {κ : ℝ
 axiom counting_total (K : ℕ) (hK : 0 < K) {p : ι → ℝ}
     (hp : ∀ i, 0 ≤ p i) (hp₁ : total p = 1) : total (countingWeights K p) = 1
 
+axiom positive_copies (K : ℕ) (hK : 0 < K) (p : ℝ) : 0 < copies K p
+
 end Lax641446.WeightReplication

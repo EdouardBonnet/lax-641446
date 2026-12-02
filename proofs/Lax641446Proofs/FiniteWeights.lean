@@ -97,6 +97,11 @@ theorem disagreement_eq (w u : ι → ℝ) (h : ι → Bool) :
       simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_sub_distrib,
         total, mass]
 
+/--
+---
+conclusion: Lax641446.FiniteWeights.self_disagreement
+---
+-/
 theorem disagreement_self (w : ι → ℝ) (hw : total w = 1) (h : ι → Bool) :
     disagreement w w h = 2 * variance w h := by
   rw [disagreement_eq, hw]

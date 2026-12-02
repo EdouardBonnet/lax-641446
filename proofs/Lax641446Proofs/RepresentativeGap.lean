@@ -1,5 +1,7 @@
 import Lax641446.RepresentativeGap
 import Lax641446.GapEstimates
+import Lax641446Proofs.WeightNormalization
+import Lax641446Proofs.WeightReplication
 
 namespace Lax641446Proofs.RepresentativeGap
 
@@ -26,29 +28,17 @@ theorem reduction (q : ℕ) (hq : 0 < q) :
   let p := countingWeights w.multiplier r
   have hlo := w.retained_mass
   have hpos : 0 < total w.retainedLower := by linarith
-  have hr : ∀ i, 0 ≤ r i := by intro i; exact div_nonneg (w.lower_nonneg i) hpos.le
+  have hr : ∀ i, 0 ≤ r i := Lax641446Proofs.WeightNormalization.normalized_nonneg w.lower_nonneg hpos
   have hr₁ : total r = 1 := normalized_total hpos
   have hdom := normalized_le_twice w.mu_nonneg w.lower_le (by norm_num : (1:ℝ)/10^6 ≤ 1/2) hlo
-  have hw : ∀ i, 0 ≤ p i := by intro i; dsimp [p,countingWeights]; positivity
+  have hw : ∀ i, 0 ≤ p i := Lax641446Proofs.WeightReplication.counting_nonneg _ _
   have hp₁ : total p = 1 := counting_total w.multiplier w.multiplier_pos hr hr₁
   have hrep (i) (hi : 0 < r i) := (counting_bounds w.multiplier w.multiplier_pos hr hr₁
     (by simpa using w.enough_keys) w.enough_copies i hi).2
   have ht := variance_transfer hw w.mu_nonneg hr hp₁ w.mu_total hr₁ hdom hrep w.color
-  have νpos : 0 ≤ variance w.original w.color := by
-    apply mul_nonneg
-    · exact Finset.sum_nonneg fun i _ => mul_nonneg (w.mu_nonneg i) (by dsimp [indicator]; split <;> norm_num)
-    · apply sub_nonneg.mpr
-      rw [← w.mu_total]
-      apply Finset.sum_le_sum
-      intro i _
-      dsimp [indicator]
-      split <;> simp [w.mu_nonneg]
-  have hL : 0 ≤ disagreement (auxiliaryWeights p r) r w.color := by
-    apply Finset.sum_nonneg
-    intro i _
-    apply mul_nonneg
-    · dsimp [auxiliaryWeights]; split <;> simp [hw]
-    · apply Finset.sum_nonneg; intro j _; exact mul_nonneg (hr j) (by dsimp [disagree]; split <;> norm_num)
+  have νpos := Lax641446Proofs.FiniteWeights.variance_nonneg w.mu_nonneg w.mu_total w.color
+  have aux := Lax641446Proofs.WeightReplacement.auxiliary_nonneg hw r
+  have hL := Lax641446Proofs.FiniteWeights.disagreement_nonneg aux hr w.color
   have hN : (0:ℝ) < (K F).graph.n := by exact_mod_cast lt_of_lt_of_le (by decide : 0 < 2) (K F).graph.two_le
   have hz₀ : (0:ℝ) < (S.card : ℝ) / (K F).graph.n := div_pos (by exact_mod_cast hs.1) hN
   have hz₁ : (S.card : ℝ) / (K F).graph.n < 1 := (div_lt_one hN).mpr (by exact_mod_cast hs.2)

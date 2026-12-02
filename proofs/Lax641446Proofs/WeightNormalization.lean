@@ -27,13 +27,6 @@ theorem normalized_total {l : ι → ℝ} (hL : 0 < total l) : total (normalized
   rw [← Finset.sum_div]
   exact div_self (ne_of_gt hL)
 
-theorem normalized_mass (l : ι → ℝ) (h : ι → Bool) :
-    mass (normalized l) h = mass l h / total l := by
-  change (∑ i, l i / total l * indicator (h i)) = mass l h / total l
-  simp_rw [div_mul_eq_mul_div]
-  rw [← Finset.sum_div]
-  rfl
-
 /--
 ---
 conclusion: Lax641446.WeightNormalization.normalized_le_twice
