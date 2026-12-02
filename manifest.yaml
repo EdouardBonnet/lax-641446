@@ -1,0 +1,20 @@
+specVersion: "1"
+id: lax-641446
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "Constant-factor hardness of uniform sparsest cut"
+authors:
+  - name: "OpenAI"
+bibEntries:
+  - |
+    @misc{openai2026sparsest,
+      author = {{OpenAI}},
+      title = {Constant-factor hardness of uniform sparsest cut},
+      year = {2026},
+      month = sep,
+      url = {https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026}
+    }
+paper:
+  folder: paper
+  main: main.tex
+  engine: pdflatex
