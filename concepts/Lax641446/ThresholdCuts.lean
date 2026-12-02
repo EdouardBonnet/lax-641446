@@ -1,4 +1,5 @@
 import Lax641446.Clusters
+import Lax641446.RationalTables
 import Lax641446.WeightNormalization
 import Lax641446.WeightReplication
 
@@ -14,6 +15,7 @@ namespace Lax641446.ThresholdCuts
 
 open Lax641446.FiniteCuts Lax641446.Clusters
 open Lax641446.FiniteWeights Lax641446.WeightNormalization Lax641446.WeightReplication
+open Lax641446.RationalTables
 noncomputable section
 open scoped Classical
 
@@ -27,18 +29,21 @@ structure Population (K : Core) where
   keys : ℕ
   key : Fin K.graph.n → Fin keys
   on_clusters : ∀ u, key (K.rep u) = key u
-  original : Fin keys → ℝ
-  lower : Fin keys → ℝ
-  normalized_mass : total original = 1
-  lower_nonneg : ∀ i, 0 ≤ lower i
-  lower_le : ∀ i, lower i ≤ original i
-  retained_mass : 1 - 1 / 10^6 ≤ total lower
+  demand : Experiment keys
+  normalized_mass : total demand.law = 1
+  seedScale : ℕ
+  seedScale_pos : 0 < seedScale
+  positive_seeds : ∀ s, 0 < demand.seed s → 1/(seedScale : ℚ) ≤ demand.seed s
   multiplier : ℕ
   multiplier_pos : 0 < multiplier
   enough_keys : keys ≤ multiplier
-  enough_copies : ∀ i, 0 < normalized lower i → 1 ≤ (multiplier : ℝ) * normalized lower i
+  enough_precision : seedScale * demand.denominator (10^6) ≤ multiplier
   fiber_size : ∀ i, (Finset.univ.filter (fun u => key u = i)).card =
-    copies multiplier (normalized lower i)
+    copies multiplier (normalized (fun i => (demand.lower (10^6) i : ℝ)) i)
+
+def Population.original {K : Core} (p : Population K) := p.demand.law
+
+def Population.lower {K : Core} (p : Population K) (i : Fin p.keys) : ℝ := p.demand.lower (10^6) i
 
 /-- The two tails are measured before retaining mass and creating copies. -/
 structure Profile (K : Core) where

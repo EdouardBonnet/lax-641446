@@ -1,5 +1,6 @@
 import Lax641446.CompiledInstances
 import Lax641446.ThresholdCuts
+import Lax641446Proofs.ThresholdCuts
 
 namespace Lax641446Proofs.CompiledInstances
 
@@ -33,14 +34,15 @@ theorem compile (q : ℕ) (hq : 0 < q) :
       multiplier := p.population.multiplier
       color := h
       raw := Lax641446.KeyGraphs.keyCut p.raw h
-      mu_nonneg := fun i => (p.population.lower_nonneg i).trans (p.population.lower_le i)
+      mu_nonneg := fun i => (Lax641446Proofs.ThresholdCuts.lower_nonneg p.population i).trans
+        (Lax641446Proofs.ThresholdCuts.lower_le p.population i)
       mu_total := p.population.normalized_mass
-      lower_nonneg := p.population.lower_nonneg
-      lower_le := p.population.lower_le
-      retained_mass := p.population.retained_mass
+      lower_nonneg := Lax641446Proofs.ThresholdCuts.lower_nonneg p.population
+      lower_le := Lax641446Proofs.ThresholdCuts.lower_le p.population
+      retained_mass := Lax641446Proofs.ThresholdCuts.retained_mass p.population
       multiplier_pos := p.population.multiplier_pos
       enough_keys := p.population.enough_keys
-      enough_copies := p.population.enough_copies
+      enough_copies := Lax641446Proofs.ThresholdCuts.enough_copies p.population
       counting_mass := count
       tethers := tether
       raw_le := raw

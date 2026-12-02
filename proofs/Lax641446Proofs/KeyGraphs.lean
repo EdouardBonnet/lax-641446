@@ -111,8 +111,8 @@ theorem sound_cut {K : Core} {κ : ℝ} (p : SoundModel K κ) (hκ : 0 ≤ κ)
     apply le_trans _ emb
     exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
       mul_le_mul_of_nonneg_right ((le_add_of_nonneg_left (p.raw_nonneg i j)).trans (p.capacities i j)) (forward_nonneg _ _)
-  · have hL : 0 < total P.lower := by linarith [P.retained_mass]
-    have hr := Lax641446Proofs.WeightNormalization.normalized_nonneg P.lower_nonneg hL
+  · have hL : 0 < total P.lower := by linarith [Lax641446Proofs.ThresholdCuts.retained_mass P]
+    have hr := Lax641446Proofs.WeightNormalization.normalized_nonneg (Lax641446Proofs.ThresholdCuts.lower_nonneg P) hL
     have hw := Lax641446Proofs.WeightReplication.counting_nonneg P.multiplier r
     have ha := Lax641446Proofs.WeightReplacement.auxiliary_nonneg hw r
     have ht (i j : Fin P.keys) : 0 ≤ tethers P κ i j :=
