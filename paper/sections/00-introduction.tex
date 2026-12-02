@@ -13,6 +13,7 @@ with demand exactly one on every pair of distinct vertices.  Capacities
 and thresholds are encoded in binary.  A factor-$C$ approximation must
 return a nonempty proper cut whose ratio is at most $C\Phi(G)$.
 
+% lax begin Lax641446.UniformHardness
 \begin{theorem}\label{thm:main}
 For every fixed real constant $C>1$, there is a polynomial-time reduction
 from $3$CNF satisfiability to finite undirected graphs with nonnegative
@@ -29,6 +30,7 @@ in the formula size, with constants and exponents allowed to depend on
 $C$.  In particular, approximating Uniform Sparsest Cut within any fixed
 factor $C>1$ is NP-hard.
 \end{theorem}
+% lax end
 
 The source decision problem is NP-complete
 \cite[Main Theorem, Problem~11]{Karp1972}.

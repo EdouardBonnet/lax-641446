@@ -1,0 +1,16 @@
+# Constant-factor hardness of uniform sparsest cut
+
+This local Lax submission contains OpenAI’s manuscript of September 24, 2026 and the part of its Lean development relevant to the hardness proof. The manuscript and adapted Lean sources are from revision `3344da59991ed94f9ba711217b29c1d760badfa6` of `openai/math`, under Apache-2.0. The port splits definitions, statements and proofs into archive modules. The representative-gap deduction, star-edge accounting and bounded-total-weight reweighting are new to this submission. [Upstream manuscript and sources](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026)
+
+## Certificate search, December 2, 2026
+
+OpenAI’s family 117 comparator names `OAI.UniformSparsestCut.mainGap`. That theorem lower-bounds the Goemans–Linial relaxation gap along a sequence of graph sizes. The hardness manuscript has its own auxiliary files for finite graphs, finite Boolean laws, normalization, replication, variance transfer, numerical estimates and rational comparison of an approximate answer. The last comparison assumes the positive and negative cut bounds. The family scope note, comparator, public Lean code search and Lax catalogue yielded no end-to-end Lean certificate for the 3-CNF hardness reduction or for Bonnet’s width theorem. [Scope note](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/117.md) · [Comparator configuration](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/UniformSparsestCut.json) · [Gap definitions and decision lemma](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/SparsestCut/GapReduction.lean) · [Lax catalogue searched](https://github.com/lax-archive/lax-database/tree/df39f65ab62ee5527bb39afc7adabdfe39243cba)
+
+## Proof status
+
+`Lax641446.CompiledInstances.compile` is the open input. It asserts production of the score-derived cluster instances, including rational compilation, polynomial-time output, bounded intercluster weight, the balanced completeness cut, and the negative-instance score and tether hypotheses. The port proves the representative gap from this input, using the finite estimates. Two deductions use that gap independently.
+
+- `Lax641446.UniformHardness.hardness` gives OpenAI’s strict gap at every real factor greater than 1.
+- `Lax641446.ReweightedInstances.reduction` gives Lemma 3 of Bonnet’s manuscript, including the $1/40000$ balance and a total weight bound of $W/22+h$, where $W$ bounds intercluster capacity at gap $22h$. The sibling width submission imports this theorem.
+
+Run `lax build . --replay` in this directory.

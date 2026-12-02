@@ -137,13 +137,13 @@ theorem variance_transfer {w μ retained : ι → ℝ}
     have hthree := replacement_le_three hw hw₁ hr hrep i
     linarith only [hthree, hret i]
   have hv : variance (replacementWeights w retained) h ≤ 36 * variance μ h := by
-    have hv' := variance_domination hρ hμ hρ₁ hμ₁ (by norm_num : (0 : ℝ) ≤ 6) hdom h
+    have hv' := Lax641446.FiniteWeights.variance_domination hρ hμ hρ₁ hμ₁ (by norm_num : (0 : ℝ) ≤ 6) hdom h
     norm_num at hv'
     exact hv'
   have hd := replacement_mass_change hw hr hr₁ h
   have hc : variance w h ≤ variance (replacementWeights w retained) h +
       disagreement (auxiliaryWeights w retained) retained h :=
-    variance_change (mass_nonneg hw h) (hw₁ ▸ mass_le_total hw h)
+    Lax641446.FiniteWeights.variance_change (mass_nonneg hw h) (hw₁ ▸ mass_le_total hw h)
       (mass_nonneg hρ h) (hρ₁ ▸ mass_le_total hρ h) hd.1 hd.2
   exact hc.trans (add_le_add hv le_rfl)
 

@@ -21,7 +21,7 @@ theorem Graph.cutCapacity_nonneg (G : Graph) (S : Finset (Fin G.n)) :
 
 theorem Graph.cutRatio_nonneg (G : Graph) (S : Finset (Fin G.n)) :
     0 ≤ G.cutRatio S := by
-  exact div_nonneg (G.cutCapacity_nonneg S) (by positivity)
+  exact div_nonneg (Graph.cutCapacity_nonneg G S) (by positivity)
 
 theorem Graph.phi_le_cutRatio (G : Graph) {S : Finset (Fin G.n)} (hS : IsCut S) :
     G.phi ≤ G.cutRatio S := by

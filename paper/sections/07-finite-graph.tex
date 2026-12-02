@@ -77,6 +77,7 @@ contribute zero.  Thus
 The numbers $c^0_{ij}$ and $\mu_i$ need not be rational.  The next observation
 gives the particular approximations we require without exact real integration.
 
+% lax begin Lax641446.CompiledInstances
 \begin{lemma}[Rational compilation]\label{lem:rational-compilation}
 In polynomial time one can compute nonnegative rational numbers $c_{ij}$
 and $l_i$ such that
@@ -90,6 +91,7 @@ Their binary encoding lengths are polynomial.  Every positive $l_i$ is at
 least an inverse polynomial in the input size, with the polynomial depending
 only on $C$.
 \end{lemma}
+% lax end
 
 \begin{proof}
 Enumerate the discrete seeds in the demand and comparison experiments.
@@ -172,6 +174,7 @@ and a constant number of boxes and table entries per seed.  Their rational
 arithmetic, including the final sums, has polynomial bit complexity.
 \end{proof}
 
+% lax begin Lax641446.WeightNormalization
 Normalize the retained demand by $\widehat\mu_i=l_i/L$.  From
 Equations~\eqref{eq:demand-lower} we have, for every key and every set $E$ of
 keys,
@@ -181,9 +184,11 @@ keys,
 \end{equation}
 For the second assertion use $\widehat\mu(E)\ge l(E)$ and
 $\mu(E)-l(E)\le1-L$.
+% lax end
 
 \subsection{Replication and auxiliary vertices}
 
+% lax begin Lax641446.WeightReplication
 Let $m$ be the number of keys, and choose an integer $K$ at least
 $4\kappa m$ and at least the reciprocal of the smallest positive
 $\widehat\mu_i$.  Lemma~\ref{lem:rational-compilation} permits $K$ of
@@ -203,7 +208,9 @@ $w_i=n_i/N$.  Since $K\le N\le K+m$, we obtain
 \end{equation}
 For the upper bound use $K\widehat\mu_i\ge1$; for the lower bound use
 $K\ge m$.  Every key has a positive number of copies.
+% lax end
 
+% lax begin Lax641446.Clusters
 Place capacity $c_{ij}$ between representatives $i,j$.  Join every other
 vertex in cluster $i$ to its representative by an edge of capacity
 $2\kappa$.  Finally, if $\widehat\mu_i=0$ and $\widehat\mu_j>0$, add capacity
@@ -217,6 +224,7 @@ The output threshold is the positive rational number
 \begin{equation}\label{eq:final-threshold}
  a=\frac{A_0}{N^2}.
 \end{equation}
+% lax end
 
 \subsection{Completeness}
 
@@ -264,6 +272,7 @@ of the keys and hence a measurable lookup on scores.  Set
 \]
 The tethers contribute exactly $2\kappa L_{\rm aux}$.
 
+% lax begin Lax641446.WeightReplacement
 We claim
 \begin{equation}\label{eq:variance-transfer}
  z(1-z)\le36\nu+L_{\rm aux}.
@@ -281,7 +290,9 @@ disagreement probability is $2z(1-z)$; their replacement disagreement
 probability is at most $36\cdot2\nu$ by the product domination
 $\rho\otimes\rho\le36\mu\otimes\mu$.  A union bound for the two possible
 color changes proves Equation~\eqref{eq:variance-transfer}.
+% lax end
 
+% lax begin Lax641446.GapEstimates
 Combining the claim with Equation~\eqref{eq:putative-small-cut} and the
 tether lower bound gives
 \[
@@ -298,6 +309,7 @@ By Equations~\eqref{eq:raw-capacities}--\eqref{eq:capacity-upper},
 \]
 This contradicts Theorem~\ref{thm:score-gap}.  Every nonempty proper cut in
 a NO instance therefore has ratio strictly greater than $C'a$.
+% lax end
 
 \subsection{Complexity and conclusion}
 

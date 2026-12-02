@@ -31,4 +31,6 @@ axiom normalized_event_lower {μ l : ι → ℝ} {ε : ℝ}
     (hε : ε ≤ 1 / 2) (hL : 1 - ε ≤ total l) (E : Finset ι) :
     (∑ i ∈ E, μ i) - ε ≤ ∑ i ∈ E, normalized l i
 
+axiom normalized_total {l : ι → ℝ} (hL : 0 < total l) : total (normalized l) = 1
+
 end Lax641446.WeightNormalization

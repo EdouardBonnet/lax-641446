@@ -63,6 +63,11 @@ theorem counting_nonneg (K : ℕ) (p : ι → ℝ) : ∀ i, 0 ≤ countingWeight
   intro i
   exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
+/--
+---
+conclusion: Lax641446.WeightReplication.counting_total
+---
+-/
 theorem counting_total (K : ℕ) (hK : 0 < K) {p : ι → ℝ}
     (hp : ∀ i, 0 ≤ p i) (hp₁ : total p = 1) : total (countingWeights K p) = 1 := by
   change (∑ i, (copies K (p i) : ℝ) / population K p) = 1

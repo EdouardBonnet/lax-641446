@@ -17,6 +17,11 @@ theorem normalized_nonneg {l : ι → ℝ} (hl : ∀ i, 0 ≤ l i) (hL : 0 < tot
     ∀ i, 0 ≤ normalized l i :=
   fun i => div_nonneg (hl i) hL.le
 
+/--
+---
+conclusion: Lax641446.WeightNormalization.normalized_total
+---
+-/
 theorem normalized_total {l : ι → ℝ} (hL : 0 < total l) : total (normalized l) = 1 := by
   change (∑ i, l i / total l) = 1
   rw [← Finset.sum_div]

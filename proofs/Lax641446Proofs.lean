@@ -1,7 +1,11 @@
+import Lax641446Proofs.Clusters
 import Lax641446Proofs.FiniteCuts
 import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.GapEstimates
 import Lax641446Proofs.GapReduction
+import Lax641446Proofs.RepresentativeGap
+import Lax641446Proofs.ReweightedInstances
+import Lax641446Proofs.UniformHardness
 import Lax641446Proofs.WeightNormalization
 import Lax641446Proofs.WeightReplacement
 import Lax641446Proofs.WeightReplication

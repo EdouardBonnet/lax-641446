@@ -38,4 +38,7 @@ axiom auxiliary_counting_bound (K : ℕ) (hK : 0 < K) {p : ι → ℝ} {κ : ℝ
     (hKlarge : 4 * κ * Fintype.card ι ≤ K) :
     total (auxiliaryWeights (countingWeights K p) p) ≤ 1 / (4 * κ)
 
+axiom counting_total (K : ℕ) (hK : 0 < K) {p : ι → ℝ}
+    (hp : ∀ i, 0 ≤ p i) (hp₁ : total p = 1) : total (countingWeights K p) = 1
+
 end Lax641446.WeightReplication
