@@ -6,6 +6,7 @@ import Lax641446.GapEstimates
 import Lax641446.GapReduction
 import Lax641446.RepresentativeGap
 import Lax641446.ReweightedInstances
+import Lax641446.ThresholdCuts
 import Lax641446.UniformHardness
 import Lax641446.WeightNormalization
 import Lax641446.WeightReplacement

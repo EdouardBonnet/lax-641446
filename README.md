@@ -8,7 +8,9 @@ OpenAI’s family 117 comparator names `OAI.UniformSparsestCut.mainGap`. That th
 
 ## Proof status
 
-`Lax641446.CompiledInstances.compile` is the open input. It asserts production of the score-derived cluster instances, including rational compilation, polynomial-time output, bounded intercluster weight, the balanced completeness cut, and the negative-instance score and tether hypotheses. The port proves the representative gap from this input, using the finite estimates. Two deductions use that gap independently.
+`Lax641446.CompiledInstances.construct_scores` is the open input. It requires the score tests for an input formula, their soundness for binary lookups, and polynomial-time construction of the rational cluster graph with the required weights and score estimates. The port proves that the two truth-score tails survive normalization and integer replication. Averaging threshold cuts then gives a balanced union of clusters of capacity at most 22. The negative-case variance estimates give the strict gap for every proper union of clusters. [Open statement](concepts/Lax641446/CompiledInstances.lean) · [Threshold proof](proofs/Lax641446Proofs/ThresholdCuts.lean)
+
+Two deductions use this representative gap.
 
 - `Lax641446.UniformHardness.hardness` gives OpenAI’s strict gap at every real factor greater than 1.
 - `Lax641446.ReweightedInstances.reduction` gives Lemma 3 of Bonnet’s manuscript, including the $1/40000$ balance and a total weight bound of $W/22+h$, where $W$ bounds intercluster capacity at gap $22h$. The sibling width submission imports this theorem. The port appends its statement and proof after the references in OpenAI’s paper. [Supplement](paper/sections/lax-supplement.tex) · [Lean proof](proofs/Lax641446Proofs/ReweightedInstances.lean)
