@@ -40,7 +40,11 @@ def blocks (κ : ℕ) : Blocks where
   keys := T.keys
   two_keys := T.two
   count i := copies (T.multiplier κ) (T.retained i)
-  positive i := positive_copies _ (Nat.zero_lt_succ _) (T.retained i)
+  positive i := by
+    unfold copies
+    split
+    · exact Nat.ceil_pos.mpr (mul_pos (Nat.cast_pos.mpr (Nat.zero_lt_succ _)) ‹_›)
+    · decide
 
 def auxiliary (κ : ℕ) (i : Fin T.keys) : ℚ := if T.retained i = 0 then
     ((T.blocks κ).count i : ℚ) / (T.blocks κ).order else 0
@@ -55,9 +59,20 @@ def raw := T.combine T.comparison.law
 
 def upper := T.combine (T.comparison.upper 1)
 
+private theorem push_nonneg {n : ℕ} (X : Experiment n) (f : Fin X.seeds → Fin X.slots → ℚ)
+    (hf : ∀ s j, 0 ≤ f s j) (i : Fin n) : 0 ≤ push X.seed f X.key i := by
+  apply Finset.sum_nonneg
+  intro s _
+  apply mul_nonneg (X.seed_nonneg s)
+  apply Finset.sum_nonneg
+  intro j _
+  split <;> first | exact hf s j | exact le_rfl
+
 theorem retained_nonneg (i : Fin T.keys) : 0 ≤ T.retained i := by
   have h (j : Fin T.keys) : 0 ≤ T.demand.lower (10^6) j := by
-    exact_mod_cast ((bounds T.demand (10^6) (by decide)).1 j).1
+    apply push_nonneg
+    intro _ _
+    exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   exact div_nonneg (h i) (Finset.sum_nonneg fun j _ => h j)
 
 theorem law_nonneg {n : ℕ} (X : Experiment n) (i : Fin n) : 0 ≤ X.law i := by
@@ -71,7 +86,9 @@ theorem law_nonneg {n : ℕ} (X : Experiment n) (i : Fin n) : 0 ≤ X.law i := b
 
 theorem upper_nonneg (i j : Fin T.keys) : 0 ≤ T.upper i j := by
   have h (t : Fin (T.keys*T.keys)) : 0 ≤ T.comparison.upper 1 t := by
-    exact_mod_cast (law_nonneg T.comparison t).trans (((bounds T.comparison 1 (by decide)).1 t).2.2)
+    apply push_nonneg
+    intro _ _
+    exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   unfold upper combine
   split <;> first | exact le_rfl | exact add_nonneg (h _) (h _)
 
