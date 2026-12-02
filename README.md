@@ -8,11 +8,13 @@ OpenAI’s family 117 comparator names `OAI.UniformSparsestCut.mainGap`. That th
 
 ## Proof status
 
-`Lax641446.CompiledInstances.construct_scores` is the open input. It requires the score tests for an input formula, their soundness for binary lookups, and polynomial-time construction of the rational cluster graph with the required weights and score estimates. [Open statement](concepts/Lax641446/CompiledInstances.lean)
+`Lax641446.CompiledInstances.score_experiments` is the open input. For a 3-CNF formula it must produce the demand and comparison experiments, prove their truth-score and soundness inequalities, and supply polynomial-time writers for their encoded outputs. [Open statement](concepts/Lax641446/CompiledInstances.lean)
 
 Section 3 has Lean proofs of the support-density gap for a field function on lines and of the mask calculation. The latter gives the explicit mask ratio, its bijection onto the multiplicative group with 2 values deleted, and the squared-norm estimate for the remaining translations. [Line support](proofs/Lax641446Proofs/LineSupport.lean) · [Mask calculation](proofs/Lax641446Proofs/MaskMixing.lean)
 
 For fixed numerical patterns the port rounds their conditional masses to a common rational denominator. Averaging over discrete seeds bounds the total rounding error. Every positive retained demand is at least the smallest positive seed probability divided by that denominator. These estimates give the population sizes used in the cut proof. The Lean argument uses fixed rational tables for each approximation factor. The manuscript also describes an algorithm for finding a sufficient mesh by subdivision. [Rational table bounds](proofs/Lax641446Proofs/RationalTables.lean)
+
+The port builds the actual rational graph from the two finite experiments. It sums both orientations of off-diagonal comparisons, computes the block sizes and representatives, and wires tethers with the rational normalized weights. It proves that the total intercluster capacity exceeds the comparison mass by at most $3/2$ and derives the positive profile and negative soundness model on these vertices. [Numbering and matrix lifting](proofs/Lax641446Proofs/KeyExpansion.lean) · [Graph construction and bounds](proofs/Lax641446Proofs/ScoreTables.lean)
 
 Both truth-score tails survive normalization and integer replication. Averaging threshold cuts then gives a balanced union of clusters of capacity at most 22. In a negative instance, each union of clusters induces a coloring of the same key system. The representative capacities dominate its raw cost, the tether contribution equals its weighted disagreement times $2\kappa$, and the variance estimates give the strict cut bound. [Threshold proof](proofs/Lax641446Proofs/ThresholdCuts.lean) · [Representative and tether calculation](proofs/Lax641446Proofs/KeyGraphs.lean)
 

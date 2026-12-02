@@ -4,12 +4,14 @@ import Lax641446Proofs.FiniteCuts
 import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.GapEstimates
 import Lax641446Proofs.GapReduction
+import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
 import Lax641446Proofs.LineSupport
 import Lax641446Proofs.MaskMixing
 import Lax641446Proofs.RationalTables
 import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.ReweightedInstances
+import Lax641446Proofs.ScoreTables
 import Lax641446Proofs.ThresholdCuts
 import Lax641446Proofs.UniformHardness
 import Lax641446Proofs.WeightNormalization

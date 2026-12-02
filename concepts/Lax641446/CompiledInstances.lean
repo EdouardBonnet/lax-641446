@@ -4,6 +4,7 @@ import Lax641446.WeightNormalization
 import Lax641446.WeightReplication
 import Lax641446.ThresholdCuts
 import Lax641446.KeyGraphs
+import Lax641446.ScoreTables
 
 /-!
 ---
@@ -60,7 +61,14 @@ structure ScoreCut (κ z T : ℝ) where
   raw_le : raw ≤ T
   score_gap : 0 < variance original color → 100 * κ * variance original color < raw
 
-/-- The score construction, its soundness and its polynomial-time rational compiler. -/
+/-- The analytic score tests, the keyed sampling experiments, and polynomial-time output. -/
+axiom score_experiments (q : ℕ) (hq : 0 < q) :
+  ∃ (κ : ℕ) (W : ℚ) (T : Formula → Lax641446.ScoreTables.Tables), q ≤ κ ∧
+    Writers (fun F => (T F).core κ) ∧
+    (∀ F, total (T F).comparison.law ≤ (W : ℝ)) ∧
+    (∀ F, Satisfiable F → (T F).Yes) ∧ (∀ F, ¬ Satisfiable F → (T F).No κ)
+
+/-- The replicated graph has a common population, the two positive tails, and the negative comparison bound. -/
 axiom construct_scores (q : ℕ) (hq : 0 < q) :
   ∃ (κ : ℕ) (W : ℚ) (K : Formula → Core), q ≤ κ ∧ Writers K ∧
     (∀ F, totalWeight (K F).graph ≤ W) ∧

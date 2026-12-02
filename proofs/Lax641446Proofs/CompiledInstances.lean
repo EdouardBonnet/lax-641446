@@ -9,6 +9,30 @@ open Lax641446.CompiledInstances Lax641446.ThresholdCuts
 
 /--
 ---
+conclusion: Lax641446.CompiledInstances.construct_scores
+---
+Build the numbered graph from the two experiments. Upper rounding and tethers add at most
+$3/2$ to the comparison mass. The same graph supports the satisfying truth scores and
+every coloring of the representatives in an unsatisfiable instance.
+-/
+theorem construct_scores (q : ℕ) (hq : 0 < q) :
+  ∃ (κ : ℕ) (W : ℚ) (K : Formula → Core), q ≤ κ ∧ Writers K ∧
+    (∀ F, totalWeight (K F).graph ≤ W) ∧
+    (∀ F, Satisfiable F → Nonempty (Lax641446.ThresholdCuts.Profile (K F))) ∧
+    (∀ F, ¬ Satisfiable F → Nonempty (Lax641446.KeyGraphs.SoundModel (K F) κ)) := by
+  obtain ⟨κ,W,T,large,write,budget,yes,no⟩ := score_experiments q hq
+  have hk := hq.trans_le large
+  refine ⟨κ,W+3/2,fun F => (T F).core κ,large,write,?_,?_,?_⟩
+  · intro F
+    change totalWeight ((T F).core κ).graph ≤ W+3/2
+    rw [← Rat.cast_le (K := ℝ)]
+    push_cast
+    exact ((T F).weight_bound κ hk).trans (add_le_add (budget F) (le_refl (3/2 : ℝ)))
+  · exact fun F h => (T F).profile κ hk (yes F h)
+  · exact fun F h => (T F).sound_model κ (no F h)
+
+/--
+---
 conclusion: Lax641446.CompiledInstances.compile
 ---
 Apply the common-threshold lemma to a satisfying assignment. For an unsatisfiable formula, color the fixed key system by the cut and use its representative and tether edges.
@@ -19,7 +43,7 @@ theorem compile (q : ℕ) (hq : 0 < q) :
       (∀ F, Satisfiable F → ∃ S, rounded (K F) S = S ∧ Balanced S ∧ (K F).graph.cutCapacity S ≤ 22) ∧
       (∀ F, ¬ Satisfiable F → ∀ S, rounded (K F) S = S → IsCut S →
         Nonempty (ScoreCut κ ((S.card : ℝ) / (K F).graph.n) ((K F).graph.cutCapacity S))) := by
-  obtain ⟨κ,W,K,margin,writers,budget,yes,no⟩ := construct_scores q hq
+  obtain ⟨κ,W,K,margin,writers,budget,yes,no⟩ := Lax641446.CompiledInstances.construct_scores q hq
   refine ⟨κ,W,K,margin,writers,budget,?_,?_⟩
   · intro F sat
     obtain ⟨profile⟩ := yes F sat

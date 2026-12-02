@@ -4,12 +4,14 @@ import Lax641446.FiniteCuts
 import Lax641446.FiniteWeights
 import Lax641446.GapEstimates
 import Lax641446.GapReduction
+import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
 import Lax641446.LineSupport
 import Lax641446.MaskMixing
 import Lax641446.RationalTables
 import Lax641446.RepresentativeGap
 import Lax641446.ReweightedInstances
+import Lax641446.ScoreTables
 import Lax641446.ThresholdCuts
 import Lax641446.UniformHardness
 import Lax641446.WeightNormalization
