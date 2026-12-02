@@ -3,6 +3,7 @@ import Lax641446.FiniteWeights
 import Lax641446.WeightNormalization
 import Lax641446.WeightReplication
 import Lax641446.ThresholdCuts
+import Lax641446.KeyGraphs
 
 /-!
 ---
@@ -64,8 +65,7 @@ axiom construct_scores (q : ℕ) (hq : 0 < q) :
   ∃ (κ : ℕ) (W : ℚ) (K : Formula → Core), q ≤ κ ∧ Writers K ∧
     (∀ F, totalWeight (K F).graph ≤ W) ∧
     (∀ F, Satisfiable F → Nonempty (Lax641446.ThresholdCuts.Profile (K F))) ∧
-    (∀ F, ¬ Satisfiable F → ∀ S, rounded (K F) S = S → IsCut S →
-      Nonempty (ScoreCut κ ((S.card : ℝ) / (K F).graph.n) ((K F).graph.cutCapacity S)))
+    (∀ F, ¬ Satisfiable F → Nonempty (Lax641446.KeyGraphs.SoundModel (K F) κ))
 
 /-- A satisfying assignment gives an actual balanced cut in the compiled graph. -/
 axiom compile (q : ℕ) (hq : 0 < q) :

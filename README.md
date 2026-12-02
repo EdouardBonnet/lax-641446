@@ -8,7 +8,7 @@ OpenAI’s family 117 comparator names `OAI.UniformSparsestCut.mainGap`. That th
 
 ## Proof status
 
-`Lax641446.CompiledInstances.construct_scores` is the open input. It requires the score tests for an input formula, their soundness for binary lookups, and polynomial-time construction of the rational cluster graph with the required weights and score estimates. The port proves that the two truth-score tails survive normalization and integer replication. Averaging threshold cuts then gives a balanced union of clusters of capacity at most 22. The negative-case variance estimates give the strict gap for every proper union of clusters. [Open statement](concepts/Lax641446/CompiledInstances.lean) · [Threshold proof](proofs/Lax641446Proofs/ThresholdCuts.lean)
+`Lax641446.CompiledInstances.construct_scores` is the open input. It requires the score tests for an input formula, their soundness for binary lookups, and polynomial-time construction of the rational cluster graph with the required weights and score estimates. The port proves that the two truth-score tails survive normalization and integer replication. Averaging threshold cuts then gives a balanced union of clusters of capacity at most 22. In a negative instance, each union of clusters induces a coloring of the same key system. The representative capacities dominate its raw cost, the tether contribution equals its weighted disagreement times $2\kappa$, and the variance estimates give the strict cut bound. [Open statement](concepts/Lax641446/CompiledInstances.lean) · [Threshold proof](proofs/Lax641446Proofs/ThresholdCuts.lean) · [Representative and tether calculation](proofs/Lax641446Proofs/KeyGraphs.lean)
 
 Two deductions use this representative gap.
 

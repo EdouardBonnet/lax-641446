@@ -13,10 +13,9 @@ open MeasureTheory Set
 noncomputable section
 open scoped Classical
 
-private theorem tail_count {K : Core} (p : Population K) (y : Fin p.keys → ℝ)
-    (P : ℝ → Prop) (h : 1/10000 ≤ ∑ i ∈ tail y P, p.original i) :
-    K.graph.n ≤ 40000 * (tail (fun u => y (p.key u)) P).card := by
-  let E := tail y P
+theorem event_weight {K : Core} (p : Population K) (E : Finset (Fin p.keys)) :
+    (∑ i ∈ E, countingWeights p.multiplier (normalized p.lower) i) =
+      ((Finset.univ.filter (fun u => p.key u ∈ E)).card : ℝ) / K.graph.n := by
   have fibers (s : Finset (Fin p.keys)) :
       ∑ i ∈ s, copies p.multiplier (normalized p.lower i) =
         (Finset.univ.filter (fun u => p.key u ∈ s)).card := by
@@ -24,10 +23,15 @@ private theorem tail_count {K : Core} (p : Population K) (y : Fin p.keys → ℝ
     exact Finset.sum_card_fiberwise_eq_card_filter _ _ _
   have size : population p.multiplier (normalized p.lower) = K.graph.n := by
     simpa [population] using fibers Finset.univ
+  simp only [countingWeights,← Finset.sum_div,size,← Nat.cast_sum,fibers]
+
+private theorem tail_count {K : Core} (p : Population K) (y : Fin p.keys → ℝ)
+    (P : ℝ → Prop) (h : 1/10000 ≤ ∑ i ∈ tail y P, p.original i) :
+    K.graph.n ≤ 40000 * (tail (fun u => y (p.key u)) P).card := by
+  let E := tail y P
   have tails : (∑ i ∈ E, countingWeights p.multiplier (normalized p.lower) i) =
       ((tail (fun u => y (p.key u)) P).card : ℝ) / K.graph.n := by
-    simp only [countingWeights,← Finset.sum_div,size,← Nat.cast_sum,fibers]
-    simp [E,tail]
+    simpa [E,tail] using event_weight p E
   have hL : 0 < total p.lower := by linarith [p.retained_mass]
   have nonneg := Lax641446Proofs.WeightNormalization.normalized_nonneg p.lower_nonneg hL
   have each (i : Fin p.keys) :

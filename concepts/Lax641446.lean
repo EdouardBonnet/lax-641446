@@ -4,6 +4,7 @@ import Lax641446.FiniteCuts
 import Lax641446.FiniteWeights
 import Lax641446.GapEstimates
 import Lax641446.GapReduction
+import Lax641446.KeyGraphs
 import Lax641446.RepresentativeGap
 import Lax641446.ReweightedInstances
 import Lax641446.ThresholdCuts
