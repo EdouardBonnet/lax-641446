@@ -362,6 +362,7 @@ $\Delta_VL(A)=L(A+V)-L(A)$,
 \end{equation}
 % lax end
 
+% lax begin Lax641446Proofs.TagFields.realize
 For each of the $25$ identity differences, group the residual terms
 from Lemma~\ref{lem:minor-product-slack} by the three forms in
 Equation~\ref{eq:slack-coefficient-patterns}. Construct three fields
@@ -399,6 +400,7 @@ depends affinely on bank one and not on bank two, and its second
 factor has the reverse properties. Cross entries between a tag bank
 and the address indices do not change under principal-bank
 translations.
+% lax end
 
 \subsection{One oracle, a fixed list of tests, and completeness}
 
@@ -406,6 +408,7 @@ The one assignment field, sixteen gate fields, and seventy-five slack
 fields are $92$ fields altogether. Give each its own selector index,
 using one index in each of $92$ fresh blocks. Together with the three
 address and six tag blocks, this uses $101$ blocks.
+% lax begin Lax641446Proofs.OraclePacking.pack
 Every honest field constructed above is a linear combination of
 products of two arbitrary minors using address and tag indices only.
 For a field $F$ with selector index $s_F$, replace the first minor in
@@ -418,12 +421,15 @@ calculation gives
 \end{equation}
 Terms belonging to another field omit $s_F$ completely, so they make
 no contribution to this difference. The shift $v_F$ belongs to $G$.
+% lax end
 
 % lax begin Lax641446Proofs.RankMinors.minor_line
 Every minor of $A+th$, with $h$ as in
 Equation~\ref{eq:rank-one-direction}, is affine in $t$. To see this,
 expand the determinant by multilinearity in columns. Terms using two
 perturbed columns vanish because those columns are proportional.
+% lax end
+% lax begin Lax641446Proofs.OraclePacking.lines
 Thus each packed product has line degree at most two, as does $P$.
 % lax end
 

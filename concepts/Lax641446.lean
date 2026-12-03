@@ -31,6 +31,7 @@ import Lax641446.MaskedParity
 import Lax641446.MaskedWalk
 import Lax641446.MinorSlack
 import Lax641446.NumericalExperiments
+import Lax641446.OraclePacking
 import Lax641446.OrdinaryDecoding
 import Lax641446.PrefixInformation
 import Lax641446.PrefixLaws
@@ -48,10 +49,12 @@ import Lax641446.ReweightedInstances
 import Lax641446.RoundedScores
 import Lax641446.ScoreKeys
 import Lax641446.ScoreMoments
+import Lax641446.ScoreSmoothing
 import Lax641446.ScoreTables
 import Lax641446.SignedRectangles
 import Lax641446.SumRectangles
 import Lax641446.TagDichotomy
+import Lax641446.TagFields
 import Lax641446.ThresholdCuts
 import Lax641446.TowerAmbient
 import Lax641446.TowerCodimension

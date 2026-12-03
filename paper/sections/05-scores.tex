@@ -347,6 +347,7 @@ from the remaining score and preceding partitions, for every tested slot.
 
 \subsection{Smoothing and the comparison measures}
 
+% lax begin Lax641446Proofs.ScoreSmoothing.kernel
 For $\xi>0$ use the probability density
 \[
  f_\xi(a)=\frac{15}{16\xi}(1-a^2/\xi^2)^2\ind_{[-\xi,\xi]}(a).
@@ -357,6 +358,7 @@ decreasing on $[0,\xi]$. Direct integration gives
  \int|f_\xi'|=\frac{15}{8\xi},\qquad
  \int_0^\xi 2b[-f_\xi'(b)]\dd b=1.
 \end{equation}
+% lax end
 For every $z\in C_\ell$, let $\theta_{\ell,z}$ have this density with
 scale $\xi_\ell$, independently. Put
 $\Theta_\ell=\sum_{z\in C_\ell}\theta_{\ell,z}\ind_z$ and
@@ -425,16 +427,25 @@ For any set $A$ of level-$j$ cells, define
            -h(B+\Theta_{\le j}^{z,-b})\big|\dd b,
 \]
 where the superscript fixes only coordinate $(j,z)$ and all other noises
-are averaged. Translating the density and pairing $b$ with $-b$ gives
+are averaged.
+% lax begin Lax641446Proofs.ScoreSmoothing.endpoints
+Translating the density and pairing $b$ with $-b$ gives
 \[
  K_{j,z}(B)=\int_0^{\xi_j}[-f_{\xi_j}'(b)]
  \E_{\rm other\ noises}
  [h(B+\Theta_{\le j}^{z,+b})-h(B+\Theta_{\le j}^{z,-b})]\dd b.
 \]
-Thus $N_j$ dominates the expected variation on its tested cells. Its
+% lax end
+% lax begin Lax641446Proofs.ScoreSmoothing.variation
+Thus $N_j$ dominates the expected variation on its tested cells.
+% lax end
+% lax begin Lax641446Proofs.ScoreSmoothing.truth
+Its
 truth cost is at most the probability that the witness cell is in $A$:
 all other coordinates contribute zero, and the contributing integral
-is one by Equation~\ref{eq:density-identities}. Include $N_M(B^M;C_M)$
+is one by Equation~\ref{eq:density-identities}.
+% lax end
+Include $N_M(B^M;C_M)$
 with weight one and $N_j(B^j;\text{marked cells})$ with weight $T_0/a_j$,
 where $a_j=\min(p,\Delta\beta_j)$.
 
