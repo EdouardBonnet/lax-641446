@@ -7,9 +7,6 @@ open scoped Classical BigOperators
 noncomputable section
 variable (K : Type) [Field K] [Fintype K] [CharP K 2]
 
-omit [Fintype K] in
-theorem trace_apply (s : ℕ) (x : K) : trace K s x = x^(2^s)+x := rfl
-
 /--
 ---
 conclusion: Lax641446.TowerPoints.split

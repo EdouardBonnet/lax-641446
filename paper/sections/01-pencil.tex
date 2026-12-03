@@ -96,8 +96,12 @@ The second case is a simple pole.  It is useful to establish the parameter
 and degree assertions without first assuming irreducibility.
 
 \begin{lemma}[A simple-pole extension]\label{lem:pencil-simple-pole}
-Let $b\in k((z))$ have order $-1$.  The polynomial $X^r+X-b$ is
-irreducible over $k((z))$.  Its extension is a Laurent series field
+Let $b\in k((z))$ have order $-1$.
+% lax begin Lax641446Proofs.TowerPole.irreducible
+The polynomial $X^r+X-b$ is
+irreducible over $k((z))$.
+% lax end
+Its extension is a Laurent series field
 $k((w))$, where $w=1/X$ and $z$ has order $r$ in $w$.  Its integral lattice
 has the basis
 \[
@@ -109,15 +113,20 @@ and the discriminant of this basis has $z$-order $2(r-1)$.
 \begin{proof}
 The series $q_0(z)=1/b(z)$ has order one.  Its compositional inverse
 $\psi$ exists: the coefficient of each new term is determined by division
-by the nonzero linear coefficient of $q_0$.  In a new series field
+by the nonzero linear coefficient of $q_0$.
+% lax begin Lax641446Proofs.TowerPole.parameter
+In a new series field
 $k((w))$, set
 \begin{equation}\label{eq:pencil-reparameterization}
  z=\psi\left(\frac{w^r}{1+w^{r-1}}\right).
 \end{equation}
+% lax end
 Substitution gives an injective homomorphism from $k((z))$ to $k((w))$,
-and $z=cw^r+\cdots$ for some $c\ne0$.  Moreover $X=1/w$ satisfies
+and $z=cw^r+\cdots$ for some $c\ne0$.
+Moreover $X=1/w$ satisfies
 $X^r+X=b(z)$.
 
+% lax begin Lax641446Proofs.TowerLattice.basis
 The monomials $w^jz^n$, with $0\leq j<r$ and $n\geq0$, have distinct
 leading orders $j+rn$, which exhaust the nonnegative integers.  Given a
 power series in $w$, subtract its lowest remaining coefficient using the
@@ -128,7 +137,9 @@ same $j$ gives
  k[[w]]=\bigoplus_{j=0}^{r-1}w^j k[[z]].
 \]
 The sum is direct: the leading orders of nonzero summands belong to
-distinct residue classes modulo $r$.  After multiplying a Laurent series
+distinct residue classes modulo $r$.
+% lax end
+After multiplying a Laurent series
 by a sufficiently large power of $z$, the same argument applies.  Hence
 $[k((w)):k((z))]=r$ and $k((w))=k((z))(w)=k((z))(X)$.
 This proves irreducibility, and separability follows from the derivative
