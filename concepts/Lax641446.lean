@@ -20,6 +20,8 @@ import Lax641446.RoundedScores
 import Lax641446.ScoreKeys
 import Lax641446.ScoreMoments
 import Lax641446.ScoreTables
+import Lax641446.SignedRectangles
+import Lax641446.TagDichotomy
 import Lax641446.ThresholdCuts
 import Lax641446.UniformHardness
 import Lax641446.WeightNormalization

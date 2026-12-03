@@ -145,6 +145,7 @@ four target bits preserves the uniform even-target law. Therefore
 \[
  \Prob[B_1=\cdots=B_4=-1]\geq\frac18-5\zeta.
 \]
+% lax begin Lax641446Proofs.TagDichotomy.dichotomy
 The squared sum of four signs is $16$ on these two constant-sign
 vectors, $4$ when their product is negative, and zero otherwise.
 Combining this identity with
@@ -175,6 +176,7 @@ $1-\delta\leq7\lambda+208\zeta$. We have proved
  1-\delta\leq7\lambda+208\zeta
 \end{equation}
 for each of the two basic literal types.
+% lax end
 
 \subsection{The tag regime is impossible}
 
@@ -260,6 +262,7 @@ probability for four independent uniform indices is at most
  R_0:=2E_4+\lambda.
 \end{equation}
 
+% lax begin Lax641446Proofs.SignedRectangles.factor
 Average over an independent reference pair $(i_0,j_0)$ and fix one
 for which the rectangle failure probability over $i,j$ is at most
 $R_0$. Define
@@ -281,6 +284,9 @@ most $2R_0$, and
  \Prob[v(i,j)\ne c\,u(i)u(j)]\leq3R_0.
 \end{equation}
 
+% lax end
+
+% lax begin Lax641446Proofs.SignedRectangles.incompatible
 Take the base-sign class $s=-c$. Since $h_0<1/2$, it has mass
 $r_s\geq1/4$. On two independent draws from this class, the
 probability that $u(i)u(j)=1$ is at least one half: if the conditional
@@ -298,10 +304,14 @@ probability by $2D_0+3R_0$. But direct substitution gives
 \]
 under the stipulated bounds. The other inequalities used above,
 $h_0<1/2$ and $1/2-4D_0>416\zeta$, follow from the same bounds.
+% lax end
+% lax begin Lax641446Proofs.OrdinaryDecoding.sparse_tags
 This contradiction excludes the base-tag regime. We conclude
 \begin{equation}\label{eq:base-dictators}
  \Prob_i[i\text{ is not a dictator}]\leq416\zeta.
 \end{equation}
+
+% lax end
 
 \subsection{Decoding the ordinary tests}
 

@@ -9,6 +9,30 @@ open scoped Classical
 
 private theorem bit_nonneg (a : Bool) : 0 ≤ indicator a := by cases a <;> norm_num [indicator]
 
+/--
+---
+conclusion: Lax641446.OrdinaryDecoding.sparse_tags
+---
+In the high-tag alternative, the independent rectangle test on sum signs and
+the bounds on the two base-sign classes imply $1/32 ≤ 231λ+6564ζ$. The selected
+mixing and calibration constants contradict this inequality.
+-/
+theorem sparse_tags {b : ℕ} (S : Primitive b) (ζ : ℝ) (tests : TagTests S ζ)
+    (H : Response b) (cal : S.calibrated ζ H) : fraction (tag H) ≤ 416*ζ := by
+  have nonnegative : 0 ≤ fraction (tag H) := div_nonneg
+    (Finset.sum_nonneg (fun i _ => bit_nonneg _)) (Nat.cast_nonneg _)
+  obtain low | high := Lax641446.TagDichotomy.dichotomy tests.four (fun q a => H (literal q a)) _ _ _
+    nonnegative (tests.mixing_small.trans (by norm_num)) tests.tolerance_pos
+    (tests.tolerance_small.trans (by norm_num)) (tests.signs H cal)
+  · exact low
+  obtain ⟨balance,classes,rect⟩ := tests.sum_estimates H cal high
+  have symm (i j : Fin b) : sumSign H i j = sumSign H j i := by
+    unfold sumSign; congr 1; funext x; rw [Bool.xor_comm (x i) (x j)]
+  have bound := Lax641446.SignedRectangles.incompatible tests.bits_pos (baseSign H) (sumSign H)
+    symm _ _ rect balance classes
+  unfold classBound rectangleBound nontags at bound
+  linarith only [bound,tests.mixing_small,tests.tolerance_small]
+
 private theorem local_choice {b : ℕ} {H : Response b} {i : Fin b} {a : Bool}
     (nt : tag H i = false) (lit : H (literal i a) = true) : a = decoded H i := by
   cases a <;> cases h₀ : H (literal i false) <;> cases h₁ : H (literal i true) <;>
@@ -99,14 +123,14 @@ theorem obstruction {b : ℕ} (S : Primitive b) (ζ : ℝ) (checks : Checks S ζ
   have zero : H (fun _ => false) = false := by
     cases e : H (fun _ => false)
     · rfl
-    · rw [e] at zerob; norm_num [indicator] at zerob; linarith [checks.tolerance]
+    · rw [e] at zerob; norm_num [indicator] at zerob; linarith [checks.tagTests.tolerance_small]
   obtain ⟨j,reject⟩ := checks.rejects (decoded H)
   let T := checks.test j
   have raw := joint_mono T (point T H zero)
   rw [joint_add,joint_add,joint_good,joint_sum,joint_sum] at raw
   simp only [joint_query] at raw
   have tags := Finset.sum_le_sum (s:=Finset.univ) (fun i _ =>
-    (checks.marginal j i (tag H)).trans (mul_le_mul_of_nonneg_left (checks.sparse_tags H cal) checks.nonnegative))
+    (checks.marginal j i (tag H)).trans (mul_le_mul_of_nonneg_left (Lax641446.OrdinaryDecoding.sparse_tags S ζ checks.tagTests H cal) checks.nonnegative))
   have orders := Finset.sum_le_sum (s:=Finset.univ) (fun i _ =>
     (checks.comparisonLaw j i H).le.trans (cal.2 (checks.comparison j i)).le)
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at tags orders
