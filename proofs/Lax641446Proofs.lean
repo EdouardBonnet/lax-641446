@@ -1,8 +1,10 @@
 import Lax641446Proofs.AnalyticSoundness
 import Lax641446Proofs.CayleySpectrum
+import Lax641446Proofs.CleanRelations
 import Lax641446Proofs.CleanSets
 import Lax641446Proofs.Clusters
 import Lax641446Proofs.CompiledInstances
+import Lax641446Proofs.CompleteRelations
 import Lax641446Proofs.ConditionalComparisons
 import Lax641446Proofs.ConditionalTypes
 import Lax641446Proofs.DemandSlots
@@ -28,6 +30,8 @@ import Lax641446Proofs.PrefixLaws
 import Lax641446Proofs.PrefixShortening
 import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.ProductMixing
+import Lax641446Proofs.QuadraticCorrection
+import Lax641446Proofs.QuadraticLines
 import Lax641446Proofs.RankWalk
 import Lax641446Proofs.RareConjunction
 import Lax641446Proofs.RationalTables

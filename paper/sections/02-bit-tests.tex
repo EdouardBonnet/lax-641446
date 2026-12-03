@@ -469,6 +469,7 @@ point-filling step has precedents in polynomial self-testing
 required correction statement for our restricted distribution of
 directions, with one common high-mass set of good directions.
 
+% lax begin Lax641446.QuadraticCorrection
 \begin{lemma}\label{lem:quadratic-correction}
 Put $\gamma=10^{-3}$. Suppose the line law of a function $P:G\to\F$
 fails with probability at most $\delta^2$, where $\delta>0$ satisfies
@@ -482,6 +483,7 @@ $\mathsf D$-mass at least $1-\delta$, and a function $P'$ differing
 from $P$ on at most $2\delta$ of $G$, such that
 $t\mapsto P'(A+th)$ has degree at most two for every $A$ and $h\in H$.
 \end{lemma}
+% lax end
 
 \begin{proof}
 Let $H$ consist of directions whose fraction of failing bases is at
@@ -505,6 +507,7 @@ outside it has entry probability less than $\gamma$ into $D$.
 Call these outside points clean.
 % lax end
 
+% lax begin Lax641446Proofs.CleanRelations.clean
 Fix $h\in H$ and four distinct times $t_i$. Let $J$ be the set of
 bases whose four positions are clean but for which
 $\sum_i\alpha_iP(A+t_i h)\ne0$, using the interpolation coefficients
@@ -527,6 +530,7 @@ The step $ak$ has law $\mathsf D$, including at zero, so a nonempty
 $J$ would contradict Equation~\ref{eq:internal-edge-bound} and
 Equation~\ref{eq:correction-smallness}. All four-position relations
 whose positions are clean are therefore exact.
+% lax end
 
 We now fill the missing points one at a time. Maintain that every
 assigned point has entry probability at most $\gamma$ into the
@@ -539,6 +543,7 @@ inside it whose entry probability is at most $\gamma$. Removing $x$
 can only decrease all entry probabilities.
 % lax end
 
+% lax begin Lax641446Proofs.CompleteRelations.fill
 Fix three distinct nonzero times $a_1,a_2,a_3$ and interpolation
 coefficients $\ell_1,\ell_2,\ell_3$ for evaluation at zero. A direction
 $k$ predicts $\sum_i\ell_iP'(x+a_i k)$ if its three positions are
@@ -580,7 +585,9 @@ and the already selected $m_x$, so the original relation is zero.
 Repeated grid positions cause no problem: they denote the same
 assigned value. A grid position equal to the still-missing center
 was already excluded by the old-assignment event.
+% lax end
 
+% lax begin Lax641446Proofs.QuadraticCorrection.correct
 The modal value is fixed before the relation is considered. Different
 transverse directions may establish different deterministic
 relations for that same value; no union bound over relations or
@@ -590,6 +597,7 @@ Interpolation at three distinct parameters and then at each fourth
 parameter proves the asserted line degree. Only the original enlarged
 set, of density at most $2\delta$, was changed.
 \end{proof}
+% lax end
 
 \subsection{Support gaps and exact bank affinity}
 

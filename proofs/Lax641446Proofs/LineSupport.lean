@@ -37,20 +37,27 @@ private theorem scalar_average (w : V → ℝ) (g : V → ℝ)
       _ = _ := Equiv.sum_comp (MulAction.toPerm a) (fun h : V => w h * g h)
   simp [one,Finset.mul_sum]
 
-private theorem point_bound (f : V → K) (w : V → ℝ) (good : Finset V) (D : ℕ) (ρ : ℝ)
+/--
+---
+conclusion: Lax641446.LineSupport.return_at
+---
+At a fixed nonzero base the good directions contribute at most the degree
+many roots each. Rescaling the step preserves its law.
+-/
+theorem return_at (f : V → K) (w : V → ℝ) (good : Finset V) (D : ℕ) (ρ : ℝ)
     (w_nonneg : ∀ h, 0 ≤ w h) (w_total : ∑ h, w h = 1)
     (scalar : ∀ (a : Kˣ) (h : V), w ((a : K) • h) = w h)
     (outside : ∑ h ∈ (Finset.univ \ good), w h ≤ ρ)
-    (lines : ∀ x : V, ∀ h ∈ good, ∃ p : Polynomial K, p.natDegree ≤ D ∧
-      ∀ a : K, p.eval a = f (x + a • h))
-    (x : V) (hx : f x ≠ 0) :
+    (x : V) (hx : f x ≠ 0)
+    (lines : ∀ h ∈ good, ∃ p : Polynomial K, p.natDegree ≤ D ∧
+      ∀ a : K, p.eval a = f (x + a • h)) :
     1-ρ-(D : ℝ)/Fintype.card Kˣ ≤ stepMass w (support f) x := by
   let Q : ℝ := Fintype.card Kˣ
   let miss (h : V) : ℝ := if f (x+h) = 0 then 1 else 0
   have qpos : 0 < Q := by dsimp [Q]; positivity
   have bound (h : V) : ∑ a : Kˣ, miss ((a : K) • h) ≤ D + if h ∈ good then 0 else Q := by
     by_cases hg : h ∈ good
-    · obtain ⟨p,hp,he⟩ := lines x h hg
+    · obtain ⟨p,hp,he⟩ := lines h hg
       simpa [hg,miss] using (roots_on_line f hx he).trans (show (p.natDegree : ℝ) ≤ D by exact_mod_cast hp)
     · have small : ∑ a : Kˣ, miss ((a : K) • h) ≤ ∑ _ : Kˣ, (1 : ℝ) := by
         apply Finset.sum_le_sum
@@ -111,8 +118,8 @@ theorem gap (f : V → K) (w : V → ℝ) (good : Finset V) (D : ℕ) (ρ ε : �
   have lower : (support f).card * (1-ρ-(D : ℝ)/Fintype.card Kˣ) ≤
       ∑ x ∈ support f, stepMass w (support f) x := by
     rw [← nsmul_eq_mul,← Finset.sum_const]
-    exact Finset.sum_le_sum fun x hx => point_bound f w good D ρ w_nonneg w_total scalar outside
-      lines x (Finset.mem_filter.mp hx).2
+    exact Finset.sum_le_sum fun x hx => Lax641446.LineSupport.return_at f w good D ρ w_nonneg w_total scalar outside
+      x (Finset.mem_filter.mp hx).2 (lines x)
   have h := (mul_le_mul_iff_right₀ npos).mp (lower.trans (mix _ s_pos))
   linarith
 
