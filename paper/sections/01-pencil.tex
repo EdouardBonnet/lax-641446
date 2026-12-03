@@ -78,13 +78,17 @@ Suppose first that the right side of an equation $S(X)=b(z)$ becomes
 integral after subtracting $S(g)$, for a specified $g\in k((z))$.  Put
 $b_0=b-S(g)\in k[[z]]$.  There are exactly $r$ choices of a constant
 $\beta$ satisfying $\beta^r+\beta=b_0(0)$: the derivative of this polynomial
-is one, and its roots differ by the elements of $\F_r$.  For each choice,
+is one, and its roots differ by the elements of $\F_r$.
+% lax begin Lax641446Proofs.TowerSeries.solution
+For each choice,
 there is a unique positive-order series $u$ with
 $S(u)=b_0-S(\beta)$.  Indeed, if $b_0-S(\beta)=\sum_{n>0}b_nz^n$, then
 \begin{equation}\label{eq:pencil-additive-recursion}
  u_n=b_n+\ind_{\{r\mid n\}}u_{n/r}^{r}\qquad(n>0)
 \end{equation}
-determines its coefficients successively.  Thus the equation splits into
+determines its coefficients successively.
+% lax end
+Thus the equation splits into
 $r$ distinct roots $g+\beta+u$ in $k((z))$.  Its local algebra is a product
 of $r$ copies of $k((z))$, with integral lattice $k[[z]]^r$.
 
@@ -405,6 +409,7 @@ matrix, not by searching for Frobenius-fixed vectors.
 
 \subsection{Evaluation and the quadratic zero bound}
 
+% lax begin Lax641446Proofs.TowerPoints.count
 There are $(q-r)N$ rational evaluation tuples above
 $x_1\in F\setminus\F_r$.  To verify this count, if
 $\beta\in F\setminus\F_r$, then
@@ -413,6 +418,7 @@ $f(\beta)\in\F_r^*$.  The map $S:F\to\F_r$ is linear over $\F_r$
 with kernel $\F_r$, hence is onto.  Each equation
 $S(Y)=f(\beta)$ has exactly $r$ distinct roots in
 $F\setminus\F_r$.  Induction proves the count and describes all tuples.
+% lax end
 All functions in $\cL$ are regular at these tuples, so evaluation is
 well defined.
 

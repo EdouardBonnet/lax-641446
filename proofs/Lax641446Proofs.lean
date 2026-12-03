@@ -53,6 +53,8 @@ import Lax641446Proofs.SignedRectangles
 import Lax641446Proofs.SumRectangles
 import Lax641446Proofs.TagDichotomy
 import Lax641446Proofs.ThresholdCuts
+import Lax641446Proofs.TowerPoints
+import Lax641446Proofs.TowerSeries
 import Lax641446Proofs.TripleCalibration
 import Lax641446Proofs.TruthSlots
 import Lax641446Proofs.UniformHardness
