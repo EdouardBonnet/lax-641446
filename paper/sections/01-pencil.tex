@@ -180,11 +180,13 @@ $2\binom r2(2/r)=2(r-1)$.
 
 Here and below the trace of an element of a finite algebra is the trace
 of its multiplication map, and its norm is the determinant of that map.
+% lax begin Lax641446Proofs.TowerEvaluations.split
 For a separable field or product of separable fields, passing to a field
 containing all embeddings diagonalizes multiplication.  Thus trace is
 the sum of the embedded values, and the trace matrix of a basis is the
 transpose of its evaluation matrix times that matrix.  This also proves
 the discriminant identity used in Lemma~\ref{lem:pencil-simple-pole}.
+% lax end
 
 \subsection{All branches of the tower}
 
@@ -339,8 +341,10 @@ algebra above it, their composed basis satisfies
 Indeed, the evaluation map first applies $r$ copies of the lower
 evaluation matrix and then, over each lower embedding, its relative
 evaluation matrix.  Taking determinants and squaring gives the formula.
+% lax begin Lax641446Proofs.TowerProduct.discriminant
 For a product algebra choose the relative bases componentwise; the same
 factorization applies.
+% lax end
 
 The discriminant of the power basis in
 Equation~\ref{eq:pencil-power-basis} is a nonzero constant.
@@ -381,10 +385,12 @@ we obtain
  \delta=N-B,\qquad 0\leq\delta\leq N.
 \end{equation}
 % lax end
+% lax begin Lax641446Proofs.TowerGoodLattice.finite_place
 At a good finite point $a\notin\F_r$ all variables are integral and
 all extensions split.  The power basis is then itself an integral
 basis: its lattice is contained in the integral lattice, and both have
 determinant order zero.
+% lax end
 
 We next give a bound that makes the lattice conditions finite.
 At every exceptional place, and in every partial branch, each nonzero
@@ -529,7 +535,7 @@ and therefore
  \deg\operatorname{Norm}(a)\leq2DN.
 \end{equation}
 % lax end
-% lax begin Lax641446Proofs.EvaluationPencil.zero_fraction
+% lax begin Lax641446Proofs.TowerRationalFiber.atlas
 At a good base value $b$, the local algebra is a product of $N$ copies
 of $k((x_1-b))$.  The local norm is the product of the integral branch
 values $a_1,\ldots,a_N$, and
@@ -537,6 +543,8 @@ values $a_1,\ldots,a_N$, and
  \operatorname{ord}_{x_1-b}\operatorname{Norm}(a)
    =\sum_{j=1}^N\operatorname{ord}_{x_1-b}(a_j).
 \]
+% lax end
+% lax begin Lax641446Proofs.EvaluationPencil.zero_fraction
 Each zero evaluation contributes at least one to this sum.  In
 particular, several zero branches above the same $b$ are counted with
 their full multiplicity.  Equation~\ref{eq:pencil-norm-degree} bounds

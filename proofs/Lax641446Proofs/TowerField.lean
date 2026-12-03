@@ -31,7 +31,10 @@ private def start (K : Type) [Field K] (r : ℕ) : Level K r 0 where
 set_option maxHeartbeats 800000 in
 private def extend {K : Type} [Field K] {r n : ℕ} (large : 1<r) (L : Level K r n) : Level K r (n+1) := by
   let p := nextPolynomial r (L.x 0)
-  obtain ⟨irr,size,toField⟩ := Lax641446.TowerInfinity.step r large (L.x 0) L.embed L.pole
+  have data := Lax641446.TowerInfinity.step r large (L.x 0) L.embed L.pole
+  have irr : Irreducible p := data.1
+  have size : p.natDegree=r := data.2.1
+  have toField : ∃ next : AdjoinRoot p →+* LaurentSeries K, next (AdjoinRoot.root p)=(incl K PowerSeries.X)⁻¹ := data.2.2
   have : Fact (Irreducible p) := ⟨irr⟩
   let pb := AdjoinRoot.powerBasis irr.ne_zero
   let j := AdjoinRoot.of p
@@ -83,6 +86,55 @@ private def extend {K : Type} [Field K] {r n : ℕ} (large : 1<r) (L : Level K r
 private theorem level_degree {K : Type} [Field K] {r n : ℕ} (L : Level K r n) :
     Module.finrank (RatFunc K) L.F=r^n := by
   simpa using Module.finrank_eq_card_basis L.basis
+
+private theorem start_evaluates (K : Type) [Field K] (r : ℕ) :
+    AllowsEvaluation (start K r) := by
+  intro T _ v y hy _
+  refine ⟨v,fun _ => rfl,fun i => ?_⟩
+  rw [show i=Fin.last 0 by apply Fin.ext; have := i.isLt; change i.val=0; omega]
+  exact hy.symm
+
+set_option maxHeartbeats 800000 in
+private theorem extend_evaluates {K : Type} [Field K] {r n : ℕ} (large : 1<r) (L : Level K r n)
+    (lower : AllowsEvaluation L) : AllowsEvaluation (extend large L) := by
+  intro T _ v ys initial equations
+  let y (i : Fin (n+1)) := ys i.succ
+  have last : y (Fin.last n)=v RatFunc.X⁻¹ := initial
+  have eqs (i : Fin n) : (y i.castSucc)^r + y i.castSucc=rhs r (y i.succ) := by
+    simpa only [y,Fin.castSucc_succ] using equations i.succ
+  obtain ⟨φ,hφ,hx⟩ := lower T v y last eqs
+  let p := nextPolynomial r (L.x 0)
+  have hg : p.eval₂ φ (ys 0)=0 := by
+    simp only [p,nextPolynomial,eval₂_sub,eval₂_add,eval₂_pow,eval₂_X,eval₂_C]
+    rw [sub_eq_zero]
+    have rhsMap : φ (rhs r (L.x 0))=rhs r (y 0) := by simp only [rhs,map_inv₀,map_add,map_pow,hx]
+    rw [rhsMap]
+    exact equations 0
+  let e := AdjoinRoot.lift φ (ys 0) hg
+  refine ⟨e,fun c => ?_,fun i => ?_⟩
+  · change e (AdjoinRoot.of p (algebraMap (RatFunc K) L.F c))=v c
+    rw [show e (AdjoinRoot.of p (algebraMap (RatFunc K) L.F c))=φ (algebraMap (RatFunc K) L.F c) from AdjoinRoot.lift_of ..,hφ]
+  · refine Fin.cases ?_ (fun j => ?_) i
+    · exact AdjoinRoot.lift_root ..
+    · change e (AdjoinRoot.of p (L.x j))=ys j.succ
+      exact (AdjoinRoot.lift_of hg).trans (hx j)
+
+/--
+---
+conclusion: Lax641446.TowerField.evaluable
+---
+A solution of the tower equations in any target field recursively
+extends the evaluation of the rational variable. At the next level
+the specified image of the new generator is a root of its defining
+equation over the preceding evaluation.
+-/
+theorem evaluable (K : Type) [Field K] (r : ℕ) (large : 1<r) (n : ℕ) :
+    ∃ L : Level K r n, AllowsEvaluation L ∧ Module.finrank (RatFunc K) L.F = r^n := by
+  induction n with
+  | zero => exact ⟨start K r,start_evaluates K r,level_degree _⟩
+  | succ n ih =>
+    obtain ⟨L,hL,_⟩ := ih
+    exact ⟨extend large L,extend_evaluates large L hL,level_degree _⟩
 
 /--
 ---

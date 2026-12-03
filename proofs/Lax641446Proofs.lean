@@ -73,9 +73,12 @@ import Lax641446Proofs.TowerAmbient
 import Lax641446Proofs.TowerCodimension
 import Lax641446Proofs.TowerDescent
 import Lax641446Proofs.TowerDiscriminant
+import Lax641446Proofs.TowerEvaluations
 import Lax641446Proofs.TowerExtension
 import Lax641446Proofs.TowerFiber
 import Lax641446Proofs.TowerField
+import Lax641446Proofs.TowerGoodFiber
+import Lax641446Proofs.TowerGoodLattice
 import Lax641446Proofs.TowerIndex
 import Lax641446Proofs.TowerInfinity
 import Lax641446Proofs.TowerIntegral
@@ -83,10 +86,13 @@ import Lax641446Proofs.TowerLattice
 import Lax641446Proofs.TowerNorm
 import Lax641446Proofs.TowerNormControl
 import Lax641446Proofs.TowerNormPolynomial
+import Lax641446Proofs.TowerParameter
 import Lax641446Proofs.TowerPlaces
 import Lax641446Proofs.TowerPoints
 import Lax641446Proofs.TowerPole
+import Lax641446Proofs.TowerProduct
 import Lax641446Proofs.TowerRamification
+import Lax641446Proofs.TowerRationalFiber
 import Lax641446Proofs.TowerSeries
 import Lax641446Proofs.TowerSplit
 import Lax641446Proofs.TowerTrace

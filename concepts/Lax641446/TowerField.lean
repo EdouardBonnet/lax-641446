@@ -34,6 +34,17 @@ structure Level (K : Type) [Field K] (r n : ℕ) where
 
 attribute [instance] Level.field Level.base
 
+/-- Solutions in a field over the rational base evaluate all global functions. -/
+def AllowsEvaluation {K : Type} [Field K] {r n : ℕ} (L : Level K r n) : Prop :=
+  ∀ (T : Type) [Field T] (base : RatFunc K →+* T) (y : Fin (n+1) → T),
+    y (Fin.last n)=base RatFunc.X⁻¹ →
+    (∀ i : Fin n, (y i.castSucc)^r+y i.castSucc=rhs r (y i.succ)) →
+    ∃ φ : L.F →+* T, (∀ c, φ (algebraMap (RatFunc K) L.F c)=base c) ∧
+      ∀ i, φ (L.x i)=y i
+
+axiom evaluable (K : Type) [Field K] (r : ℕ) (large : 1<r) (n : ℕ) :
+    ∃ L : Level K r n, AllowsEvaluation L ∧ Module.finrank (RatFunc K) L.F = r^n
+
 axiom construct (K : Type) [Field K] (r : ℕ) (large : 1<r) (n : ℕ) :
     ∃ L : Level K r n, Module.finrank (RatFunc K) L.F = r^n
 
