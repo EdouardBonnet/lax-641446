@@ -59,8 +59,12 @@ $\lambda_0$ sufficiently small. Set
 \]
 We regard $G$ as a space of $(bd)\times(bd)$ matrices with $d\times d$
 blocks. We may take $b=101$; the allocation of its blocks is described
-below. Since the pencil contains the standard basis, $G_0$ contains
-every diagonal matrix. Also $\dim_{\F}G\leq b^2m=O(d)$.
+below.
+% lax begin Lax641446Proofs.BlockLayout.diagonal
+Since the pencil contains the standard basis, $G_0$ contains
+every diagonal matrix.
+% lax end
+Also $\dim_{\F}G\leq b^2m=O(d)$.
 
 Let $\mathsf D$ be the law
 \begin{equation}\label{eq:rank-one-direction}
@@ -245,12 +249,14 @@ by increasing $|J|$. We extend a Boolean table to matrices by replacing
 its monomials by the corresponding principal minors.
 % lax end
 
+% lax begin Lax641446Proofs.ClauseInterpolation.interpolateGates
 For each $a=(a_1,a_2,a_3)\in\{0,1\}^3$, let $E_a(T)$ be the public
 extension of the following table on triples of addresses. It equals
 one if the input contains a clause on that ordered triple whose
 falsifying answer pattern is $a$, and zero otherwise. Multiple clauses
 and repeated variables cause no change to this definition.
 
+% lax end
 There is one assignment field $X$, required to depend only on the first
 diagonal block. For $i=1,2,3$, let $\pi_i$ simultaneously swap block
 one with block $i$ in rows and columns, with $\pi_1$ the identity, and
@@ -404,10 +410,15 @@ translations.
 
 \subsection{One oracle, a fixed list of tests, and completeness}
 
+% lax begin Lax641446Proofs.ClauseOracle.counts
 The one assignment field, sixteen gate fields, and seventy-five slack
 fields are $92$ fields altogether. Give each its own selector index,
-using one index in each of $92$ fresh blocks. Together with the three
+using one index in each of $92$ fresh blocks.
+% lax end
+% lax begin Lax641446Proofs.BlockLayout.positions
+Together with the three
 address and six tag blocks, this uses $101$ blocks.
+% lax end
 % lax begin Lax641446Proofs.OraclePacking.pack
 Every honest field constructed above is a linear combination of
 products of two arbitrary minors using address and tag indices only.
@@ -420,7 +431,10 @@ calculation gives
  \Delta_{v_F}P=F.
 \end{equation}
 Terms belonging to another field omit $s_F$ completely, so they make
-no contribution to this difference. The shift $v_F$ belongs to $G$.
+no contribution to this difference.
+% lax end
+% lax begin Lax641446Proofs.BlockLayout.selectors
+The shift $v_F$ belongs to $G$.
 % lax end
 
 % lax begin Lax641446Proofs.RankMinors.minor_line
@@ -473,12 +487,14 @@ A fixed mask at a uniform base is at most $q-1$ times uniform
 on $\cS$, so we may use $B=q-1$.
 % lax end
 
+% lax begin Lax641446Proofs.MatrixVerifier.complete
 The honest construction above satisfies every law identically and
 has line degree at most two. It therefore proves perfect completeness,
 including the auxiliary parity identity. The witness-dependent fields
 are used only to prove completeness; all public test laws are specified
 without knowing a satisfying assignment.
 
+% lax end
 \subsection{Deterministic correction of almost quadratic lines}
 
 The remaining issue is constant soundness. It is not enough for the
@@ -753,6 +769,7 @@ does not affect the degree of their sum; every coefficient identity
 is already exact.
 % lax end
 
+% lax begin Lax641446Proofs.MatrixDecoding.decode
 Every full identity discrepancy therefore has degree at most four
 on the common good directions and fails on at most a $\tau$ fraction
 of bases. If $\tau<\kappa$, the support gap forces it to vanish
@@ -763,6 +780,7 @@ Equation~\ref{eq:clause-identities} holds exactly.
 Every triple of Boolean addresses is available because $G_0$
 contains all diagonal matrices. Exact invariance makes $X$ a
 well-defined function of its first block alone.
+% lax end
 % lax begin Lax641446Proofs.ClauseGates.sound
 The Booleanity
 identity assigns a bit to each Boolean address, and the gate

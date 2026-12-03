@@ -2,8 +2,11 @@ import Lax641446.AnalyticSoundness
 import Lax641446.BankAffinity
 import Lax641446.BankShifts
 import Lax641446.BlockDirections
+import Lax641446.BlockLayout
 import Lax641446.CayleySpectrum
 import Lax641446.ClauseGates
+import Lax641446.ClauseInterpolation
+import Lax641446.ClauseOracle
 import Lax641446.CleanRelations
 import Lax641446.CleanSets
 import Lax641446.Clusters
@@ -29,6 +32,8 @@ import Lax641446.MaskMixing
 import Lax641446.MaskSpectrum
 import Lax641446.MaskedParity
 import Lax641446.MaskedWalk
+import Lax641446.MatrixDecoding
+import Lax641446.MatrixVerifier
 import Lax641446.MinorSlack
 import Lax641446.NumericalExperiments
 import Lax641446.OraclePacking
