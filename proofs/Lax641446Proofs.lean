@@ -55,12 +55,16 @@ import Lax641446Proofs.TagDichotomy
 import Lax641446Proofs.ThresholdCuts
 import Lax641446Proofs.TowerDiscriminant
 import Lax641446Proofs.TowerExtension
+import Lax641446Proofs.TowerField
+import Lax641446Proofs.TowerIndex
 import Lax641446Proofs.TowerInfinity
 import Lax641446Proofs.TowerIntegral
 import Lax641446Proofs.TowerLattice
 import Lax641446Proofs.TowerPoints
 import Lax641446Proofs.TowerPole
 import Lax641446Proofs.TowerSeries
+import Lax641446Proofs.TowerSplit
+import Lax641446Proofs.TowerTrace
 import Lax641446Proofs.TripleCalibration
 import Lax641446Proofs.TruthSlots
 import Lax641446Proofs.UniformHardness

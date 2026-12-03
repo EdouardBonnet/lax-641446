@@ -1,0 +1,41 @@
+import Lax641446.TowerInfinity
+import Lax641446.TowerTrace
+import Mathlib.RingTheory.AlgebraTower
+import Mathlib.LinearAlgebra.Dimension.Constructions
+
+/-!
+---
+title: Global field, degree and monomial basis of the additive tower
+type: lemma
+---
+Starting with the rational field in the reciprocal base parameter,
+iterate the irreducible additive equations. After n extensions the
+products of powers of the n new variables, with each exponent below r,
+form a basis over the rational field. The newest variable is first in
+the coordinate list.
+-/
+namespace Lax641446.TowerField
+open Lax641446.TowerInfinity Lax641446.TowerIntegral
+open scoped BigOperators Classical
+noncomputable section
+
+structure Level (K : Type) [Field K] (r n : ℕ) where
+  F : Type
+  [field : Field F]
+  [base : Algebra (RatFunc K) F]
+  x : Fin (n+1) → F
+  initial : x (Fin.last n) = algebraMap (RatFunc K) F RatFunc.X⁻¹
+  equations : ∀ i : Fin n, (x i.castSucc)^r + x i.castSucc = rhs r (x i.succ)
+  basis : Module.Basis (Fin n → Fin r) (RatFunc K) F
+  monomials : ∀ u, basis u = ∏ i : Fin n, (x i.castSucc)^(u i:ℕ)
+  trace_one : ∀ [CharP K 2] (s : ℕ), 0<s → r=2^s → Algebra.discr (RatFunc K) basis=1
+  embed : F →+* LaurentSeries K
+  pole : embed (x 0) = (incl K PowerSeries.X)⁻¹
+
+attribute [instance] Level.field Level.base
+
+axiom construct (K : Type) [Field K] (r : ℕ) (large : 1<r) (n : ℕ) :
+    ∃ L : Level K r n, Module.finrank (RatFunc K) L.F = r^n
+
+end
+end Lax641446.TowerField

@@ -88,9 +88,14 @@ $S(u)=b_0-S(\beta)$.  Indeed, if $b_0-S(\beta)=\sum_{n>0}b_nz^n$, then
 \end{equation}
 determines its coefficients successively.
 % lax end
+% lax begin Lax641446Proofs.TowerSplit.factor
 Thus the equation splits into
 $r$ distinct roots $g+\beta+u$ in $k((z))$.  Its local algebra is a product
-of $r$ copies of $k((z))$, with integral lattice $k[[z]]^r$.
+of $r$ copies of $k((z))$,
+% lax end
+% lax begin Lax641446Proofs.TowerSplit.integral
+with integral lattice $k[[z]]^r$.
+% lax end
 
 The second case is a simple pole.  It is useful to establish the parameter
 and degree assertions without first assuming irreducibility.
@@ -194,10 +199,12 @@ a single branch at every level.  Inductively, the polynomial defining
 $x_{i+1}$ is irreducible over this completion of the preceding field,
 and hence over that field itself.
 % lax end
+% lax begin Lax641446Proofs.TowerField.construct
 This proves the degree and basis
 assertions following Equation~\ref{eq:pencil-power-basis}.  It also proves
 them over $F(x_1)$, since an equation irreducible after extending constants
 to $k$ was already irreducible over $F$.
+% lax end
 
 At a finite point $x_1=a$, put $t=x_1-a$.  If
 $a\in\F_r\setminus\{0\}$, then $S(x_1)$ has a simple zero and
@@ -274,8 +281,12 @@ reduce it to a diagonal matrix.  To see this, choose an entry of least
 order and move it to the first position.  It divides every entry in $R$,
 so row and column subtractions clear its column and row.  Continue in
 the remaining square matrix.  The diagonal entries are units times
-powers of $t$.  It follows that the dimension over $k$ of the cokernel
-equals the determinant order.  Second, for a branch $k((z))$ over
+powers of $t$.
+% lax begin Lax641446Proofs.TowerIndex.index
+It follows that the dimension over $k$ of the cokernel
+equals the determinant order.
+% lax end
+Second, for a branch $k((z))$ over
 $k((t))$, multiplication by a unit has determinant a unit on $k[[z]]$,
 whereas multiplication by $z$ has cokernel $k$ and hence determinant
 order one.  Thus
@@ -287,6 +298,7 @@ The equality for negative $a$ follows by multiplicativity.  The residue
 field of each branch is $k$; this is why no residue-degree multiplier
 appears in Equation~\ref{eq:pencil-norm-order}.
 
+% lax begin Lax641446Proofs.TowerTrace.composition
 For completeness, if $b_1,\ldots,b_n$ is a basis of a separable algebra
 over a field and $c_1,\ldots,c_r$ is a relative basis for a separable
 algebra above it, their composed basis satisfies
@@ -295,6 +307,7 @@ algebra above it, their composed basis satisfies
  =\operatorname{disc}(b_i)^r
    \operatorname{Norm}\bigl(\operatorname{disc}(c_j)\bigr).
 \end{equation}
+% lax end
 Indeed, the evaluation map first applies $r$ copies of the lower
 evaluation matrix and then, over each lower embedding, its relative
 evaluation matrix.  Taking determinants and squaring gives the formula.
@@ -302,12 +315,18 @@ For a product algebra choose the relative bases componentwise; the same
 factorization applies.
 
 The discriminant of the power basis in
-Equation~\ref{eq:pencil-power-basis} is a nonzero constant.  At every
+Equation~\ref{eq:pencil-power-basis} is a nonzero constant.
+% lax begin Lax641446Proofs.TowerTrace.additive
+At every
 relative step the roots of the additive equation differ by nonzero
 elements of $\F_r$, so its power-basis Vandermonde discriminant is a
 nonzero constant; Equation~\ref{eq:pencil-disc-tower} preserves this
-property.  For integral bases, a splitting step has relative
+property.
+% lax end
+% lax begin Lax641446Proofs.TowerSplit.idempotents
+For integral bases, a splitting step has relative
 discriminant one, using the idempotent basis of its product of rings.
+% lax end
 A simple-pole step has relative discriminant order $2(r-1)$ by
 Lemma~\ref{lem:pencil-simple-pole}.
 

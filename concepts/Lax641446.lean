@@ -55,12 +55,16 @@ import Lax641446.TagDichotomy
 import Lax641446.ThresholdCuts
 import Lax641446.TowerDiscriminant
 import Lax641446.TowerExtension
+import Lax641446.TowerField
+import Lax641446.TowerIndex
 import Lax641446.TowerInfinity
 import Lax641446.TowerIntegral
 import Lax641446.TowerLattice
 import Lax641446.TowerPoints
 import Lax641446.TowerPole
 import Lax641446.TowerSeries
+import Lax641446.TowerSplit
+import Lax641446.TowerTrace
 import Lax641446.TripleCalibration
 import Lax641446.TruthSlots
 import Lax641446.UniformHardness
