@@ -1,4 +1,5 @@
 import Lax641446Proofs.AnalyticSoundness
+import Lax641446Proofs.BankAffinity
 import Lax641446Proofs.CayleySpectrum
 import Lax641446Proofs.CleanRelations
 import Lax641446Proofs.CleanSets

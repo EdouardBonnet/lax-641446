@@ -29,9 +29,9 @@ theorem has_success (D : Law A) (p : A → Prop) (small : eventProb D (fun a => 
   by_contra! no
   simp [eventProb,no] at small
 
-variable {K V : Type} [Field K] [Fintype K] [AddCommGroup V] [Module K V] [Fintype V]
+variable {K V : Type} [Field K] [AddCommGroup V] [Module K V] [Fintype V]
 
-omit [Fintype K] [Fintype V] in
+omit [Fintype V] in
 theorem center (a : Fin 3 ↪ Kˣ) {f : V → K} {H M : Finset V} (valid : Valid f H M) {h : V}
     (good : h ∈ H) {y : V} (clean : y ∉ M) (axis : Assigned M a y h) : predict a f y h = f y := by
   apply Lax641446.QuadraticLines.interpolate
@@ -40,7 +40,6 @@ theorem center (a : Fin 3 ↪ Kˣ) {f : V → K} {H M : Finset V} (valid : Valid
   · simpa only [show nodes a 0 = 0 from rfl,zero_smul,add_zero] using clean
   · exact axis j
 
-omit [Fintype K] in
 theorem axis_loss (D : Law V) (a : Fin 3 ↪ Kˣ) (M : Finset V) (y : V) {γ : ℝ}
     (scalar : ∀ (b : Kˣ) (h : V), D.weight ((b:K) • h) = D.weight h)
     (entry : stepMass D.weight M y ≤ γ) : eventProb D (fun k => ¬Assigned M a y k) ≤ 3*γ := by
@@ -51,13 +50,13 @@ theorem axis_loss (D : Law V) (a : Fin 3 ↪ Kˣ) (M : Finset V) (y : V) {γ : �
   simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat] using
     Finset.sum_le_sum (s:=Finset.univ) (fun (i : Fin 3) _ => cap i)
 
-omit [Fintype K] [Fintype V] in
+omit [Fintype V] in
 theorem sum_exchange {I J : Type} [Fintype I] [Fintype J] (b : I → K) (c : J → K) (s : I → J → K) :
     (∑ i, b i * ∑ j, c j * s i j) = ∑ j, c j * ∑ i, b i * s i j := by
   simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
 
-omit [Fintype K] [Fintype V] in
+omit [Fintype V] in
 theorem grid (a : Fin 3 ↪ Kˣ) {f : V → K} {H M : Finset V} (valid : Valid f H M) (x h k : V)
     (hh : h∈H) (hk : k∈H) (axisH : Assigned M a x h) (axisK : Assigned M a x k)
     (points : ∀ i, Assigned M a (x+(a i:K) • h) k) : predict a f x h = predict a f x k := by
@@ -81,7 +80,8 @@ theorem modal (D : Law V) (a : Fin 3 ↪ Kˣ) (f : V → K) (H M : Finset V) (x 
     ∃ m : K, eventProb D (fun k => ¬(Assigned M a x k ∧ predict a f x k = m)) ≤ 18*γ+2*δ := by
   let guess (k : V) := if Assigned M a x k then predict a f x k else 0
   let same (m : K) := eventProb D (fun k => guess k ≠ m)
-  obtain ⟨m,_,minimal⟩ := (Finset.univ : Finset K).exists_min_image same Finset.univ_nonempty
+  obtain ⟨best,_,minimal⟩ := (Finset.univ : Finset V).exists_min_image (fun h => same (guess h)) Finset.univ_nonempty
+  let m := guess best
   let P := joint D D
   let left (e : V × V) := e.1∉H ∨ ¬Assigned M a x e.1
   let right (e : V × V) := e.2∉H ∨ ¬Assigned M a x e.2
@@ -121,7 +121,7 @@ theorem modal (D : Law V) (a : Fin 3 ↪ Kˣ) (f : V → K) (H M : Finset V) (x 
     linarith only [cover,u,v,l,r,allmiss]
   have mode : same m ≤ eventProb P (fun e => guess e.2 ≠ guess e.1) := by
     rw [prob_joint]
-    exact (mean_const D (same m)).symm.le.trans (mean_mono D (fun h => minimal (guess h) (Finset.mem_univ _)))
+    exact (mean_const D (same m)).symm.le.trans (mean_mono D (fun h => minimal h (Finset.mem_univ _)))
   refine ⟨m,?_⟩
   have bad := prob_mono D (p:=fun k => ¬(Assigned M a x k ∧ predict a f x k = m))
     (q:=fun k => ¬Assigned M a x k ∨ guess k ≠ m) (fun k hk => by

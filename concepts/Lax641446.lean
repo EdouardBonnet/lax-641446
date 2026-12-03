@@ -1,4 +1,5 @@
 import Lax641446.AnalyticSoundness
+import Lax641446.BankAffinity
 import Lax641446.CayleySpectrum
 import Lax641446.CleanRelations
 import Lax641446.CleanSets
