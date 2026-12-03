@@ -1,6 +1,6 @@
 import Lax641446.OrdinaryDecoding
 import Lax641446.ConditionalComparisons
-import Lax641446.ProductMixing
+import Lax641446.MaskedParity
 import Mathlib.Tactic.DeriveFintype
 
 /-!
@@ -25,16 +25,20 @@ noncomputable section
 
 structure BitSystem (b : ℕ) where
   bits_pos : 0 < b
-  four : Four b
+  questions : MaskedParity.Presentation b
   mixing : ℝ
   small : mixing ≤ 1/10^6
-  pairs : Mixing four mixing
-  exchangeable : ProductMixing.Exchangeable four
+  mixing_nonnegative : 0 ≤ mixing
+  pairs : ∀ i j, i ≠ j → ∀ f : Fin b → ℝ,
+    |mean questions.four.law (fun e => f (questions.four.query e i)*f (questions.four.query e j))-(𝔼 a, f a)^2|
+      ≤ mixing*((𝔼 a, (f a)^2)-(𝔼 a, f a)^2)
   count : ℕ
   test : Fin count → Test b
   B : ℝ
   B_nonnegative : 0 ≤ B
   query_bound : ∀ j i f, (test j).queryMass i f ≤ B*fraction f
+
+abbrev BitSystem.four {b : ℕ} (D : BitSystem b) := D.questions.four
 
 def Perfect {b : ℕ} (D : BitSystem b) (w : Assignment b) : Prop :=
   (∀ e, 0 < D.four.law.weight e → odd (fun i => w (D.four.query e i)) = false) ∧

@@ -120,6 +120,7 @@ nondegenerate pairing. Any field query below is implemented by querying
 all these masks and rejecting unless they are the encoding of a field
 element.
 
+% lax begin Lax641446Proofs.MaskedParity.marginals
 Choose a uniformly ordered tuple of four distinct times
 $t_1,t_2,t_3,t_4\in\F$, an independent uniform $A\in G$, an independent
 $h\sim\mathsf D$, and an independent uniform $\sigma\in\F^*$. Put
@@ -127,11 +128,17 @@ $h\sim\mathsf D$, and an independent uniform $\sigma\in\F^*$. Put
  s_i=(A+t_i h,\sigma\alpha_i),\qquad
  \alpha_i=\left(\prod_{j\ne i}(t_i-t_j)\right)^{-1}.
 \end{equation}
-This law is exchangeable and each marginal is uniform. If the restriction
+% lax end
+% lax begin Lax641446Proofs.MaskedParity.exchangeable
+This law is exchangeable and each marginal is uniform.
+% lax end
+% lax begin Lax641446Proofs.MaskedParity.parity
+If the restriction
 of $P$ to every sampled line is a polynomial of degree at most two,
 Lagrange interpolation gives
 $\sum_i\alpha_iP(A+t_i h)=0$; applying $\ell(\sigma\,\cdot)$ gives the
 required binary parity identity.
+% lax end
 
 \begin{lemma}\label{lem:masked-pair-mixing}
 Every pair-operator of Equation~\ref{eq:four-masked-positions} has

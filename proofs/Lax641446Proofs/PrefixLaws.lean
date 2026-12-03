@@ -41,6 +41,10 @@ theorem mean_swap (P : Law α) (Q : Law β) (f : α → β → ℝ) :
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
 
+theorem map_equiv_weight {α β : Type} [Fintype α] [Fintype β] (P : Law α) (e : α ≃ β) (b : β) :
+    (mapLaw P e).weight b=P.weight (e.symm b) := by
+  unfold mapLaw; simp only [← Equiv.eq_symm_apply]; simp
+
 theorem mean_map (P : Law α) (f : α → β) (g : β → ℝ) :
     mean (mapLaw P f) g = mean P (fun a => g (f a)) := by
   simp only [mean,mapLaw,Finset.sum_mul]

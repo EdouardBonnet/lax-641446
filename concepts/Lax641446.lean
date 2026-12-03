@@ -16,6 +16,7 @@ import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
 import Lax641446.LineSupport
 import Lax641446.MaskMixing
+import Lax641446.MaskedParity
 import Lax641446.NumericalExperiments
 import Lax641446.OrdinaryDecoding
 import Lax641446.PrefixInformation
@@ -36,6 +37,7 @@ import Lax641446.SumRectangles
 import Lax641446.TagDichotomy
 import Lax641446.ThresholdCuts
 import Lax641446.TripleCalibration
+import Lax641446.TruthSlots
 import Lax641446.UniformHardness
 import Lax641446.WeightNormalization
 import Lax641446.WeightReplacement

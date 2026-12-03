@@ -26,7 +26,7 @@ theorem score_experiments (q : ℕ) (hq : 0 < q) :
   · have mass := (X F).comparison.integrate (fun _ => 1)
     simp only [mul_one] at mass
     exact mass.symm.le.trans (budget F)
-  · obtain ⟨w,second,fourth,symm,cost⟩ := Lax641446.DemandSlots.moments (X F) (yes F h)
+  · obtain ⟨w,second,fourth,symm,cost⟩ := Lax641446.DemandSlots.moments (X F) (Lax641446.TruthSlots.witness (X F) (yes F h))
     obtain ⟨hi,lo⟩ := Lax641446.ScoreMoments.tails (X F) w second fourth symm
     exact (X F).positive_transfer ⟨w,(by norm_num : (1:ℝ)/10000 ≤ 25/18432).trans hi,
       (by norm_num : (1:ℝ)/10000 ≤ 25/18432).trans lo,cost⟩

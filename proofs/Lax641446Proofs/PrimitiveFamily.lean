@@ -89,6 +89,9 @@ theorem honest_range {b : ℕ} (D : BitSystem b) : 0 < (system D).honest ∧ (sy
   rw [mean_sub,mean_const] at lt
   exact ⟨pos,sub_pos.mp lt⟩
 
+theorem questionMix {b : ℕ} (D : BitSystem b) : Mixing D.four D.mixing :=
+  ⟨D.mixing_nonnegative,D.questions.marginals,D.pairs⟩
+
 def checks {b : ℕ} (D : BitSystem b) (ζ η : ℝ) (nz : 0 ≤ ζ) (small : ζ ≤ 1/10^8)
     (slack : ∀ j, (2:ℝ)^(D.test j).arity*(1+(D.test j).arity+416*(D.test j).arity*D.B)*ζ < η)
     (no : ∀ y, ∃ j, η ≤ 1-(D.test j).accept y) : Checks (system D) ζ where
@@ -114,9 +117,9 @@ def checks {b : ℕ} (D : BitSystem b) (ζ η : ℝ) (nz : 0 ≤ ζ) (small : ζ
   tagTests := {
     bits_pos := D.bits_pos, mixing := D.mixing, mixing_small := D.small
     tolerance_pos := nz, tolerance_small := small, four := D.four, laws := baseLaws D
-    pairMixing := D.pairs, triple := tripleLaws D, sumLaws := crossedLaws D
-    sumMixing := Lax641446.ProductMixing.independent D.four D.mixing D.pairs D.exchangeable
-    exchangeable := D.exchangeable (Equiv.swap 0 1)
+    pairMixing := questionMix D, triple := tripleLaws D, sumLaws := crossedLaws D
+    sumMixing := Lax641446.ProductMixing.independent D.four D.mixing (questionMix D) D.questions.exchangeable
+    exchangeable := D.questions.exchangeable (Equiv.swap 0 1)
   }
   slack := slack
   rejects := no
@@ -189,10 +192,6 @@ theorem tuple_side {b q : ℕ} (D : Four q) (L : Fin q → Bool → Predicate b)
   · exact tuple_truth D L w v ev parity false
   · exact tuple_truth D L w v ev parity true
   · exact tuple_marginal D L w v ev true i
-
-theorem map_equiv_weight {α β : Type} [Fintype α] [Fintype β] (P : Law α) (e : α ≃ β) (b : β) :
-    (mapLaw P e).weight b=P.weight (e.symm b) := by
-  unfold mapLaw; simp only [← Equiv.eq_symm_apply]; simp
 
 def sumValue {b : ℕ} (w : Assignment b) (p : Fin (b*b)) := w (finProdFinEquiv.symm p).1 ^^ w (finProdFinEquiv.symm p).2
 
