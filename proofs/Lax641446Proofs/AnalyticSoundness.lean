@@ -15,7 +15,7 @@ response gives a calibrated primitive valuation, contradicting the primitive obs
 theorem rejects (X : Source) (κ : ℕ) (no : Negative X κ) : X.Rejects κ := by
   obtain ⟨B,η,M,system,hζ,slack,gap,⟨parameters⟩,estimates⟩ := no
   obtain ⟨family⟩ := Lax641446.PrimitiveFamily.build B
-  obtain ⟨checks⟩ := family.negative M.tolerance η hζ.1 hζ.2 slack gap
+  obtain ⟨checks⟩ := family.negative M.tolerance η hζ.1 hζ.2 slack (Lax641446.PrimitiveFamily.bit_gap B η gap)
   intro h measurable m positive
   by_contra! small
   obtain ⟨Ω,m,⟨widths⟩⟩ := estimates h measurable positive small

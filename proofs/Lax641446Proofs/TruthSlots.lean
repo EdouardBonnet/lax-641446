@@ -63,9 +63,14 @@ honest truth probability. Splitting each amplitude integral according to
 whether the sampled predicate holds gives the scalar law for the truth score.
 -/
 theorem witness (X : Source) (yes : Positive X) : AtWitness X := by
-  obtain ⟨D,ℓ,f,t,stages,lines,ordinary,scales_ok,law,cost⟩ := yes
-  let w := D.questions.encode ℓ f
-  have ok : Perfect D w := ⟨D.questions.parity ℓ f lines,ordinary⟩
+  obtain ⟨D,f,t,stages,lines,ordinary,scales_ok,law,cost⟩ := yes
+  let w := D.questions.encode D.walk.bit f
+  have ok : Perfect D w := by
+    refine ⟨D.questions.parity D.walk.bit f lines,?_⟩
+    intro j e pos
+    apply Lax641446.FieldQuestions.encode_accepts _ _ D.walk.nontrivial_bit _ f e
+    revert e
+    exact Fin.cases (Lax641446.FieldQuestions.line_accepts _ f lines) ordinary j
   refine ⟨w,(system D).honest^t,stages,scales_ok,?_,cost⟩
   intro g mg bounds
   rw [law w g mg bounds,evaluate_stack,truth_rate D t w ok]

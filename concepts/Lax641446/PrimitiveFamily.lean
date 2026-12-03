@@ -1,6 +1,6 @@
 import Lax641446.OrdinaryDecoding
 import Lax641446.ConditionalComparisons
-import Lax641446.RankWalk
+import Lax641446.FieldQuestions
 import Mathlib.Tactic.DeriveFintype
 
 /-!
@@ -29,13 +29,35 @@ structure BitSystem (b : ℕ) where
   mixing : ℝ
   small : mixing ≤ 1/10^6
   walk : RankWalk.Model questions mixing
-  count : ℕ
-  test : Fin count → Test b
-  B : ℝ
-  B_nonnegative : 0 ≤ B
-  query_bound : ∀ j i f, (test j).queryMass i f ≤ B*fraction f
+  extras : ℕ
+  ordinary : Fin extras → FieldQuestions.Questions questions
+  uniform : ∀ j, FieldQuestions.Uniform questions (ordinary j)
 
+abbrev BitSystem.count {b : ℕ} (D : BitSystem b) := D.extras+1
+
+def BitSystem.fieldTest {b : ℕ} (D : BitSystem b) : Fin D.count → FieldQuestions.Questions D.questions :=
+  Fin.cases (FieldQuestions.lineTest D.questions) D.ordinary
+
+def BitSystem.test {b : ℕ} (D : BitSystem b) (j : Fin D.count) :=
+  FieldQuestions.binary D.questions D.walk.bit (D.fieldTest j)
+
+abbrev BitSystem.B {b : ℕ} (D : BitSystem b) : ℝ := Fintype.card D.questions.Kˣ
 abbrev BitSystem.four {b : ℕ} (D : BitSystem b) := D.questions.four
+
+/-- Soundness on exactly quadratic corrected oracles for the formula-dependent field laws. -/
+structure FieldGap {b : ℕ} (D : BitSystem b) (η : ℝ) : Prop where
+  correctable : ∃ δ : ℝ, 0 < δ ∧ η ≤ δ^2 ∧
+    2*δ+D.mixing < (1/1000)/2 ∧
+    δ+D.mixing < 1-4*(1/1000)-4*δ-2/(Fintype.card D.questions.Kˣ:ℝ) ∧
+    27*(1/1000)+5*δ < 1 ∧
+    ∀ (H : Finset D.questions.space) (f : D.questions.space → D.questions.K),
+      (∀ (a : D.questions.Kˣ) (h : D.questions.space), (a:D.questions.K) • h ∈ H ↔ h∈H) →
+      CleanRelations.eventProb D.questions.directions (fun h => h∉H) ≤ δ →
+      (∀ x, ∀ h∈H, QuadraticLines.Line f x h) →
+      ∃ j : Fin D.extras, η+2*(D.ordinary j).arity*δ < FieldQuestions.rejection D.questions (D.ordinary j) f
+
+axiom bit_gap {b : ℕ} (D : BitSystem b) (η : ℝ) (gap : FieldGap D η) (y : Assignment b) :
+    ∃ j, η ≤ 1-(D.test j).accept y
 
 def Perfect {b : ℕ} (D : BitSystem b) (w : Assignment b) : Prop :=
   (∀ e, 0 < D.four.law.weight e → odd (fun i => w (D.four.query e i)) = false) ∧

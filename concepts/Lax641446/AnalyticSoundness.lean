@@ -23,7 +23,7 @@ def Negative (X : Source) (κ : ℕ) : Prop :=
   M.system = PrimitiveFamily.system D ∧
   (0 ≤ M.tolerance ∧ M.tolerance ≤ 1/10^8) ∧
   (∀ j, (2:ℝ)^(D.test j).arity*(1+(D.test j).arity+416*(D.test j).arity*D.B)*M.tolerance < η) ∧
-  (∀ y, ∃ j, η ≤ 1-(D.test j).accept y) ∧
+  PrimitiveFamily.FieldGap D η ∧
   Nonempty (RareConjunction.Parameters M) ∧
   ∀ h : Score X.bits → Bool, Measurable h →
     let m := X.demand.average (fun s x => indicator (h (X.demandScore s x)))

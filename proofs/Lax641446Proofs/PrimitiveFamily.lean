@@ -92,13 +92,47 @@ theorem honest_range {b : ℕ} (D : BitSystem b) : 0 < (system D).honest ∧ (sy
 theorem questionMix {b : ℕ} (D : BitSystem b) : Mixing D.four D.mixing :=
   Lax641446.MaskedWalk.pairs D.questions D.mixing (Lax641446.RankWalk.spatial D.questions D.mixing D.walk)
 
+theorem uniform_field {b : ℕ} (D : BitSystem b) (j : Fin D.count) :
+    Lax641446.FieldQuestions.Uniform D.questions (D.fieldTest j) :=
+  Fin.cases (Lax641446.FieldQuestions.line_uniform D.questions) D.uniform j
+
+/--
+---
+conclusion: Lax641446.PrimitiveFamily.bit_gap
+---
+Decode every mask vector to one field value. If every binary law passes
+often, the public line law permits simultaneous correction. Each additional
+law has uniform field positions, so the change in its rejection probability
+is at most its number of positions times the changed fraction. This
+contradicts the gap for the corrected field oracle.
+-/
+theorem bit_gap {b : ℕ} (D : BitSystem b) (η : ℝ) (gap : FieldGap D η) (y : Assignment b) :
+    ∃ j, η ≤ 1-(D.test j).accept y := by
+  obtain ⟨δ,pos,rate,small,margin,budget,impossible⟩ := gap.correctable
+  let P := D.questions
+  let f := Lax641446.FieldQuestions.decodedOracle P D.walk.bit y
+  by_contra! all
+  have decoded (j : Fin D.count) : Lax641446.FieldQuestions.rejection P (D.fieldTest j) f ≤ η :=
+    (Lax641446.FieldQuestions.decode_rejection P D.walk.bit _ y).trans (all j).le
+  have line := decoded 0
+  change Lax641446.FieldQuestions.rejection P (Lax641446.FieldQuestions.lineTest P) f ≤ η at line
+  rw [Lax641446.FieldQuestions.line_rejection] at line
+  obtain ⟨H,g,stable,few,changed,lines⟩ := Lax641446.QuadraticCorrection.correct P D.mixing D.walk f δ pos
+    small margin budget (line.trans rate)
+  obtain ⟨j,tooMuch⟩ := impossible H g stable few lines
+  have perturb := Lax641446.FieldQuestions.perturb P (D.ordinary j) (D.uniform j) f g
+  have before := decoded j.succ
+  change Lax641446.FieldQuestions.rejection P (D.ordinary j) f ≤ η at before
+  have extra := mul_le_mul_of_nonneg_left changed (by positivity : (0:ℝ) ≤ (D.ordinary j).arity)
+  linarith only [perturb,before,extra,tooMuch]
+
 def checks {b : ℕ} (D : BitSystem b) (ζ η : ℝ) (nz : 0 ≤ ζ) (small : ζ ≤ 1/10^8)
     (slack : ∀ j, (2:ℝ)^(D.test j).arity*(1+(D.test j).arity+416*(D.test j).arity*D.B)*ζ < η)
     (no : ∀ y, ∃ j, η ≤ 1-(D.test j).accept y) : Checks (system D) ζ where
   count := D.count
   test := D.test
   B := D.B
-  nonnegative := D.B_nonnegative
+  nonnegative := by positivity
   eta := η
   zeroType := name D .zero
   zeroTarget := name_target D _
@@ -113,7 +147,7 @@ def checks {b : ℕ} (D : BitSystem b) (ζ η : ℝ) (nz : 0 ≤ ζ) (small : ζ
   comparisonLaw j i H := by
     rw [edge_pair]; symm; change mean (mapLaw (ordinaryDraw (D.test j)) _) _ = _
     rw [mean_map]; exact ordinary_avg (D.test j) (fun e a => indicator (H ((D.test j).event e a) && !(H (literal ((D.test j).query e i) (a i)))))
-  marginal := D.query_bound
+  marginal := fun j => Lax641446.FieldQuestions.marginal _ _ _ (uniform_field D j)
   tagTests := {
     bits_pos := D.bits_pos, mixing := D.mixing, mixing_small := D.small
     tolerance_pos := nz, tolerance_small := small, four := D.four, laws := baseLaws D

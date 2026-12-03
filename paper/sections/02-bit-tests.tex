@@ -447,8 +447,11 @@ $A\mapsto A+v(T(A))$, and the analogous tag shears, are bijections
 because they leave their source $T$ fixed; subtraction of the same
 shift is their inverse. Their compositions with selectors have the
 same property. Bank-test parameters are independent of the uniform
-base. A fixed mask at a uniform base is at most $q-1$ times uniform
+base.
+% lax begin Lax641446Proofs.FieldQuestions.marginal
+A fixed mask at a uniform base is at most $q-1$ times uniform
 on $\cS$, so we may use $B=q-1$.
+% lax end
 
 The honest construction above satisfies every law identically and
 has line degree at most two. It therefore proves perfect completeness,
@@ -626,13 +629,16 @@ Equation~\ref{eq:internal-edge-bound}.
 \end{proof}
 % lax end
 
+% lax begin Lax641446Proofs.FieldQuestions.decode_rejection
 Suppose now that every ordinary binary test law fails with probability
 at most $\eta$. Decode the full mask vector to $P(A)$ wherever it is
 valid, and choose $P(A)$ arbitrarily otherwise. Acceptance of a binary
 test certifies both valid encodings at all its queried points and its
 field relation. Thus every decoded field law also fails with
 probability at most $\eta$.
+% lax end
 
+% lax begin Lax641446Proofs.FieldQuestions.perturb
 Let $Q$ be a fixed upper bound on the number of master-field queries
 in a law, counting repetitions; for example $Q=q+32$ suffices for
 the displayed list. Put $\delta=\sqrt\eta$ and apply
@@ -642,6 +648,7 @@ each master query is uniform. Write
 \begin{equation}\label{eq:corrected-test-error}
  \tau=\eta+2Q\delta.
 \end{equation}
+% lax end
 Intersect the pullbacks of $H$ under the three block permutations
 $\pi_1,\pi_2,\pi_3$. Their common scalar-invariant direction set has
 missing mass at most $K_{\rm sw}\delta$, with $K_{\rm sw}=3$.
@@ -749,9 +756,11 @@ Then Equation~\ref{eq:correction-smallness} holds,
 $\kappa\geq1-1/16-1/16-\lambda_1>1/2$, and
 $\tau\leq(1+2Q)\sqrt\eta\leq1/128$.
 In particular $\tau/\kappa<1/16$ and $\tau<\kappa$.
+% lax begin Lax641446Proofs.PrimitiveFamily.bit_gap
 No bound contains $d$ or $|G|$. An unsatisfiable formula must
 therefore have a law failing with probability greater than this
 $\eta$.
+% lax end
 
 Finally, the space $G$ has size $q^{O(d)}=2^{O(d)}$, and all
 test samplers enumerate fixed products of this space, fixed finite

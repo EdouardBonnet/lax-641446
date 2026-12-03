@@ -30,17 +30,16 @@ def repeated {b : ℕ} (D : BitSystem b) (n : ℕ) := productLaw (mixture (syste
 
 /-- The bit-test completeness witness, the actual primary-slot law, and its comparison cost. -/
 def Positive (X : Source) : Prop :=
-  ∃ (D : BitSystem X.bits) (ℓ : D.questions.K →+ ZMod 2) (f : D.questions.space → D.questions.K)
+  ∃ (D : BitSystem X.bits) (f : D.questions.space → D.questions.K)
     (t : ℕ) (stages : List Stage),
     (∀ x h, 0 < D.questions.directions.weight h → ∃ p : Polynomial D.questions.K,
       p.natDegree ≤ 2 ∧ ∀ a : D.questions.K, p.eval a = f (x+a • h)) ∧
-    (∀ j e, 0 < (D.test j).law.weight e →
-      (D.test j).passes e ((D.test j).answers (D.questions.encode ℓ f) e) = true) ∧
+    (∀ j e, 0 < (D.ordinary j).law.weight e → (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
     Admissible ((system D).honest^t) stages ∧
     (∀ (w : Assignment X.bits) (g : ℝ → ℝ), Measurable g → BoundedOnIntervals g →
       X.demand.average (fun s x => g (X.demandScore s x w)) =
       stack (repeated D t) (scales stages) (fun B => g (B w)) 0) ∧
-    X.comparison.average (fun s x => |X.first s x (D.questions.encode ℓ f)-X.second s x (D.questions.encode ℓ f)|) ≤ 4
+    X.comparison.average (fun s x => |X.first s x (D.questions.encode D.walk.bit f)-X.second s x (D.questions.encode D.walk.bit f)|) ≤ 4
 
 axiom witness (X : Source) (yes : Positive X) : AtWitness X
 

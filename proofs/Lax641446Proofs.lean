@@ -12,6 +12,7 @@ import Lax641446Proofs.DemandSlots
 import Lax641446Proofs.EntropyClipping
 import Lax641446Proofs.EntropyRounding
 import Lax641446Proofs.ExteriorSelection
+import Lax641446Proofs.FieldQuestions
 import Lax641446Proofs.FiniteCuts
 import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.FourCalibration
