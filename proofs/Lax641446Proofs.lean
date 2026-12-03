@@ -16,7 +16,9 @@ import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
 import Lax641446Proofs.LineSupport
 import Lax641446Proofs.MaskMixing
+import Lax641446Proofs.MaskSpectrum
 import Lax641446Proofs.MaskedParity
+import Lax641446Proofs.MaskedWalk
 import Lax641446Proofs.NumericalExperiments
 import Lax641446Proofs.OrdinaryDecoding
 import Lax641446Proofs.PrefixInformation

@@ -90,7 +90,7 @@ theorem honest_range {b : ℕ} (D : BitSystem b) : 0 < (system D).honest ∧ (sy
   exact ⟨pos,sub_pos.mp lt⟩
 
 theorem questionMix {b : ℕ} (D : BitSystem b) : Mixing D.four D.mixing :=
-  ⟨D.mixing_nonnegative,D.questions.marginals,D.pairs⟩
+  Lax641446.MaskedWalk.pairs D.questions D.mixing D.spatial
 
 def checks {b : ℕ} (D : BitSystem b) (ζ η : ℝ) (nz : 0 ≤ ζ) (small : ζ ≤ 1/10^8)
     (slack : ∀ j, (2:ℝ)^(D.test j).arity*(1+(D.test j).arity+416*(D.test j).arity*D.B)*ζ < η)

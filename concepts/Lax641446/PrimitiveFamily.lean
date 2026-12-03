@@ -1,6 +1,6 @@
 import Lax641446.OrdinaryDecoding
 import Lax641446.ConditionalComparisons
-import Lax641446.MaskedParity
+import Lax641446.MaskedWalk
 import Mathlib.Tactic.DeriveFintype
 
 /-!
@@ -28,10 +28,7 @@ structure BitSystem (b : ℕ) where
   questions : MaskedParity.Presentation b
   mixing : ℝ
   small : mixing ≤ 1/10^6
-  mixing_nonnegative : 0 ≤ mixing
-  pairs : ∀ i j, i ≠ j → ∀ f : Fin b → ℝ,
-    |mean questions.four.law (fun e => f (questions.four.query e i)*f (questions.four.query e j))-(𝔼 a, f a)^2|
-      ≤ mixing*((𝔼 a, (f a)^2)-(𝔼 a, f a)^2)
+  spatial : MaskedWalk.Bounds questions mixing
   count : ℕ
   test : Fin count → Test b
   B : ℝ
