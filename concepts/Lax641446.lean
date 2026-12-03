@@ -8,9 +8,13 @@ import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
 import Lax641446.LineSupport
 import Lax641446.MaskMixing
+import Lax641446.NumericalExperiments
 import Lax641446.RationalTables
 import Lax641446.RepresentativeGap
 import Lax641446.ReweightedInstances
+import Lax641446.RoundedScores
+import Lax641446.ScoreKeys
+import Lax641446.ScoreMoments
 import Lax641446.ScoreTables
 import Lax641446.ThresholdCuts
 import Lax641446.UniformHardness

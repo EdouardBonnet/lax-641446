@@ -9,6 +9,30 @@ open Lax641446.CompiledInstances Lax641446.ThresholdCuts
 
 /--
 ---
+conclusion: Lax641446.CompiledInstances.score_experiments
+---
+Integrate each numerical pattern on the preimages of its finite outcomes. A common
+rounding map preserves both truth tails and transfers the score gap to every key coloring.
+Constant integration identifies the comparison budget.
+-/
+theorem score_experiments (q : ℕ) (hq : 0 < q) :
+  ∃ (κ : ℕ) (W : ℚ) (T : Formula → Lax641446.ScoreTables.Tables), q ≤ κ ∧
+    Writers (fun F => (T F).core κ) ∧
+    (∀ F, Lax641446.FiniteWeights.total (T F).comparison.law ≤ (W : ℝ)) ∧
+    (∀ F, Satisfiable F → (T F).Yes) ∧ (∀ F, ¬ Satisfiable F → (T F).No κ) := by
+  obtain ⟨κ,W,X,large,writes,budget,yes,no⟩ := analytic_experiments q hq
+  refine ⟨κ,W,fun F => (X F).tables,large,writes,fun F => ?_,fun F h => ?_,
+    fun F h => (X F).negative_transfer κ (no F h)⟩
+  · have mass := (X F).comparison.integrate (fun _ => 1)
+    simp only [mul_one] at mass
+    exact mass.symm.le.trans (budget F)
+  · obtain ⟨w,second,fourth,symm,cost⟩ := yes F h
+    obtain ⟨hi,lo⟩ := Lax641446.ScoreMoments.tails (X F) w second fourth symm
+    exact (X F).positive_transfer ⟨w,(by norm_num : (1:ℝ)/10000 ≤ 25/18432).trans hi,
+      (by norm_num : (1:ℝ)/10000 ≤ 25/18432).trans lo,cost⟩
+
+/--
+---
 conclusion: Lax641446.CompiledInstances.construct_scores
 ---
 Build the numbered graph from the two experiments. Upper rounding and tethers add at most
@@ -20,7 +44,7 @@ theorem construct_scores (q : ℕ) (hq : 0 < q) :
     (∀ F, totalWeight (K F).graph ≤ W) ∧
     (∀ F, Satisfiable F → Nonempty (Lax641446.ThresholdCuts.Profile (K F))) ∧
     (∀ F, ¬ Satisfiable F → Nonempty (Lax641446.KeyGraphs.SoundModel (K F) κ)) := by
-  obtain ⟨κ,W,T,large,write,budget,yes,no⟩ := score_experiments q hq
+  obtain ⟨κ,W,T,large,write,budget,yes,no⟩ := Lax641446.CompiledInstances.score_experiments q hq
   have hk := hq.trans_le large
   refine ⟨κ,W+3/2,fun F => (T F).core κ,large,write,?_,?_,?_⟩
   · intro F

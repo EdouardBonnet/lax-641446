@@ -5,6 +5,7 @@ import Lax641446.WeightReplication
 import Lax641446.ThresholdCuts
 import Lax641446.KeyGraphs
 import Lax641446.ScoreTables
+import Lax641446.ScoreMoments
 
 /-!
 ---
@@ -60,6 +61,14 @@ structure ScoreCut (κ z T : ℝ) where
     (normalized retainedLower) color ≤ T
   raw_le : raw ≤ T
   score_gap : 0 < variance original color → 100 * κ * variance original color < raw
+
+/-- Build the formula-dependent score tests and their fixed numerical patterns. The comparison
+measures must control every measurable Boolean lookup on the actual score functions. -/
+axiom analytic_experiments (q : ℕ) (hq : 0 < q) :
+  ∃ (κ : ℕ) (W : ℚ) (X : Formula → Lax641446.RoundedScores.Source), q ≤ κ ∧
+    Writers (fun F => (X F).tables.core κ) ∧
+    (∀ F, (X F).comparison.average (fun _ _ => 1) ≤ (W : ℝ)) ∧
+    (∀ F, Satisfiable F → Lax641446.ScoreMoments.Moments (X F)) ∧ (∀ F, ¬ Satisfiable F → (X F).Rejects κ)
 
 /-- The analytic score tests, the keyed sampling experiments, and polynomial-time output. -/
 axiom score_experiments (q : ℕ) (hq : 0 < q) :
