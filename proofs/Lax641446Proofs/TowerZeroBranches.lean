@@ -7,15 +7,14 @@ open scoped Classical
 noncomputable section
 variable {K : Type} [Field K]
 
-private inductive Small (K : Type) [Field K] (r : ℕ) : PowerSeries K → Prop where
-  | base : Small K r PowerSeries.X
-  | next {u w : PowerSeries K} (previous : Small K r u) (at_zero : w.constantCoeff=0) (nonzero : w≠0)
-      (equation : (incl K w)^r+incl K w=rhs r (incl K u)) : Small K r w
+private def Small (K : Type) [Field K] (r : ℕ) (x : PowerSeries K) : Prop :=
+  Relation.ReflTransGen (fun u w : PowerSeries K => w.constantCoeff=0 ∧ w≠0 ∧
+    (incl K w)^r+incl K w=rhs r (incl K u)) PowerSeries.X x
 
 private theorem small_data {r : ℕ} {x : PowerSeries K} (history : Small K r x) : x.constantCoeff=0 ∧ x≠0 := by
   cases history with
-  | base => exact ⟨PowerSeries.constantCoeff_X,PowerSeries.X_ne_zero⟩
-  | next _ hz hn _ => exact ⟨hz,hn⟩
+  | refl => exact ⟨PowerSeries.constantCoeff_X,PowerSeries.X_ne_zero⟩
+  | tail _ step => exact ⟨step.1,step.2.1⟩
 
 private theorem shifted [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s)
     (y g : LaurentSeries K) (part : samePart (rhs (2^s) y) (g^(2^s)+g)) :
@@ -67,8 +66,9 @@ private theorem descent [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (
   | succ n ih =>
     have large : 1<2^s := one_lt_pow₀ (by decide) positive.ne'
     cases history with
-    | base => exact ⟨.ramify _ _ (last_pole _ large c cn y part)⟩
-    | @next v u prev uz un eq =>
+    | refl => exact ⟨.ramify _ _ (last_pole _ large c cn y part)⟩
+    | @tail v u prev step =>
+      obtain ⟨uz,un,eq⟩ := step
       let g := constant c/incl K v
       have shift := Lax641446.TowerPlaces.descend (2^s) large c cn cf u uz un y (incl K v) part eq
       obtain ⟨w,hw,parts⟩ := shifted s positive y g shift
@@ -119,7 +119,7 @@ private theorem over_small [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s
     have af : a^r=a := (add_eq_zero_iff_eq_neg.mp az).trans (CharTwo.neg_eq a)
     have wn : w i≠0 := by intro h; apply bn; rw [←sol i,h,zero_pow (by omega : r≠0),add_zero]
     by_cases h : a=0
-    · exact ih (w i) (.next history h wn (rel i))
+    · exact ih (w i) (.tail history ⟨h,wn,rel i⟩)
     let e := w i-PowerSeries.C a
     have ez : e.constantCoeff=0 := by simp [e,a]
     have decomposition : w i=PowerSeries.C a+e := by dsimp only [e]; ring
@@ -149,7 +149,7 @@ simple pole, so the remaining equations follow the ramified branch.
 -/
 theorem at_zero {K : Type} [Field K] [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (n : ℕ) :
     Nonempty (Branches K (2^s) n (incl K PowerSeries.X)) :=
-  over_small s positive n _ .base
+  over_small s positive n _ .refl
 
 end
 end Lax641446Proofs.TowerZeroBranches

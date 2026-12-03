@@ -455,15 +455,19 @@ Consequently
  \dim_k V_H=N[1+(r+1)H].
 \]
 % lax end
+% lax begin Lax641446Proofs.TowerJets.jets
 At each of the $r$ bad finite points and at infinity, its coefficient
 expansion belongs to $t^{-H}k[[t]]^N$.
+% lax end
 Let $\cL_k$ be the subspace of $V_H$ that is integral at every finite
 place and becomes integral at infinity after multiplication by $t^D$.
 
+% lax begin Lax641446Proofs.TowerScaledBasis.construct
 The finite-place quotient by $\Lambda_a$ has dimension
 $NH+\delta_a$: scale the inclusion into an integral matrix and apply
 the diagonalization argument preceding
 Equation~\ref{eq:pencil-norm-order}.
+% lax end
 % lax begin Lax641446Proofs.TowerCodimension.scaled
 At infinity the target is
 $t^{-D}\Lambda_\infty$, whose determinant order is
@@ -471,7 +475,7 @@ $\delta_\infty-ND$, because all $N$ coefficient coordinates are scaled.
 The quotient dimension there is therefore
 $NH+\delta_\infty-ND$.
 % lax end
-% lax begin Lax641446Proofs.TowerCodimension.dimension
+% lax begin Lax641446Proofs.TowerGlobalSpace.dimension
 Expansion followed by these quotient maps gives one linear map from
 $V_H$ to their direct sum.  Its rank is at most the dimension of its
 target; no independent prescription of local jets is required.
