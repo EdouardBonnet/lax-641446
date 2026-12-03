@@ -90,8 +90,11 @@ import Lax641446Proofs.TowerParameter
 import Lax641446Proofs.TowerPlaces
 import Lax641446Proofs.TowerPoints
 import Lax641446Proofs.TowerPole
+import Lax641446Proofs.TowerPoleFiber
 import Lax641446Proofs.TowerProduct
 import Lax641446Proofs.TowerRamification
+import Lax641446Proofs.TowerRamifiedModel
+import Lax641446Proofs.TowerRamifiedRun
 import Lax641446Proofs.TowerRationalFiber
 import Lax641446Proofs.TowerSeries
 import Lax641446Proofs.TowerSplit
