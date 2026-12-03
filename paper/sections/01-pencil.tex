@@ -206,22 +206,33 @@ them over $F(x_1)$, since an equation irreducible after extending constants
 to $k$ was already irreducible over $F$.
 % lax end
 
-At a finite point $x_1=a$, put $t=x_1-a$.  If
+At a finite point $x_1=a$, put $t=x_1-a$.
+% lax begin Lax641446Proofs.TowerPlaces.at_residue
+If
 $a\in\F_r\setminus\{0\}$, then $S(x_1)$ has a simple zero and
-$x_1^{r+1}$ is a unit.  Thus the first right side has a simple pole, and
-all subsequent steps are again simple-pole extensions.  If
+$x_1^{r+1}$ is a unit.  Thus the first right side has a simple pole,
+% lax end
+and
+all subsequent steps are again simple-pole extensions.
+% lax begin Lax641446Proofs.TowerPlaces.ordinary
+If
 $a\notin\F_r$, the first right side is integral and the extension splits.
 An integral residue $\beta\notin\F_r$ has $f(\beta)\ne0$, so no root of
 $S(Y)=f(\beta)$ belongs to $\F_r$.  Induction therefore gives only
 unshifted integral splittings at such a point.
+% lax end
 
 It remains to describe every branch above zero.  As long as the residues
-of $x_1,x_2,\ldots$ are zero, all extensions split without a shift.  Since
+of $x_1,x_2,\ldots$ are zero, all extensions split without a shift.
+% lax begin Lax641446Proofs.TowerPlaces.zero_run
+Since
 $f(Y)$ has order $r$ at zero and $S(Y)$ has order one there,
 \[
  \operatorname{ord}_t(x_j)=r^{j-1}
 \]
-along the branch with zero residues.  Suppose the first nonzero residue
+along the branch with zero residues.
+% lax end
+Suppose the first nonzero residue
 occurs at $x_i$, where $i\geq2$.  It is an element
 $\alpha\in\F_r^*$, and
 \[
@@ -229,6 +240,7 @@ $\alpha\in\F_r^*$, and
  =\operatorname{ord}_t S(x_i)=r^{i-1}.
 \]
 The numerator $x_i^{r+1}-\alpha^2$ is divisible by $x_i-\alpha$.
+% lax begin Lax641446Proofs.TowerPlaces.first
 Consequently, modulo integral series,
 \begin{equation}\label{eq:pencil-first-shift}
  f(x_i)\equiv\frac{\alpha^2}{S(x_i)}
@@ -236,23 +248,31 @@ Consequently, modulo integral series,
 \end{equation}
 The equality uses $S(x_i)=f(x_{i-1})$, the last identity in
 Equation~\ref{eq:pencil-tower}, and $\alpha^2\in\F_r$.
+% lax end
+% lax begin Lax641446Proofs.TowerPlaces.branches
 Thus this step splits after the specified shift, and every resulting
 root satisfies $x_{i+1}\equiv\alpha^2/x_{i-1}$ modulo integral series.
-
+% lax end
+% lax begin Lax641446Proofs.TowerPlaces.descend
 For any earlier small variable $x_j$, $j>1$, one has
 \begin{equation}\label{eq:pencil-descending-shifts}
  \frac1{x_j}\equiv\frac1{S(x_j)}=S\left(\frac1{x_{j-1}}\right)
  \pmod{k[[t]]}.
 \end{equation}
 Indeed the difference of the first two expressions is
-$x_j^{r-2}/(1+x_j^{r-1})$, which is integral.  Since $f(Y)\equiv Y$ at a
+$x_j^{r-2}/(1+x_j^{r-1})$, which is integral.
+% lax end
+% lax begin Lax641446Proofs.TowerPlaces.descend_run
+Since $f(Y)\equiv Y$ at a
 pole, Equations~\ref{eq:pencil-first-shift} and
 \ref{eq:pencil-descending-shifts} give successively
 \[
  x_{i+s}\equiv\frac{\alpha^2}{x_{i-s}}\pmod{k[[t]]},
  \qquad 1\leq s\leq i-1,
 \]
-for as long as those variables occur in the tower.  Each step in this
+for as long as those variables occur in the tower.
+% lax end
+Each step in this
 list is a splitting step with the indicated shift.  The last principal
 part is $\alpha^2/x_1$, a simple pole.  From then on every extension is
 the simple-pole extension of Lemma~\ref{lem:pencil-simple-pole}.
@@ -289,12 +309,16 @@ equals the determinant order.
 Second, for a branch $k((z))$ over
 $k((t))$, multiplication by a unit has determinant a unit on $k[[z]]$,
 whereas multiplication by $z$ has cokernel $k$ and hence determinant
-order one.  Thus
+order one.
+% lax begin Lax641446Proofs.TowerNorm.ramified
+Thus
 \begin{equation}\label{eq:pencil-norm-order}
  \operatorname{ord}_t\operatorname{Norm}_{k((z))/k((t))}(z^a u)=a
  \qquad(a\in\Z,\ u\in k[[z]]^*).
 \end{equation}
-The equality for negative $a$ follows by multiplicativity.  The residue
+The equality for negative $a$ follows by multiplicativity.
+% lax end
+The residue
 field of each branch is $k$; this is why no residue-degree multiplier
 appears in Equation~\ref{eq:pencil-norm-order}.
 

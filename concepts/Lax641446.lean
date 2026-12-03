@@ -60,6 +60,8 @@ import Lax641446.TowerIndex
 import Lax641446.TowerInfinity
 import Lax641446.TowerIntegral
 import Lax641446.TowerLattice
+import Lax641446.TowerNorm
+import Lax641446.TowerPlaces
 import Lax641446.TowerPoints
 import Lax641446.TowerPole
 import Lax641446.TowerSeries

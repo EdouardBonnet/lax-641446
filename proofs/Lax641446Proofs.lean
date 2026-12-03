@@ -60,6 +60,8 @@ import Lax641446Proofs.TowerIndex
 import Lax641446Proofs.TowerInfinity
 import Lax641446Proofs.TowerIntegral
 import Lax641446Proofs.TowerLattice
+import Lax641446Proofs.TowerNorm
+import Lax641446Proofs.TowerPlaces
 import Lax641446Proofs.TowerPoints
 import Lax641446Proofs.TowerPole
 import Lax641446Proofs.TowerSeries
