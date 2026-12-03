@@ -340,6 +340,7 @@ For an arbitrary minor $M(T)=\det T_{R,C}$, define
  =\det A_{(R,b_r(i)),(C,b_r(j))},
 \]
 where the new row and column are appended to their respective lists.
+% lax begin Lax641446Proofs.RankMinors.corner
 For the empty minor this is just the appended entry. If $V$ is
 supported in the principal bank $r$, the extended submatrix contains
 exactly one entry of that bank, its appended corner. Its corner
@@ -349,6 +350,7 @@ $\Delta_VL(A)=L(A+V)-L(A)$,
  \Delta_V(\mathsf E^{(r)}_{ij}M)
  =V_{b_r(i),b_r(j)}M.
 \end{equation}
+% lax end
 
 For each of the $25$ identity differences, group the residual terms
 from Lemma~\ref{lem:minor-product-slack} by the three forms in
@@ -407,11 +409,13 @@ calculation gives
 Terms belonging to another field omit $s_F$ completely, so they make
 no contribution to this difference. The shift $v_F$ belongs to $G$.
 
+% lax begin Lax641446Proofs.RankMinors.minor_line
 Every minor of $A+th$, with $h$ as in
 Equation~\ref{eq:rank-one-direction}, is affine in $t$. To see this,
 expand the determinant by multilinearity in columns. Terms using two
 perturbed columns vanish because those columns are proportional.
 Thus each packed product has line degree at most two, as does $P$.
+% lax end
 
 For an arbitrary oracle $P$, use Equation~\ref{eq:selector-isolation}
 as the \emph{definition} of all proof fields. The ordinary laws are:
@@ -710,6 +714,7 @@ with $q$ fixed. The argument has exactified whole translation laws
 before introducing a basis of any bank.
 % lax end
 
+% lax begin Lax641446Proofs.BankShifts.double
 We may now expand the shifts in
 Equation~\ref{eq:identity-with-slack}. For bases $(e_i)$ and $(f_j)$
 of the two banks, exact separate affinity gives
@@ -728,6 +733,7 @@ and every public principal minor has degree at most one.
 The number of coefficients in Equation~\ref{eq:exact-bilinear-shift}
 does not affect the degree of their sum; every coefficient identity
 is already exact.
+% lax end
 
 Every full identity discrepancy therefore has degree at most four
 on the common good directions and fails on at most a $\tau$ fraction

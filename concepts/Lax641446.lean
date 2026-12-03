@@ -1,5 +1,6 @@
 import Lax641446.AnalyticSoundness
 import Lax641446.BankAffinity
+import Lax641446.BankShifts
 import Lax641446.CayleySpectrum
 import Lax641446.CleanRelations
 import Lax641446.CleanSets
@@ -34,6 +35,7 @@ import Lax641446.PrimitiveFamily
 import Lax641446.ProductMixing
 import Lax641446.QuadraticCorrection
 import Lax641446.QuadraticLines
+import Lax641446.RankMinors
 import Lax641446.RankWalk
 import Lax641446.RareConjunction
 import Lax641446.RationalTables
