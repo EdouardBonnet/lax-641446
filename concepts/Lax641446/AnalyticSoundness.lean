@@ -1,5 +1,5 @@
 import Lax641446.OrdinaryDecoding
-import Lax641446.EntropyRounding
+import Lax641446.RareConjunction
 
 /-!
 ---
@@ -15,11 +15,11 @@ namespace Lax641446.AnalyticSoundness
 
 open Lax641446.RoundedScores Lax641446.ExteriorSelection Lax641446.FiniteWeights MeasureTheory
 
-/-- The ordinary bit tests, the success-conditioned prefix estimates, and the exterior estimates
+/-- The ordinary bit tests, the numerical repetition parameters, and the exterior estimates
 for a Boolean lookup whose score cost is at most 100 times κ times its variance. -/
 def Negative (X : Source) (κ : ℕ) : Prop := ∃ M : Tests X.bits,
   Nonempty (OrdinaryDecoding.Checks M.system M.tolerance) ∧
-  (∀ v W, M.accepts v W → Nonempty (EntropyRounding.Profile M.system M.tolerance)) ∧
+  Nonempty (RareConjunction.Parameters M) ∧
   ∀ h : Score X.bits → Bool, Measurable h →
     let m := X.demand.average (fun s x => indicator (h (X.demandScore s x)))
     let ν := m*(1-m)

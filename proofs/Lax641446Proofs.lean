@@ -1,7 +1,10 @@
 import Lax641446Proofs.AnalyticSoundness
 import Lax641446Proofs.Clusters
 import Lax641446Proofs.CompiledInstances
+import Lax641446Proofs.ConditionalComparisons
+import Lax641446Proofs.ConditionalTypes
 import Lax641446Proofs.DemandSlots
+import Lax641446Proofs.EntropyClipping
 import Lax641446Proofs.EntropyRounding
 import Lax641446Proofs.ExteriorSelection
 import Lax641446Proofs.FiniteCuts
@@ -14,6 +17,10 @@ import Lax641446Proofs.LineSupport
 import Lax641446Proofs.MaskMixing
 import Lax641446Proofs.NumericalExperiments
 import Lax641446Proofs.OrdinaryDecoding
+import Lax641446Proofs.PrefixInformation
+import Lax641446Proofs.PrefixLaws
+import Lax641446Proofs.PrefixShortening
+import Lax641446Proofs.RareConjunction
 import Lax641446Proofs.RationalTables
 import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.ReweightedInstances

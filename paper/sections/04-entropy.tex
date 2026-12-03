@@ -62,6 +62,7 @@ $r\le r'$.  Bounds for all such type patterns and comparisons also hold
 when any of the context types are independently mixed with the weights
 $\omega_s$, simply by averaging.
 
+% lax begin Lax641446Proofs.RareConjunction.calibrated
 \begin{lemma}[Rare-event criterion]
 \label{lem:rare-event}
 Fix the numerical type data, the comparison-type pairs, positive constants
@@ -90,6 +91,8 @@ $(\omega_s,p_s)_{s\in\cT}$.  They are uniform in $\cX$, the primitive
 supports, their atom probabilities, and the particular comparison
 couplings with the prescribed marginals.  Types with $p_s=0$ are allowed.
 \end{lemma}
+% lax end
+
 
 \begin{proof}
 We first bound the normalization of the successful event, then expose a
@@ -120,6 +123,7 @@ For $0\le k\le t$, let $Q_k$ be its first-$k$-coordinate marginal and put
 \[
  I_k=\KL(Q_k\Vert P_*^k),\qquad I_0=0.
 \]
+% lax begin Lax641446Proofs.PrefixInformation.chain
 For a density $f$ relative to a probability law $P$, we use
 $\KL(fP\Vert P)=\int f\log f\dd P$.  Factoring joint densities gives
 the chain rule
@@ -128,6 +132,7 @@ the chain rule
  =\E_{Q_{k-1}}\KL\bigl(Q(Y_k\in\cdot\mid Y_1,\ldots,Y_{k-1})
                          \Vert P_*\bigr).
 \]
+% lax end
 These increments are nondecreasing.  Indeed, the conditional law of
 $Y_{k+1}$ given $Y_1,\ldots,Y_{k-1}$ is a mixture of the laws obtained
 by also conditioning on $Y_k$.  Convexity of $x\log x$ shows that this
@@ -147,6 +152,7 @@ Since $Q$ has density $1/Z$ on the success event,
  \qquad L=\log(1/p_*)>0.
 \end{equation}
 
+% lax begin Lax641446Proofs.PrefixShortening.lost_bound
 Take $t\ge4$, set $j=\floor{t/2}$ and $m=t-j$, and replace the last
 $m$ predicates successively by $\mathbf1$.  If $W$ changes from one to
 zero during this procedure, at least one of the lifted comparisons to
@@ -158,6 +164,7 @@ Equation~\ref{eq:entropy-lifted-order} and then taking a union bound gives
  \le \frac{m\eps v}{Z}
  \le\frac{t\eps}{b_0p}.
 \]
+% lax end
 Here and below, adjoining constant-one predicates does not change the
 argument of $W$.  Averaging Equation~\ref{eq:entropy-pattern-upper} over
 the first $j$ types gives
@@ -268,6 +275,7 @@ Equations~\ref{eq:entropy-iid-success} and
  \le\frac{K_0}{b_0}\prod_{i=1}^t\pi_{s_i}
       +u\prod_{i=1}^t\omega_{s_i}.
 \end{equation}
+% lax begin Lax641446Proofs.ConditionalTypes.conditional_rate
 For a fixed $s$, let $F_s$ be its empirical frequency among the $m$
 suffix coordinates.  Under the product law $\pi^{\otimes t}$,
 \[
@@ -291,7 +299,7 @@ $\E_Q(F_s\mid D)=\mu_s(D)$.  Conditional Jensen gives
  \label{eq:entropy-type-conditional-rate}
  \E_D\abs{\mu_s(D)-\pi_s}\le R_t.
 \end{equation}
-
+% lax end
 In particular, with $A=1/p_*$ and $H_{\max}=1/\omega_\top$,
 \begin{equation}
  \label{eq:entropy-one-control}
@@ -330,6 +338,7 @@ comparisons to $\mathbf1$ over the first marginal type also gives
  \E_D\int(f_D-f_D(\mathbf1))_+\dd P_*\le u.
 \end{equation}
 
+% lax begin Lax641446Proofs.EntropyClipping.profile
 \paragraph{Clipping, including the rare-prefix entropy loss.}
 The density now satisfies the required mean and order estimates. We next
 retain enough of its entropy during clipping to force concentration near
@@ -409,7 +418,7 @@ we obtain the nonnegative endpoint defect bound
  0\le\E_D\int\widehat f_D\log\frac A{\widehat f_D}\dd P_*
  \le C_I/j+T_t+M_\beta u+M_H R_t/\omega_\top.
 \end{equation}
-
+% lax end
 \paragraph{Thresholding the original density.}
 % lax begin Lax641446Proofs.EntropyRounding.threshold_error
 For $0\le x\le A$,
