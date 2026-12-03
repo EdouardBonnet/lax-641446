@@ -1,5 +1,6 @@
 import Lax641446.PrimitiveFamily
 import Lax641446.RareConjunction
+import Lax641446.WidthThreshold
 
 /-!
 ---
@@ -28,7 +29,7 @@ def Negative (X : Source) (κ : ℕ) : Prop :=
     let m := X.demand.average (fun s x => indicator (h (X.demandScore s x)))
     let ν := m*(1-m)
     0 < ν → X.comparison.average (fun s x => disagree (h (X.first s x)) (h (X.second s x))) ≤ 100*κ*ν →
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω), Nonempty (Exterior M (100*κ) ν Ω)
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω), Nonempty (WidthThreshold.Data M (100*κ) ν Ω)
 
 axiom rejects (X : Source) (κ : ℕ) (no : Negative X κ) : X.Rejects κ
 

@@ -39,3 +39,4 @@ import Lax641446Proofs.UniformHardness
 import Lax641446Proofs.WeightNormalization
 import Lax641446Proofs.WeightReplacement
 import Lax641446Proofs.WeightReplication
+import Lax641446Proofs.WidthThreshold

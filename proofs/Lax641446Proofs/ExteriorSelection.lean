@@ -55,7 +55,7 @@ theorem select {b : ℕ} (M : Tests b) (T ν : ℝ) (hT : 0 ≤ T) (hν : 0 < ν
         linarith only [D.iid_upper x,h,first]
     · linarith
   have limit := integral_mono D.signal_integrable
-    ((D.v_integrable.const_mul _).add (D.error_integrable.const_mul _)) point
+    ((D.v_integrable.const_mul _).add (D.error_integrable.const_mul _)) (fun x => (D.signal_le x).trans (point x))
   simp only [Pi.add_apply] at limit
   rw [integral_add (D.v_integrable.const_mul _) (D.error_integrable.const_mul _),
     integral_const_mul,integral_const_mul] at limit

@@ -110,9 +110,11 @@ structure Exterior {b : ℕ} (M : Tests b) (T ν : ℝ) (Ω : Type) [MeasurableS
   error_nonneg : ∀ x, 0 ≤ error x
   v_integrable : Integrable v law
   error_integrable : Integrable error law
-  signal_integrable : Integrable (fun x => if v x ≤ M.bound then M.iid (W x) else 0) law
+  lowerSignal : Ω → ℝ
+  signal_le : ∀ x, lowerSignal x ≤ if v x ≤ M.bound then M.iid (W x) else 0
+  signal_integrable : Integrable lowerSignal law
   v_mean : (∫ x, v x ∂law) ≤ (T+1)*ν
-  signal : 4*M.lower*M.p*((T+1)*ν) ≤ ∫ x, (if v x ≤ M.bound then M.iid (W x) else 0) ∂law
+  signal : 4*M.lower*M.p*((T+1)*ν) ≤ ∫ x, lowerSignal x ∂law
   error_mean : (M.upper*M.p/M.error+1)*(∫ x, error x ∂law) ≤ 2*M.lower*M.p*((T+1)*ν)
   iid_upper : ∀ x, M.iid (W x) ≤ M.upper*M.p*v x + error x
   pattern_upper : ∀ x s, M.pattern s (W x) ≤ M.upper*M.expected s*v x + error x

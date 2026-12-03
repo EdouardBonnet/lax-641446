@@ -18,7 +18,8 @@ theorem rejects (X : Source) (κ : ℕ) (no : Negative X κ) : X.Rejects κ := b
   obtain ⟨checks⟩ := family.negative M.tolerance η hζ.1 hζ.2 slack gap
   intro h measurable m positive
   by_contra! small
-  obtain ⟨Ω,m,⟨D⟩⟩ := estimates h measurable positive small
+  obtain ⟨Ω,m,⟨widths⟩⟩ := estimates h measurable positive small
+  obtain ⟨D⟩ := Lax641446.WidthThreshold.threshold M (100*κ) _ positive widths
   obtain ⟨x,ok⟩ := Lax641446.ExteriorSelection.select M (100*κ) _ (by positivity) positive D
   have valuation := Lax641446.RareConjunction.calibrated M parameters _ _ ok
   rw [system] at valuation
