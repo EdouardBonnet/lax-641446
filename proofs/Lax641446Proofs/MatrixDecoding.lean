@@ -1,5 +1,6 @@
 import Lax641446.MatrixDecoding
 import Lax641446Proofs.ClauseInterpolation
+import Lax641446Proofs.BlockLayout
 import Mathlib.Tactic
 
 namespace Lax641446Proofs.MatrixDecoding
@@ -23,7 +24,7 @@ private lemma slotsJoin (ss : Fin 3 → Finset (Fin d)) : slots (joinSlots ss)=s
 private lemma flatInput (ss : Fin 3 → Finset (Fin d)) :
     flatten u (addressData u (input u std ss)) = Lax641446.MinorSlack.diagonal (joinSlots ss) := by
   ext ⟨i,a⟩ ⟨j,b⟩
-  by_cases e : i=j <;> by_cases t : a=b <;> simp_all [flatten,addressData,input,addr,diagBlock,diag,
+  by_cases e : i=j <;> by_cases t : a=b <;> simp_all [flatten,addressData,input,addr,Lax641446Proofs.BlockLayout.diagBlock_val,diag,
     Lax641446.MinorSlack.diagonal,Matrix.diagonal,joinSlots]
 
 private lemma flatInj : Function.Injective (flatten u) := by

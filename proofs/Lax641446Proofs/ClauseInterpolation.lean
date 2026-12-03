@@ -9,8 +9,8 @@ variable {I J K : Type} [Field K] [DecidableEq I] [Fintype I]
 
 theorem extension (t : Finset I → K) : extend t ∈ simple I K ∧ ∀ s, extend t (diagonal s)=t s := by
   have mem (s : Finset I) : (principal s : Mat I K → K) ∈ simple I K := Submodule.subset_span ⟨s,rfl⟩
-  refine ⟨?_,(interpolate t).choose_spec⟩
-  have h := (simple I K).sum_mem (t:=Finset.univ) (fun s _ => (simple I K).smul_mem ((interpolate t).choose s) (mem s))
+  refine ⟨?_,Classical.epsilon_spec (interpolate t)⟩
+  have h := (simple I K).sum_mem (t:=Finset.univ) (fun s _ => (simple I K).smul_mem (coefficients t s) (mem s))
   convert h using 1; funext A; simp [extend,Finset.sum_apply]
 
 omit [Fintype I] in

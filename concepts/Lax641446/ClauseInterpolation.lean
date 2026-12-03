@@ -30,7 +30,10 @@ inductive Equation where
 def simple (I K : Type) [DecidableEq I] [Field K] : Submodule K (Mat I K → K) :=
   Submodule.span K (Set.range (fun s : Finset I => principal s))
 
-def extend (t : Finset I → K) (A : Mat I K) : K := ∑ s, (interpolate t).choose s * principal s A
+def coefficients (t : Finset I → K) : Finset I → K :=
+  Classical.epsilon (fun c : Finset I → K => ∀ S, ∑ s, c s * principal s (diagonal S) = t S)
+
+def extend (t : Finset I → K) (A : Mat I K) : K := ∑ s, coefficients t s * principal s A
 
 def matrixBlock (A : Mat (Triple I) K) (i : Fin 3) : Mat I K := fun j k => A (i,j) (i,k)
 

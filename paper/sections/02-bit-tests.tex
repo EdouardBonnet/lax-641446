@@ -447,6 +447,7 @@ perturbed columns vanish because those columns are proportional.
 Thus each packed product has line degree at most two, as does $P$.
 % lax end
 
+% lax begin Lax641446Proofs.MatrixQuestions.evaluates
 For an arbitrary oracle $P$, use Equation~\ref{eq:selector-isolation}
 as the \emph{definition} of all proof fields. The ordinary laws are:
 \begin{enumerate}
@@ -475,6 +476,8 @@ Every displayed field value is evaluated through its selector
 difference and all masks. Queries are made even when a coefficient
 vanishes, keeping each law's list length fixed.
 
+% lax end
+% lax begin Lax641446Proofs.MatrixQuestions.uniform
 All master-oracle query points have uniform marginals on $G$.
 Translations and block swaps are bijections. The maps
 $A\mapsto A+v(T(A))$, and the analogous tag shears, are bijections
@@ -482,6 +485,7 @@ because they leave their source $T$ fixed; subtraction of the same
 shift is their inverse. Their compositions with selectors have the
 same property. Bank-test parameters are independent of the uniform
 base.
+% lax end
 % lax begin Lax641446Proofs.FieldQuestions.marginal
 A fixed mask at a uniform base is at most $q-1$ times uniform
 on $\cS$, so we may use $B=q-1$.

@@ -32,7 +32,10 @@ import Lax641446.MaskMixing
 import Lax641446.MaskSpectrum
 import Lax641446.MaskedParity
 import Lax641446.MaskedWalk
+import Lax641446.MatrixBankMaps
 import Lax641446.MatrixDecoding
+import Lax641446.MatrixQuestions
+import Lax641446.MatrixStability
 import Lax641446.MatrixVerifier
 import Lax641446.MinorSlack
 import Lax641446.NumericalExperiments
@@ -45,6 +48,7 @@ import Lax641446.PrimitiveFamily
 import Lax641446.ProductMixing
 import Lax641446.QuadraticCorrection
 import Lax641446.QuadraticLines
+import Lax641446.QueryLists
 import Lax641446.RankMinors
 import Lax641446.RankWalk
 import Lax641446.RareConjunction

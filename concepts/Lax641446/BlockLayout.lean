@@ -49,7 +49,7 @@ def diag (v : Vec K d) : Mat K d := fun i j => if i=j then v i else 0
 axiom diagonal (std : ∀ i, ∃ j, u j=Pi.single i 1) (v : Vec K d) : diag v ∈ span u
 
 def diagBlock (std : ∀ i, ∃ j, u j=Pi.single i 1) (v : Vec K d) : span u :=
-  ⟨diag v,diagonal u std v⟩
+  ∑ i, v i • atom u ((std i).choose)
 
 def select (std : ∀ i, ∃ j, u j=Pi.single i 1) (k : Fin d) (s : Name) (p q : Groups) : span u :=
   if p=.inr s ∧ q=.inr s then diagBlock u std (Pi.single k 1) else 0

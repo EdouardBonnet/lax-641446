@@ -32,7 +32,10 @@ import Lax641446Proofs.MaskMixing
 import Lax641446Proofs.MaskSpectrum
 import Lax641446Proofs.MaskedParity
 import Lax641446Proofs.MaskedWalk
+import Lax641446Proofs.MatrixBankMaps
 import Lax641446Proofs.MatrixDecoding
+import Lax641446Proofs.MatrixQuestions
+import Lax641446Proofs.MatrixStability
 import Lax641446Proofs.MatrixVerifier
 import Lax641446Proofs.MinorSlack
 import Lax641446Proofs.NumericalExperiments
@@ -45,6 +48,7 @@ import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.ProductMixing
 import Lax641446Proofs.QuadraticCorrection
 import Lax641446Proofs.QuadraticLines
+import Lax641446Proofs.QueryLists
 import Lax641446Proofs.RankMinors
 import Lax641446Proofs.RankWalk
 import Lax641446Proofs.RareConjunction

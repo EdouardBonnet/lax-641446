@@ -17,8 +17,6 @@ private lemma view_put (A : G u) (b : Bool) (U : AddressBlocks u) :
   ext i j
   exact congrArg ((view u k A i j) + ·) (congrFun (congrFun eq (.inl i)) (.inl j))
 
-private lemma bare (A : G u) : base (view u k A)=flatten u (addressData u A) := rfl
-
 private lemma swapped (A : G u) (i : Fin 3) :
     matrixBlock (base (view u k (permute u i A))) 0 = matrixBlock (base (view u k A)) i := by
   have eq : swapLabel i (addr 0)=addr i := by simp [swapLabel,addr]
@@ -83,10 +81,12 @@ theorem complete (F : Formula) (address : ℕ → Finset (Fin d)) (assignment : 
     have y (a : Pattern) : fetch u std k P (.gate false a) A=D.Y a (base (view u k A)) := (extract _ _).trans (D.gate_fields a _).1
     have z (a : Pattern) : fetch u std k P (.gate true a) A=D.Z a (base (view u k A)) := (extract _ _).trans (D.gate_fields a _).2
     have left : mainValue u std k F address P e A=discrepancy F address D.X D.Y D.Z e (base (view u k A)) := by
-      cases e <;> simp [mainValue,discrepancy,xi,y,z,bare]
+      cases e <;> simp only [mainValue,discrepancy,xi,y,z]; rfl
     rw [left,D.shifts e (view u k A)]
     obtain ⟨v,w,z⟩ := Lax641446.BlockLayout.shifts u std (addressData u A)
-    simp only [slackValue,single,mixed,v,w,z,bare]
+    change _ = slackValue u std k P e A
+    simp only [slackValue,single,mixed,v,w,z]
+    rfl
   · intro A V hv
     rw [extract,extract,D.assignment_field,D.assignment_field]
     apply congrArg D.X; ext i j
