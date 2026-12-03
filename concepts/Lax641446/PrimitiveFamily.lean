@@ -1,5 +1,6 @@
 import Lax641446.OrdinaryDecoding
 import Lax641446.ConditionalComparisons
+import Lax641446.ProductMixing
 import Mathlib.Tactic.DeriveFintype
 
 /-!
@@ -28,8 +29,7 @@ structure BitSystem (b : ℕ) where
   mixing : ℝ
   small : mixing ≤ 1/10^6
   pairs : Mixing four mixing
-  crossPairs : Mixing (cross four) mixing
-  exchangeable : Exchangeable four
+  exchangeable : ProductMixing.Exchangeable four
   count : ℕ
   test : Fin count → Test b
   B : ℝ

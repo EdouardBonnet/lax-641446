@@ -22,6 +22,7 @@ import Lax641446.PrefixInformation
 import Lax641446.PrefixLaws
 import Lax641446.PrefixShortening
 import Lax641446.PrimitiveFamily
+import Lax641446.ProductMixing
 import Lax641446.RareConjunction
 import Lax641446.RationalTables
 import Lax641446.RepresentativeGap

@@ -115,7 +115,8 @@ def checks {b : ℕ} (D : BitSystem b) (ζ η : ℝ) (nz : 0 ≤ ζ) (small : ζ
     bits_pos := D.bits_pos, mixing := D.mixing, mixing_small := D.small
     tolerance_pos := nz, tolerance_small := small, four := D.four, laws := baseLaws D
     pairMixing := D.pairs, triple := tripleLaws D, sumLaws := crossedLaws D
-    sumMixing := D.crossPairs, exchangeable := D.exchangeable
+    sumMixing := Lax641446.ProductMixing.independent D.four D.mixing D.pairs D.exchangeable
+    exchangeable := D.exchangeable (Equiv.swap 0 1)
   }
   slack := slack
   rejects := no
