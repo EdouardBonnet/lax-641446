@@ -8,7 +8,7 @@ noncomputable section
 variable {R I : Type} [CommRing R] [Fintype I] [LinearOrder I] {S : I → Type}
     [∀ i, CommRing (S i)] [∀ i, Algebra R (S i)] {J : I → Type} [∀ i, Fintype (J i)]
 
-private theorem block_det (A : ∀ i, Matrix (J i) (J i) R) :
+private theorem block_det [∀ i, DecidableEq (J i)] (A : ∀ i, Matrix (J i) (J i) R) :
     (blockDiagonal' A).det=∏ i, (A i).det := by
   rw [(blockTriangular_blockDiagonal' A).det_fintype]
   apply Finset.prod_congr rfl
@@ -60,7 +60,7 @@ Basis elements on different branches multiply to zero. Within one
 branch their product contributes that branch's trace pairing, giving
 the product formula for the determinant of the trace matrix.
 -/
-theorem discriminant (b : ∀ i, Basis (J i) R (S i)) :
+theorem discriminant [∀ i, DecidableEq (J i)] (b : ∀ i, Basis (J i) R (S i)) :
     Algebra.discr R (Pi.basis b) = ∏ i, Algebra.discr R (b i) := by
   have gram : traceMatrix R (Pi.basis b)=blockDiagonal' (fun i => traceMatrix R (b i)) := by
     ext ⟨i,a⟩ ⟨j,c⟩

@@ -70,6 +70,7 @@ import Lax641446.TagDichotomy
 import Lax641446.TagFields
 import Lax641446.ThresholdCuts
 import Lax641446.TowerAmbient
+import Lax641446.TowerBranchData
 import Lax641446.TowerCodimension
 import Lax641446.TowerDescent
 import Lax641446.TowerDiscriminant
@@ -99,6 +100,8 @@ import Lax641446.TowerRationalFiber
 import Lax641446.TowerSeries
 import Lax641446.TowerSplit
 import Lax641446.TowerTrace
+import Lax641446.TowerZeroBranches
+import Lax641446.TowerZeroFiber
 import Lax641446.TripleCalibration
 import Lax641446.TruthSlots
 import Lax641446.UniformHardness

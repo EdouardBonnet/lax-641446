@@ -25,7 +25,7 @@ axiom operations {R I : Type} [CommRing R] [Fintype I] [LinearOrder I] {S : I �
     Algebra.trace R (∀ i, S i) x = ∑ i, Algebra.trace R (S i) (x i) ∧
     Algebra.norm R x = ∏ i, Algebra.norm R (x i)
 
-axiom discriminant (b : ∀ i, Basis (J i) R (S i)) :
+axiom discriminant [∀ i, DecidableEq (J i)] (b : ∀ i, Basis (J i) R (S i)) :
     Algebra.discr R (Pi.basis b) = ∏ i, Algebra.discr R (b i)
 
 axiom scalar_extension {A T H : Type} [CommRing A] [CommRing T] [Algebra R A] [Algebra R T]
