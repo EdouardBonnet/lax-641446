@@ -362,15 +362,21 @@ of those branches ramify at the next step, then
  B_{\rm new}&=rB-(r-1)R_0,\qquad n_{\rm new}=rn.
 \end{align*}
 Equation~\ref{eq:pencil-norm-order} justifies each contribution from a
-branch that may already be ramified over the base.  Starting from
+branch that may already be ramified over the base.
+% lax begin Lax641446Proofs.TowerCodimension.count
+Starting from
 $d_{\rm int}=0$ and $n=B=1$, these recurrences give
-$d_{\rm int}=2(n-B)$ at every level.  On changing from the power basis
+$d_{\rm int}=2(n-B)$ at every level.
+% lax end
+% lax begin Lax641446Proofs.TowerCodimension.determinant
+On changing from the power basis
 to an integral basis, the trace matrix changes to $C^{\mathsf T}GC$,
 where $G$ is the power-basis trace matrix.  Since $\det G$ is a unit,
 we obtain
 \begin{equation}\label{eq:pencil-lattice-det}
  \delta=N-B,\qquad 0\leq\delta\leq N.
 \end{equation}
+% lax end
 At a good finite point $a\notin\F_r$ all variables are integral and
 all extensions split.  The power basis is then itself an integral
 basis: its lattice is contained in the integral lattice, and both have
@@ -427,10 +433,12 @@ coefficient is a linear combination of
 These rational functions are independent: their principal parts at
 the distinct finite poles first determine all the negative-power
 coefficients, and the remaining polynomial determines the others.
+% lax begin Lax641446Proofs.TowerAmbient.ambient
 Consequently
 \[
  \dim_k V_H=N[1+(r+1)H].
 \]
+% lax end
 At each of the $r$ bad finite points and at infinity, its coefficient
 expansion belongs to $t^{-H}k[[t]]^N$.
 Let $\cL_k$ be the subspace of $V_H$ that is integral at every finite
@@ -439,11 +447,15 @@ place and becomes integral at infinity after multiplication by $t^D$.
 The finite-place quotient by $\Lambda_a$ has dimension
 $NH+\delta_a$: scale the inclusion into an integral matrix and apply
 the diagonalization argument preceding
-Equation~\ref{eq:pencil-norm-order}.  At infinity the target is
+Equation~\ref{eq:pencil-norm-order}.
+% lax begin Lax641446Proofs.TowerCodimension.scaled
+At infinity the target is
 $t^{-D}\Lambda_\infty$, whose determinant order is
 $\delta_\infty-ND$, because all $N$ coefficient coordinates are scaled.
 The quotient dimension there is therefore
 $NH+\delta_\infty-ND$.
+% lax end
+% lax begin Lax641446Proofs.TowerCodimension.dimension
 Expansion followed by these quotient maps gives one linear map from
 $V_H$ to their direct sum.  Its rank is at most the dimension of its
 target; no independent prescription of local jets is required.
@@ -455,6 +467,7 @@ Equation~\ref{eq:pencil-lattice-det} gives
        \notag\\
  &\geq N(D-r)=N.\label{eq:pencil-dimension}
 \end{align}
+% lax end
 There are no conditions to impose elsewhere, since the rational
 coefficients and the power basis are integral at every other finite
 place.  The space contains the constant function one.
@@ -463,7 +476,9 @@ This space is defined over $F$.  Indeed, coefficientwise $q$-Frobenius,
 fixing the formal variables $x_i$, preserves the tower equations and
 permutes all branches above each exceptional place.  It thus preserves
 the subspace $\cL_k$ in the fixed finite rational-coefficient basis of
-$V_H$.  Put a matrix whose rows form a basis of this subspace into
+$V_H$.
+% lax begin Lax641446Proofs.TowerDescent.dimension
+Put a matrix whose rows form a basis of this subspace into
 reduced row echelon form.  Applying Frobenius gives another reduced row
 echelon basis of the same subspace with the same pivots.  Uniqueness of
 that form forces every entry to be fixed by Frobenius, hence to belong
@@ -472,6 +487,7 @@ has
 \begin{equation}\label{eq:pencil-descent}
  \dim_F\cL=\dim_k\cL_k\geq N.
 \end{equation}
+% lax end
 The algorithm below obtains this space by a finite ground-field
 matrix, not by searching for Frobenius-fixed vectors.
 

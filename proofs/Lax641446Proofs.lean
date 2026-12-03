@@ -53,6 +53,9 @@ import Lax641446Proofs.SignedRectangles
 import Lax641446Proofs.SumRectangles
 import Lax641446Proofs.TagDichotomy
 import Lax641446Proofs.ThresholdCuts
+import Lax641446Proofs.TowerAmbient
+import Lax641446Proofs.TowerCodimension
+import Lax641446Proofs.TowerDescent
 import Lax641446Proofs.TowerDiscriminant
 import Lax641446Proofs.TowerExtension
 import Lax641446Proofs.TowerField
