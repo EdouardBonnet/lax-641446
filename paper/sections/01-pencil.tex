@@ -429,6 +429,7 @@ and therefore
 \begin{equation}\label{eq:pencil-norm-degree}
  \deg\operatorname{Norm}(a)\leq2DN.
 \end{equation}
+% lax begin Lax641446Proofs.EvaluationPencil.zero_fraction
 At a good base value $b$, the local algebra is a product of $N$ copies
 of $k((x_1-b))$.  The local norm is the product of the integral branch
 values $a_1,\ldots,a_N$, and
@@ -440,17 +441,21 @@ Each zero evaluation contributes at least one to this sum.  In
 particular, several zero branches above the same $b$ are counted with
 their full multiplicity.  Equation~\ref{eq:pencil-norm-degree} bounds
 the total number of zero evaluation positions by $2DN$.
+% lax end
 
 Evaluation on these positions is injective on $\cL$: if a nonzero
 function vanished everywhere, its product with the constant one would
 contradict $2DN<(q-r)N$, which follows from
 Equation~\ref{eq:pencil-parameters}.  Choose $l$ least such that
 $N=r^{l-1}\geq d$, and choose $d$ independent functions in $\cL$.
+% lax begin Lax641446Proofs.EvaluationPencil.normalize
 Their $d$ by $(q-r)N$ evaluation matrix has rank $d$.  Choose $d$
 independent columns and left-multiply by the inverse of their square
 matrix.  The new functions still belong to $\cL$, and their evaluation
 vectors include all standard basis vectors.
+% lax end
 
+% lax begin Lax641446Proofs.RankWalk.evaluated
 Call the resulting columns $u_1,\ldots,u_m$.  If a homogeneous
 quadratic $Q$ is nonzero on this list, applying $Q$ to the $d$ functions
 gives a nonzero element of the product span.  The preceding zero bound
@@ -458,6 +463,7 @@ and Equation~\ref{eq:pencil-parameters} give
 \[
  \#\{j:Q(u_j)=0\}\leq2DN\leq\lambda_0(q-r)N=\lambda_0m.
 \]
+% lax end
 Since $N<rd$ for this choice of $l$, we have $m=O_r(d)$.
 This proves the algebraic assertions of Lemma~\ref{lem:pencil}; it remains
 to justify the claimed algorithm and running time.

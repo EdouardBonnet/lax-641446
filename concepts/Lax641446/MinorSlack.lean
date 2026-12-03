@@ -42,13 +42,13 @@ def residual (I K : Type) [Field K] : Submodule K (Mat I K → K) :=
   Submodule.span K {f | ∃ (g : Form I) (M N : Minor I), f = fun A => g.eval A * M.eval A * N.eval A}
 
 /-- Extend a table on the Boolean diagonals by a linear combination of principal minors. -/
-axiom interpolate [Fintype I] [DecidableEq I] (table : Finset I → K) :
+axiom interpolate [DecidableEq I] [Fintype I] (table : Finset I → K) :
     ∃ c : Finset I → K, ∀ S, ∑ s, c s * principal s (diagonal S) = table S
 
 axiom reduce [DecidableEq I] (s t : Finset I) :
     (fun A : Mat I K => principal s A*principal t A - principal (s∪t) A) ∈ residual I K
 
-axiom slack [Fintype I] [DecidableEq I] {J : Type} [Fintype J] (c : J → K) (u v : J → Finset I)
+axiom slack [DecidableEq I] [Fintype I] {J : Type} [Fintype J] (c : J → K) (u v : J → Finset I)
     (vanish : ∀ S : Finset I, ∑ j, c j*principal (u j) (diagonal S)*principal (v j) (diagonal S) = 0) :
     (fun A : Mat I K => ∑ j, c j*principal (u j) A*principal (v j) A) ∈ residual I K
 

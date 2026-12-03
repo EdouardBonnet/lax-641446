@@ -14,6 +14,7 @@ import Lax641446.ConditionalTypes
 import Lax641446.DemandSlots
 import Lax641446.EntropyClipping
 import Lax641446.EntropyRounding
+import Lax641446.EvaluationPencil
 import Lax641446.ExteriorSelection
 import Lax641446.FieldQuestions
 import Lax641446.FiniteCuts

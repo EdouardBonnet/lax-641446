@@ -1,4 +1,5 @@
 import Lax641446.CayleySpectrum
+import Lax641446.EvaluationPencil
 import Lax641446.LineSupport
 
 /-!
@@ -47,6 +48,16 @@ def Pencil {K : Type} [Field K] {d m : ℕ} (u : Fin m → Vec K d) (pencilRate 
   ∀ Q : Module.Dual K (Mat K d), (∃ j, Q (outer (u j)) ≠ 0) →
     (𝔼 j, indicator (decide (Q (outer (u j))=0))) ≤ pencilRate
 
+/-- Applying a matrix functional to outer products gives an element of the evaluated product space. -/
+axiom evaluated {K : Type} [Field K] {m d : ℕ} (L : Submodule K (Fin m → K))
+    (u : Fin m → Vec K d) (rows : ∀ i, (fun j => u j i) ∈ L) (rate : ℝ)
+    (norm : EvaluationPencil.NormControl L rate) : Pencil u rate
+
+/-- Choose evaluation functions so that the pencil contains the standard basis of the address space. -/
+axiom columns {K : Type} [Field K] {m : ℕ} (L : Submodule K (Fin m → K)) (d : ℕ)
+    (room : d ≤ Module.finrank K L) (rate : ℝ) (norm : EvaluationPencil.NormControl L rate) :
+    ∃ u : Fin m → Vec K d, (∀ i, (fun j => u j i) ∈ L) ∧ (∀ i, ∃ j, u j = Pi.single i 1) ∧ Pencil u rate
+
 structure Model {b : ℕ} (P : Presentation b) (μ : ℝ) where
   d : ℕ
   n : ℕ
@@ -56,7 +67,10 @@ structure Model {b : ℕ} (P : Presentation b) (μ : ℝ) where
   label : Blocks u n ≃ₗ[P.K] P.space
   directions : P.directions = sampledLaw u nonempty label
   pencilRate : ℝ
-  pencil : Pencil u pencilRate
+  evaluation : Submodule P.K (Fin m → P.K)
+  rows : ∀ i, (fun j => u j i) ∈ evaluation
+  standard : ∀ i, ∃ j, u j = Pi.single i 1
+  norm : EvaluationPencil.NormControl evaluation pencilRate
   spatial : pencilRate+1/(Fintype.card P.K:ℝ) ≤ μ
   mask : 2/((Fintype.card P.Kˣ:ℝ)-2) ≤ μ
   bit : P.K →+ ZMod 2

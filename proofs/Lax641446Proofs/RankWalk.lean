@@ -77,6 +77,54 @@ theorem single_sum {K U : Type} [Field K] [AddCommGroup U] [Module K U] {n : ℕ
     rw [← map_sum,sumSingle]; rfl
   simp_rw [row]; exact sumSingle x
 
+/--
+---
+conclusion: Lax641446.RankWalk.evaluated
+---
+Expand the matrix functional in the matrix units. Every term is a scalar
+times the pointwise product of two evaluation rows. Counting the zeros by
+the root multiplicities of the corresponding norm gives the pencil bound.
+-/
+theorem evaluated {K : Type} [Field K] {m d : ℕ} (L : Submodule K (Fin m → K))
+    (u : Fin m → Vec K d) (rows : ∀ i, (fun j => u j i) ∈ L) (rate : ℝ)
+    (norm : Lax641446.EvaluationPencil.NormControl L rate) : Pencil u rate := by
+  intro Q nonzero
+  let matrixUnit (i k : Fin d) : Mat K d := insertBlock (K:=K) i k (1:K)
+  have expand (j : Fin m) : Q (outer (u j)) =
+      ∑ i, ∑ k, Q (matrixUnit i k)*(u j i*u j k) := by
+    rw [← single_sum (K:=K) (outer (u j)),map_sum]
+    apply Finset.sum_congr rfl; intro i _; rw [map_sum]; apply Finset.sum_congr rfl; intro k _
+    have unit : insertBlock (K:=K) i k (outer (u j) i k) = (outer (u j) i k) • matrixUnit i k := by
+      simp only [matrixUnit,← map_smul,smul_eq_mul,mul_one]
+    rw [unit,map_smul,smul_eq_mul]; exact mul_comm ..
+  let g (j : Fin m) := Q (outer (u j))
+  let row (i : Fin d) := fun j => u j i
+  have eq : g = ∑ i, ∑ k, Q (matrixUnit i k) • (row i*row k) := by
+    funext j; simp only [g,expand,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.mul_apply,row]
+  have mem : g∈Lax641446.EvaluationPencil.squareSpace L := by
+    rw [eq]
+    apply Submodule.sum_mem; intro i _; apply Submodule.sum_mem; intro k _
+    apply Submodule.smul_mem
+    exact Submodule.subset_span ⟨row i,rows i,row k,rows k,rfl⟩
+  exact Lax641446.EvaluationPencil.zero_fraction L rate norm g mem
+    (fun eq => nonzero.elim (fun j ne => ne (congrFun eq j)))
+
+/--
+---
+conclusion: Lax641446.RankWalk.columns
+---
+Choose functions with an identity evaluation submatrix. Their columns
+contain every standard vector and the product-space estimate controls
+every quadratic evaluation on the whole list.
+-/
+theorem columns {K : Type} [Field K] {m : ℕ} (L : Submodule K (Fin m → K)) (d : ℕ)
+    (room : d ≤ Module.finrank K L) (rate : ℝ) (norm : Lax641446.EvaluationPencil.NormControl L rate) :
+    ∃ u : Fin m → Vec K d, (∀ i, (fun j => u j i) ∈ L) ∧ (∀ i, ∃ j, u j = Pi.single i 1) ∧ Pencil u rate := by
+  obtain ⟨f,atPoint,values⟩ := Lax641446.EvaluationPencil.normalize L d room
+  let u (j : Fin m) (i : Fin d) := (f i:Fin m → K) j
+  exact ⟨u,fun i => (f i).property,fun i => ⟨atPoint i,funext fun k => by simp [u,values,Pi.single_apply]⟩,
+    Lax641446.RankWalk.evaluated L u (fun i => (f i).property) rate norm⟩
+
 theorem separating (L : Module.Dual P.K P.space) (nz : L≠0) :
     ∃ (i k : Fin R.n) (j : Fin R.m), entries R L j i k≠0 := by
   by_contra! all
@@ -102,7 +150,7 @@ theorem pencil_bound (L : Module.Dual P.K P.space) (i k : Fin R.n) (nz : ∃ j, 
     (𝔼 j, indicator (decide (entries R L j i k=0))) ≤ R.pencilRate := by
   obtain ⟨Q,hQ⟩ := Subspace.dualRestrict_surjective (W:=span R.u) (blockValue R L i k)
   have pt (j : Fin R.m) : Q (outer (R.u j))=entries R L j i k := DFunLike.congr_fun hQ (atom R.u j)
-  have ok := R.pencil Q (by simpa only [pt] using nz)
+  have ok := Lax641446.RankWalk.evaluated R.evaluation R.u R.rows R.pencilRate R.norm Q (by simpa only [pt] using nz)
   simpa only [pt] using ok
 
 theorem linear_value (L : Module.Dual P.K P.space) (j : Fin R.m) (c e : Vec P.K R.n) :
