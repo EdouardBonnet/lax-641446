@@ -17,6 +17,14 @@ variable {K : Type} [Field K]
 axiom regular (a : PowerSeries K) (d : ℕ) (order : a.order=d) :
     (incl K a).order=(d:ℤ)
 
+axiom coherent [CharP K 2] (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<r) :
+    ∃ (z : PowerSeries K) (hz : z.constantCoeff=0) (ι : LaurentSeries K →+* LaurentSeries K)
+        (e : AdjoinRoot (localPolynomial a r) ≃+* LaurentSeries K),
+      z.order=r ∧ (∀ h : PowerSeries K, ι (incl K h)=incl K (parameterMap z hz h)) ∧
+      (∀ c : LaurentSeries K, e (AdjoinRoot.of (localPolynomial a r) c)=ι c) ∧
+      e (AdjoinRoot.root (localPolynomial a r))=incl K PowerSeries.X ∧
+      ∀ y : LaurentSeries K, y≠0 → (Algebra.norm (LaurentSeries K) (e.symm y)).order=y.order
+
 axiom ramified [CharP K 2] (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<r) :
     ∃ e : AdjoinRoot (localPolynomial a r) ≃+* LaurentSeries K,
       e (AdjoinRoot.root (localPolynomial a r))=incl K PowerSeries.X ∧

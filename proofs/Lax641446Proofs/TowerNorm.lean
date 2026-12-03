@@ -48,7 +48,7 @@ private theorem ord_zpow {x : LaurentSeries K} (nz : x≠0) (n : ℤ) :
 
 /--
 ---
-conclusion: Lax641446.TowerNorm.ramified
+conclusion: Lax641446.TowerNorm.coherent
 ---
 The reciprocal polynomial gives the norm of the new uniformizer. For
 a power-series unit, both it and its inverse are integral. Their norms
@@ -56,8 +56,11 @@ therefore lie in the base power-series ring and multiply to 1. Factoring
 any Laurent series into a uniformizer power and a unit gives the formula
 for every integer order.
 -/
-theorem ramified [CharP K 2] (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<r) :
-    ∃ e : AdjoinRoot (localPolynomial a r) ≃+* LaurentSeries K,
+theorem coherent [CharP K 2] (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<r) :
+    ∃ (z : PowerSeries K) (hz : z.constantCoeff=0) (ι : LaurentSeries K →+* LaurentSeries K)
+        (e : AdjoinRoot (localPolynomial a r) ≃+* LaurentSeries K),
+      z.order=r ∧ (∀ h : PowerSeries K, ι (incl K h)=incl K (parameterMap z hz h)) ∧
+      (∀ c : LaurentSeries K, e (AdjoinRoot.of (localPolynomial a r) c)=ι c) ∧
       e (AdjoinRoot.root (localPolynomial a r))=incl K PowerSeries.X ∧
       ∀ y : LaurentSeries K, y≠0 → (Algebra.norm (LaurentSeries K) (e.symm y)).order=y.order := by
   let R := PowerSeries K
@@ -97,7 +100,7 @@ theorem ramified [CharP K 2] (a : PowerSeries K) (order : a.order=1) (r : ℕ) (
       rw [map_mul,eb,ec,←map_mul,←map_mul,←map_mul,v.mul_inv,map_one,map_one,map_one]
     have unit : IsUnit b := isUnit_iff_exists_inv.mpr ⟨c,bc⟩
     rw [←eb]; exact Lax641446.TowerNorm.regular b 0 (PowerSeries.order_zero_of_unit unit)
-  refine ⟨e,root,fun y nz => ?_⟩
+  refine ⟨z,hz,ι,e,zo,base,coeff,root,fun y nz => ?_⟩
   let b := y.powerSeriesPart
   have unit : IsUnit b := PowerSeries.isUnit_iff_constantCoeff.mpr (by
     apply IsUnit.mk0; rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]
@@ -112,6 +115,20 @@ theorem ramified [CharP K 2] (a : PowerSeries K) (order : a.order=1) (r : ℕ) (
   calc
     _ = (Algebra.norm F (e.symm ((J PowerSeries.X)^y.order*J b))).order := congrArg (fun h => (Algebra.norm F (e.symm h)).order) expr
     _ = _ := by rw [map_mul,map_zpow₀,gen,map_mul,Algebra.norm_zpow,rootnorm,HahnSeries.order_mul (zpow_ne_zero _ anz) unz,ord_zpow anz,ao,uo,mul_one,add_zero]
+
+/--
+---
+conclusion: Lax641446.TowerNorm.ramified
+---
+Use the parameter realization that carries the reciprocal root to the
+uniformizer and preserves norm orders.
+-/
+theorem ramified [CharP K 2] (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<r) :
+    ∃ e : AdjoinRoot (localPolynomial a r) ≃+* LaurentSeries K,
+      e (AdjoinRoot.root (localPolynomial a r))=incl K PowerSeries.X ∧
+      ∀ y : LaurentSeries K, y≠0 → (Algebra.norm (LaurentSeries K) (e.symm y)).order=y.order := by
+  obtain ⟨_,_,_,e,_,_,_,root,norm⟩ := Lax641446.TowerNorm.coherent a order r large
+  exact ⟨e,root,norm⟩
 
 end
 end Lax641446Proofs.TowerNorm

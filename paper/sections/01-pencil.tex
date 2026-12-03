@@ -274,16 +274,20 @@ for as long as those variables occur in the tower.
 % lax end
 Each step in this
 list is a splitting step with the indicated shift.  The last principal
-part is $\alpha^2/x_1$, a simple pole.  From then on every extension is
+part is $\alpha^2/x_1$, a simple pole.
+% lax begin Lax641446Proofs.TowerRamification.step
+From then on every extension is
 the simple-pole extension of Lemma~\ref{lem:pencil-simple-pole}.
+% lax end
 This description includes branches for which the tower stops before the
 first nonzero residue, during the descending shifts, or after ramification.
-
+% lax begin Lax641446Proofs.TowerFiber.extend
 At every step the split factors or the single ramified factor account
 for the full relative degree $r$.  Therefore, at each base place,
 the scalar extension of the degree-$N$ tower to $k((t))$ is exactly the
 product of the branch fields just constructed.  No additional local
 factor is omitted.
+% lax end
 
 \subsection{Integral lattices and their determinants}
 
@@ -509,8 +513,13 @@ well defined.
 Let $a$ be a nonzero element of the span of products of two elements
 of $\cL_k$.  It is integral at every finite place, and $t^{2D}a$ is
 integral at infinity.  Its field norm to $k(x_1)$ is nonzero.  At every
-finite place its local multiplication matrix is integral, so the norm
-has no finite poles and is a polynomial in $x_1$.  At infinity,
+finite place its local multiplication matrix is integral,
+% lax begin Lax641446Proofs.TowerNormPolynomial.polynomial
+so the norm
+has no finite poles and is a polynomial in $x_1$.
+% lax end
+% lax begin Lax641446Proofs.TowerNormPolynomial.degree
+At infinity,
 \[
  0\leq\operatorname{ord}_t\operatorname{Norm}(t^{2D}a)
    =2DN+\operatorname{ord}_t\operatorname{Norm}(a),
@@ -519,6 +528,7 @@ and therefore
 \begin{equation}\label{eq:pencil-norm-degree}
  \deg\operatorname{Norm}(a)\leq2DN.
 \end{equation}
+% lax end
 % lax begin Lax641446Proofs.EvaluationPencil.zero_fraction
 At a good base value $b$, the local algebra is a product of $N$ copies
 of $k((x_1-b))$.  The local norm is the product of the integral branch
