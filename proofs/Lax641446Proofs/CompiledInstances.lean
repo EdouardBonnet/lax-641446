@@ -22,7 +22,7 @@ theorem score_experiments (q : ℕ) (hq : 0 < q) :
     (∀ F, Satisfiable F → (T F).Yes) ∧ (∀ F, ¬ Satisfiable F → (T F).No κ) := by
   obtain ⟨κ,W,X,large,writes,budget,yes,no⟩ := analytic_experiments q hq
   refine ⟨κ,W,fun F => (X F).tables,large,writes,fun F => ?_,fun F h => ?_,
-    fun F h => (X F).negative_transfer κ (no F h)⟩
+    fun F h => (X F).negative_transfer κ (Lax641446.AnalyticSoundness.rejects (X F) κ (no F h))⟩
   · have mass := (X F).comparison.integrate (fun _ => 1)
     simp only [mul_one] at mass
     exact mass.symm.le.trans (budget F)

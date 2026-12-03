@@ -399,6 +399,7 @@ nonnegative and
 \begin{equation}\label{eq:total-exterior-error}
  \E e_{\rm tot}\le A_t\Delta\nu/\gamma.
 \end{equation}
+% lax begin Lax641446Proofs.ExteriorSelection.select
 Discard exteriors for which $e_{\rm tot}>\eps v$. The iid law is among
 the vertical laws, so Equation~\ref{eq:threshold-upper} bounds the
 integrated iid success on this discarded set by
@@ -425,11 +426,14 @@ Consequently every fixed type pattern and prescribed ordered law satisfy
  \Prob(W(r)>W(r'))\le\eps v,
  \qquad 0<v\le B_0.
 \]
+% lax end
+% lax begin Lax641446Proofs.AnalyticSoundness.rejects
 This is exactly Lemma~\ref{lem:rare-event}, with a single response
 depending only on the conjunction as a predicate. It produces the
 valuation forbidden by Lemma~\ref{lem:event-obstruction} in a NO
 instance. The contradiction proves the soundness assertion of
 Theorem~\ref{thm:score-gap}.
+% lax end
 
 \subsection{The interface for finite compilation}\label{subsec:score-compilation}
 

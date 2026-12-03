@@ -1,6 +1,8 @@
+import Lax641446.AnalyticSoundness
 import Lax641446.Clusters
 import Lax641446.CompiledInstances
 import Lax641446.DemandSlots
+import Lax641446.ExteriorSelection
 import Lax641446.FiniteCuts
 import Lax641446.FiniteWeights
 import Lax641446.GapEstimates
@@ -10,6 +12,7 @@ import Lax641446.KeyGraphs
 import Lax641446.LineSupport
 import Lax641446.MaskMixing
 import Lax641446.NumericalExperiments
+import Lax641446.OrdinaryDecoding
 import Lax641446.RationalTables
 import Lax641446.RepresentativeGap
 import Lax641446.ReweightedInstances
