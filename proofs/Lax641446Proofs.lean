@@ -2,6 +2,7 @@ import Lax641446Proofs.AnalyticSoundness
 import Lax641446Proofs.Clusters
 import Lax641446Proofs.CompiledInstances
 import Lax641446Proofs.DemandSlots
+import Lax641446Proofs.EntropyRounding
 import Lax641446Proofs.ExteriorSelection
 import Lax641446Proofs.FiniteCuts
 import Lax641446Proofs.FiniteWeights

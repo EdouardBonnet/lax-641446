@@ -411,6 +411,7 @@ we obtain the nonnegative endpoint defect bound
 \end{equation}
 
 \paragraph{Thresholding the original density.}
+% lax begin Lax641446Proofs.EntropyRounding.threshold_error
 For $0\le x\le A$,
 \begin{equation}
  \label{eq:entropy-distance}
@@ -419,6 +420,7 @@ For $0\le x\le A$,
 For $x\le A/2$ this follows from $2\log(A/x)\ge2\log2>1$.
 For $A/2\le x\le A$, set $z=x/A$ and use
 $-\log z\ge1-z$ and $2z\ge1$.  The case $x=0$ follows by continuity.
+% lax end
 Define a common valuation, for each admissible prefix, by thresholding
 the original density:
 \[
@@ -448,6 +450,7 @@ arbitrarily small $Z_D$ have been accounted for by
 Equation~\ref{eq:entropy-rare-prefix-loss}, rather than excluded by an
 assumption of uniformly bounded conditional densities.
 
+% lax begin Lax641446Proofs.EntropyRounding.common
 \paragraph{One prefix for every calibration and comparison.}
 Let
 \[
@@ -492,6 +495,7 @@ and \ref{eq:entropy-order-transfer} show that
    \frac{\rho_t/\omega_{s(\Pi)}
           +\rho_t/\omega_{s'(\Pi)}+u}{A}.
 \]
+% lax end
 The sums have fixed finite length.  Since $0<p_*<1$,
 $t^{-1/2}+tp_*^t$ tends to zero.  First choose $t_0$ large enough that
 these terms make the displayed bound less than $\zeta/2$ for every
