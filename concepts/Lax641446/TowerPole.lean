@@ -20,6 +20,12 @@ variable {K : Type} [Field K]
 def reciprocal (a : PowerSeries K) (r : ℕ) : Polynomial (PowerSeries K) :=
   X^r - (C a * X^(r-1) + C a)
 
+def localPolynomial (a : PowerSeries K) (r : ℕ) : Polynomial (LaurentSeries K) :=
+  (reciprocal a r).map (algebraMap (PowerSeries K) (LaurentSeries K))
+
+axiom reciprocal_data (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<r) :
+    (reciprocal a r).Monic ∧ (reciprocal a r).natDegree=r ∧ Irreducible (localPolynomial a r)
+
 axiom eisenstein (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<r) :
     (reciprocal a r).IsEisensteinAt (Ideal.span {PowerSeries.X})
 

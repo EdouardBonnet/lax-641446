@@ -101,17 +101,25 @@ Let $b\in k((z))$ have order $-1$.
 The polynomial $X^r+X-b$ is
 irreducible over $k((z))$.
 % lax end
+% lax begin Lax641446Proofs.TowerExtension.realize
 Its extension is a Laurent series field
-$k((w))$, where $w=1/X$ and $z$ has order $r$ in $w$.  Its integral lattice
+$k((w))$, where $w=1/X$ and $z$ has order $r$ in $w$.
+% lax end
+Its integral lattice
 has the basis
 \[
  1,w,\ldots,w^{r-1}\quad\text{over }k[[z]],
 \]
+% lax begin Lax641446Proofs.TowerDiscriminant.trace
 and the discriminant of this basis has $z$-order $2(r-1)$.
+% lax end
 \end{lemma}
 
 \begin{proof}
-The series $q_0(z)=1/b(z)$ has order one.  Its compositional inverse
+% lax begin Lax641446Proofs.TowerExtension.inverse_at_pole
+The series $q_0(z)=1/b(z)$ has order one.
+% lax end
+Its compositional inverse
 $\psi$ exists: the coefficient of each new term is determined by division
 by the nonzero linear coefficient of $q_0$.
 % lax begin Lax641446Proofs.TowerPole.parameter
@@ -145,12 +153,14 @@ $[k((w)):k((z))]=r$ and $k((w))=k((z))(w)=k((z))(X)$.
 This proves irreducibility, and separability follows from the derivative
 $S'(X)=1$.
 
+% lax begin Lax641446Proofs.TowerIntegral.local_field
 The displayed free module is closed under multiplication, so each of its
 elements is integral over $k[[z]]$ by the characteristic polynomial of its
 multiplication map.  Conversely, an element of negative $w$-order cannot
 satisfy a monic polynomial over $k[[z]]$: its highest power would be the
 unique term of smallest order.  Thus $k[[w]]$ is precisely the integral
 closure.
+% lax end
 
 The $r$ embeddings send $X$ to $X+c$, $c\in\F_r$, and therefore send $w$
 to $w_c=1/(X+c)$.  For distinct $c,c'$, the difference
@@ -177,10 +187,14 @@ At a pole of $Y$, the difference $f(Y)-Y$ is integral: from
 $f(Y)=Y/(1+Y^{1-r})$, its order is at least zero.  Start at infinity with
 the parameter $t=1/x_1$.  The first right side has a simple pole, and
 Lemma~\ref{lem:pencil-simple-pole} produces a single branch in which
-$x_2$ has a simple pole with parameter $1/x_2$.  Repeating the lemma gives
+$x_2$ has a simple pole with parameter $1/x_2$.
+% lax begin Lax641446Proofs.TowerInfinity.step
+Repeating the lemma gives
 a single branch at every level.  Inductively, the polynomial defining
 $x_{i+1}$ is irreducible over this completion of the preceding field,
-and hence over that field itself.  This proves the degree and basis
+and hence over that field itself.
+% lax end
+This proves the degree and basis
 assertions following Equation~\ref{eq:pencil-power-basis}.  It also proves
 them over $F(x_1)$, since an equation irreducible after extending constants
 to $k$ was already irreducible over $F$.

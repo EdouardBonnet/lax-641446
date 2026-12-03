@@ -53,6 +53,10 @@ import Lax641446.SignedRectangles
 import Lax641446.SumRectangles
 import Lax641446.TagDichotomy
 import Lax641446.ThresholdCuts
+import Lax641446.TowerDiscriminant
+import Lax641446.TowerExtension
+import Lax641446.TowerInfinity
+import Lax641446.TowerIntegral
 import Lax641446.TowerLattice
 import Lax641446.TowerPoints
 import Lax641446.TowerPole

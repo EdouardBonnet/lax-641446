@@ -46,6 +46,19 @@ theorem eisenstein (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<
     split <;> first | exact divisible | exact I.zero_mem
   · simpa [reciprocal,coeff_X_pow,coeff_C_mul,show 0≠r by omega,show 0≠r-1 by omega,Ideal.neg_mem_iff] using notSquare
 
+/--
+---
+conclusion: Lax641446.TowerPole.reciprocal_data
+---
+The reciprocal polynomial has leading coefficient 1 and degree r.
+Gauss's lemma transfers Eisenstein irreducibility to the Laurent field.
+-/
+theorem reciprocal_data (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1<r) :
+    (reciprocal a r).Monic ∧ (reciprocal a r).natDegree=r ∧ Irreducible (localPolynomial a r) := by
+  obtain ⟨monic,degree⟩ := shape a r large
+  refine ⟨monic,degree,monic.irreducible_iff_irreducible_map_fraction_map.mp ?_⟩
+  exact (Lax641446.TowerPole.eisenstein a order r large).irreducible PowerSeries.span_X_isPrime monic.isPrimitive (by omega)
+
 private theorem unit_of_reverse {F : Type*} [Field F] {f : Polynomial F}
     (constant : f.coeff 0 ≠ 0) (unit : IsUnit f.reverse) : IsUnit f := by
   have degree := natDegree_eq_zero_of_isUnit unit
@@ -78,9 +91,7 @@ theorem irreducible (a : PowerSeries K) (order : a.order=1) (r : ℕ) (large : 1
     intro h
     have eq : a=0 := IsFractionRing.injective (PowerSeries K) (LaurentSeries K) (h.trans (map_zero A).symm)
     simp [eq] at order
-  obtain ⟨monic,deg⟩ := shape a r large
-  have irr : Irreducible ((reciprocal a r).map A) := monic.irreducible_iff_irreducible_map_fraction_map.mp
-    ((Lax641446.TowerPole.eisenstein a order r large).irreducible PowerSeries.span_X_isPrime monic.isPrimitive (by omega))
+  have irr : Irreducible ((reciprocal a r).map A) := (Lax641446.TowerPole.reciprocal_data a order r large).2.2
   let f : Polynomial (LaurentSeries K) := X^r + X - C t⁻¹
   have degree : f.natDegree=r := by
     have low : (X - C t⁻¹).natDegree<r := (natDegree_sub_le ..).trans_lt (by simpa using large)
