@@ -70,6 +70,14 @@ theorem prob_step (D : Law V) (s : Finset V) (x : V) :
   apply Finset.sum_congr rfl; intro h _; by_cases yes : x+h∈s <;> simp [yes]
 
 omit [Fintype K] in
+theorem scalar_weight (D : Law V) (preserves : ∀ (a : Kˣ) (f : V → ℝ),
+    mean D (fun h => f ((a:K) • h)) = mean D f) (a : Kˣ) (h : V) :
+    D.weight ((a:K) • h) = D.weight h := by
+  have eq := preserves a (fun k => if k=(a:K) • h then 1 else 0)
+  have inj : Function.Injective (fun k : V => (a:K) • k) := (MulAction.toPerm a).injective
+  simpa [mean,inj.eq_iff] using eq.symm
+
+omit [Fintype K] in
 theorem prob_scale (D : Law V) (scalar : ∀ (a : Kˣ) (h : V), D.weight ((a:K) • h) = D.weight h)
     (a : Kˣ) (p : V → Prop) : eventProb D (fun h => p ((a:K) • h)) = eventProb D p := by
   change (∑ h, D.weight h * (if p ((a:K) • h) then 1 else 0)) = _

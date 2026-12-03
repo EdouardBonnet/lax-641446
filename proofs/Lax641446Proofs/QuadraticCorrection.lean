@@ -56,10 +56,7 @@ theorem correct {b : ℕ} (P : Presentation b) (μ : ℝ) (R : Lax641446.RankWal
   let D := P.directions
   have mix := Lax641446.RankWalk.internal P μ R
   have walk := Lax641446.RankWalk.spatial P μ R
-  have scalar (a : P.Kˣ) (h : P.space) : D.weight ((a:P.K) • h) = D.weight h := by
-    have eq := walk.scalar a (fun k => if k=(a:P.K) • h then 1 else 0)
-    have inj : Function.Injective (fun k : P.space => (a:P.K) • k) := (MulAction.toPerm a).injective
-    simpa [mean,inj.eq_iff,D] using eq.symm
+  have scalar := Lax641446Proofs.CleanRelations.scalar_weight D walk.scalar
   obtain ⟨stable,dirs,M,dens,entry,valid⟩ := Lax641446.CleanRelations.clean D f δ μ (1/1000) pos
     (by norm_num) small margin scalar mix rare
   have times : Nonempty (Fin 3 ↪ P.Kˣ) := Function.Embedding.nonempty_of_card_le (by

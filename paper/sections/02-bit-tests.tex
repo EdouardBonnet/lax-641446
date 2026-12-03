@@ -233,6 +233,7 @@ Beelen, Ghorpade, and H\o holdt as affine Grassmann codes
 Boolean tables, and products of two minors to retain quadratic restrictions
 on the chosen rank-one lines.
 
+% lax begin Lax641446Proofs.MinorSlack.interpolate
 Let $T$ be the principal matrix on the first three blocks, and put
 $n=3d$. For $I\subseteq[n]$, define
 $p_I(T)=\det T_{I,I}$, including $p_\varnothing=1$.
@@ -242,6 +243,7 @@ in these monomials: at the indicator of a set $J$, its value is
 $\sum_{I\subseteq J}a_I$, which determines the coefficients successively
 by increasing $|J|$. We extend a Boolean table to matrices by replacing
 its monomials by the corresponding principal minors.
+% lax end
 
 For each $a=(a_1,a_2,a_3)\in\{0,1\}^3$, let $E_a(T)$ be the public
 extension of the following table on triples of addresses. It equals
@@ -260,6 +262,7 @@ Introduce gate fields $Y_a,Z_a$. On Boolean diagonal $T$ we want
  Y_a-E_aM_{a,1}=0,\qquad
  Z_a-M_{a,2}M_{a,3}=0,\qquad Y_aZ_a=0.
 \end{equation}
+% lax begin Lax641446Proofs.ClauseGates.complete
 There are $25$ identities. In a satisfying assignment, extend the
 assignment table to $X$ using the first block. Extend the Boolean
 tables $E_aM_{a,1}$ and $M_{a,2}M_{a,3}$ to $Y_a,Z_a$ using $T$.
@@ -267,10 +270,12 @@ Every left side of Equation~\ref{eq:clause-identities} is then a linear
 combination of products $p_Ip_J$, and vanishes on all Boolean diagonals.
 For the last identity, simultaneous nonzero values would exhibit the
 forbidden pattern of a clause.
+% lax end
 
 We need to enforce these identities at uniform matrix arguments.
 The following explicit reduction supplies their slack.
 
+% lax begin Lax641446.MinorSlack
 \begin{lemma}\label{lem:minor-product-slack}
 A linear combination of products $p_I(T)p_J(T)$ that vanishes on all
 Boolean diagonal matrices is a sum of terms of the form
@@ -282,6 +287,7 @@ Boolean diagonal matrices is a sum of terms of the form
 where $i\ne j$ in the first two forms, $c\in\F$, and $M,N$ are
 arbitrary square minors of $T$, possibly empty.
 \end{lemma}
+% lax end
 
 \begin{proof}
 For $i\in K$, write the row-$i$ expansion
@@ -317,13 +323,16 @@ expand the $p_I$ multiplying $T_{ii}-1$. This gives
 Each residual term has a form in
 Equation~\ref{eq:slack-coefficient-patterns}.
 
+% lax begin Lax641446Proofs.MinorSlack.reduce
 Starting from $(I,J)$, choose an element of the second set and apply
 Equation~\ref{eq:minor-move} or Equation~\ref{eq:minor-delete}.
 The new second set loses that element, and the union of the sets is
 unchanged. After exactly $|J|$ steps, the remaining product is
 $p_{I\cup J}$. Telescoping therefore reduces every original product to
 this canonical principal minor plus permitted residuals.
+% lax end
 
+% lax begin Lax641446Proofs.MinorSlack.slack
 Applying the reduction to the given linear combination leaves
 $\sum_U b_U p_U$ plus permitted residuals. All residuals vanish on
 Boolean diagonals. At the indicator diagonal of a set $S$ we obtain
@@ -331,6 +340,7 @@ $\sum_{U\subseteq S}b_U=0$. Induction on $|S|$, beginning with the
 empty set, gives $b_S=0$ for every $S$. Thus all canonical terms
 cancel.
 \end{proof}
+% lax end
 
 Reserve two disjoint tag banks, each consisting of three new blocks.
 Let $b_r(i)$ be the copy of address index $i$ in bank $r\in\{1,2\}$.
@@ -653,9 +663,11 @@ each master query is uniform. Write
  \tau=\eta+2Q\delta.
 \end{equation}
 % lax end
+% lax begin Lax641446Proofs.BlockDirections.geometry
 Intersect the pullbacks of $H$ under the three block permutations
 $\pi_1,\pi_2,\pi_3$. Their common scalar-invariant direction set has
 missing mass at most $K_{\rm sw}\delta$, with $K_{\rm sw}=3$.
+% lax end
 Every fixed translate of every corrected proof field, and of every
 $X_i$, has line degree at most two on this common set.
 Lemma~\ref{lem:line-support-gap}, with the conservative degree bound
@@ -744,12 +756,15 @@ $v(T)=0$ therefore vanish, regardless of $w(T)$, and
 Equation~\ref{eq:clause-identities} holds exactly.
 Every triple of Boolean addresses is available because $G_0$
 contains all diagonal matrices. Exact invariance makes $X$ a
-well-defined function of its first block alone. The Booleanity
+well-defined function of its first block alone.
+% lax begin Lax641446Proofs.ClauseGates.sound
+The Booleanity
 identity assigns a bit to each Boolean address, and the gate
 identities exclude every falsifying clause pattern: if all three
 assigned bits matched a forbidden pattern, then $E_a=M_{a,1}
 =M_{a,2}=M_{a,3}=1$, forcing $Y_a=Z_a=1$ and contradicting
 $Y_aZ_a=0$. This is a satisfying assignment to the input formula.
+% lax end
 
 All required smallness conditions follow from a single fixed choice.
 With Equation~\ref{eq:fixed-field-smallness} in force, put

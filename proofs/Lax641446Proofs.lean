@@ -1,7 +1,9 @@
 import Lax641446Proofs.AnalyticSoundness
 import Lax641446Proofs.BankAffinity
 import Lax641446Proofs.BankShifts
+import Lax641446Proofs.BlockDirections
 import Lax641446Proofs.CayleySpectrum
+import Lax641446Proofs.ClauseGates
 import Lax641446Proofs.CleanRelations
 import Lax641446Proofs.CleanSets
 import Lax641446Proofs.Clusters
@@ -26,6 +28,7 @@ import Lax641446Proofs.MaskMixing
 import Lax641446Proofs.MaskSpectrum
 import Lax641446Proofs.MaskedParity
 import Lax641446Proofs.MaskedWalk
+import Lax641446Proofs.MinorSlack
 import Lax641446Proofs.NumericalExperiments
 import Lax641446Proofs.OrdinaryDecoding
 import Lax641446Proofs.PrefixInformation
