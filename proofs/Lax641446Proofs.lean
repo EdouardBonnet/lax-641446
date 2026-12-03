@@ -21,6 +21,7 @@ import Lax641446Proofs.OrdinaryDecoding
 import Lax641446Proofs.PrefixInformation
 import Lax641446Proofs.PrefixLaws
 import Lax641446Proofs.PrefixShortening
+import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.RareConjunction
 import Lax641446Proofs.RationalTables
 import Lax641446Proofs.RepresentativeGap

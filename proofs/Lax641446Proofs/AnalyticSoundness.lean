@@ -13,13 +13,16 @@ Apply exterior selection to a putative low-cost lookup. The common conjunction
 response gives a calibrated primitive valuation, contradicting the primitive obstruction.
 -/
 theorem rejects (X : Source) (κ : ℕ) (no : Negative X κ) : X.Rejects κ := by
-  obtain ⟨M,⟨checks⟩,⟨parameters⟩,estimates⟩ := no
+  obtain ⟨B,η,M,system,hζ,slack,gap,⟨parameters⟩,estimates⟩ := no
+  obtain ⟨family⟩ := Lax641446.PrimitiveFamily.build B
+  obtain ⟨checks⟩ := family.negative M.tolerance η hζ.1 hζ.2 slack gap
   intro h measurable m positive
   by_contra! small
   obtain ⟨Ω,m,⟨D⟩⟩ := estimates h measurable positive small
   obtain ⟨x,ok⟩ := Lax641446.ExteriorSelection.select M (100*κ) _ (by positivity) positive D
-  exact Lax641446.OrdinaryDecoding.obstruction M.system M.tolerance checks
-    (Lax641446.RareConjunction.calibrated M parameters _ _ ok)
+  have valuation := Lax641446.RareConjunction.calibrated M parameters _ _ ok
+  rw [system] at valuation
+  exact Lax641446.OrdinaryDecoding.obstruction _ M.tolerance checks valuation
 
 
 end Lax641446Proofs.AnalyticSoundness
