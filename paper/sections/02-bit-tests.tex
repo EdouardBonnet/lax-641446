@@ -96,6 +96,7 @@ Indeed the pairing $(a,x)\mapsto\ell(ax)$ is nondegenerate: for $a\ne0$,
 choose $x$ with $\ell(ax)=1$. Choosing a basis of $G$ and counting then
 gives all its additive characters.
 
+% lax begin Lax641446Proofs.RankWalk.spatial
 For such an $L$, evaluation on Equation~\ref{eq:rank-one-direction}
 gives $L(h)=c^{\mathsf T}M_j e$, where every entry of $M_j$ is a
 homogeneous quadratic form in $u_j$. If $L\ne0$, some entry is nonzero
@@ -104,9 +105,16 @@ coordinate vectors. That entry vanishes on at most $\lambda_0 m$
 indices. For $M_j\ne0$, averaging the character first over $c$ gives
 zero unless $M_j e=0$, so its full average is
 $q^{-\rank M_j}\leq q^{-1}$. The remaining indices contribute at most
-one. Orthogonality of additive characters diagonalizes $\mathsf T$ and
-proves the norm bound. Applying it to
+one.
+% lax end
+% lax begin Lax641446Proofs.CayleySpectrum.covariance
+Orthogonality of additive characters diagonalizes $\mathsf T$ and
+proves the norm bound.
+% lax end
+% lax begin Lax641446Proofs.RankWalk.internal
+Applying it to
 $\ind_D-\mu(D)$ proves Equation~\ref{eq:internal-edge-bound}.
+% lax end
 \end{proof}
 
 Our field oracle will be a function $P:G\to\F$. Its binary encoding has
@@ -483,6 +491,7 @@ $\mu(D_0)\leq\delta$. Markov's inequality also gives
 $\mathsf D(H)\geq1-\delta$. Both notions of line failure are unchanged
 by multiplying a direction by a nonzero scalar.
 
+% lax begin Lax641446Proofs.CleanSets.close
 Enlarge $D_0$ by adding an outside point $x$ whenever
 $\Prob_h[x+h\in D]\geq\gamma$. If $D_0$ has $k\geq1$ points, the
 first set of size $2k$, if reached, has internal directed edge mass
@@ -494,6 +503,7 @@ $2\delta+\lambda_1<\gamma/2$. If $k=0$, no point can be added.
 Thus the final $D$ has density at most $2\delta$, and every point
 outside it has entry probability less than $\gamma$ into $D$.
 Call these outside points clean.
+% lax end
 
 Fix $h\in H$ and four distinct times $t_i$. Let $J$ be the set of
 bases whose four positions are clean but for which
@@ -521,10 +531,13 @@ whose positions are clean are therefore exact.
 We now fill the missing points one at a time. Maintain that every
 assigned point has entry probability at most $\gamma$ into the
 current missing set and that every $H$-direction four-position
-relation on assigned points is exact. If the missing set is
+relation on assigned points is exact.
+% lax begin Lax641446Proofs.CleanSets.peel
+If the missing set is
 nonempty, Equation~\ref{eq:internal-edge-bound} supplies a point $x$
 inside it whose entry probability is at most $\gamma$. Removing $x$
 can only decrease all entry probabilities.
+% lax end
 
 Fix three distinct nonzero times $a_1,a_2,a_3$ and interpolation
 coefficients $\ell_1,\ell_2,\ell_3$ for evaluation at zero. A direction

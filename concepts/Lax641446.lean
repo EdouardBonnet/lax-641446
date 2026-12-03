@@ -1,4 +1,6 @@
 import Lax641446.AnalyticSoundness
+import Lax641446.CayleySpectrum
+import Lax641446.CleanSets
 import Lax641446.Clusters
 import Lax641446.CompiledInstances
 import Lax641446.ConditionalComparisons
@@ -26,6 +28,7 @@ import Lax641446.PrefixLaws
 import Lax641446.PrefixShortening
 import Lax641446.PrimitiveFamily
 import Lax641446.ProductMixing
+import Lax641446.RankWalk
 import Lax641446.RareConjunction
 import Lax641446.RationalTables
 import Lax641446.RepresentativeGap

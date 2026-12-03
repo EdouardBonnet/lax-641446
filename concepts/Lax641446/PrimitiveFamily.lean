@@ -1,6 +1,6 @@
 import Lax641446.OrdinaryDecoding
 import Lax641446.ConditionalComparisons
-import Lax641446.MaskedWalk
+import Lax641446.RankWalk
 import Mathlib.Tactic.DeriveFintype
 
 /-!
@@ -28,7 +28,7 @@ structure BitSystem (b : ℕ) where
   questions : MaskedParity.Presentation b
   mixing : ℝ
   small : mixing ≤ 1/10^6
-  spatial : MaskedWalk.Bounds questions mixing
+  walk : RankWalk.Model questions mixing
   count : ℕ
   test : Fin count → Test b
   B : ℝ
