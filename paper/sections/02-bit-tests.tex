@@ -47,8 +47,10 @@ $y_i+y_j$.
 
 \subsection{The matrix walk and the masked parity law}
 
+% lax begin Lax641446Proofs.FormulaAddresses.size
 Pad the variable set to addresses in $\{0,1\}^d$, with $d\geq1$ and
 $d=O(\log(\text{input size}+1))$. Dummy addresses impose no clauses.
+% lax end
 Choose the fixed square field $\F=\F_q$ of characteristic two and
 the pencil $u_1,\ldots,u_m\in\F^d$ from Lemma~\ref{lem:pencil}.
 The field will be sufficiently large and the pencil parameter
@@ -773,11 +775,14 @@ does not affect the degree of their sum; every coefficient identity
 is already exact.
 % lax end
 
-% lax begin Lax641446Proofs.MatrixDecoding.decode
+% lax begin Lax641446Proofs.MatrixSoundness.corrected
 Every full identity discrepancy therefore has degree at most four
 on the common good directions and fails on at most a $\tau$ fraction
 of bases. If $\tau<\kappa$, the support gap forces it to vanish
-identically. On Boolean diagonal $T$, the shifts $v(T)$ and $u(T)$
+identically.
+% lax end
+% lax begin Lax641446Proofs.MatrixDecoding.decode
+On Boolean diagonal $T$, the shifts $v(T)$ and $u(T)$
 are zero. Both single differences and the mixed difference with
 $v(T)=0$ therefore vanish, regardless of $w(T)$, and
 Equation~\ref{eq:clause-identities} holds exactly.
@@ -794,6 +799,7 @@ assigned bits matched a forbidden pattern, then $E_a=M_{a,1}
 $Y_aZ_a=0$. This is a satisfying assignment to the input formula.
 % lax end
 
+% lax begin Lax641446Proofs.FormulaTests.construct
 All required smallness conditions follow from a single fixed choice.
 With Equation~\ref{eq:fixed-field-smallness} in force, put
 \[
@@ -805,6 +811,7 @@ Then Equation~\ref{eq:correction-smallness} holds,
 $\kappa\geq1-1/16-1/16-\lambda_1>1/2$, and
 $\tau\leq(1+2Q)\sqrt\eta\leq1/128$.
 In particular $\tau/\kappa<1/16$ and $\tau<\kappa$.
+% lax end
 % lax begin Lax641446Proofs.PrimitiveFamily.bit_gap
 No bound contains $d$ or $|G|$. An unsatisfiable formula must
 therefore have a law failing with probability greater than this

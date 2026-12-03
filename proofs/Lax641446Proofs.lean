@@ -22,6 +22,8 @@ import Lax641446Proofs.ExteriorSelection
 import Lax641446Proofs.FieldQuestions
 import Lax641446Proofs.FiniteCuts
 import Lax641446Proofs.FiniteWeights
+import Lax641446Proofs.FormulaAddresses
+import Lax641446Proofs.FormulaTests
 import Lax641446Proofs.FourCalibration
 import Lax641446Proofs.GapEstimates
 import Lax641446Proofs.GapReduction
@@ -35,12 +37,14 @@ import Lax641446Proofs.MaskedWalk
 import Lax641446Proofs.MatrixBankMaps
 import Lax641446Proofs.MatrixDecoding
 import Lax641446Proofs.MatrixQuestions
+import Lax641446Proofs.MatrixSoundness
 import Lax641446Proofs.MatrixStability
 import Lax641446Proofs.MatrixVerifier
 import Lax641446Proofs.MinorSlack
 import Lax641446Proofs.NumericalExperiments
 import Lax641446Proofs.OraclePacking
 import Lax641446Proofs.OrdinaryDecoding
+import Lax641446Proofs.PencilPresentation
 import Lax641446Proofs.PrefixInformation
 import Lax641446Proofs.PrefixLaws
 import Lax641446Proofs.PrefixShortening
