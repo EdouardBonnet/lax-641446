@@ -9,6 +9,7 @@ import Lax641446Proofs.EntropyRounding
 import Lax641446Proofs.ExteriorSelection
 import Lax641446Proofs.FiniteCuts
 import Lax641446Proofs.FiniteWeights
+import Lax641446Proofs.FourCalibration
 import Lax641446Proofs.GapEstimates
 import Lax641446Proofs.GapReduction
 import Lax641446Proofs.KeyExpansion
@@ -29,8 +30,10 @@ import Lax641446Proofs.ScoreKeys
 import Lax641446Proofs.ScoreMoments
 import Lax641446Proofs.ScoreTables
 import Lax641446Proofs.SignedRectangles
+import Lax641446Proofs.SumRectangles
 import Lax641446Proofs.TagDichotomy
 import Lax641446Proofs.ThresholdCuts
+import Lax641446Proofs.TripleCalibration
 import Lax641446Proofs.UniformHardness
 import Lax641446Proofs.WeightNormalization
 import Lax641446Proofs.WeightReplacement

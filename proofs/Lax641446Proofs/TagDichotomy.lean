@@ -70,7 +70,32 @@ private theorem scale {q : ℕ} (D : Four q) (L : Fin q → Bool → Bool) (c : 
 
 private theorem const {q : ℕ} (D : Four q) (L : Fin q → Bool → Bool) (c : ℝ) :
     D.run L (fun _ => c) = c := by
-  simp [Four.run,Four.average,Fintype.expect_const,← Finset.sum_mul,D.law.total]
+  simp [Four.run,Four.average,← Finset.sum_mul,D.law.total]
+
+/--
+---
+conclusion: Lax641446.TagDichotomy.negative_product
+---
+The square of the sum of four signs counts the constant patterns with
+coefficient 16 and the odd patterns with coefficient 4. Summing the six
+pair bounds and subtracting the constant-pattern masses bounds the latter.
+-/
+theorem negative_product {q : ℕ} (D : Four q) (L : Fin q → Bool → Bool) (δ mix ζ : ℝ)
+    (hζ₀ : 0 ≤ ζ) (hζ : ζ ≤ 1) (evidence : D.Evidence L δ mix ζ) :
+    D.run L (fun f => indicator (odd f)) ≤ 3*mix*δ+52*ζ := by
+  obtain ⟨constants,pairs,_⟩ := evidence
+  let neg (f : Fin 4 → Bool) := indicator (odd f)
+  have sq := congrArg (D.run L) (funext four_signs)
+  simp only [add,scale,const] at sq
+  have pair_sum : D.run L (fun f => cross f 0 1)+D.run L (fun f => cross f 0 2)+
+      D.run L (fun f => cross f 0 3)+D.run L (fun f => cross f 1 2)+
+      D.run L (fun f => cross f 1 3)+D.run L (fun f => cross f 2 3) ≤ 6*(4*ζ^2+mix*δ) := by
+    unfold cross
+    linarith only [pairs 0 1 (by decide),pairs 0 2 (by decide),pairs 0 3 (by decide),
+      pairs 1 2 (by decide),pairs 1 3 (by decide),pairs 2 3 (by decide)]
+  have prod : D.run L neg ≤ 3*mix*δ+40*ζ+12*ζ^2 := by
+    dsimp [neg]; linarith only [sq,pair_sum,constants true,constants false]
+  exact prod.trans (by nlinarith only [mul_nonneg hζ₀ (sub_nonneg.mpr hζ)])
 
 /--
 ---
@@ -84,7 +109,7 @@ product using just the 6 correlations and the 2 constant-vector probabilities.
 theorem dichotomy {q : ℕ} (D : Four q) (L : Fin q → Bool → Bool) (δ mix ζ : ℝ)
     (hδ : 0 ≤ δ) (hmix : mix ≤ 1/28) (hζ₀ : 0 ≤ ζ) (hζ : ζ ≤ 1) (evidence : D.Evidence L δ mix ζ) :
     δ ≤ 416*ζ ∨ 1-δ ≤ 7*mix+208*ζ := by
-  obtain ⟨constants,pairs,mixed⟩ := evidence
+  have mixed := evidence.2.2
   let neg (f : Fin 4 → Bool) := indicator (odd f)
   have mixedBound : δ*(1-δ)-mix*δ ≤ 2*D.run L neg := by
     refine mixed.trans ?_
@@ -93,17 +118,10 @@ theorem dichotomy {q : ℕ} (D : Four q) (L : Fin q → Bool → Bool) (δ mix �
     exact Finset.sum_le_sum (fun e _ => by
       rw [Fintype.expect_const,mul_left_comm]
       exact mul_le_mul_of_nonneg_left (local_half (fun i => L (D.query e i))) (D.law.nonnegative e))
-  have sq := congrArg (D.run L) (funext four_signs)
-  simp only [add,scale,const] at sq
-  have pair_sum : D.run L (fun f => cross f 0 1)+D.run L (fun f => cross f 0 2)+
-      D.run L (fun f => cross f 0 3)+D.run L (fun f => cross f 1 2)+
-      D.run L (fun f => cross f 1 3)+D.run L (fun f => cross f 2 3) ≤ 6*(4*ζ^2+mix*δ) := by
-    unfold cross
-    linarith only [pairs 0 1 (by decide),pairs 0 2 (by decide),pairs 0 3 (by decide),
-      pairs 1 2 (by decide),pairs 1 3 (by decide),pairs 2 3 (by decide)]
-  have prod : D.run L neg ≤ 3*mix*δ+40*ζ+12*ζ^2 := by
-    dsimp [neg]; linarith only [sq,pair_sum,constants true,constants false]
-  have qineq : δ*(1-δ) ≤ 7*mix*δ+104*ζ := by nlinarith only [mixedBound,prod,mul_nonneg hζ₀ (sub_nonneg.mpr hζ)]
+  have prod := Lax641446.TagDichotomy.negative_product D L δ mix ζ hζ₀ hζ evidence
+  have qineq : δ*(1-δ) ≤ 7*mix*δ+104*ζ := by
+    change δ*(1-δ)-mix*δ ≤ 2*D.run L (fun f => indicator (odd f)) at mixedBound
+    nlinarith only [mixedBound,prod,mul_nonneg hζ₀ (sub_nonneg.mpr hζ)]
   by_cases half : δ ≤ 1/2
   · left; nlinarith only [qineq,mul_nonneg hδ (sub_nonneg.mpr half),mul_nonneg hδ (sub_nonneg.mpr hmix)]
   · right

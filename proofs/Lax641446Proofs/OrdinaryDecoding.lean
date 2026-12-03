@@ -21,13 +21,24 @@ theorem sparse_tags {b : ℕ} (S : Primitive b) (ζ : ℝ) (tests : TagTests S �
     (H : Response b) (cal : S.calibrated ζ H) : fraction (tag H) ≤ 416*ζ := by
   have nonnegative : 0 ≤ fraction (tag H) := div_nonneg
     (Finset.sum_nonneg (fun i _ => bit_nonneg _)) (Nat.cast_nonneg _)
+  have four := Lax641446.FourCalibration.evidence S tests.four literal tests.laws tests.mixing ζ tests.pairMixing H cal
+  have frac : Lax641446.FourCalibration.tagFraction (fun q a => H (literal q a)) = fraction (tag H) := by
+    unfold Lax641446.FourCalibration.tagFraction fraction
+    rw [Fintype.expect_eq_sum_div_card,Fintype.card_fin]; rfl
+  dsimp only at four; rw [frac] at four
   obtain low | high := Lax641446.TagDichotomy.dichotomy tests.four (fun q a => H (literal q a)) _ _ _
     nonnegative (tests.mixing_small.trans (by norm_num)) tests.tolerance_pos
-    (tests.tolerance_small.trans (by norm_num)) (tests.signs H cal)
+    (tests.tolerance_small.trans (by norm_num)) four
   · exact low
-  obtain ⟨balance,classes,rect⟩ := tests.sum_estimates H cal high
+  have bounds := Lax641446.SumRectangles.bounds S tests.four literal sumLiteral tests.laws tests.triple
+    tests.sumLaws tests.mixing ζ tests.mixing_small tests.tolerance_pos tests.tolerance_small
+    tests.pairMixing tests.sumMixing tests.exchangeable H cal (by rw [frac]; exact high)
+  change (∀ s, 1/4 ≤ Lax641446.SignedRectangles.classMass (baseSign H) s) ∧
+    (∀ s, Lax641446.SignedRectangles.classError (baseSign H) (sumSign H) s ≤ classBound tests.mixing ζ) ∧
+    Lax641446.SignedRectangles.rectError (sumSign H) ≤ rectangleBound tests.mixing ζ at bounds
+  obtain ⟨balance,classes,rect⟩ := bounds
   have symm (i j : Fin b) : sumSign H i j = sumSign H j i := by
-    unfold sumSign; congr 1; funext x; rw [Bool.xor_comm (x i) (x j)]
+    unfold sumSign sumLiteral; congr 1; funext x; rw [Bool.xor_comm (x i) (x j)]
   have bound := Lax641446.SignedRectangles.incompatible tests.bits_pos (baseSign H) (sumSign H)
     symm _ _ rect balance classes
   unfold classBound rectangleBound nontags at bound

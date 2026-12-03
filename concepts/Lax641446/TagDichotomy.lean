@@ -51,6 +51,10 @@ def Evidence (L : Fin q → Bool → Bool) (δ mix ζ : ℝ) : Prop :=
 
 end Four
 
+axiom negative_product {q : ℕ} (D : Four q) (L : Fin q → Bool → Bool) (δ mix ζ : ℝ)
+    (hζ₀ : 0 ≤ ζ) (hζ : ζ ≤ 1) (evidence : D.Evidence L δ mix ζ) :
+    D.run L (fun f => indicator (odd f)) ≤ 3*mix*δ+52*ζ
+
 axiom dichotomy {q : ℕ} (D : Four q) (L : Fin q → Bool → Bool) (δ mix ζ : ℝ)
     (hδ : 0 ≤ δ) (hmix : mix ≤ 1/28) (hζ₀ : 0 ≤ ζ) (hζ : ζ ≤ 1) (evidence : D.Evidence L δ mix ζ) :
     δ ≤ 416*ζ ∨ 1-δ ≤ 7*mix+208*ζ

@@ -1,5 +1,4 @@
-import Lax641446.TagDichotomy
-import Lax641446.SignedRectangles
+import Lax641446.SumRectangles
 
 /-!
 ---
@@ -27,15 +26,16 @@ def fraction {b : ℕ} (f : Fin b → Bool) : ℝ := (∑ q, indicator (f q))/b
 
 def baseSign {b : ℕ} (H : Response b) (i : Fin b) := H (literal i false)
 
-def sumSign {b : ℕ} (H : Response b) (i j : Fin b) :=
-  H (fun y => decide ((y i ^^ y j) = false))
+def sumLiteral {b : ℕ} (i j : Fin b) (a : Bool) : Predicate b := fun y => decide ((y i ^^ y j) = a)
+
+def sumSign {b : ℕ} (H : Response b) (i j : Fin b) := H (sumLiteral i j false)
 
 def nontags (mix ζ : ℝ) := 7*mix+208*ζ
 def classBound (mix ζ : ℝ) := 2*(3*nontags mix ζ+6*ζ)
 def rectangleBound (mix ζ : ℝ) := 2*(3*mix+52*ζ+4*nontags mix ζ)+mix
 
-/-- Four-literal comparison and mixing estimates, and the class and rectangle
-estimates from the sum-literal experiment in the case of few non-tags. -/
+/-- Primitive match and comparison samplers, with the mixing and exchangeability
+properties of the underlying bit questions. -/
 structure TagTests {b : ℕ} (S : Primitive b) (ζ : ℝ) where
   bits_pos : 0 < b
   mixing : ℝ
@@ -43,12 +43,12 @@ structure TagTests {b : ℕ} (S : Primitive b) (ζ : ℝ) where
   tolerance_pos : 0 ≤ ζ
   tolerance_small : ζ ≤ 1/10^8
   four : TagDichotomy.Four b
-  signs : ∀ H, S.calibrated ζ H →
-    four.Evidence (fun q a => H (literal q a)) (fraction (tag H)) mixing ζ
-  sum_estimates : ∀ H, S.calibrated ζ H → 1-fraction (tag H) ≤ nontags mixing ζ →
-    (∀ s, 1/4 ≤ SignedRectangles.classMass (baseSign H) s) ∧
-    (∀ s, SignedRectangles.classError (baseSign H) (sumSign H) s ≤ classBound mixing ζ) ∧
-    SignedRectangles.rectError (sumSign H) ≤ rectangleBound mixing ζ
+  laws : FourCalibration.Laws S four literal
+  pairMixing : FourCalibration.Mixing four mixing
+  triple : TripleCalibration.Laws S literal sumLiteral
+  sumLaws : FourCalibration.Laws S (SumRectangles.cross four) (SumRectangles.sums sumLiteral)
+  sumMixing : FourCalibration.Mixing (SumRectangles.cross four) mixing
+  exchangeable : SumRectangles.Exchangeable four
 
 axiom sparse_tags {b : ℕ} (S : Primitive b) (ζ : ℝ) (tests : TagTests S ζ)
     (H : Response b) (cal : S.calibrated ζ H) : fraction (tag H) ≤ 416*ζ

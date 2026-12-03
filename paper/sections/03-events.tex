@@ -123,6 +123,7 @@ $b(q)=\pm1$; otherwise it is a \emph{dictator}, with $b(q)=0$.
 Let $\delta$ be the tag fraction. Literal calibration gives
 $|\E b|\leq2\zeta$, and $\E b^2=\delta$.
 
+% lax begin Lax641446Proofs.FourCalibration.evidence
 Consider its four-occurrence experiment and a uniform even target
 vector, and put $B_\ell=B(q_\ell,a_\ell)$. Distinct target bits are
 independent. The question pair operator has norm at most $\lambda$,
@@ -145,6 +146,7 @@ four target bits preserves the uniform even-target law. Therefore
 \[
  \Prob[B_1=\cdots=B_4=-1]\geq\frac18-5\zeta.
 \]
+% lax end
 % lax begin Lax641446Proofs.TagDichotomy.dichotomy
 The squared sum of four signs is $16$ on these two constant-sign
 vectors, $4$ when their product is negative, and zero otherwise.
@@ -193,6 +195,7 @@ $\cS$. The non-tag fraction is at most $e_0$, so
 $|\E b_i|\leq h_0$. If $r_s=\Prob[b_i=s]$ for $s=\pm1$, then
 $|r_s-1/2|\leq h_0/2$ and $r_s^2\leq1/4+h_0$.
 
+% lax begin Lax641446Proofs.TripleCalibration.same_class
 In the triple experiment, match calibration and its three
 containing-literal comparisons give an all-positive literal-sign
 vector with probability at least $1/4-4\zeta$ under even targets.
@@ -216,6 +219,8 @@ targets has sign different from $s$. Thus
  \Prob_{i,j}[b_i=b_j=s,\ (i,j)\text{ is not a tag of sign }s]
  \leq2D_0.
 \]
+% lax end
+% lax begin Lax641446Proofs.SumRectangles.bounds
 Since $r_+^2+r_-^2\geq1/2$, the sum tag fraction is at least
 $1/2-4D_0>416\zeta$. Its dichotomy in
 Equation~\ref{eq:tag-dichotomy} therefore also gives non-tag
@@ -262,6 +267,7 @@ probability for four independent uniform indices is at most
  R_0:=2E_4+\lambda.
 \end{equation}
 
+% lax end
 % lax begin Lax641446Proofs.SignedRectangles.factor
 Average over an independent reference pair $(i_0,j_0)$ and fix one
 for which the rectangle failure probability over $i,j$ is at most

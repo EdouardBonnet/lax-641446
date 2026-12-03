@@ -129,12 +129,6 @@ theorem prior_mean {b : ℕ} (P : Law (Predicate b)) (n : ℕ) (f : Predicate b 
     mean (productLaw P n) f = iterate P n f unitPred := by
   simpa only [unit_meet] using Lax641446.PrefixLaws.law_iterate P n f unitPred
 
-theorem iterate_nonneg {b : ℕ} (P : Law (Predicate b)) (n : ℕ) {f : Predicate b → ℝ} (h : ∀ a, 0 ≤ f a)
-    (a : Predicate b) : 0 ≤ iterate P n f a := by
-  induction n generalizing a with
-  | zero => exact h a
-  | succ n ih => exact mean_nonneg P fun r => ih _
-
 theorem success_range {b : ℕ} (P : Law (Predicate b)) (W : Response b) (n : ℕ) (a : Predicate b) :
     0 ≤ success P W n a ∧ success P W n a ≤ 1 := by
   induction n generalizing a with
