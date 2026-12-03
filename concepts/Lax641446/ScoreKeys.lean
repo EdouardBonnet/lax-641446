@@ -73,16 +73,6 @@ def Local (s : Cube b → ℝ) : Prop :=
   (∃ (names : Names b C.arity) (f : Cube C.arity → ℝ), s = fun w => f (restrictBits names w)) ∧
   ∀ w, |s w| ≤ C.radius
 
-theorem measurable_round : Measurable C.round :=
-  (measurable_of_finite C.number).comp (Lax641446.ScoreKeys.measurable_round 0 (grid_spec _ _ C.positive).1)
-
-theorem accurate (s : Cube b → ℝ) (localScore : C.Local s) (w : Cube b) :
-    |C.value (C.round s) w - s w| ≤ C.error := by
-  obtain ⟨⟨names,f,rfl⟩,bounded⟩ := localScore
-  unfold value round error
-  rw [Equiv.symm_apply_apply,round_local]
-  exact (grid_spec C.radius C.mesh C.positive).2 _ (bounded w)
-
 end Coding
 
 end

@@ -87,7 +87,10 @@ theorem tails (X : Source) (w : Assignment X.bits)
     exact sum
   change 1/6 ≤ D.average (fun s x => (z s x)^2) at second
   change D.average (fun s x => (z s x)^4) ≤ 4 at fourth
-  rw [show D.average (fun _ _ => 1)=1 from X.norm] at average
+  have normalized : D.average (fun _ _ => 1) = 1 := by
+    simpa only [Lax641446.FiniteWeights.total,mul_one] using
+      (D.integrate (fun _ => 1)).trans (by simpa only [D,Lax641446.FiniteWeights.total,mul_one] using X.norm)
+  rw [normalized] at average
   change _ ≤ D.average (fun s x => pos (z s x)) ∧ _ ≤ D.average (fun s x => neg (z s x))
   constructor <;> linarith
 

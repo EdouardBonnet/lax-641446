@@ -28,7 +28,7 @@ structure Source where
   two : 2 ≤ keys
   demand : Template keys
   comparison : Template (keys*keys)
-  norm : demand.average (fun _ _ => 1) = 1
+  norm : total demand.experiment.law = 1
   seedScale : ℕ
   positive : 0 < seedScale
   seeds : ∀ s, 0 < demand.seed s → 1/(seedScale : ℚ) ≤ demand.seed s
@@ -57,25 +57,12 @@ abbrev round := X.coding.round
 abbrev value := X.coding.value
 abbrev error := X.coding.error
 
-theorem measurable_round : Measurable X.round := X.coding.measurable_round
-
-theorem demand_error (w : Assignment X.bits) (s : Fin X.demand.seeds) :
-    ∀ᵐ x ∂(X.demand.law (X.demand.pattern s)),
-      |X.value (X.round (X.demandScore s x)) w - X.demandScore s x w| ≤ X.error :=
-  (X.demand_local s).mono (fun _ h => X.coding.accurate _ h w)
-
-theorem comparison_error (w : Assignment X.bits) (s : Fin X.comparison.seeds) :
-    ∀ᵐ x ∂(X.comparison.law (X.comparison.pattern s)),
-      |X.value (X.round (X.first s x)) w - X.first s x w| ≤ X.error ∧
-      |X.value (X.round (X.second s x)) w - X.second s x w| ≤ X.error :=
-  (X.comparison_local s).mono (fun _ h => ⟨X.coding.accurate _ h.1 w,X.coding.accurate _ h.2 w⟩)
-
 abbrev tables : Tables where
   keys := X.keys
   two := X.two
   demand := X.demand.experiment
   comparison := X.comparison.experiment
-  norm := by simpa only [total,mul_one] using (X.demand.integrate (fun _ => 1)).symm.trans X.norm
+  norm := X.norm
   seedScale := X.seedScale
   positive := X.positive
   seeds := X.seeds

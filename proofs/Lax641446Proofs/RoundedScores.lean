@@ -10,6 +10,29 @@ noncomputable section
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 
+open Lax641446.ScoreKeys
+
+private theorem measurable_grid {b k : ℕ} (C : Coding b k) : Measurable C.round :=
+  (measurable_of_finite C.number).comp (Lax641446.ScoreKeys.measurable_round 0 (grid_spec _ _ C.positive).1)
+
+private theorem accurate {b k : ℕ} (C : Coding b k) (s : Cube b → ℝ) (localScore : C.Local s) (w : Cube b) :
+    |C.value (C.round s) w - s w| ≤ C.error := by
+  obtain ⟨⟨names,f,rfl⟩,bounded⟩ := localScore
+  unfold Coding.value Coding.round Coding.error
+  rw [Equiv.symm_apply_apply,round_local]
+  exact (grid_spec C.radius C.mesh C.positive).2 _ (bounded w)
+
+private theorem demand_error (X : Source) (w : Assignment X.bits) (s : Fin X.demand.seeds) :
+    ∀ᵐ x ∂(X.demand.law (X.demand.pattern s)),
+      |X.value (X.round (X.demandScore s x)) w - X.demandScore s x w| ≤ X.error :=
+  (X.demand_local s).mono (fun _ h => accurate X.coding _ h w)
+
+private theorem comparison_error (X : Source) (w : Assignment X.bits) (s : Fin X.comparison.seeds) :
+    ∀ᵐ x ∂(X.comparison.law (X.comparison.pattern s)),
+      |X.value (X.round (X.first s x)) w - X.first s x w| ≤ X.error ∧
+      |X.value (X.round (X.second s x)) w - X.second s x w| ≤ X.error :=
+  (X.comparison_local s).mono (fun _ h => ⟨accurate X.coding _ h.1 w,accurate X.coding _ h.2 w⟩)
+
 private theorem oriented (T : Tables) (weight : Fin (T.keys*T.keys) → ℝ)
     (f : Fin T.keys → Fin T.keys → ℝ) (diag : ∀ i, f i i = 0) :
     ∑ i, ∑ j, T.combine weight i j*f i j = ∑ z, weight z *
@@ -63,7 +86,7 @@ private theorem tail_transfer (X : Source) (w : Assignment X.bits) (P Q : ℝ �
     rw [same]
     exact (integrable_const (μ := D.law (D.pattern s)) (1:ℝ)).indicator h
   have le := average_le D f (simple_int D u) (fun s => by
-    filter_upwards [X.demand_key s,X.demand_error w s] with x eq err
+    filter_upwards [X.demand_key s,demand_error X w s] with x eq err
     change (if P (X.demandScore s x w) then (1:ℝ) else 0) ≤ if Q (X.value (X.demand.result s x) w) then 1 else 0
     rw [← eq]
     by_cases yes : P (X.demandScore s x w)
@@ -99,7 +122,7 @@ private theorem rounded_cost (X : Source) (w : Assignment X.bits) :
     let _ := fin s
     exact (X.integrable_cost w s).add (integrable_const _)
   have le := average_le D (simple_int D dist) hi (fun s => by
-    filter_upwards [X.pair_key s,X.comparison_error w s] with x eq err
+    filter_upwards [X.pair_key s,comparison_error X w s] with x eq err
     change |X.value (finProdFinEquiv.symm (X.comparison.result s x)).1 w - X.value (finProdFinEquiv.symm (X.comparison.result s x)).2 w| ≤ _
     rw [← eq,Equiv.symm_apply_apply]
     have t₁ := abs_sub_le (X.value (X.round (X.first s x)) w) (X.first s x w) (X.second s x w)
@@ -160,7 +183,7 @@ theorem negative_transfer (X : Source) (κ : ℕ) (no : X.Rejects κ) : X.tables
       rw [oriented X.tables X.comparison.experiment.law (fun i j => forward (h i) (h j)) (by intro i; cases h i <;> simp [forward])]
       have signs (a b : Bool) : forward a b+forward b a = disagree a b := by cases a <;> cases b <;> simp [disagree,forward]
       simp only [signs,val]
-  have gap := no lookup ((measurable_of_finite h).comp X.measurable_round)
+  have gap := no lookup ((measurable_of_finite h).comp (measurable_grid X.coding))
   dsimp only at gap
   rw [mean,cost] at gap
   exact gap hv
