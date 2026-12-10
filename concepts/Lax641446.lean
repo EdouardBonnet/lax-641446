@@ -43,6 +43,7 @@ import Lax641446.GapEstimates
 import Lax641446.GapReduction
 import Lax641446.GoodScoreStage
 import Lax641446.HistoryAmplitudes
+import Lax641446.HistoryMarks
 import Lax641446.HistoryNoise
 import Lax641446.HistoryVariation
 import Lax641446.KeyEnumeration

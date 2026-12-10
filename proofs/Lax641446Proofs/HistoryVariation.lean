@@ -34,7 +34,7 @@ private theorem observed (H : Plan U k) (j : ℕ) (w : Assignment b) (x : WorldP
     label H j x w = index H j (project k 0 H.history (j+1) (cell (ending Fin.elim0 H.history x.1.2) w)) :=
   congrArg (index H j) (ancestor Fin.elim0 H.history _ x.1.2 w).symm
 
-private theorem cell_m (H : Plan U k) (j : ℕ) (w : Assignment b) : Measurable (fun x : WorldPair M k H.history => label H j x w) := by
+theorem cell_m (H : Plan U k) (j : ℕ) (w : Assignment b) : Measurable (fun x : WorldPair M k H.history => label H j x w) := by
   let whole (l : Names b (endSize k 0 H.history)) := index H j (project k 0 H.history (j+1) (cell l w))
   rw [show (fun x : WorldPair M k H.history => label H j x w)=(fun x => whole (ending Fin.elim0 H.history x.1.2)) from funext (observed H j w)]
   exact (measurable_of_finite whole).comp ((Lax641446Proofs.CumulativeComparison.end_m Fin.elim0 H.history).comp (measurable_snd.comp measurable_fst))

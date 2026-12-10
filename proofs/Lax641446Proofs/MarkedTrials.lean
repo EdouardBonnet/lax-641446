@@ -351,7 +351,7 @@ private theorem raw_linear {n : ℕ} (ξ : ℝ) (pos : 0 < ξ) (A : Finset (Fin 
   | zero => exact Fin.elim0 j
   | succ n => simp [markedRaw,Lax641446Proofs.CellSmoothing.truth ξ pos,Finset.sum_ite_eq']
 
-private theorem marked_m (M : Tests b) (k J n r : ℕ) (α : ℝ) (w : Assignment b) :
+theorem marked_m (M : Tests b) (k J n r : ℕ) (α : ℝ) (w : Assignment b) :
     MeasurableSet (Lax641446.MarkedTrials.marked M k J n r α w) := by
   have mh := measurable_hits M k J w
   have f : Measurable (front (Y := Sample M k J) n r) := measurable_pi_lambda _ fun _ => measurable_pi_apply _

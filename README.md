@@ -104,6 +104,9 @@ Resampling and every cumulative comparison now use a single grid and one formula
 
 The quartic density’s absolute derivative now defines an explicit finite measure. Its positive half gives the signed and absolute difference formulas for a cell coordinate. On the sampled history, the numerical comparison for any measurable selection of cells has witness cost exactly equal to the probability that the witness cell is selected. Testing every cell at the final level costs exactly 1 at every assignment and bounds the sum of absolute derivatives with the preceding noises fixed. [Derivative measures](proofs/Lax641446Proofs/VariationMeasure.lean) · [Cell comparisons](proofs/Lax641446Proofs/CellComparisons.lean) · [Actual score history](proofs/Lax641446Proofs/HistoryVariation.lean)
 
+At each funded stage, the actual history yields the independent labelled batch used to mark cells. Two assignments in the same refined cell agree on every empirical marking test. The sampled marked-coordinate comparison therefore costs at most its stage budget at every perfect assignment and bounds the weighted gradient on those same marked cells for every measurable Boolean lookup. [Marked comparison on the full history](proofs/Lax641446Proofs/HistoryMarks.lean)
+
+
 
 
 
