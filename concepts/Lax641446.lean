@@ -32,8 +32,8 @@ import Lax641446.FiniteSeedLaws
 import Lax641446.FiniteWeights
 import Lax641446.ForcedBudget
 import Lax641446.ForcedHistory
-import Lax641446.FormulaAddresses
 import Lax641446.ForcedProjections
+import Lax641446.FormulaAddresses
 import Lax641446.FormulaCapture
 import Lax641446.FormulaComparisons
 import Lax641446.FormulaDemand
@@ -48,6 +48,7 @@ import Lax641446.FundedHistory
 import Lax641446.GapEstimates
 import Lax641446.GapReduction
 import Lax641446.GoodScoreStage
+import Lax641446.GradientAverages
 import Lax641446.HistoryAmplitudes
 import Lax641446.HistoryMarks
 import Lax641446.HistoryNoise
@@ -57,6 +58,7 @@ import Lax641446.HistoryVariation
 import Lax641446.KeyEnumeration
 import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
+import Lax641446.LevelNoise
 import Lax641446.LineSupport
 import Lax641446.MarkedTrials
 import Lax641446.MaskMixing
@@ -97,8 +99,8 @@ import Lax641446.RankMinors
 import Lax641446.RankWalk
 import Lax641446.RareConjunction
 import Lax641446.RationalTables
-import Lax641446.RepresentativeGap
 import Lax641446.RedrawnSlot
+import Lax641446.RepresentativeGap
 import Lax641446.ResamplingLaw
 import Lax641446.ResamplingSignal
 import Lax641446.ResamplingTemplate
@@ -127,8 +129,8 @@ import Lax641446.ScoreSmoothing
 import Lax641446.ScoreStageOrientation
 import Lax641446.ScoreTables
 import Lax641446.ScoreTestParameters
-import Lax641446.SignedRectangles
 import Lax641446.SharedStages
+import Lax641446.SignedRectangles
 import Lax641446.StageComparisons
 import Lax641446.SumRectangles
 import Lax641446.TagDichotomy

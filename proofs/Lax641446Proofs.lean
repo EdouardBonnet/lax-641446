@@ -32,8 +32,8 @@ import Lax641446Proofs.FiniteSeedLaws
 import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.ForcedBudget
 import Lax641446Proofs.ForcedHistory
-import Lax641446Proofs.FormulaAddresses
 import Lax641446Proofs.ForcedProjections
+import Lax641446Proofs.FormulaAddresses
 import Lax641446Proofs.FormulaCapture
 import Lax641446Proofs.FormulaComparisons
 import Lax641446Proofs.FormulaDemand
@@ -48,6 +48,7 @@ import Lax641446Proofs.FundedHistory
 import Lax641446Proofs.GapEstimates
 import Lax641446Proofs.GapReduction
 import Lax641446Proofs.GoodScoreStage
+import Lax641446Proofs.GradientAverages
 import Lax641446Proofs.HistoryAmplitudes
 import Lax641446Proofs.HistoryMarks
 import Lax641446Proofs.HistoryNoise
@@ -57,6 +58,7 @@ import Lax641446Proofs.HistoryVariation
 import Lax641446Proofs.KeyEnumeration
 import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
+import Lax641446Proofs.LevelNoise
 import Lax641446Proofs.LineSupport
 import Lax641446Proofs.MarkedTrials
 import Lax641446Proofs.MaskMixing
@@ -97,8 +99,8 @@ import Lax641446Proofs.RankMinors
 import Lax641446Proofs.RankWalk
 import Lax641446Proofs.RareConjunction
 import Lax641446Proofs.RationalTables
-import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.RedrawnSlot
+import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.ResamplingLaw
 import Lax641446Proofs.ResamplingSignal
 import Lax641446Proofs.ResamplingTemplate
@@ -127,8 +129,8 @@ import Lax641446Proofs.ScoreSmoothing
 import Lax641446Proofs.ScoreStageOrientation
 import Lax641446Proofs.ScoreTables
 import Lax641446Proofs.ScoreTestParameters
-import Lax641446Proofs.SignedRectangles
 import Lax641446Proofs.SharedStages
+import Lax641446Proofs.SignedRectangles
 import Lax641446Proofs.StageComparisons
 import Lax641446Proofs.SumRectangles
 import Lax641446Proofs.TagDichotomy

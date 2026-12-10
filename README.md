@@ -122,6 +122,8 @@ At any distinguished slot, the auxiliary trial can be redrawn with the entire pr
 
 Enumerating every active half-slot once gives the captured signal and both amplitude approximations on one labelled array. The total squared distance from the initial component to the forced coarse component is at most $16e\nu$, and the coarse-to-fine distance squared is at most $2e\nu$. [Multistage amplitude transfer](proofs/Lax641446Proofs/SharedStages.lean)
 
+For each smoothing coordinate, the signed derivative commutes with an independent average. Redrawing one parent noise vector preserves the multilevel law and separates its contribution from the preceding displacements. [Averaged derivatives](proofs/Lax641446Proofs/GradientAverages.lean) · [Redrawn parent noise](proofs/Lax641446Proofs/LevelNoise.lean)
+
 All comparison forms now occur in one finite score source for every formula. Lean constructs a single arity, radius, mesh and rational mass bound before the input formula. At every satisfying input the source satisfies the positive interface, with raw witness cost below 4 and both demand tails. A low-cost lookup on this same source simultaneously satisfies the refresh, cumulative, final variation, marked, projected and forced comparison estimates. The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
 
 
