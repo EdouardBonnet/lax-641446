@@ -8,7 +8,7 @@ noncomputable section
 variable {b k : ℕ} {M : Tests b}
 
 private instance freshPr (P : Sampler M k) (m : Mode M) : IsProbabilityMeasure (freshLaw P m) := by unfold freshLaw; infer_instance
-private instance trialPr (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) : IsProbabilityMeasure (trialLaw P J α h0 h1) := by
+instance trialPr (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) : IsProbabilityMeasure (trialLaw P J α h0 h1) := by
   constructor
   rw [trialLaw,Measure.finsetSum_apply]
   have mass (c : Option (Tag M J)) : ((freshLaw P (chosen c)).map (fun y => (c,y))) Set.univ=1 := by

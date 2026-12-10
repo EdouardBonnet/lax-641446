@@ -36,6 +36,7 @@ import Lax641446.KeyEnumeration
 import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
 import Lax641446.LineSupport
+import Lax641446.MarkedTrials
 import Lax641446.MaskMixing
 import Lax641446.MaskSpectrum
 import Lax641446.MaskedParity

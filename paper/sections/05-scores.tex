@@ -433,6 +433,7 @@ with that mode and descriptor and $\chi=+1$. Its probability is
  \beta_j=\frac{\alpha_j}{2L2^{J_{j-1}}}.
 \]
 % lax end
+% lax begin Lax641446Proofs.MarkedTrials.cell_event
 Mark a consistent cell in $C_j$ if any of these conditions holds:
 \begin{enumerate}
 \item For some mode and descriptor, the match fraction in $S_j$ exceeds
@@ -445,20 +446,23 @@ Mark a consistent cell in $C_j$ if any of these conditions holds:
 \end{enumerate}
 The first condition, if it occurs, marks every consistent cell. All
 these rules use actual query values and trial data, and do not use $h$.
+% lax end
 Every descriptor is checked, so on an unmarked cell the empirical bounds
 also hold for the lookup-dependent descriptor $\sigma^j$. They will bound
 match-weighted gradient sums without assuming that the fine gradient is
 independent of the match indicators. A separate comparison form below
 will charge for gradient mass on the marked cells.
+% lax begin Lax641446Proofs.MarkedTrials.means
 At a fixed perfect witness, condition on frozen data and earlier actual
 trials. Indicators in each count are independent over current slots.
 Plain matches have mean $\beta_j$, vertical hit matches have mean
 $\beta_jp_{\rm law}$, and shared hits have mean at most $p$.
+% lax end
 % lax begin Lax641446Proofs.ScoreMarking.tail
 For $m$ independent indicators of mean $b>0$, Chebyshev's inequality
 bounds the probability that their average exceeds $2b$ by $1/(mb)$.
 % lax end
-% lax begin Lax641446Proofs.ScoreMarking.marked
+% lax begin Lax641446Proofs.MarkedTrials.witness
 A zero mean gives a zero count almost surely. If $p_{\min}$ is the
 minimum positive vertical honest probability (including $p$), a union
 bound gives

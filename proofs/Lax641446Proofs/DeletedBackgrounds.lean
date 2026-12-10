@@ -40,7 +40,7 @@ theorem independent {X Y D : Type} [MeasurableSpace X] [MeasurableSpace Y] [Meas
   have save := (obs_m (n := n) B V C mB mV mC).measurePreserving (μ.prod (draws n ρ))
   exact (save.prod (MeasurePreserving.id ρ)).comp assoc
 
-private theorem join {r n : ℕ} (ρ : Measure Y) [IsProbabilityMeasure ρ] :
+theorem join {r n : ℕ} (ρ : Measure Y) [IsProbabilityMeasure ρ] :
     MeasurePreserving (fun z : (Fin r → Y) × (Fin n → Y) => fun i : Fin (r+n) =>
       Sum.elim z.1 z.2 (finSumFinEquiv.symm i)) ((draws r ρ).prod (draws n ρ)) (draws (r+n) ρ) := by
   have a := measurePreserving_sumPiEquivProdPi_symm (fun _ : Fin r ⊕ Fin n => ρ)

@@ -36,6 +36,7 @@ import Lax641446Proofs.KeyEnumeration
 import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
 import Lax641446Proofs.LineSupport
+import Lax641446Proofs.MarkedTrials
 import Lax641446Proofs.MaskMixing
 import Lax641446Proofs.MaskSpectrum
 import Lax641446Proofs.MaskedParity
