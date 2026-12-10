@@ -50,6 +50,7 @@ import Lax641446Proofs.GapReduction
 import Lax641446Proofs.GoodScoreStage
 import Lax641446Proofs.GradientAverages
 import Lax641446Proofs.HistoryAmplitudes
+import Lax641446Proofs.HistoryGradients
 import Lax641446Proofs.HistoryMarks
 import Lax641446Proofs.HistoryNoise
 import Lax641446Proofs.HistoryProjection

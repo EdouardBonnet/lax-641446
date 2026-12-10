@@ -124,6 +124,8 @@ Enumerating every active half-slot once gives the captured signal and both ampli
 
 For each smoothing coordinate, the signed derivative commutes with an independent average. Redrawing one parent noise vector preserves the multilevel law and separates its contribution from the preceding displacements. [Averaged derivatives](proofs/Lax641446Proofs/GradientAverages.lean) · [Redrawn parent noise](proofs/Lax641446Proofs/LevelNoise.lean)
 
+For each fixed pair of histories, the fine gradient agrees with the derivative obtained by independently resampling the parent noise. Summing the fine coordinates within each parent and comparing with either coarse score costs at most the funded projected-gradient form. [Conditional gradient comparison](proofs/Lax641446Proofs/HistoryGradients.lean)
+
 All comparison forms now occur in one finite score source for every formula. Lean constructs a single arity, radius, mesh and rational mass bound before the input formula. At every satisfying input the source satisfies the positive interface, with raw witness cost below 4 and both demand tails. A low-cost lookup on this same source simultaneously satisfies the refresh, cumulative, final variation, marked, projected and forced comparison estimates. The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
 
 

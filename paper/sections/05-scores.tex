@@ -538,7 +538,10 @@ For $A=B^{j-1}$ or $A=B_\circ^j$, include with weight $T_0M$ the form
 % lax end
 % lax begin Lax641446Proofs.ProjectedGradients.projection
 Here the fixed coordinate is $(j-1,z)$ and all other preceding noises
-have their usual law. Differentiating with respect to this preceding
+have their usual law.
+% lax end
+% lax begin Lax641446Proofs.HistoryGradients.parent_noise
+Differentiating with respect to this preceding
 coordinate shifts all its children equally in the first term; its
 derivative is $(\pi K_j)_z$. The second derivative is $K_{j-1,z}(A)$.
 % lax end
@@ -654,6 +657,8 @@ The consequences of Equation~\ref{eq:assumed-score-cut} are
  \begin{gathered}
  \E|K_M|_1\le T_0\nu,\qquad
  \E\sum_{z\text{ marked}}|K_{j,z}|\le a_j\nu,\\
+% lax end
+% lax begin Lax641446Proofs.HistoryGradients.comparison
  \E|\pi K_j-K_{j-1}|_1\le\nu/M,\qquad
  \E|\pi K_j-K_{j-1}(B_\circ^j)|_1\le\nu/M,\\
  \E|h(B^0)-h_{j-1}(B^j)|^2\le e\nu/M.

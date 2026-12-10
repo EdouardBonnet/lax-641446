@@ -13,7 +13,7 @@ variable {b k : ℕ} {M : Tests b} {U : Parameters}
 local instance namesSpace (b a : ℕ) : MeasurableSpace (Names b a) := ⊤
 local instance namesDiscrete (b a : ℕ) : DiscreteMeasurableSpace (Names b a) := ⟨fun _ => trivial⟩
 
-private theorem base_m (H : Plan U k) (P : Sampler M k) (j t : ℕ) : Measurable (base (M:=M) (k:=k) H.history j t) := by
+theorem base_m (H : Plan U k) (P : Sampler M k) (j t : ℕ) : Measurable (base (M:=M) (k:=k) H.history j t) := by
   let js := H.history
   let old : Names b 0 := Fin.elim0
   have pr := (Lax641446Proofs.ScoreHistory.demand_marginal P 0 js).measurable
@@ -106,7 +106,7 @@ private theorem omitted_m {l : ℕ} (P : Sampler M k) (s : Stage) (d : Finset (F
     simpa only [Pi.add_def,Function.comp_apply,Lax641446.ScoreReplacementCost.difference,decode,sub_add_cancel,trialScore] using md.add mi
   exact measurable_const.mul (Finset.measurable_fun_sum _ fun i _ => (mt.comp (measurable_pi_apply i)))
 
-private theorem facts (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage)
+theorem facts (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage)
     (eq : H.history=pre++s::post) (erased : Option (Finset (Fin s.count))) {a : ℕ} (fit : endSize k 0 H.history+endSize k 0 H.history≤a) :
     Measurable (coarse (M:=M) (k:=k) H.history pre s post eq erased) ∧ (∀ w, Measurable (fun z : WorldPair M k H.history => refined H.history pre s post eq z w)) ∧
     ∀ z : WorldPair M k H.history, ∀ w v, restrictBits (Lax641446Proofs.CumulativeComparison.names H fit z false) w=restrictBits (Lax641446Proofs.CumulativeComparison.names H fit z false) v →
