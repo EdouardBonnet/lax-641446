@@ -93,7 +93,7 @@ omit [Fintype ι] in
 private theorem proper {s t : Finset ι} (h : t ∈ s.powerset.erase s) : t ⊂ s :=
   Finset.ssubset_iff_subset_ne.mpr ⟨Finset.mem_powerset.mp (Finset.mem_erase.mp h).2,(Finset.mem_erase.mp h).1⟩
 
-private theorem reg_sum {A Ω : Type} [MeasurableSpace Ω] (s : Finset A) (f : A → Ω → ℝ)
+theorem reg_sum {A Ω : Type} [MeasurableSpace Ω] (s : Finset A) (f : A → Ω → ℝ)
     (h : ∀ t ∈ s, Regular (f t)) : Regular (fun x => ∑ t ∈ s, f t x) := by
   classical
   choose! C cap using fun t (ht : t ∈ s) => (h t ht).2

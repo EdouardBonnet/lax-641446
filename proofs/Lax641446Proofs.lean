@@ -50,10 +50,12 @@ import Lax641446Proofs.GapReduction
 import Lax641446Proofs.GoodScoreStage
 import Lax641446Proofs.GradientAverages
 import Lax641446Proofs.GradientChain
+import Lax641446Proofs.GradientEnvelope
 import Lax641446Proofs.HistoryAmplitudes
 import Lax641446Proofs.HistoryGradients
 import Lax641446Proofs.HistoryMarks
 import Lax641446Proofs.HistoryNoise
+import Lax641446Proofs.HistoryPath
 import Lax641446Proofs.HistoryProjection
 import Lax641446Proofs.HistorySplit
 import Lax641446Proofs.HistoryVariation

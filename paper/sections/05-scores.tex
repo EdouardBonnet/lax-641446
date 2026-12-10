@@ -693,6 +693,7 @@ It
 remains to locate a stage at which a common amplitude signal survives
 the accumulated approximation and clipping errors.
 
+% lax begin Lax641446Proofs.GradientEnvelope.means
 Put
 \[
  U=\max_{0\le j\le M}\E[|K_j|_1\mid\cB],\qquad
@@ -705,6 +706,7 @@ $U\le\E[|K_M|_1\mid\cB]+\sum_jE_j$. Therefore
 \begin{equation}\label{eq:U-mean}
  \E U=\E v\le(T_0+1)\nu.
 \end{equation}
+% lax end
 % lax begin Lax641446Proofs.ScoreStageOrientation.orientation
 Define $d_{j,z}=|K_{j,z}|-\sigma^j_{\operatorname{par}(z)}K_{j,z}\ge0$.
 For vectors $a,b$ and $\sigma=\operatorname{sign}b$,
@@ -730,9 +732,13 @@ Call $j$ good when its expected defect is at most $\Delta\nu$.
 Transferring the amplitude signal requires both smoothing levels.
 A current predicate $r_i$ can split a cell of $C_{j-1}$, so smoothing
 along the preceding cells need not permit differentiation in its
-direction. Fine smoothing $h_j$ does: $r_i$ is constant on every cell
+direction.
+% lax begin Lax641446Proofs.HistoryPath.smoothing
+Fine smoothing $h_j$ does: $r_i$ is constant on every cell
 of $C_j$. Its smoothing law, however, retains the current query partition
-and can depend on the predicate's presentation. The coarse smoothing
+and can depend on the predicate's presentation.
+% lax end
+The coarse smoothing
 $h_{j-1}$ omits that partition, while its score still contains the
 contribution of $r_i$. Section~\ref{sec:paths} will use this omission to
 express the coarse amplitude projection through a common deleted-slot
@@ -789,6 +795,8 @@ To check the first inequality, bound the centered amplitude value by
 the integral of absolute derivatives over the whole interval $[-1,1]$.
 % lax begin Lax641446Proofs.CellSmoothing.path
 The derivative of $h_j$ along $a$ is $s_j\sum_zK_{j,z}r_i(z)$.
+% lax end
+% lax begin Lax641446Proofs.HistoryPath.derivative
 The partition is fixed along this amplitude path. Lebesgue measure on
 $[-1,1]$ is bounded by $4\lambda$, giving the factor four; conditioning
 a trial to be shared gives $1/(1-\alpha_j)$.
@@ -801,11 +809,13 @@ most one. Equations~\ref{eq:funded-bounds} and~\ref{eq:U-mean} imply
  \le16p(T_0+1)\nu+8p\nu\le K_*p\nu.
 \end{equation}
 
+% lax begin Lax641446Proofs.GradientEnvelope.cutoff
 We now clip the fine component to obtain a bounded signal. Set
 $A=\{U\le B_*,\ v\le B_*\}$, which is $\cB$-measurable, and
 define $\widetilde b_i=b_i^+\ind_A$ and
 $\widetilde g_i=\E[\widetilde b_i\mid\cZ,\cR_i,a_i]$.
 
+% lax end
 \begin{table}[htbp]
 \centering
 \small
