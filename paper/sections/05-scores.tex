@@ -391,6 +391,7 @@ decreasing on $[0,\xi]$. Direct integration gives
  \int_0^\xi 2b[-f_\xi'(b)]\dd b=1.
 \end{equation}
 % lax end
+% lax begin Lax641446Proofs.CellSmoothing.product
 For every $z\in C_\ell$, let $\theta_{\ell,z}$ have this density with
 scale $\xi_\ell$, independently. Put
 $\Theta_\ell=\sum_{z\in C_\ell}\theta_{\ell,z}\ind_z$ and
@@ -400,9 +401,12 @@ $\Theta_{\le j}=\sum_{\ell=0}^j\Theta_\ell$. With partitions fixed, set
  K_{j,z}(B)=\left.\frac{\partial}{\partial a}
                    h_j(B+a\ind_z)\right|_{a=0}.
 \]
+% lax end
+% lax begin Lax641446Proofs.CellSmoothing.regular
 Translation of the last density proves continuous differentiability in
 all cell shifts, even for merely measurable $h$. Indeed the translated
 density is continuously differentiable in $L^1$, and $h$ is bounded.
+% lax end
 Derivatives on empty cells vanish. Write $K_j=K_j(B^j)$ and
 $|K_j|_1=\sum_z|K_{j,z}|$. The map $\pi$ sums fine coordinates on each
 parent cell. Define the common reference descriptor
@@ -458,6 +462,7 @@ We now specify every additional raw form. All expectations below include
 the indicated score experiment; numerical noises are shared whenever
 their levels appear in both arguments.
 
+% lax begin Lax641446Proofs.CellSmoothing.coordinate
 For any set $A$ of level-$j$ cells, define
 \[
  N_j(B;A)=\E\sum_{z\in A}\int_0^{\xi_j}[-f_{\xi_j}'(b)]
@@ -466,6 +471,7 @@ For any set $A$ of level-$j$ cells, define
 \]
 where the superscript fixes only coordinate $(j,z)$ and all other noises
 are averaged.
+% lax end
 % lax begin Lax641446Proofs.ScoreSmoothing.endpoints
 Translating the density and pairing $b$ with $-b$ gives
 \[
@@ -480,6 +486,8 @@ Thus $N_j$ dominates the expected variation on its tested cells.
 % lax begin Lax641446Proofs.ScoreSmoothing.truth
 Its
 truth cost is at most the probability that the witness cell is in $A$:
+% lax end
+% lax begin Lax641446Proofs.CellSmoothing.truth
 all other coordinates contribute zero, and the contributing integral
 is one by Equation~\ref{eq:density-identities}.
 % lax end
@@ -692,10 +700,12 @@ Fine differentiation along the primary amplitude gives, for every $a$,
 \end{equation}
 To check the first inequality, bound the centered amplitude value by
 the integral of absolute derivatives over the whole interval $[-1,1]$.
+% lax begin Lax641446Proofs.CellSmoothing.path
 The derivative of $h_j$ along $a$ is $s_j\sum_zK_{j,z}r_i(z)$.
 The partition is fixed along this amplitude path. Lebesgue measure on
 $[-1,1]$ is bounded by $4\lambda$, giving the factor four; conditioning
 a trial to be shared gives $1/(1-\alpha_j)$.
+% lax end
 Average Equation~\ref{eq:component-gradient} over $I_j$. On unmarked
 cells the shared-hit fraction is at most $2p$, and on marked cells at
 most one. Equations~\ref{eq:funded-bounds} and~\ref{eq:U-mean} imply

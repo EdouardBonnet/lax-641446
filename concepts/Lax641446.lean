@@ -4,6 +4,7 @@ import Lax641446.BankShifts
 import Lax641446.BlockDirections
 import Lax641446.BlockLayout
 import Lax641446.CayleySpectrum
+import Lax641446.CellSmoothing
 import Lax641446.ClauseGates
 import Lax641446.ClauseInterpolation
 import Lax641446.ClauseOracle

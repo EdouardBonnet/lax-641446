@@ -4,6 +4,7 @@ import Lax641446Proofs.BankShifts
 import Lax641446Proofs.BlockDirections
 import Lax641446Proofs.BlockLayout
 import Lax641446Proofs.CayleySpectrum
+import Lax641446Proofs.CellSmoothing
 import Lax641446Proofs.ClauseGates
 import Lax641446Proofs.ClauseInterpolation
 import Lax641446Proofs.ClauseOracle
