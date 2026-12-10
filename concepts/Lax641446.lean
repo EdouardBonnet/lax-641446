@@ -49,6 +49,7 @@ import Lax641446.GapEstimates
 import Lax641446.GapReduction
 import Lax641446.GoodScoreStage
 import Lax641446.GradientAverages
+import Lax641446.GradientChain
 import Lax641446.HistoryAmplitudes
 import Lax641446.HistoryGradients
 import Lax641446.HistoryMarks
