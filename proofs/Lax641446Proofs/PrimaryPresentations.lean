@@ -19,7 +19,7 @@ private theorem splice_map (q : (i : ι) → X i → Y i) (S : Finset ι) (x y :
   funext i
   by_cases hi : i ∈ S <;> simp [splice,applyEach,hi]
 
-private theorem pushed {U V : Type} [MeasurableSpace U] [MeasurableSpace V] {μ : Measure U} {η : Measure V}
+theorem pushed {U V : Type} [MeasurableSpace U] [MeasurableSpace V] {μ : Measure U} {η : Measure V}
     {q : U → V} (law : MeasurePreserving q μ η) (f : V → ℝ) (mf : Measurable f) :
     (∫ x, f (q x) ∂μ) = ∫ y, f y ∂η := by
   rw [← law.map_eq,integral_map law.measurable.aemeasurable mf.aestronglyMeasurable]

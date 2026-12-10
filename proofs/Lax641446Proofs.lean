@@ -28,6 +28,7 @@ import Lax641446Proofs.FiniteCuts
 import Lax641446Proofs.FiniteSeedLaws
 import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.FormulaAddresses
+import Lax641446Proofs.FormulaCapture
 import Lax641446Proofs.FormulaDemand
 import Lax641446Proofs.FormulaSchedule
 import Lax641446Proofs.FormulaScores
@@ -56,6 +57,7 @@ import Lax641446Proofs.MatrixSoundness
 import Lax641446Proofs.MatrixStability
 import Lax641446Proofs.MatrixVerifier
 import Lax641446Proofs.MinorSlack
+import Lax641446Proofs.NamedComparison
 import Lax641446Proofs.NumericalExperiments
 import Lax641446Proofs.OraclePacking
 import Lax641446Proofs.OrdinaryDecoding
@@ -81,6 +83,7 @@ import Lax641446Proofs.RareConjunction
 import Lax641446Proofs.RationalTables
 import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.ResamplingLaw
+import Lax641446Proofs.ResamplingSignal
 import Lax641446Proofs.ResamplingTemplate
 import Lax641446Proofs.ReweightedInstances
 import Lax641446Proofs.RoundedScores

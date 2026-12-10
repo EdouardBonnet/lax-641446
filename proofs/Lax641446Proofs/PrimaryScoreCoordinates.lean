@@ -83,7 +83,7 @@ theorem amplitudes (ss : List ℝ) (r : Fin ss.length → Predicate b) (F : Scor
       ring
     simp only [step,ih,conditioned]
 
-private def pack {n : ℕ} (e : Slot h ≃ Fin n) (z : (Fin n → Predicate b) × (Fin n → ℝ)) : Sample b h
+def pack {n : ℕ} (e : Slot h ≃ Fin n) (z : (Fin n → Predicate b) × (Fin n → ℝ)) : Sample b h
   | (i,false) => z.1 (e i)
   | (i,true) => z.2 (e i)
 
@@ -94,7 +94,7 @@ private theorem pack_m {n : ℕ} (e : Slot h ≃ Fin n) : Measurable (pack (b :=
   · exact (measurable_pi_apply _).comp measurable_fst
   · exact (measurable_pi_apply _).comp measurable_snd
 
-private theorem pack_law {n : ℕ} (P : Law (Predicate b)) (e : Slot h ≃ Fin n) :
+theorem pack_law {n : ℕ} (P : Law (Predicate b)) (e : Slot h ≃ Fin n) :
     MeasurePreserving (pack e)
       ((Measure.pi (fun _ : Fin n => (pmf P).toMeasure)).prod (Measure.pi (fun _ : Fin n => amplitude)))
       (Measure.pi (entry P)) := by
