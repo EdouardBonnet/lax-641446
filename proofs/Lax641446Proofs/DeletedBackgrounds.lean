@@ -7,7 +7,7 @@ open scoped Classical
 noncomputable section
 variable {X Y D : Type} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace D] {b : ℕ}
 
-private theorem score_m {n : ℕ} (B : X → Score b) (V : X → Y → Score b) (mB : Measurable B)
+theorem score_m {n : ℕ} (B : X → Score b) (V : X → Y → Score b) (mB : Measurable B)
     (mV : Measurable (Function.uncurry V)) :
     Measurable (fun z : X × (Fin n → Y) => score B V z.1 z.2) := by
   apply (mB.comp measurable_fst).add

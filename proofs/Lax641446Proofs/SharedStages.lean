@@ -100,7 +100,7 @@ theorem family {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
 private instance primaryPr (P : Sampler M k) (js : List Stage) (c : Coord (halves js)) : IsProbabilityMeasure (raw P.primary c) := by
   rcases c with ⟨i,d⟩; cases d <;> dsimp only [raw,field] <;> infer_instance
 
-private theorem frozen_left (js : List Stage) (i : HalfSlot js) : halvesEquiv (halves js) (.inl i)∈exterior js := by
+theorem frozen_left (js : List Stage) (i : HalfSlot js) : halvesEquiv (halves js) (.inl i)∈exterior js := by
   rcases i with ⟨j,v⟩
   simp only [exterior,frozen,Finset.mem_filter,Finset.mem_univ,true_and]
   exact Finset.mem_map.mpr ⟨v,Finset.mem_univ _,rfl⟩

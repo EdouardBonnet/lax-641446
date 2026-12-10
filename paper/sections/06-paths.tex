@@ -8,9 +8,13 @@ to turn amplitude variation into a common response on predicates.
 
 \subsection{The deleted-slot background}
 
+% lax begin Lax641446Proofs.ExteriorCoordinates.coordinates
 Fix an exterior value $\cZ=z$. It fixes the freeze sets, the complete
 frozen variables, and the sets $I,S$. Let $Y_i=(\cR_i,a_i)$ for $i\in I$,
-with common law $P_Y=P_{\cR}\otimes\lambda$. Let $X$ contain all
+with common law $P_Y=P_{\cR}\otimes\lambda$.
+% lax end
+% lax begin Lax641446Proofs.ExteriorCoordinates.separate
+Let $X$ contain all
 unfrozen primary samples and actual trial variables at stages before
 $j$, all future primary samples, and the fixed frozen contributions.
 It determines the preceding partition sequence
@@ -20,6 +24,7 @@ gradients or signs as inputs. Actual previous trials used only their
 preceding query partitions to interpret independent descriptors, so
 $X$ is independent of the current unfrozen primary samples conditional
 on $z$.
+% lax end
 
 % lax begin Lax641446Proofs.PresentedTrials.distribution
 For a preceding partition sequence $C$, write the current trial kernel as
@@ -35,6 +40,7 @@ For a preceding partition sequence $C$, write the current trial kernel as
 where $P_m$ is the fresh data law of mode $m$, including its fresh
 amplitude if required. The descriptor in this formula is interpreted
 % lax end
+% lax begin Lax641446Proofs.CoarseBackground.independent
 on $C_{j-1}$. If $T_i$ denotes the current trial, the exact conditional
 factorization is
 \begin{equation}\label{eq:conditional-product}
@@ -45,8 +51,9 @@ factorization is
 This conditional-on-$X$ product is the independence statement we use.
 After mixing over $X$, no mutual independence of interpreted trials
 is needed.
+% lax end
 
-% lax begin Lax641446Proofs.DeletedBackgrounds.independent
+% lax begin Lax641446Proofs.CoarseBackground.lookup
 Let $V_C(Y_i,T_i)$ be the current slot summand, including its factor $s$.
 Then
 \[
@@ -54,15 +61,21 @@ Then
  \qquad
  B_\circ^j=B_{\rm out}+\sum_{k\in I\setminus S}V_{C^-}(Y_k,T_k).
 \]
+% lax end
+% lax begin Lax641446Proofs.CoarseBackground.marginal
 For every $i\in I$, the pair $(B^j_{\neg i},C^-)$ uses none of $Y_i$.
 Equation~\ref{eq:conditional-product} shows that its conditional law
 given $z$ is independent of the entire primary presentation and amplitude
-in that slot. This law is also the same for every $i\in I$: permutations
+in that slot.
+% lax end
+% lax begin Lax641446Proofs.DeletedBackgrounds.independent
+This law is also the same for every $i\in I$: permutations
 of these slots preserve the product law and send one deleted sum to
 another. Denote the common law by $\kappa_z(\dd B,\dd C)$.
 The actual fine partition $C_j$ is not a coordinate of this kernel.
 
 % lax end
+% lax begin Lax641446Proofs.SharedLookupKernel.fixed
 Write $\phi_C(B)$ for lookup smoothed through the preceding partition
 sequence $C$. In the experiment forcing $i$ shared, put
 $F_i=\phi_{C^-}(B^j_{\neg i}+sa_ir_i)$, where $r_i$ is the predicate
@@ -74,7 +87,10 @@ represented by $\cR_i$. The definition of $b_i$ and the tower property give
 Indeed $\sigma(\cZ,\cR_i,a_i)\subseteq\cB\vee\sigma(a_i)$, and
 $a_i$ is independent of $\cB$; averaging the subtracted
 $\cB$-conditional expectation therefore removes $a_i$. Forcing shared
-preserves the law of the background. The projected response is consequently
+preserves the law of the background.
+% lax end
+% lax begin Lax641446Proofs.SharedLookupKernel.common
+The projected response is consequently
 \begin{equation}\label{eq:common-amplitude-kernel}
  s\,g_z(r,a)=\int\left[
        \phi_C(B+sar)-\int\phi_C(B+sa'r)\dd\lambda(a')
@@ -82,7 +98,9 @@ preserves the law of the background. The projected response is consequently
 \end{equation}
 It is a version of every $g_i$, evaluated at the predicate represented
 by $\cR_i$ and at $a_i$. It depends on the actual predicate $r$, not
-its presentation. In particular $g_z(0,a)=0$. An unused queried position
+its presentation.
+% lax end
+In particular $g_z(0,a)=0$. An unused queried position
 in a zero-predicate presentation can change $C_j$, but it cannot change
 % lax begin Lax641446Proofs.DeletedBackgrounds.response
 Equation~\ref{eq:common-amplitude-kernel}, which uses only the preceding

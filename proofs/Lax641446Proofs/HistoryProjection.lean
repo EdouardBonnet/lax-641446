@@ -92,19 +92,24 @@ private theorem extracted_rows (js pre : List Stage) (s : Stage) (post : List St
     refined js pre s post eq z w=refined js pre s post eq z v := by
   subst js; exact child_rows Fin.elim0 pre s post z.1.2 w v same
 
-private theorem omitted_m {l : ℕ} (P : Sampler M k) (s : Stage) (d : Finset (Fin s.count)) :
-    Measurable (fun z : Names b l × Batch M k l s => selected z.1 s true d z.2) := by
-  apply measurable_from_prod_countable_right
-  intro old
+theorem trial_m {l : ℕ} (P : Sampler M k) (s : Stage) (old : Names b l) :
+    Measurable (fun z : Lax641446.PresentedTrials.Sample M k (2^l) => trialScore old z) := by
   apply measurable_pi_lambda
   intro w
   have md := (Lax641446Proofs.ScoreReplacementCost.difference_m M (cell old) w).comp
     (Lax641446Proofs.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).2.measurable
   have mi : Measurable (fun z : Lax641446.PresentedTrials.Sample M k (2^l) => z.1.2*indicator (z.1.1.eval w)) :=
     (measurable_snd.comp measurable_fst).mul ((measurable_of_finite (fun v : Lax641446.ScoreCells.Program b k => indicator (v.eval w))).comp (measurable_fst.comp measurable_fst))
-  have mt : Measurable (fun z : Lax641446.PresentedTrials.Sample M k (2^l) => trialScore old z w) := by
-    simpa only [Pi.add_def,Function.comp_apply,Lax641446.ScoreReplacementCost.difference,decode,sub_add_cancel,trialScore] using md.add mi
-  exact measurable_const.mul (Finset.measurable_fun_sum _ fun i _ => (mt.comp (measurable_pi_apply i)))
+  simpa only [Pi.add_def,Function.comp_apply,Lax641446.ScoreReplacementCost.difference,decode,sub_add_cancel,trialScore] using md.add mi
+
+private theorem omitted_m {l : ℕ} (P : Sampler M k) (s : Stage) (d : Finset (Fin s.count)) :
+    Measurable (fun z : Names b l × Batch M k l s => selected z.1 s true d z.2) := by
+  apply measurable_from_prod_countable_right
+  intro old
+  apply measurable_pi_lambda
+  intro w
+  exact measurable_const.mul (Finset.measurable_fun_sum _ fun i _ =>
+    (measurable_pi_apply w).comp ((trial_m P s old).comp (measurable_pi_apply i)))
 
 theorem facts (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage)
     (eq : H.history=pre++s::post) (erased : Option (Finset (Fin s.count))) {a : ℕ} (fit : endSize k 0 H.history+endSize k 0 H.history≤a) :

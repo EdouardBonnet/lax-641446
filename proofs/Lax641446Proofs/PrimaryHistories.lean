@@ -11,7 +11,7 @@ open scoped Classical
 noncomputable section
 variable {b k : ℕ} {M : Tests b}
 
-private def headTail (s : Stage) (js : List Stage) : Fin s.count ⊕ HalfSlot js ≃ HalfSlot (s::js) where
+def headTail (s : Stage) (js : List Stage) : Fin s.count ⊕ HalfSlot js ≃ HalfSlot (s::js) where
   toFun
     | .inl i => ⟨0,i⟩
     | .inr ⟨j,i⟩ => ⟨j.succ,i⟩
@@ -44,7 +44,7 @@ private theorem groups {A I J I' : Type} [MeasurableSpace A] [Fintype I] [Fintyp
       (Measure.pi fun _ : I' => μ) ((Measure.pi fun _ : I => μ).prod (Measure.pi fun _ : J => μ)) :=
   (measurePreserving_sumPiEquivProdPi (fun _ => μ)).comp (measurePreserving_piCongrLeft (fun _ => μ) e).symm
 
-private theorem pairLabels (P : Sampler M k) (js : List Stage) :
+theorem pairLabels (P : Sampler M k) (js : List Stage) :
     MeasurePreserving (fun x : Labels b k js => fun i : Slot (halves js) => (x (i,false),x (i,true)))
       (Measure.pi (raw (h:=halves js) P.primary)) (Measure.pi fun _ => (Lax641446.PrimaryScoreLaw.pmf P.primary).toMeasure.prod Lax641446.PrimaryScoreLaw.amplitude) := by
   let I := Slot (halves js)
@@ -106,7 +106,7 @@ theorem coupling (P : Sampler M k) (js : List Stage) :
   have both := ((groups μ (halvesEquiv (halves js))).comp (pairLabels P js)).prod (MeasurePreserving.id (ρ.prod ρ))
   exact ((replace P 0 js).prod (replace P 0 js)).comp ((cross ν ν ρ ρ).comp both)
 
-private theorem halfStart (l : ℕ) (js : List Stage) (z : HalfSlot js → Program b k × ℝ)
+theorem halfStart (l : ℕ) (js : List Stage) (z : HalfSlot js → Program b k × ℝ)
     (x : World M k l js) (w : Assignment b) :
     start l js (withPrimary l js z x) w =
       ∑ i : HalfSlot js, (js.get i.1).scale*(z i).2*indicator ((z i).1.eval w) := by

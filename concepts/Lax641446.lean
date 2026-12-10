@@ -15,6 +15,7 @@ import Lax641446.CleanRelations
 import Lax641446.CleanSets
 import Lax641446.ClippedMoments
 import Lax641446.Clusters
+import Lax641446.CoarseBackground
 import Lax641446.ComparisonTemplates
 import Lax641446.CompiledInstances
 import Lax641446.CompleteRelations
@@ -28,6 +29,7 @@ import Lax641446.EntropyClipping
 import Lax641446.EmpiricalGradients
 import Lax641446.EntropyRounding
 import Lax641446.EvaluationPencil
+import Lax641446.ExteriorCoordinates
 import Lax641446.ExteriorSelection
 import Lax641446.FieldQuestions
 import Lax641446.FineAmplitude
@@ -139,6 +141,7 @@ import Lax641446.ScoreTables
 import Lax641446.ScoreTestParameters
 import Lax641446.SelectedStage
 import Lax641446.SharedConditioning
+import Lax641446.SharedLookupKernel
 import Lax641446.SharedSlotPath
 import Lax641446.SharedStages
 import Lax641446.SignedRectangles
