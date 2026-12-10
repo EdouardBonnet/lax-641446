@@ -495,6 +495,7 @@ Include $N_M(B^M;C_M)$
 with weight one and $N_j(B^j;\text{marked cells})$ with weight $T_0/a_j$,
 where $a_j=\min(p,\Delta\beta_j)$.
 
+% lax begin Lax641446Proofs.ProjectedGradients.comparison
 For $A=B^{j-1}$ or $A=B_\circ^j$, include with weight $T_0M$ the form
 \[
  P_j(A)=\E\sum_{z\in C_{j-1}}
@@ -502,18 +503,25 @@ For $A=B^{j-1}$ or $A=B_\circ^j$, include with weight $T_0M$ the form
  \big|h(B^j+\Theta_{<j}^{z,b}+\Theta_j)
               -h(A+\Theta_{<j}^{z,b})\big|\dd b.
 \]
+% lax end
+% lax begin Lax641446Proofs.ProjectedGradients.projection
 Here the fixed coordinate is $(j-1,z)$ and all other preceding noises
 have their usual law. Differentiating with respect to this preceding
 coordinate shifts all its children equally in the first term; its
 derivative is $(\pi K_j)_z$. The second derivative is $K_{j-1,z}(A)$.
+% lax end
+% lax begin Lax641446Proofs.ProjectedGradients.funded
 Taking absolute values under the common integral proves
 \[
  \E|\pi K_j-K_{j-1}(A)|_1\le P_j(A).
 \]
+% lax end
+% lax begin Lax641446Proofs.ProjectedGradients.truth
 With $\Lambda_{j-1}=15J_{j-1}/(8\xi_{j-1})$, its unweighted truth
 cost is at most $\Lambda_{j-1}(\delta_j+\xi_j)$ for the first choice
 of $A$, and $\Lambda_{j-1}(m_js_j+\xi_j)$ for the second.
 
+% lax end
 Include also the following ordinary coupled raw differences:
 \begin{enumerate}
 \item Compare $B^0$ to $B^j+\Theta_{<j}$, with weight $T_0M/e$.

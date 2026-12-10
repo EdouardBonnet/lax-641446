@@ -55,6 +55,7 @@ import Lax641446.PrimaryScoreCoordinates
 import Lax641446.PrimaryScoreLaw
 import Lax641446.PrimitiveFamily
 import Lax641446.ProductMixing
+import Lax641446.ProjectedGradients
 import Lax641446.QuadraticCorrection
 import Lax641446.QuadraticLines
 import Lax641446.QueryLists
