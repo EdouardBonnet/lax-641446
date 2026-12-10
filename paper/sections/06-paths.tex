@@ -21,6 +21,7 @@ preceding query partitions to interpret independent descriptors, so
 $X$ is independent of the current unfrozen primary samples conditional
 on $z$.
 
+% lax begin Lax641446Proofs.PresentedTrials.distribution
 For a preceding partition sequence $C$, write the current trial kernel as
 \begin{equation}\label{eq:trial-kernel}
  q_C=(1-\alpha)\delta_{\rm shared}
@@ -29,8 +30,11 @@ For a preceding partition sequence $C$, write the current trial kernel as
           \operatorname{Unif}[0,1](\dd u)
           \operatorname{Unif}\{-1,+1\}(\dd\chi),
 \end{equation}
+% lax end
+% lax begin Lax641446Proofs.PresentedTrials.exists_sampler
 where $P_m$ is the fresh data law of mode $m$, including its fresh
 amplitude if required. The descriptor in this formula is interpreted
+% lax end
 on $C_{j-1}$. If $T_i$ denotes the current trial, the exact conditional
 factorization is
 \begin{equation}\label{eq:conditional-product}

@@ -51,6 +51,7 @@ import Lax641446.PencilPresentation
 import Lax641446.PrefixInformation
 import Lax641446.PrefixLaws
 import Lax641446.PrefixShortening
+import Lax641446.PresentedTrials
 import Lax641446.PrimaryPresentations
 import Lax641446.PrimaryScoreCoordinates
 import Lax641446.PrimaryScoreLaw

@@ -61,7 +61,7 @@ private theorem noise_map (μ : (i : ι) → Measure (X i)) (η : (i : ι) → M
 
 variable {A : Type} [Fintype A] [MeasurableSpace A] [MeasurableSingletonClass A] {b M : ℕ} {h : Fin M → ℕ}
 
-private theorem pmf_map (P : Law A) (r : A → Predicate b) :
+theorem pmf_map {V : Type} [Fintype V] [MeasurableSpace V] [MeasurableSingletonClass V] (P : Law A) (r : A → V) :
     MeasurePreserving r (pmf P).toMeasure (pmf (mapLaw P r)).toMeasure := by
   have mr : Measurable r := measurable_of_finite _
   refine ⟨mr,?_⟩
