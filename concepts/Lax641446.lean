@@ -28,11 +28,14 @@ import Lax641446.DeletedBackgrounds
 import Lax641446.DeletedOrientation
 import Lax641446.DemandSlots
 import Lax641446.DemandTemplate
+import Lax641446.EndpointCosts
 import Lax641446.EntropyClipping
 import Lax641446.EmpiricalGradients
 import Lax641446.EntropyRounding
 import Lax641446.EvaluationPencil
 import Lax641446.ExteriorCoordinates
+import Lax641446.ExteriorHistories
+import Lax641446.ExteriorIntegration
 import Lax641446.ExteriorSelection
 import Lax641446.FieldQuestions
 import Lax641446.FineAmplitude
@@ -154,6 +157,8 @@ import Lax641446.SharedConditioning
 import Lax641446.SharedLookupKernel
 import Lax641446.SharedSlotPath
 import Lax641446.SharedStages
+import Lax641446.SignedBackground
+import Lax641446.SignedLookups
 import Lax641446.SignedRectangles
 import Lax641446.StageComparisons
 import Lax641446.StageFirstMoment
@@ -216,6 +221,7 @@ import Lax641446.TripleCalibration
 import Lax641446.TruthSlots
 import Lax641446.UniformHardness
 import Lax641446.VariationMeasure
+import Lax641446.VerticalBudget
 import Lax641446.VerticalMatch
 import Lax641446.WeightNormalization
 import Lax641446.WeightReplacement

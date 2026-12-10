@@ -115,23 +115,37 @@ $\sigma=\operatorname{sign}K_{j-1}(B_\circ^j)$.
 The triple $(B^j_{\neg i},C^-,\sigma)$ still uses none of $Y_i$ and is
 unaffected by changing $T_i$. Its conditional law is common to all
 $i\in S$, by permutations within $S$; call it $\kappa_z^S$.
+% lax end
+% lax begin Lax641446Proofs.SignedBackground.marginal
 Its $(B,C)$ marginal is precisely $\kappa_z$.
 This extended independence is asserted only for $i\in S$.
 The sign can be correlated with the remaining background, and indices
 outside $S$ can enter its definition.
 
 % lax end
+% lax begin Lax641446Proofs.SignedLookups.measurable
 Define the coarse width on any actual predicate $r$ by
 \begin{equation}\label{eq:coarse-width}
  F_z(r)=\int\frac{\phi_C(B+s\sigma r)-\phi_C(B-s\sigma r)}s
                        \dd\kappa_z^S(B,C,\sigma).
 \end{equation}
-Fresh $r$ is independent of this background. Averaging over uniform
+% lax end
+% lax begin Lax641446Proofs.ExteriorHistories.history
+Fresh $r$ is independent of this background.
+% lax end
+% lax begin Lax641446Proofs.ExteriorHistories.expectation
+Averaging over uniform
 $i\in S$ in the ordinary experiment is another description of this
-integral. Because its two amplitude terms ignore $\sigma$, the same
+integral.
+% lax end
+% lax begin Lax641446Proofs.SignedLookups.amplitude
+Because its two amplitude terms ignore $\sigma$, the same
 extended kernel also represents Equation~\ref{eq:common-amplitude-kernel}.
+% lax end
+% lax begin Lax641446Proofs.SignedBackground.endpoint
 This supplies one common background for all three values at
 $ar,-\sigma r,+\sigma r$.
+% lax end
 
 Figure~\ref{fig:conditional-kernels} records the two conditional laws
 and their common marginal.
@@ -378,9 +392,12 @@ and descriptors.
 For a vertical mode, the absolute slope in
 Equation~\ref{eq:path-derivative} is at most
 $2\sum_z|K_{j,z}|r(z)$. Equation~\ref{eq:match-hit-transfer}, together
+% lax begin Lax641446Proofs.VerticalBudget.payment
 with $\E[|K_j|_1\mid\cZ]\le v$, bounds its conditional expected
 integral by $4p_{\rm law}v$ plus a nonnegative error whose expectation
-is at most $2\Delta\nu$. The two conditional endpoint errors add at
+is at most $2\Delta\nu$.
+% lax end
+The two conditional endpoint errors add at
 % lax begin Lax641446Proofs.ScorePathEndpoints.vertical
 most $2\Delta\nu$ in expectation. Conditional Jensen's inequality and
 Equation~\ref{eq:coarse-width} therefore give a nonnegative function
@@ -406,6 +423,8 @@ Equation~\ref{eq:oriented-path-bound} twice yields
 \begin{equation}\label{eq:width-order}
  \E_{\cZ,r,r'}(F_{\cZ}(r)-F_{\cZ}(r'))_+\le20\Delta\nu.
 \end{equation}
+% lax end
+% lax begin Lax641446Proofs.EndpointCosts.mean
 The same background kernel is used for both endpoints because fresh
 comparison data are drawn independently after the background.
 % lax end

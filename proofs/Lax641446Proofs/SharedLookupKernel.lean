@@ -17,7 +17,7 @@ variable {b k l : ℕ} {M : Tests b} {U : Parameters} {H : Plan U k}
 private instance rawPr (P : Sampler M k) (js : List Stage) (c : Coord (halves js)) : IsProbabilityMeasure (raw P.primary c) := by
   rcases c with ⟨i,d⟩; cases d <;> dsimp only [raw,field] <;> infer_instance
 
-private theorem remaining {n N : ℕ} {Y A : Type} [AddCommMonoid A] (cnt : n+1=N) (i : Fin (n+1))
+theorem remaining {n N : ℕ} {Y A : Type} [AddCommMonoid A] (cnt : n+1=N) (i : Fin (n+1))
     (f : Y → A) (x : Fin N → Y) (v : Y) :
     (∑ j, f (Function.update x (i.cast cnt) v j))=f v+∑ j : Fin n, f (x ((i.succAbove j).cast cnt)) := by
   subst N
@@ -59,7 +59,7 @@ private theorem point {js : List Stage} (pre : List Stage) (s : Stage) (post : L
   rw [frozen,live]
   exact installed Fin.elim0 pre s post B n cnt i active r p a v
 
-private theorem cast_law (P : Sampler M k) (js ls : List Stage) (eq : js=ls) (ξ : ℕ → ℝ) :
+theorem cast_law (P : Sampler M k) (js ls : List Stage) (eq : js=ls) (ξ : ℕ → ℝ) :
     MeasurePreserving (fun z : World M k 0 js × Noise k 0 js => ((eq ▸ z.1,eq ▸ z.2) : World M k 0 ls × Noise k 0 ls))
       ((worldLaw P 0 js).prod (noiseLaw k 0 js ξ)) ((worldLaw P 0 ls).prod (noiseLaw k 0 ls ξ)) := by
   subst ls; exact MeasurePreserving.id _

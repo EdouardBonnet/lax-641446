@@ -105,7 +105,7 @@ theorem erased (js pre : List Stage) (s : Stage) (post : List Stage) (eq : js=pr
     exact (congrArg Fin.val (Lax641446Proofs.ScoreCells.refinement o (fun j => questions (Function.update z.2.1 i t j)) w).1).trans
       (congrArg Fin.val (Lax641446Proofs.ScoreCells.refinement o (fun j => questions (z.2.1 j)) w).1).symm
 
-private theorem update_eq (l : ℕ) (pre : List Stage) (s : Stage) (post : List Stage)
+theorem update_eq (l : ℕ) (pre : List Stage) (s : Stage) (post : List Stage)
     (i : Fin s.count) (z : Lax641446.PresentedForcing.Trial M k (2^(endSize k l pre))) (x : World M k l (pre++s::post)) :
     Lax641446.ForcedHistory.changeTrial l pre s post i z x=
       install l pre s post i ((Lax641446.HistoryMarks.pick l pre s post x i).1,z) x := by

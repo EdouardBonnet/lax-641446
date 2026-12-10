@@ -83,7 +83,7 @@ private theorem regular_abs {X : Type} [MeasurableSpace X] {f : X → ℝ} (r : 
   obtain ⟨m,C,bd⟩ := r
   exact ⟨continuous_abs.measurable.comp m,C,fun x => (abs_abs _).le.trans (bd x)⟩
 
-private theorem regular_add {X : Type} [MeasurableSpace X] {f g : X → ℝ} (rf : Regular f) (rg : Regular g) : Regular (fun x => f x+g x) := by
+theorem regular_add {X : Type} [MeasurableSpace X] {f g : X → ℝ} (rf : Regular f) (rg : Regular g) : Regular (fun x => f x+g x) := by
   obtain ⟨mf,C,h⟩ := rf
   obtain ⟨mg,D,k⟩ := rg
   exact ⟨mf.add mg,C+D,fun x => (abs_add_le ..).trans (add_le_add (h x) (k x))⟩
