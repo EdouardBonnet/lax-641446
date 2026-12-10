@@ -69,6 +69,7 @@ import Lax641446.ScoreMoments
 import Lax641446.ScorePathEndpoints
 import Lax641446.ScorePathForcing
 import Lax641446.ScorePathSlope
+import Lax641446.ScoreResampling
 import Lax641446.ScoreSmoothing
 import Lax641446.ScoreTables
 import Lax641446.ScoreTestParameters

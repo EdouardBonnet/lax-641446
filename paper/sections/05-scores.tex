@@ -93,6 +93,7 @@ For $X=B^0(x)$, Cauchy--Schwarz gives
 Symmetry splits this probability equally between the two required tails.
 % lax end
 
+% lax begin Lax641446Proofs.ScoreResampling.truth
 Set $\rho=1/(2048T_0^2)$. Include the form with weight $16T_0$ that
 compares $B^0$ with $B^{0,\rho}$, obtained by independently resampling
 each complete primary slot with probability $\rho$. Its truth cost is
@@ -101,6 +102,7 @@ at most
  16T_0\sqrt{2\rho\Var(B^0(x))}
  \le16T_0\sqrt{4\rho/3}=1/\sqrt6<1.
 \]
+% lax end
 Throughout the soundness proof suppose, for a contradiction, that
 \begin{equation}\label{eq:assumed-score-cut}
  0<\nu=\Var(h(B^0)),\qquad \cD(h)\le T_0\nu.

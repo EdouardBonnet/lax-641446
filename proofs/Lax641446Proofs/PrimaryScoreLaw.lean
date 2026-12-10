@@ -10,14 +10,14 @@ open Lax641446.EntropyRounding MeasureTheory Set Filter
 open scoped Classical
 noncomputable section
 
-private instance : IsProbabilityMeasure amplitude := by
+instance amplitude_probability : IsProbabilityMeasure amplitude := by
   constructor
   simp only [amplitude, Measure.add_apply, Measure.smul_apply, Measure.dirac_apply_of_mem (mem_univ _),
     Measure.restrict_apply_univ, Real.volume_Ioc, smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_add (by norm_num) (by positivity)]
   norm_num
 
-private theorem amplitude_support : ∀ᵐ a ∂amplitude, |a| ≤ 1 := by
+theorem amplitude_support : ∀ᵐ a ∂amplitude, |a| ≤ 1 := by
   apply ae_add_measure_iff.mpr
   constructor
   · apply Measure.ae_smul_measure
@@ -77,10 +77,8 @@ theorem probability {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) :
       · rw [Set.ofPred_forall]
         exact MeasurableSet.iInter (fun w => measurableSet_le (continuous_abs.measurable.comp (measurable_pi_apply w)) measurable_const)
 
-theorem amplitude_average (f : ℝ → ℝ) (mf : Measurable f) (C : ℝ) (bound : ∀ a, |f a| ≤ C) :
+theorem amplitude_integral (f : ℝ → ℝ) (hi : IntegrableOn f (Ioc (-1:ℝ) 1)) :
     (∫ a, f a ∂amplitude) = (1/2)*f 0 + (1/4)*(∫ a in (-1 : ℝ)..1, f a) := by
-  have hi : Integrable f (volume.restrict (Ioc (-1 : ℝ) 1)) :=
-    Integrable.of_bound mf.aestronglyMeasurable C (Eventually.of_forall bound)
   have hd : Integrable f (Measure.dirac 0) := integrable_dirac (by simp)
   rw [amplitude, integral_add_measure (hd.smul_measure ENNReal.ofReal_ne_top)
     (hi.smul_measure ENNReal.ofReal_ne_top), integral_smul_measure, integral_smul_measure,
@@ -88,7 +86,11 @@ theorem amplitude_average (f : ℝ → ℝ) (mf : Measurable f) (C : ℝ) (bound
   simp only [smul_eq_mul, ENNReal.toReal_ofReal (by norm_num : (0:ℝ) ≤ 1/2),
     ENNReal.toReal_ofReal (by norm_num : (0:ℝ) ≤ 1/4)]
 
-private theorem pmf_average {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+theorem amplitude_average (f : ℝ → ℝ) (mf : Measurable f) (C : ℝ) (bound : ∀ a, |f a| ≤ C) :
+    (∫ a, f a ∂amplitude) = (1/2)*f 0 + (1/4)*(∫ a in (-1 : ℝ)..1, f a) :=
+  amplitude_integral f (Integrable.of_bound mf.aestronglyMeasurable C (Eventually.of_forall bound))
+
+theorem pmf_average {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
     (P : Law α) (f : α → ℝ) : (∫ a, f a ∂(pmf P).toMeasure) = mean P f := by
   rw [PMF.integral_eq_sum]
   simp only [pmf, PMF.ofFintype_apply, ENNReal.toReal_ofReal (P.nonnegative _), smul_eq_mul, mean]

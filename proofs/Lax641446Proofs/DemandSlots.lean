@@ -89,7 +89,7 @@ private theorem stage_cons (p : ℝ) (j : Stage) (ss : List Stage) :
     variance p (scales (j::ss)) = j.size*(p*j.scale^2/6) + variance p (scales ss) := by
   simp [variance,scales,nsmul_eq_mul]
 
-private theorem stage_sum (p m : ℝ) (ss : List Stage)
+theorem stage_sum (p m : ℝ) (ss : List Stage)
     (h : ∀ j∈ss, 1 ≤ p*j.scale^2*m*j.size ∧ p*j.scale^2*m*j.size ≤ 4) :
     (ss.length:ℝ)/6 ≤ m*variance p (scales ss) ∧
       m*variance p (scales ss) ≤ 4*ss.length/6 := by
