@@ -177,6 +177,7 @@ The number of formal parent cells is deterministic; empty cells and
 colliding labels have not reduced $J$. Conditional on $E_i,\cH_i$, the
 path data have their original mode law and $u$ is independent uniform.
 
+% lax begin Lax641446Proofs.ScorePathForcing.force
 Let $\Gamma(\cH_i,T_i)$ construct the entire stage-$j$ state, including
 the score and the fine partition rebuilt from all unchanged primary
 question lists and the trial's new path question list. For every
@@ -192,6 +193,7 @@ Equation~\ref{eq:match-probability}; it applies because the event
 constrains only the mode, descriptor, and sign. It also holds for
 integrable signed functions by subtraction. One may include independent
 numerical noises in $\Gamma$, or integrate them in $h_j$ first.
+% lax end
 
 In particular the identity permits $Q_0$ to depend on the new $C_j$,
 its fine gradient, marks, and all current questions. There is no
@@ -215,6 +217,7 @@ Then
  \le2\E\sum_zd_z+\frac2\beta\E\sum_{z\text{ marked}}|K_{j,z}|
  \le4\Delta\nu.
 \end{equation}
+% lax begin Lax641446Proofs.ScorePathForcing.defect
 Indeed all descriptor counts are tested, so the count for the realized
 $\sigma$ is among them. On an unmarked cell $f_m\le2\beta$;
 everywhere $f_m\le1$ and $0\le d_z\le2|K_{j,z}|$. This is a pointwise
@@ -222,6 +225,7 @@ empirical inequality. It does not presume any independence of a
 gradient and its match indicators. Goodness and the marked-gradient
 budget pay for its last two terms. In particular the unmarked defect
 is not multiplied by the reciprocal match probability.
+% lax end
 
 For a vertical mode, retain the hit in the empirical fraction:
 $f_{m,z}^{\rm hit}=\operatorname{avg}_{i\in S}\ind_{E_i}r_i^{\rm path}(z)$.
@@ -233,8 +237,10 @@ The same calculation, now conditional on $\cZ$, gives
        +\beta^{-1}\E\left[\sum_{z\text{ marked}}|K_{j,z}|\,
                                                  \middle|\,\cZ\right].
 \end{equation}
+% lax begin Lax641446Proofs.ScorePathForcing.hit
 This uses the hit-match marking rule on each unmarked cell and the
 bound $f_{m,z}^{\rm hit}\le1$ elsewhere.
+% lax end
 
 \subsection{Endpoint conversion and path inequalities}
 
@@ -263,11 +269,14 @@ ordinary differentiation gives
  \frac1s\frac{\dd}{\dd u}h_j(B(u))
    =\sum_zK_{j,z}(B(u))(D^+(z)-D^-(z)).
 \end{equation}
+% lax begin Lax641446Proofs.ScorePathSlope.decrease
 Each slope is $\sigma_{\operatorname{par}(z)}w_z$ with
 $0\le w_z\le2$. Its negative part is bounded, conservatively, by
 $2\sum_zd_z(B(u))$: if $\sigma K\ge0$ the coordinate contributes
 no negative part, whereas if $\sigma K<0$, then
 $-w_z\sigma K\le2(-\sigma K)\le2d_z$.
+% lax end
+% lax begin Lax641446Proofs.ScorePathSlope.expected
 Integrating in $u$ and using Equation~\ref{eq:full-state-forcing}
 identifies the uniform-time law with the actual gradient law in
 Equation~\ref{eq:match-defect-transfer}. Converting the two endpoints
@@ -281,6 +290,7 @@ with Equation~\ref{eq:adaptive-endpoint-bound} proves, for every mode,
 Here eight units pay for fine negative variation and two for the
 endpoints. The estimates are uniform in the number of slots, cells,
 and descriptors.
+% lax end
 
 For a vertical mode, the absolute slope in
 Equation~\ref{eq:path-derivative} is at most
@@ -288,6 +298,7 @@ $2\sum_z|K_{j,z}|r(z)$. Equation~\ref{eq:match-hit-transfer}, together
 with $\E[|K_j|_1\mid\cZ]\le v$, bounds its conditional expected
 integral by $4p_{\rm law}v$ plus a nonnegative error whose expectation
 is at most $2\Delta\nu$. The two conditional endpoint errors add at
+% lax begin Lax641446Proofs.ScorePathEndpoints.vertical
 most $2\Delta\nu$ in expectation. Conditional Jensen's inequality and
 Equation~\ref{eq:coarse-width} therefore give a nonnegative function
 $e_{\rm law}(\cZ)$ such that
@@ -299,7 +310,9 @@ $e_{\rm law}(\cZ)$ such that
 This statement also covers zero-probability laws: their expected
 unmarked contribution is zero and no division by their honest
 probability has been used.
+% lax end
 
+% lax begin Lax641446Proofs.ScorePathEndpoints.ordered
 For an ordered coupling $(r,r')$, write the difference of coarse widths
 as the sum of the difference of their upper endpoints and the reversed
 difference of their lower endpoints. The two corresponding menu entries
@@ -312,6 +325,7 @@ Equation~\ref{eq:oriented-path-bound} twice yields
 \end{equation}
 The same background kernel is used for both endpoints because fresh
 comparison data are drawn independently after the background.
+% lax end
 
 For the amplitude comparison, use the common extended kernel described
 after Equation~\ref{eq:coarse-width}. At one realization abbreviate
@@ -335,6 +349,7 @@ Repeating with $a,a'$ exchanged bounds the opposite signed difference
 by the same expression, proving the absolute-value bound without any
 ordering assumption on $H_-,H_+$.
 
+% lax begin Lax641446Proofs.ScorePathEndpoints.amplitude
 Divide Equation~\ref{eq:amplitude-sandwich} by $s$ and average over
 the background and $a'$ with $\cZ,r,a$ fixed. The absolute value of the
 averaged left difference is $|g_{\cZ}(r,a)|$ by
@@ -349,6 +364,7 @@ Equation~\ref{eq:oriented-path-bound} four times proves
 Equations~\ref{eq:width-vertical}, \ref{eq:width-order}, and
 \ref{eq:width-amplitude} have constants $4,20,40$ independent of all
 later scales. In their proof the oriented-path constant was ten.
+% lax end
 
 \subsection{Selecting an exterior and threshold}
 

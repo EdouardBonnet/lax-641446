@@ -605,6 +605,7 @@ Field arithmetic in a binary basis has polynomial bit complexity in
 the basis dimension.
 
 \paragraph{Finite constant fields.}
+% lax begin Lax641446Proofs.TowerAlgorithmBounds.constant_roots
 At a splitting step, suppose the constant term of the shifted right
 side lies in a current finite field $\F_Q$ containing $F$.  If
 $S(\beta)$ belongs to that field, then
@@ -612,6 +613,7 @@ $\beta^Q-\beta\in\F_r$, because applying $S$ gives zero.  This difference
 is fixed by $Q$-Frobenius, so in characteristic two
 $\beta^{Q^2}=\beta$.  Thus a quadratic extension suffices to solve the
 constant equation.  It can be built without enumerating the field:
+% lax end
 the binary-linear map $y\mapsto y^2+y$ on $\F_Q$ has kernel
 $\{0,1\}$ and image of codimension one.  Linear algebra finds a vector
 $b$ outside that image, and $Y^2+Y+b$ is irreducible and defines the
@@ -711,11 +713,13 @@ the infinity multiplier included.  Their vanishing is exactly the
 desired system defining $\cL$.
 
 \paragraph{Size and running time.}
+% lax begin Lax641446Proofs.TowerAlgorithmBounds.windows
 There are at most $(r+1)N$ exceptional branches at any level.  Since
 $l=1+\log_r N$, Equation~\ref{eq:pencil-FH} gives
 $F_0=O_r(N^3)$ and $H=O_r(N^4)$.  The number of rational coefficient
 unknowns is $N[1+(r+1)H]=O_r(N^5)$, and
 $L_{\rm end}=O_r(N^6)$.  Even retaining a full window of this latter
+% lax end
 length per branch gives only $O_r(N^7)$ negative-coefficient equations
 over the finite constant fields.  Expanding each coefficient in an
 $F$-basis of the common field in
@@ -725,11 +729,13 @@ Equation~\ref{eq:pencil-descent} proves that its dimension is at least
 $N$.  The computation does not infer dimension by testing random
 functions.
 
+% lax begin Lax641446Proofs.TowerAlgorithmBounds.precision
 Iterating Equation~\ref{eq:pencil-precision-recurrence} for at most
 $l-1$ steps shows that every retained series length is at most
 \[
  (2N)^{O_r(l+1)}.
 \]
+% lax end
 Elementary truncated addition, multiplication, inversion and
 composition, and coefficientwise reversion, use a number of field
 operations polynomial in the retained lengths.  All branch counts,
