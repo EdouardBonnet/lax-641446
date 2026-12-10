@@ -41,6 +41,7 @@ import Lax641446.FormulaSchedule
 import Lax641446.FormulaScores
 import Lax641446.FormulaTests
 import Lax641446.FourCalibration
+import Lax641446.FrozenCapture
 import Lax641446.FrozenScoreExperiment
 import Lax641446.FundedHistory
 import Lax641446.GapEstimates
@@ -78,6 +79,7 @@ import Lax641446.PrefixLaws
 import Lax641446.PrefixShortening
 import Lax641446.PresentedForcing
 import Lax641446.PresentedTrials
+import Lax641446.PrimaryHistories
 import Lax641446.PrimaryPresentations
 import Lax641446.PrimaryScoreCoordinates
 import Lax641446.PrimaryScoreLaw

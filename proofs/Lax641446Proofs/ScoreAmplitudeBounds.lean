@@ -133,6 +133,29 @@ private theorem regular_local (F : Finset (Slot h)) (f : ((c : Coord h) → X c)
   refine ⟨Finset.measurable_fun_sum _ (fun i _ => (each i).1), ∑ i, C i,fun x => ?_⟩
   exact (Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum fun i _ => cap i x)
 
+theorem fixed_mean (F : Finset (Slot h)) (H : ((c : Coord h) → X c) → Bool) (mH : Measurable H) :
+    let f := fun y => indicator (H y)
+    let m := ∫ x, f x ∂Measure.pi μ
+    (∫ x, localEnergy μ F f x ∂Measure.pi μ)≤m*(1-m) := by
+  let f := fun y => indicator (H y)
+  let m := ∫ x, f x ∂Measure.pi μ
+  let B := background F
+  have reg : Regular f := boolean_reg H mH
+  have r := regular_reveal μ B reg
+  have sq (y) : (f y)^2 = f y := by cases hy : H y <;> simp [f,hy,indicator]
+  have point (x) : localEnergy μ F f x ≤ reveal μ B f x - (reveal μ B f x)^2 := by
+    simpa only [sq] using local_bound μ F f reg x
+  have bound := integral_mono ((regular_local μ F f reg).integrable (Measure.pi μ)) ((r.sub r.sq).integrable (Measure.pi μ)) point
+  rw [integral_sub (r.integrable _) (r.sq.integrable _),expectation μ B reg] at bound
+  obtain ⟨mr,C,cap⟩ := r
+  have lp : MemLp (reveal μ B f) 2 (Measure.pi μ) := .of_bound mr.aestronglyMeasurable C (Eventually.of_forall cap)
+  have nonnegative := variance_nonneg (reveal μ B f) (Measure.pi μ)
+  rw [variance_eq_sub lp,expectation μ B reg] at nonnegative
+  change 0 ≤ (∫ x, (reveal μ B f x)^2 ∂Measure.pi μ) - (∫ x, f x ∂Measure.pi μ)^2 at nonnegative
+  change (∫ x, localEnergy μ F f x ∂Measure.pi μ) ≤ m*(1-m)
+  dsimp [m]
+  nlinarith only [bound,nonnegative]
+
 /--
 ---
 conclusion: Lax641446.ScoreAmplitudeBounds.average
@@ -151,23 +174,7 @@ theorem average (H : ((c : Coord h) → X c) → Bool) (mH : Measurable H) :
   rw [← mean_const (freezeLaw h) (m*(1-m))]
   apply mean_mono
   intro u
-  let F := frozen u
-  let B := background F
-  have reg : Regular f := boolean_reg H mH
-  have r := regular_reveal μ B reg
-  have sq (y) : (f y)^2 = f y := by cases hy : H y <;> simp [f,hy,indicator]
-  have point (x) : localEnergy μ F f x ≤ reveal μ B f x - (reveal μ B f x)^2 := by
-    simpa only [sq] using local_bound μ F f reg x
-  have bound := integral_mono ((regular_local μ F f reg).integrable (Measure.pi μ)) ((r.sub r.sq).integrable (Measure.pi μ)) point
-  rw [integral_sub (r.integrable _) (r.sq.integrable _),expectation μ B reg] at bound
-  obtain ⟨mr,C,cap⟩ := r
-  have lp : MemLp (reveal μ B f) 2 (Measure.pi μ) := .of_bound mr.aestronglyMeasurable C (Eventually.of_forall cap)
-  have nonnegative := variance_nonneg (reveal μ B f) (Measure.pi μ)
-  rw [variance_eq_sub lp,expectation μ B reg] at nonnegative
-  change 0 ≤ (∫ x, (reveal μ B f x)^2 ∂Measure.pi μ) - (∫ x, f x ∂Measure.pi μ)^2 at nonnegative
-  change (∫ x, localEnergy μ F f x ∂Measure.pi μ) ≤ m*(1-m)
-  dsimp [m]
-  nlinarith only [bound,nonnegative]
+  exact fixed_mean μ (frozen u) H mH
 
 private theorem reveal_sub (S : Finset (Coord h)) (f g : ((c : Coord h) → X c) → ℝ)
     (hf : Regular f) (hg : Regular g) (x : (c : Coord h) → X c) :

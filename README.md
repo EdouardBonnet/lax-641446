@@ -112,6 +112,10 @@ For a pair of local scores on a history with a cell refinement, the coarse-to-fi
 
 On the full sampled history, the two coarse scores are the previous stage and the current score with the tested subbatch removed. The processed prefix and remaining trials have exactly the product law. This proves the one-stage displacement bound conditional on the preceding partition. Each projected comparison fits its truth budget and its low-cost estimate is $\nu/M$. [Splitting the history](proofs/Lax641446Proofs/HistorySplit.lean) · [Projected comparisons on the history](proofs/Lax641446Proofs/HistoryProjection.lean) · [Stage funding](proofs/Lax641446Proofs/ProjectionBudget.lean)
 
+The captured amplitude bound holds for each prescribed choice of half the slots at every stage. Retaining the full labelled programs gives the same conditional projections, with pointwise energy at most 1/4 and mean energy at most the lookup variance. [Fixed frozen halves](proofs/Lax641446Proofs/FrozenCapture.lean)
+
+Rebuilding the frozen and processed histories from those labels and independent trial data preserves their complete joint law. The primary score agrees pointwise for every assignment. Averaging the updated lookup conditional on the labels transfers the cumulative squared error to the amplitude projections across all stages. [Coupling and projection error](proofs/Lax641446Proofs/PrimaryHistories.lean)
+
 All comparison forms now occur in one finite score source for every formula. Lean constructs a single arity, radius, mesh and rational mass bound before the input formula. At every satisfying input the source satisfies the positive interface, with raw witness cost below 4 and both demand tails. A low-cost lookup on this same source simultaneously satisfies the refresh, cumulative, final variation, marked, projected and forced comparison estimates. The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
 
 

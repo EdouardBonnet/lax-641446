@@ -77,7 +77,7 @@ theorem pmf_map {V : Type} [Fintype V] [MeasurableSpace V] [MeasurableSingletonC
   · simp [hi]
   · simp [hi,Ne.symm hi]
 
-private theorem laws (P : Law A) (r : A → Predicate b) (c : Coord h) :
+theorem laws (P : Law A) (r : A → Predicate b) (c : Coord h) :
     MeasurePreserving (read r c) (raw P c) (entry (mapLaw P r) c) := by
   obtain ⟨i,d⟩ := c
   cases d
