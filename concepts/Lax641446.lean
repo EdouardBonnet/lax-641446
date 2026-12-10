@@ -77,7 +77,9 @@ import Lax641446.ScoreMoments
 import Lax641446.ScoreNoiseSpectrum
 import Lax641446.ScorePathEndpoints
 import Lax641446.ScorePathForcing
+import Lax641446.ScorePathMenu
 import Lax641446.ScorePathSlope
+import Lax641446.ScoreReplacementCost
 import Lax641446.ScoreResampling
 import Lax641446.ScoreSmoothing
 import Lax641446.ScoreStageOrientation

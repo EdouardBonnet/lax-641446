@@ -310,6 +310,7 @@ whose constants are independent of the later stage sizes.
 
 \subsection{Paths, replacements, and formal cells}
 
+% lax begin Lax641446Proofs.ScorePathMenu.oriented
 Start with the one-cell partition $C_0$ of the assignment cube. At stage
 $j$, given the preceding partition $C_{j-1}$, use these path laws
 $D^-\longrightarrow D^+$ for a sign function $\tau$ constant on its cells:
@@ -324,6 +325,8 @@ Every endpoint has absolute value at most one, and every coordinate of
 $\tau(D^+-D^-)$ is nonnegative. All predicates and any amplitude in a
 path are fresh samples from its specified law.
 
+% lax end
+% lax begin Lax641446Proofs.ScorePathMenu.distribution
 Independently in each unfrozen slot of stage $j$, retain the primary
 summand with probability
 $1-\alpha_j$; call this choice shared. Otherwise draw a uniform menu
@@ -337,6 +340,7 @@ Here $J_{j-1}$ is the number of formal cells at the preceding level.
 The score after all replacements through stage $j$ is $B^j$; future
 slots and frozen slots still have their primary summands.
 
+% lax end
 Construct $C_j$ by refining $C_{j-1}$ with all queried positions in the
 current unfrozen primary presentations, including those in replaced
 slots, and all queried positions in the current fresh paths. Use fixed
@@ -355,6 +359,7 @@ Trials use no lookup and no analytic reference signs. Although a
 reference sign defined below can depend on future primary summands,
 it never enters the generative history.
 
+% lax begin Lax641446Proofs.ScoreReplacementCost.stage
 At truth, conditional on frozen variables and earlier actual trials,
 the current summand differences are independent and centered. Their
 second moments are at most $4s_j^2\alpha_j$. Thus
@@ -362,6 +367,7 @@ second moments are at most $4s_j^2\alpha_j$. Thus
  \E|B^j(x)-B^{j-1}(x)|
  \le\delta_j:=4\sqrt{\alpha_j/(pM)}.
 \end{equation}
+% lax end
 For each $j$, let $S_j$ be the first $m_j$ indices of $I_j$ in their
 fixed order. Delete their current summands from $B^j$ to obtain
 $B_\circ^j$, and delete only slot $i$ to obtain $B^j_{\neg i}$.
@@ -406,11 +412,13 @@ parent cell. Define the common reference descriptor
 with ties positive and using only partitions through level $j-1$.
 It is common to every tested index in $S_j$.
 
+% lax begin Lax641446Proofs.ScorePathMenu.match_probability
 For each mode and formal descriptor, a match in a slot means replacement
 with that mode and descriptor and $\chi=+1$. Its probability is
 \[
  \beta_j=\frac{\alpha_j}{2L2^{J_{j-1}}}.
 \]
+% lax end
 Mark a consistent cell in $C_j$ if any of these conditions holds:
 \begin{enumerate}
 \item For some mode and descriptor, the match fraction in $S_j$ exceeds
