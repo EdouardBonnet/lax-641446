@@ -32,6 +32,7 @@ import Lax641446.GapEstimates
 import Lax641446.GapReduction
 import Lax641446.GoodScoreStage
 import Lax641446.HistoryNoise
+import Lax641446.KeyEnumeration
 import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
 import Lax641446.LineSupport
