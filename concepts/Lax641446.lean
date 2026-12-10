@@ -40,9 +40,12 @@ import Lax641446.FiniteCuts
 import Lax641446.FiniteSeedLaws
 import Lax641446.FiniteWeights
 import Lax641446.ForcedBudget
+import Lax641446.ForcedDecrease
 import Lax641446.ForcedHistory
 import Lax641446.ForcedMatchCost
+import Lax641446.ForcedPathLaw
 import Lax641446.ForcedProjections
+import Lax641446.ForcedVelocity
 import Lax641446.FormulaAddresses
 import Lax641446.FormulaCapture
 import Lax641446.FormulaComparisons
@@ -213,6 +216,7 @@ import Lax641446.TripleCalibration
 import Lax641446.TruthSlots
 import Lax641446.UniformHardness
 import Lax641446.VariationMeasure
+import Lax641446.VerticalMatch
 import Lax641446.WeightNormalization
 import Lax641446.WeightReplacement
 import Lax641446.WeightReplication

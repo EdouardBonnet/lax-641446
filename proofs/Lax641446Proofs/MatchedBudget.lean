@@ -123,7 +123,7 @@ private theorem ratio_regular (d : Frame H j) (hp : 0<(choice H j).batch) (P : S
   rw [abs_of_nonneg (div_nonneg range.1 pos.le)]
   exact div_le_div_of_nonneg_right range.2 pos.le
 
-private theorem local_cost (d : Frame H j) (h : Score b → Bool) (x : History H M) (a : ℕ) (e : a=j.val) :
+theorem local_cost (d : Frame H j) (h : Score b → Bool) (x : History H M) (a : ℕ) (e : a=j.val) :
     (∑ u : Fin (count k H.history (a+1)), (|vector (M:=M) H h (a+1) x u|-
       direction (d.deleted (M:=M) h x (d.parent (u.cast (congrArg (fun s => count k H.history (s+1)) e))))*vector (M:=M) H h (a+1) x u))=loss d h x := by
   subst a

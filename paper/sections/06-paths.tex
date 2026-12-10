@@ -228,16 +228,18 @@ integrable signed functions by subtraction. One may include independent
 numerical noises in $\Gamma$, or integrate them in $h_j$ first.
 % lax end
 
+% lax begin Lax641446Proofs.AdaptiveSlot.ordinary
 In particular the identity permits $Q_0$ to depend on the new $C_j$,
 its fine gradient, marks, and all current questions. There is no
 conditioning on $C_j$ in Equation~\ref{eq:match-probability}: that
 partition is an output of $\Gamma$.
+% lax end
 % lax begin Lax641446Proofs.DeletedOrientation.stable
 Deleting the whole subbatch in
 $B_\circ^j$ ensures that the reference sign stays fixed as $T_i$ is
 redrawn.
 % lax end
-% lax begin Lax641446Proofs.AdaptiveSlot.ordinary
+% lax begin Lax641446Proofs.ForcedVelocity.curve
 It is essential here that we do not retain the old trial's fine
 partition after replacing its path data.
 % lax end
@@ -282,6 +284,8 @@ is not multiplied by the reciprocal match probability.
 % lax begin Lax641446Proofs.MatchedGradients.hit
 For a vertical mode, retain the hit in the empirical fraction:
 $f_{m,z}^{\rm hit}=\operatorname{avg}_{i\in S}\ind_{E_i}r_i^{\rm path}(z)$.
+% lax end
+% lax begin Lax641446Proofs.VerticalMatch.conditional
 The same calculation, now conditional on $\cZ$, gives
 \begin{equation}\label{eq:match-hit-transfer}
  \operatorname{avg}_{i\in S}\E_{\rm forced}
@@ -338,24 +342,34 @@ ordinary differentiation gives
    =\sum_zK_{j,z}(B(u))(D^+(z)-D^-(z)).
 \end{equation}
 % lax end
-% lax begin Lax641446Proofs.ScorePathSlope.decrease
+% lax begin Lax641446Proofs.ForcedVelocity.speed
 Each slope is $\sigma_{\operatorname{par}(z)}w_z$ with
-$0\le w_z\le2$. Its negative part is bounded, conservatively, by
+$0\le w_z\le2$.
+% lax end
+% lax begin Lax641446Proofs.ScorePathSlope.decrease
+Its negative part is bounded, conservatively, by
 $2\sum_zd_z(B(u))$: if $\sigma K\ge0$ the coordinate contributes
 no negative part, whereas if $\sigma K<0$, then
 $-w_z\sigma K\le2(-\sigma K)\le2d_z$.
 % lax end
-% lax begin Lax641446Proofs.ScorePathSlope.expected
+% lax begin Lax641446Proofs.ForcedPathLaw.uniform_time
 Integrating in $u$ and using Equation~\ref{eq:full-state-forcing}
 identifies the uniform-time law with the actual gradient law in
-Equation~\ref{eq:match-defect-transfer}. Converting the two endpoints
+Equation~\ref{eq:match-defect-transfer}.
+% lax end
+% lax begin Lax641446Proofs.ForcedPathLaw.costs
+Converting the two endpoints
 with Equation~\ref{eq:adaptive-endpoint-bound} proves, for every mode,
+% lax end
+% lax begin Lax641446Proofs.ForcedDecrease.decrease
 \begin{equation}\label{eq:oriented-path-bound}
  \operatorname{avg}_{i\in S}\E_{\rm forced}
  \left(\frac{h_{j-1}(B^j_{\neg i}+sD^-)
                -h_{j-1}(B^j_{\neg i}+sD^+)}s\right)_+
  \le10\Delta\nu.
 \end{equation}
+% lax end
+% lax begin Lax641446Proofs.ScorePathSlope.expected
 Here eight units pay for fine negative variation and two for the
 endpoints. The estimates are uniform in the number of slots, cells,
 and descriptors.
