@@ -16,6 +16,7 @@ import Lax641446.CompiledInstances
 import Lax641446.CompleteRelations
 import Lax641446.ConditionalComparisons
 import Lax641446.ConditionalTypes
+import Lax641446.CumulativeComparison
 import Lax641446.DeletedBackgrounds
 import Lax641446.DemandSlots
 import Lax641446.DemandTemplate
@@ -30,6 +31,7 @@ import Lax641446.FiniteWeights
 import Lax641446.FormulaAddresses
 import Lax641446.FormulaCapture
 import Lax641446.FormulaDemand
+import Lax641446.FormulaHistory
 import Lax641446.FormulaSchedule
 import Lax641446.FormulaScores
 import Lax641446.FormulaTests

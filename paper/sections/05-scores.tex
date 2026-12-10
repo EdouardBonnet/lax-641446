@@ -546,7 +546,9 @@ of $A$, and $\Lambda_{j-1}(m_js_j+\xi_j)$ for the second.
 % lax end
 Include also the following ordinary coupled raw differences:
 \begin{enumerate}
+% lax begin Lax641446Proofs.CumulativeComparison.realized
 \item Compare $B^0$ to $B^j+\Theta_{<j}$, with weight $T_0M/e$.
+% lax end
 \item For uniform $i\in I_j$ forced shared, compare
       $B^j+\Theta_{\le j}$ to $B^j+\Theta_{<j}$, with weight
       $T_0/(e\,p\,s_j^2)$.
@@ -634,8 +636,11 @@ The consequences of Equation~\ref{eq:assumed-score-cut} are
  \E|h(B^0)-h_{j-1}(B^j)|^2\le e\nu/M.
  \end{gathered}
 \end{equation}
+% lax begin Lax641446Proofs.CumulativeComparison.transfer
 The square bound follows by averaging raw comparisons and using
-$|u-v|^2\le|u-v|$ for $u,v\in[0,1]$. In addition,
+$|u-v|^2\le|u-v|$ for $u,v\in[0,1]$.
+% lax end
+In addition,
 \begin{equation}\label{eq:forced-shared-bound}
  \E^{i\ {\rm uniform\ shared}}
       |h_j(B^j)-h_{j-1}(B^j)|\le e p s_j^2\nu,

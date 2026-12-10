@@ -16,6 +16,7 @@ import Lax641446Proofs.CompiledInstances
 import Lax641446Proofs.CompleteRelations
 import Lax641446Proofs.ConditionalComparisons
 import Lax641446Proofs.ConditionalTypes
+import Lax641446Proofs.CumulativeComparison
 import Lax641446Proofs.DeletedBackgrounds
 import Lax641446Proofs.DemandSlots
 import Lax641446Proofs.DemandTemplate
@@ -30,6 +31,7 @@ import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.FormulaAddresses
 import Lax641446Proofs.FormulaCapture
 import Lax641446Proofs.FormulaDemand
+import Lax641446Proofs.FormulaHistory
 import Lax641446Proofs.FormulaSchedule
 import Lax641446Proofs.FormulaScores
 import Lax641446Proofs.FormulaTests

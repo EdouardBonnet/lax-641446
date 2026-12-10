@@ -266,7 +266,7 @@ theorem range (P : Sampler M k) (l : ℕ) (js : List Stage) :
       apply (abs_add_le ..).trans (add_le_add _ (ht (nextNames old x.1) w t))
       simpa [selected,actual] using hx old w true Finset.univ
 
-private theorem cumulative (P : Sampler M k) (p : ℝ) (m : ℕ) (hp : 0 < p) (hm : 0 < m)
+theorem cumulative (P : Sampler M k) (p : ℝ) (m : ℕ) (hp : 0 < p) (hm : 0 < m)
     {l : ℕ} (old : Names b l) (js : List Stage) (fits : ∀ j ∈ js, j.count*j.scale^2*p*m ≤ 4) (t : ℕ) (w : Assignment b) :
     let d := fun x : World M k l js => after old js t x w-start l js x w
     Measurable d ∧ Integrable d (worldLaw P l js) ∧ (∫ x, |d x| ∂worldLaw P l js) ≤ ((js.take t).map (allocation p m)).sum := by
