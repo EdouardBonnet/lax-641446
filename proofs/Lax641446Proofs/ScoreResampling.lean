@@ -206,6 +206,15 @@ private theorem primary_slot {b : ℕ} (P : Law (Predicate b)) (w : Assignment b
       rw [integral_prod_mul (fun r => s^2*g r) (fun a : ℝ => a^2),am2, integral_const_mul,pmf_average]
       ring
 
+theorem truth_integrable {b : ℕ} (P : Law (Predicate b)) (w : Assignment b) (ss : List ℝ)
+    (ρ : ℝ) (h0 : 0≤ρ) (h1 : ρ≤1) :
+    let μ := (pmf P).toMeasure.prod amplitude
+    Integrable (fun z => |difference (fun i : Fin ss.length => atTruth w (ss.get i)) z|) (Measure.pi (fun _ : Fin ss.length => refresh μ ρ)) := by
+  let μ := (pmf P).toMeasure.prod amplitude
+  have each (i : Fin ss.length) := primary_slot P w (ss.get i)
+  have pr : IsProbabilityMeasure (refresh μ ρ) := (marginals μ ρ h0 h1).1
+  exact ((sum_moments (fun _ : Fin ss.length => μ) _ (fun i => (each i).1) (fun i => (each i).2.1) ρ h0 h1).1.integrable one_le_two).abs
+
 /--
 ---
 conclusion: Lax641446.ScoreResampling.truth

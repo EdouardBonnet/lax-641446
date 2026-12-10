@@ -80,6 +80,8 @@ import Lax641446.RankWalk
 import Lax641446.RareConjunction
 import Lax641446.RationalTables
 import Lax641446.RepresentativeGap
+import Lax641446.ResamplingLaw
+import Lax641446.ResamplingTemplate
 import Lax641446.ReweightedInstances
 import Lax641446.RoundedScores
 import Lax641446.ScoreAmplitudeBounds

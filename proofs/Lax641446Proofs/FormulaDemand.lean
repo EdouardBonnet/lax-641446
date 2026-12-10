@@ -50,7 +50,7 @@ theorem grids (k : ℕ) (ss : List ℝ) (extraArity extraRadius : ℕ) (W : ℝ)
   field_simp
   linarith
 
-private theorem predicate {C : Common} {mix lo up bd : ℝ} {F : Formula} (E : Presentation C mix lo up bd F) :
+theorem predicate {C : Common} {mix lo up bd : ℝ} {F : Formula} (E : Presentation C mix lo up bd F) :
     Lax641446.DemandTemplate.predicateLaw E.publicSeeds.positive E.publicSeeds.primary =
       Lax641446.TruthSlots.repeated E.D C.length := by
   have original := E.sampler.primary_law

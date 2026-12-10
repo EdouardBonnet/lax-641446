@@ -12,7 +12,7 @@ open Lax641446.DemandTemplate Lax641446.ScoreErasureProduct
 open scoped Classical
 noncomputable section
 
-private theorem reads {b k d q : ℕ} (C : Coding b q) (ss : List ℝ) (draw : Fin d → Program b k)
+theorem reads {b k d q : ℕ} (C : Coding b q) (ss : List ℝ) (draw : Fin d → Program b k)
     (fit : ss.length*k≤C.arity) (s : Seeds d ss.length) (v : Fin ss.length → ℝ) :
     Lax641446.DemandTemplate.score ss draw s v = fun w =>
       numerical ss fit (fun i => (draw (s i)).test) v (restrictBits (names draw s) w) := by
