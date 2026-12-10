@@ -72,15 +72,18 @@ import Lax641446.ThresholdCuts
 import Lax641446.TowerAmbient
 import Lax641446.TowerBranchData
 import Lax641446.TowerCodimension
+import Lax641446.TowerConjugation
 import Lax641446.TowerDescent
 import Lax641446.TowerDiscriminant
 import Lax641446.TowerEvaluations
 import Lax641446.TowerExtension
 import Lax641446.TowerFiber
 import Lax641446.TowerField
+import Lax641446.TowerGlobalNorm
 import Lax641446.TowerGlobalSpace
 import Lax641446.TowerGoodFiber
 import Lax641446.TowerGoodLattice
+import Lax641446.TowerGroundSpace
 import Lax641446.TowerIndex
 import Lax641446.TowerInfinity
 import Lax641446.TowerIntegral
@@ -95,6 +98,7 @@ import Lax641446.TowerParameter
 import Lax641446.TowerPlaces
 import Lax641446.TowerPoints
 import Lax641446.TowerPole
+import Lax641446.TowerPoleBounds
 import Lax641446.TowerPoleFiber
 import Lax641446.TowerProduct
 import Lax641446.TowerRamification
@@ -102,8 +106,10 @@ import Lax641446.TowerRamifiedModel
 import Lax641446.TowerRamifiedRun
 import Lax641446.TowerRationalFiber
 import Lax641446.TowerScaledBasis
+import Lax641446.TowerSectionMap
 import Lax641446.TowerSeries
 import Lax641446.TowerSplit
+import Lax641446.TowerStability
 import Lax641446.TowerTrace
 import Lax641446.TowerZeroBranches
 import Lax641446.TowerZeroFiber

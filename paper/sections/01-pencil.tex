@@ -492,12 +492,14 @@ There are no conditions to impose elsewhere, since the rational
 coefficients and the power basis are integral at every other finite
 place.  The space contains the constant function one.
 
+% lax begin Lax641446Proofs.TowerStability.invariant
 This space is defined over $F$.  Indeed, coefficientwise $q$-Frobenius,
 fixing the formal variables $x_i$, preserves the tower equations and
 permutes all branches above each exceptional place.  It thus preserves
 the subspace $\cL_k$ in the fixed finite rational-coefficient basis of
 $V_H$.
-% lax begin Lax641446Proofs.TowerDescent.dimension
+% lax end
+% lax begin Lax641446Proofs.TowerGroundSpace.dimension
 Put a matrix whose rows form a basis of this subspace into
 reduced row echelon form.  Applying Frobenius gives another reduced row
 echelon basis of the same subspace with the same pivots.  Uniqueness of
@@ -534,7 +536,7 @@ finite place its local multiplication matrix is integral,
 so the norm
 has no finite poles and is a polynomial in $x_1$.
 % lax end
-% lax begin Lax641446Proofs.TowerNormPolynomial.degree
+% lax begin Lax641446Proofs.TowerGlobalNorm.polynomial
 At infinity,
 \[
  0\leq\operatorname{ord}_t\operatorname{Norm}(t^{2D}a)
