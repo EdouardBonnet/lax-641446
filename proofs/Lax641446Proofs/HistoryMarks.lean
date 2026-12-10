@@ -32,7 +32,7 @@ theorem batch_marginal (P : Sampler M k) (l : ℕ) (pre : List Stage) (s : Stage
     have rest := Lax641446Proofs.ScoreHistory.probability P (nextSize k l q) (qs++s::post)
     exact (ih (nextSize k l q)).comp measurePreserving_snd
 
-private theorem same_cell {l : ℕ} (old : Names b l) (pre : List Stage) (s : Stage) (post : List Stage)
+theorem same_cell {l : ℕ} (old : Names b l) (pre : List Stage) (s : Stage) (post : List Stage)
     (x : World M k l (pre++s::post)) (w v : Assignment b)
     (same : cell (levelNames old (pre++s::post) (pre.length+1) x) w=cell (levelNames old (pre++s::post) (pre.length+1) x) v) :
     let names := nextNames (previous old pre s post x) (pick l pre s post x)

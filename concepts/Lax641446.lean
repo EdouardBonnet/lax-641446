@@ -1,3 +1,4 @@
+import Lax641446.AdaptiveSlot
 import Lax641446.AdjacentNoise
 import Lax641446.AmplitudeVariation
 import Lax641446.AnalyticSoundness
@@ -23,6 +24,7 @@ import Lax641446.ConditionalComparisons
 import Lax641446.ConditionalTypes
 import Lax641446.CumulativeComparison
 import Lax641446.DeletedBackgrounds
+import Lax641446.DeletedOrientation
 import Lax641446.DemandSlots
 import Lax641446.DemandTemplate
 import Lax641446.EntropyClipping
@@ -151,6 +153,7 @@ import Lax641446.SumRectangles
 import Lax641446.TagDichotomy
 import Lax641446.TagFields
 import Lax641446.ThresholdCuts
+import Lax641446.TimedSlot
 import Lax641446.TowerAlgorithmBounds
 import Lax641446.TowerAmbient
 import Lax641446.TowerBranchData

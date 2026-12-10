@@ -128,25 +128,8 @@ theorem sample_draw (D : Test H M) (sh : D.req=none) (i : Fin D.count) (x : Labe
 private theorem tag_integral (D : Test H M) (P : Sampler M k) (f : Fresh b k → ℝ) (mf : Measurable f) (C : ℝ) (cap : ∀ z, |f z|≤C) :
     let J := 2^(endSize k 0 D.pre)
     (∫ t, if t.1=none then f t.2 else 0 ∂payloadLaw D P)=
-      (1-D.stage.rate)*∫ z, f z ∂freshLaw P (chosen (J:=J) none) := by
-  let R := max 1 C
-  have pos : 0<R := lt_of_lt_of_le zero_lt_one (le_max_left ..)
-  let g := fun z => f z/R
-  have bound (z) : |g z|≤1 := by
-    rw [show |g z|=|f z|/R by simp [g,abs_div,abs_of_pos pos],div_le_iff₀ pos,one_mul]
-    exact (cap z).trans (le_max_right ..)
-  have eq := Lax641446Proofs.MarkedTrials.atTag P (2^(endSize k 0 D.pre)) D.stage.rate D.stage.lower D.stage.upper none g (mf.div_const R) bound
-  have restore z : R*g z=f z := by dsimp only [g]; field_simp
-  have tagged_eq (t : Payload D) : (if t.1=none then f t.2 else 0)=R*(if t.1=none then g t.2 else 0) := by
-    split_ifs <;> simp [restore]
-  dsimp only
-  simp_rw [tagged_eq]
-  rw [integral_const_mul]
-  change R*(∫ t, if t.1=none then g t.2 else 0 ∂Lax641446.PresentedTrials.trialLaw P _ _ _ _)=_
-  rw [eq]
-  change R*((1-D.stage.rate)*_) = _
-  rw [mul_left_comm,←integral_const_mul]
-  simp_rw [restore]
+      (1-D.stage.rate)*∫ z, f z ∂freshLaw P (chosen (J:=J) none) :=
+  Lax641446Proofs.MarkedTrials.atTag_bounded P _ _ _ _ none f mf C cap
 
 /--
 ---

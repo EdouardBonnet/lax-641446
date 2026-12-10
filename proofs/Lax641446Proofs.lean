@@ -1,3 +1,4 @@
+import Lax641446Proofs.AdaptiveSlot
 import Lax641446Proofs.AdjacentNoise
 import Lax641446Proofs.AmplitudeVariation
 import Lax641446Proofs.AnalyticSoundness
@@ -23,6 +24,7 @@ import Lax641446Proofs.ConditionalComparisons
 import Lax641446Proofs.ConditionalTypes
 import Lax641446Proofs.CumulativeComparison
 import Lax641446Proofs.DeletedBackgrounds
+import Lax641446Proofs.DeletedOrientation
 import Lax641446Proofs.DemandSlots
 import Lax641446Proofs.DemandTemplate
 import Lax641446Proofs.EntropyClipping
@@ -151,6 +153,7 @@ import Lax641446Proofs.SumRectangles
 import Lax641446Proofs.TagDichotomy
 import Lax641446Proofs.TagFields
 import Lax641446Proofs.ThresholdCuts
+import Lax641446Proofs.TimedSlot
 import Lax641446Proofs.TowerAlgorithmBounds
 import Lax641446Proofs.TowerAmbient
 import Lax641446Proofs.TowerBranchData

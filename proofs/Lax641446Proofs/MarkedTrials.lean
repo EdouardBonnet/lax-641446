@@ -53,17 +53,20 @@ private theorem fresh_mean (P : Sampler M k) (v : Vertical M) (w : Assignment b)
   rw [freshLaw,integral_fun_fst (fun z : Lax641446.ScoreCells.Program b k × Lax641446.ScoreCells.Program b k => indicator (z.1.eval w)),Lax641446Proofs.PrimaryScoreLaw.pmf_average]
   simpa [Lax641446.PrimitivePrograms.pairEval] using eq
 
-theorem atTag (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) (c : Option (Tag M J))
-    (f : Fresh b k → ℝ) (mf : Measurable f) (cap : ∀ x, |f x| ≤ 1) :
+theorem atTag_bounded (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) (c : Option (Tag M J))
+    (f : Fresh b k → ℝ) (mf : Measurable f) (C : ℝ) (cap : ∀ x, |f x| ≤ C) :
     (∫ z, if z.1=c then f z.2 else 0 ∂trialLaw P J α h0 h1) =
       (labels M J α h0 h1).weight c * ∫ y, f y ∂freshLaw P (chosen c) := by
   let G (z : Option (Tag M J) × Fresh b k) := if z.1=c then f z.2 else 0
   have mg : Measurable G := Measurable.ite (measurableSet_eq_fun measurable_fst measurable_const) (mf.comp measurable_snd) measurable_const
-  have bd (z) : |G z| ≤ 1 := by by_cases h : z.1=c <;> simp [G,h,cap]
+  have bd (z) : |G z| ≤ |C| := by
+    by_cases h : z.1=c
+    · simpa only [G,if_pos h] using (cap z.2).trans (le_abs_self C)
+    · simp [G,h]
   have mk (d : Option (Tag M J)) : Measurable (fun y : Fresh b k => (d,y)) := measurable_const.prodMk measurable_id
   have prob (m : Mode M) : IsProbabilityMeasure (freshLaw P m) := by unfold freshLaw; infer_instance
   have int (d : Option (Tag M J)) : Integrable G ((freshLaw P (chosen d)).map (fun x => (d,x))) :=
-    .of_bound mg.aestronglyMeasurable 1 (Eventually.of_forall bd)
+    .of_bound mg.aestronglyMeasurable |C| (Eventually.of_forall bd)
   change (∫ z, G z ∂_) = _
   rw [trialLaw,integral_finsetSum_measure (fun d _ => (int d).smul_measure ENNReal.ofReal_ne_top)]
   simp_rw [integral_smul_measure,integral_map (mk _).aemeasurable mg.aestronglyMeasurable]
@@ -72,7 +75,13 @@ theorem atTag (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α �
   · intro d _ ne; simp [G,ne]
   · simp
 
-private theorem weight_tag (M : Tests b) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) (m : Mode M) (d : Fin J → Bool) :
+theorem atTag (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) (c : Option (Tag M J))
+    (f : Fresh b k → ℝ) (mf : Measurable f) (cap : ∀ x, |f x| ≤ 1) :
+    (∫ z, if z.1=c then f z.2 else 0 ∂trialLaw P J α h0 h1) =
+      (labels M J α h0 h1).weight c * ∫ y, f y ∂freshLaw P (chosen c) :=
+  atTag_bounded P J α h0 h1 c f mf 1 cap
+
+theorem weight_tag (M : Tests b) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) (m : Mode M) (d : Fin J → Bool) :
     (labels M J α h0 h1).weight (some (m,d,true)) = beta M J α := by
   change α/(Fintype.card (Tag M J):ℝ) = _
   unfold beta

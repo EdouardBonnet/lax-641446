@@ -178,7 +178,7 @@ private theorem cost (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh
   rw [funext agree] at bnd
   exact bnd
 
-private theorem deleted_regular (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h)
+theorem deleted_regular (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h)
     (j : Fin U.stages) (d : Frame H j) (i : Fin (count k H.history j)) : Regular (fun x => d.deleted (M:=M) h x i) := by
   let η := noiseLaw k 0 H.history H.radius
   have pos (t) := ((Lax641446Proofs.FundedHistory.stages H).2.2.2 t).1

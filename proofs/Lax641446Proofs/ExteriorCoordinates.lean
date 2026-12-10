@@ -110,7 +110,7 @@ theorem coordinates (D : Test H M) (i : Fin D.count) (x y : Labels b k H.history
       (D.split ▸ h.2) = install 0 D.pre D.stage D.post (D.slot i) ((x (j,false),x (j,true)),trial) (D.split ▸ w.2) :=
   paired H.history D.pre D.stage D.post D.split (D.slot i) x y z.1 (force D.req z.2.1 z.2.2)
 
-private theorem split_install (l : ℕ) (pre : List Stage) (s : Stage) (post : List Stage) (i : Fin s.count)
+theorem split_install (l : ℕ) (pre : List Stage) (s : Stage) (post : List Stage) (i : Fin s.count)
     (t : Sample M k (2^(endSize k l pre))) (x : World M k l (pre++s::post)) :
     let p := Lax641446.HistorySplit.split l pre (s::post) x
     Lax641446.HistorySplit.split l pre (s::post) (install l pre s post i t x)=

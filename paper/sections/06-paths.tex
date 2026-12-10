@@ -191,8 +191,12 @@ Fix a mode $m$ and an index $i\in S$. Let $\cH_i$ contain $z$, $X$,
 every current primary pair $Y_k$, and all current trials $T_k$ except
 $T_i$. In particular it retains $Y_i$, whose original question list
 still enters the fine partition when its summand is replaced.
+% lax begin Lax641446Proofs.DeletedOrientation.erased
 The preceding partitions, $B_\circ^j$, and $\sigma$ are
-$\cH_i$-measurable. The event
+$\cH_i$-measurable.
+% lax end
+% lax begin Lax641446Proofs.AdaptiveSlot.expectation
+The event
 \[
  E_i=\{T_i\text{ is replacement in mode }m,
                   \ \tau_i=\sigma,\ \chi_i=+1\}
@@ -201,6 +205,7 @@ has the exact conditional probability
 \begin{equation}\label{eq:match-probability}
  \Prob(E_i\mid\cH_i)=\frac\alpha{2L2^J}=\beta.
 \end{equation}
+% lax end
 The number of formal parent cells is deterministic; empty cells and
 colliding labels have not reduced $J$. Conditional on $E_i,\cH_i$, the
 path data have their original mode law and $u$ is independent uniform.
@@ -226,9 +231,13 @@ numerical noises in $\Gamma$, or integrate them in $h_j$ first.
 In particular the identity permits $Q_0$ to depend on the new $C_j$,
 its fine gradient, marks, and all current questions. There is no
 conditioning on $C_j$ in Equation~\ref{eq:match-probability}: that
-partition is an output of $\Gamma$. Deleting the whole subbatch in
+partition is an output of $\Gamma$.
+% lax begin Lax641446Proofs.DeletedOrientation.stable
+Deleting the whole subbatch in
 $B_\circ^j$ ensures that the reference sign stays fixed as $T_i$ is
-redrawn. It is essential here that we do not retain the old trial's fine
+redrawn.
+% lax end
+It is essential here that we do not retain the old trial's fine
 partition after replacing its path data.
 
 Apply Equation~\ref{eq:full-state-forcing} for each $i\in S$, then
@@ -289,16 +298,23 @@ The background and the sign use none of the forced slot's fresh path
 data. This domination therefore changes only the descriptor choice.
 % lax end
 
+% lax begin Lax641446Proofs.TimedSlot.cells
 For fixed path questions, mode, descriptor, and amplitude data, the
-rebuilt fine partition is fixed as $u$ varies. Along
+rebuilt fine partition is fixed as $u$ varies.
+% lax end
+% lax begin Lax641446Proofs.TimedSlot.change
+Along
 \[
  B(u)=B^j_{\neg i}+s[(1-u)D^-+uD^+]
 \]
+% lax end
+% lax begin Lax641446Proofs.TimedSlot.derivative
 ordinary differentiation gives
 \begin{equation}\label{eq:path-derivative}
  \frac1s\frac{\dd}{\dd u}h_j(B(u))
    =\sum_zK_{j,z}(B(u))(D^+(z)-D^-(z)).
 \end{equation}
+% lax end
 % lax begin Lax641446Proofs.ScorePathSlope.decrease
 Each slope is $\sigma_{\operatorname{par}(z)}w_z$ with
 $0\le w_z\le2$. Its negative part is bounded, conservatively, by
