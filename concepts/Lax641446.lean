@@ -128,6 +128,7 @@ import Lax641446.ScoreStageOrientation
 import Lax641446.ScoreTables
 import Lax641446.ScoreTestParameters
 import Lax641446.SignedRectangles
+import Lax641446.SharedStages
 import Lax641446.StageComparisons
 import Lax641446.SumRectangles
 import Lax641446.TagDichotomy

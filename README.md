@@ -120,6 +120,8 @@ Forcing a uniformly chosen slot to be shared gives the coarse and fine lookups o
 
 At any distinguished slot, the auxiliary trial can be redrawn with the entire primary array held fixed. On every replacement, changing the old amplitude preserves the processed score and all noise levels pointwise. In the ordinary history the amplitude projection thus equals the forced-shared projection multiplied by the exact shared probability. [Ordinary and forced projections](proofs/Lax641446Proofs/RedrawnSlot.lean)
 
+Enumerating every active half-slot once gives the captured signal and both amplitude approximations on one labelled array. The total squared distance from the initial component to the forced coarse component is at most $16e\nu$, and the coarse-to-fine distance squared is at most $2e\nu$. [Multistage amplitude transfer](proofs/Lax641446Proofs/SharedStages.lean)
+
 All comparison forms now occur in one finite score source for every formula. Lean constructs a single arity, radius, mesh and rational mass bound before the input formula. At every satisfying input the source satisfies the positive interface, with raw witness cost below 4 and both demand tails. A low-cost lookup on this same source simultaneously satisfies the refresh, cumulative, final variation, marked, projected and forced comparison estimates. The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
 
 

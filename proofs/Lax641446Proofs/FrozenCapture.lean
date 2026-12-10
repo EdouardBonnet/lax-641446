@@ -15,9 +15,6 @@ private def coordinates (p : Equiv.Perm (Slot h)) : Equiv.Perm (Coord h) := p.pr
 private def permute (b : ℕ) (p : Equiv.Perm (Slot h)) : Sample b h ≃ᵐ Sample b h :=
   (MeasurableEquiv.piCongrLeft (fun c : Coord h => Value b c.2) (coordinates p)).symm
 
-private theorem permute_apply (p : Equiv.Perm (Slot h)) (x : Sample b h) (c : Coord h) :
-    permute b p x c = x (p c.1,c.2) := rfl
-
 private theorem preserving (P : Law (Predicate b)) (p : Equiv.Perm (Slot h)) :
     MeasurePreserving (permute b p) (Measure.pi (entry (h:=h) P)) (Measure.pi (entry P)) := by
   have pr (c : Coord h) : IsProbabilityMeasure (entry P c) := by cases c with | mk _ d => cases d <;> dsimp only [entry,atom] <;> infer_instance
@@ -37,7 +34,8 @@ private theorem symmetric (ss : List ℝ) (e : Slot h ≃ Fin ss.length) (p : Eq
   funext w
   rw [score_sum,score_sum]
   have eq := Equiv.sum_comp p (fun i => ss.get (e i)*x (i,true)*indicator (x (i,false) w))
-  simpa only [permute_apply,same] using eq
+  change (∑ i, ss.get (e i)*x (p i,true)*indicator (x (p i,false) w))=_
+  simpa only [same] using eq
 
 private theorem reindex (P : Law (Predicate b)) (p : Equiv.Perm (Slot h)) (f : Sample b h → ℝ) (unchanged : ∀ x, f (permute b p x)=f x)
     (A B : Finset (Coord h)) (sets : ∀ c, c∈A ↔ coordinates p c∈B) (x : Sample b h) :
