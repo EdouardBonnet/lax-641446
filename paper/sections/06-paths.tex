@@ -42,6 +42,7 @@ This conditional-on-$X$ product is the independence statement we use.
 After mixing over $X$, no mutual independence of interpreted trials
 is needed.
 
+% lax begin Lax641446Proofs.DeletedBackgrounds.independent
 Let $V_C(Y_i,T_i)$ be the current slot summand, including its factor $s$.
 Then
 \[
@@ -57,6 +58,7 @@ of these slots preserve the product law and send one deleted sum to
 another. Denote the common law by $\kappa_z(\dd B,\dd C)$.
 The actual fine partition $C_j$ is not a coordinate of this kernel.
 
+% lax end
 Write $\phi_C(B)$ for lookup smoothed through the preceding partition
 sequence $C$. In the experiment forcing $i$ shared, put
 $F_i=\phi_{C^-}(B^j_{\neg i}+sa_ir_i)$, where $r_i$ is the predicate
@@ -78,11 +80,14 @@ It is a version of every $g_i$, evaluated at the predicate represented
 by $\cR_i$ and at $a_i$. It depends on the actual predicate $r$, not
 its presentation. In particular $g_z(0,a)=0$. An unused queried position
 in a zero-predicate presentation can change $C_j$, but it cannot change
+% lax begin Lax641446Proofs.DeletedBackgrounds.response
 Equation~\ref{eq:common-amplitude-kernel}, which uses only the preceding
 partitions. Independent sampled predicates may have overlapping bit
 names; independence here concerns samples and does not require disjoint
 supports on the assignment cube.
 
+% lax end
+% lax begin Lax641446Proofs.DeletedBackgrounds.subbatch
 For $i\in S$, extend this background by
 $\sigma=\operatorname{sign}K_{j-1}(B_\circ^j)$.
 The triple $(B^j_{\neg i},C^-,\sigma)$ still uses none of $Y_i$ and is
@@ -93,6 +98,7 @@ This extended independence is asserted only for $i\in S$.
 The sign can be correlated with the remaining background, and indices
 outside $S$ can enter its definition.
 
+% lax end
 Define the coarse width on any actual predicate $r$ by
 \begin{equation}\label{eq:coarse-width}
  F_z(r)=\int\frac{\phi_C(B+s\sigma r)-\phi_C(B-s\sigma r)}s
