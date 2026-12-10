@@ -6,16 +6,17 @@ open Lax641446.PrimitiveFamily Lax641446.ExteriorSelection Lax641446.RareConjunc
 open scoped Classical
 noncomputable section
 
-private structure Sizes where
-  count : ℕ
-  arity : Fin count → ℕ
+private abbrev Sizes := (n : ℕ) × (Fin n → ℕ)
+
+private abbrev Sizes.count (T : Sizes) := T.1
+private abbrev Sizes.arity (T : Sizes) := T.2
 
 private def sizes {b : ℕ} (D : BitSystem b) : Sizes := ⟨D.count,fun j => (D.test j).arity⟩
 private def prescribed (k m : ℕ) : Sizes := ⟨k+1, Fin.cases ((m+1)*m) (fun _ => 22*m)⟩
 
 private theorem fixed_sizes {b : ℕ} (D : BitSystem b) (ordinary : ∀ j, (D.ordinary j).arity=22) :
     sizes D=prescribed D.extras (Fintype.card D.questions.Kˣ) := by
-  apply congrArg (fun f : Fin D.count → ℕ => Sizes.mk D.count f)
+  apply congrArg (fun f : Fin D.count → ℕ => (⟨D.count,f⟩ : Sizes))
   funext i
   have card : Fintype.card D.questions.K=Fintype.card D.questions.Kˣ+1 := by
     rw [Fintype.card_units]; have := Fintype.card_pos (α:=D.questions.K); omega

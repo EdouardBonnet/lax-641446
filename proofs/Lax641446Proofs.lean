@@ -48,6 +48,7 @@ import Lax641446Proofs.PencilPresentation
 import Lax641446Proofs.PrefixInformation
 import Lax641446Proofs.PrefixLaws
 import Lax641446Proofs.PrefixShortening
+import Lax641446Proofs.PrimaryScoreLaw
 import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.ProductMixing
 import Lax641446Proofs.QuadraticCorrection
