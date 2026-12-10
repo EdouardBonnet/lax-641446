@@ -273,6 +273,7 @@ cut variance is arbitrarily small.
 
 \subsection{The order of the constants}
 
+% lax begin Lax641446Proofs.FormulaSchedule.controls
 We first fix the signal-loss tolerance $e$, the clipping bound $B_*$, and
 the signal threshold $\gamma$, together with the resulting inputs
 $b_0,K_0,B_0$ to Lemma~\ref{lem:rare-event}. Choose rational constants
@@ -285,12 +286,14 @@ $b_0,K_0,B_0$ to Lemma~\ref{lem:rare-event}. Choose rational constants
  b_0=b_*/[8(T_0+1)],\quad K_0=16/\gamma,\quad B_0=B_*.
  \end{gathered}
 \end{equation}
-% lax begin Lax641446Proofs.ScoreTestParameters.formulas
+% lax end
+% lax begin Lax641446Proofs.ScoreTestParameters.presentations
 These constants have no dependence on conjunction length. Apply
 Lemma~\ref{lem:rare-event} to $b_0,K_0,B_0$ and choose its length $t$
 and tolerance $\eps>0$. We can decrease $\eps$ to make it rational.
 From now on $p=p_*^t$ is fixed. Let $V$ be the number of fixed type
 % lax end
+% lax begin Lax641446Proofs.FormulaSchedule.family
 patterns together with the iid conjunction law, and let $Q$ be the
 number of required ordered conjunction couplings, counting the changed
 coordinate. Our path menu below has $L=V+2Q+2$ entries. Set
@@ -304,6 +307,7 @@ Choose an integer
 \begin{equation}\label{eq:stage-number}
  M\ge\frac{32B_*K_*(T_0+3)}{c_1\Delta}.
 \end{equation}
+% lax end
 The remaining parameters are chosen sequentially in
 Subsection~\ref{subsec:funding}. This order will be justified by estimates
 whose constants are independent of the later stage sizes.
@@ -562,7 +566,7 @@ Equation~\ref{eq:reference-sign} occurs only in the analysis.
 
 \subsection{A sequential rational funding schedule}\label{subsec:funding}
 
-% lax begin Lax641446Proofs.ScoreFunding.schedule
+% lax begin Lax641446Proofs.FundedHistory.at_stage
 The schedule makes all comparison truth costs simultaneously small while
 retaining the variance-relative estimates needed below. Every choice uses
 only parameters already fixed.
