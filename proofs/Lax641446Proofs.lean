@@ -55,6 +55,7 @@ import Lax641446Proofs.PrimaryPresentations
 import Lax641446Proofs.PrimaryScoreCoordinates
 import Lax641446Proofs.PrimaryScoreLaw
 import Lax641446Proofs.PrimitiveFamily
+import Lax641446Proofs.PrimitivePrograms
 import Lax641446Proofs.ProductMixing
 import Lax641446Proofs.ProjectedGradients
 import Lax641446Proofs.QuadraticCorrection
