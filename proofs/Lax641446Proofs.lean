@@ -82,6 +82,7 @@ import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.PrimitivePrograms
 import Lax641446Proofs.ProductMixing
 import Lax641446Proofs.ProjectedGradients
+import Lax641446Proofs.ProjectionComparisons
 import Lax641446Proofs.QuadraticCorrection
 import Lax641446Proofs.QuadraticLines
 import Lax641446Proofs.QueryLists

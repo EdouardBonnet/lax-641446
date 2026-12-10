@@ -108,6 +108,8 @@ At each funded stage, the actual history yields the independent labelled batch u
 
 The shared experiment now draws a uniform unfrozen slot. Each endpoint experiment draws a tested slot and a fresh uniform descriptor, forces the chosen path, and rebuilds the refined query partition. The funded numerical comparisons bound the expected difference between the two smoothing levels on these laws. Their truth cost fits the stage budget at every perfect assignment. [Forced trial laws](proofs/Lax641446Proofs/ForcedHistory.lean) · [Weights and lookup bounds](proofs/Lax641446Proofs/ForcedBudget.lean)
 
+For a pair of local scores on a history with a cell refinement, the coarse-to-fine comparison now has a finite numerical scheme. Its mass is exactly $15J/(8\xi)$ for $J$ parent cells at radius $\xi$. Its lookup cost bounds the expected sum of the absolute discrepancies between the coarse gradient and the sums of its child gradients. [Numerical gradient comparison](proofs/Lax641446Proofs/ProjectionComparisons.lean)
+
 
 
 
