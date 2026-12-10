@@ -29,6 +29,9 @@ def groundValue (F : Type) [Field F] [Algebra F K] {r n : ℕ} (L : Level K r n)
     (x : Fin (length (r^n) A H) → F) : L.F :=
   fieldValue L A H ((packing (r^n) A H).symm (Lax641446.TowerDescent.extend F K _ x))
 
+axiom twist_entry {N : ℕ} {A : Finset K} {H : ℕ} (σ : K ≃+* K) (P : Numerators N A H) (i : Fin (length N A H)) :
+    packing N A H (Lax641446.TowerStability.twist σ P) i=σ (packing N A H P i)
+
 axiom dimension (F : Type) [Field F] [Fintype F] [Algebra F K] [CharP K 2] [IsAlgClosed K]
     (s : ℕ) (positive : 0<s) (size : Fintype.card F=(2^s)^2) (n : ℕ)
     (L : Level K (2^s) n) (liftable : AllowsEvaluation L) :

@@ -38,7 +38,15 @@ private theorem substitute (N : ℕ) (A : Finset K) (H : ℕ) (u : Option K) (P 
   have c : (place K u).comp (algebraMap K (RatFunc K))=(incl K).comp PowerSeries.C := RingHom.ext (Lax641446.TowerLocalBasis.constants u)
   rw [c]; rfl
 
-private theorem at_finite (N : ℕ) (A : Finset K) (H : ℕ) (a : K) (P : Numerators N A H) (i : Fin N) :
+/--
+---
+conclusion: Lax641446.TowerJets.finite_coefficients
+---
+Substitution in the rational coefficients gives their Taylor expressions
+at the finite base point. Their denominator is cleared by the indicated
+uniformizer power.
+-/
+theorem finite_coefficients (N : ℕ) (A : Finset K) (H : ℕ) (a : K) (P : Numerators N A H) (i : Fin N) :
     (incl K PowerSeries.X)^(if a∈A then H else 0)*place K (some a) (coordinates N A H P i)∈Set.range (incl K) := by
   rw [substitute]
   change _*value _ (chart K a RatFunc.X⁻¹) _ _ _∈_
@@ -63,7 +71,7 @@ theorem jets (N : ℕ) (A : Finset K) (H : ℕ) (u : Option K) (inside : ∀ a, 
   let v := place K u
   have exists_entry (P : Numerators N A H) (i : Fin N) : t^H * v (coordinates N A H P i)∈Set.range J := by
     cases u with
-    | some a => simpa only [if_pos (inside a rfl)] using at_finite N A H a P i
+    | some a => simpa only [if_pos (inside a rfl)] using Lax641446.TowerJets.finite_coefficients N A H a P i
     | none =>
       have x : atInfinity K RatFunc.X=J PowerSeries.X :=
         (RatFunc.coe_X (F:=K)).trans (PowerSeries.coe_X (R:=K)).symm
@@ -113,7 +121,7 @@ theorem ordinary [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (n : ℕ
     rw [b.repr_reindex_apply] at c
     simp only [ix,Equiv.symm_apply_apply,pow_zero,one_mul] at c
     rw [show b.repr x i=_ from c]
-    simpa only [if_neg mem,pow_zero,one_mul] using at_finite _ A H a P (ix i)
+    simpa only [if_neg mem,pow_zero,one_mul] using Lax641446.TowerJets.finite_coefficients _ A H a P (ix i)
   choose z hz using coord
   let y : I → O := ∑ i : I,z i • base i
   have maps (u : I) : e x u=J (y u) := by

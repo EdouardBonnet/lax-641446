@@ -59,11 +59,17 @@ private theorem local_map (σ : K ≃+* K) {r n : ℕ} (L : Level K r n) (g : L.
   rw [same] at hh
   exact hh
 
-private theorem mapped_value (σ : K ≃+* K) {r n : ℕ} (L : Level K r n) (g : L.F →+* L.F)
-    (gc : ∀ c,g (algebraMap (RatFunc K) L.F c)=algebraMap (RatFunc K) L.F (rational σ c))
-    (gb : ∀ i,g (L.basis i)=L.basis i)
-    (A : Finset K) (fixes : ∀ a∈A, σ a=a) (H : ℕ) (P : Numerators (r^n) A H) :
-    g (fieldValue L A H P)=fieldValue L A H (twist σ P) := by
+/--
+---
+conclusion: Lax641446.TowerStability.coordinate
+---
+A coefficient automorphism fixing the chosen base values fixes the
+common denominator. On its numerator it acts coefficientwise.
+-/
+theorem coordinate (σ : K ≃+* K) (N : ℕ) (A : Finset K) (fixes : ∀ a∈A, σ a=a) (H : ℕ)
+    (P : Numerators N A H) (i : Fin N) :
+    Lax641446.TowerConjugation.rational σ (Lax641446.TowerAmbient.coordinates N A H P i)=
+      Lax641446.TowerAmbient.coordinates N A H (twist σ P) i := by
   let a := algebraMap K (RatFunc K)
   let Xr := (RatFunc.X : RatFunc K)⁻¹
   let φ := rational σ
@@ -77,9 +83,14 @@ private theorem mapped_value (σ : K ≃+* K) {r n : ℕ} (L : Level K r n) (g :
     apply Finset.prod_congr rfl
     intro b hb
     simp [fixes b hb]
-  have coord (i : Fin (r^n)) : φ (coordinates _ A H P i)=coordinates _ A H (twist σ P) i := by
-    change φ ((P i : Polynomial K).eval₂ a Xr / (denominator A H).eval₂ a Xr)=_
-    rw [map_div₀,eval,eval,denom]; rfl
+  change φ ((P i : Polynomial K).eval₂ a Xr / (denominator A H).eval₂ a Xr)=_
+  rw [map_div₀,eval,eval,denom]; rfl
+
+private theorem mapped_value (σ : K ≃+* K) {r n : ℕ} (L : Level K r n) (g : L.F →+* L.F)
+    (gc : ∀ c,g (algebraMap (RatFunc K) L.F c)=algebraMap (RatFunc K) L.F (rational σ c))
+    (gb : ∀ i,g (L.basis i)=L.basis i)
+    (A : Finset K) (fixes : ∀ a∈A, σ a=a) (H : ℕ) (P : Numerators (r^n) A H) :
+    g (fieldValue L A H P)=fieldValue L A H (twist σ P) := by
   let x := fieldValue L A H P
   let y := fieldValue L A H (twist σ P)
   have orig (i) : L.basis.repr x i=coordinates _ A H P (numbering r n i) :=
@@ -90,7 +101,7 @@ private theorem mapped_value (σ : K ≃+* K) {r n : ℕ} (L : Level K r n) (g :
   conv_lhs => rw [←L.basis.sum_repr x,map_sum]
   conv_rhs => rw [←L.basis.sum_repr y]
   exact Finset.sum_congr rfl (fun i _ => by
-    rw [Algebra.smul_def,Algebra.smul_def,map_mul,gc,gb,orig,image]; exact congrArg (fun z => algebraMap (RatFunc K) L.F z*L.basis i) (coord _))
+    rw [Algebra.smul_def,Algebra.smul_def,map_mul,gc,gb,orig,image]; exact congrArg (fun z => algebraMap (RatFunc K) L.F z*L.basis i) (Lax641446.TowerStability.coordinate σ _ A fixes H P _))
 
 /--
 ---

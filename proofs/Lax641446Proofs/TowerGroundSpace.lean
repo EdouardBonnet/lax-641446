@@ -8,7 +8,15 @@ open scoped Classical BigOperators
 noncomputable section
 variable {K : Type} [Field K]
 
-private theorem coordinates {N : ℕ} {A : Finset K} {H : ℕ} (σ : K ≃+* K) (P : Numerators N A H) (i : Fin (length N A H)) :
+/--
+---
+conclusion: Lax641446.TowerGroundSpace.twist_entry
+---
+The coordinate at a numbered position is a particular polynomial
+coefficient. Coefficientwise substitution transforms this entry by
+the automorphism of constants.
+-/
+theorem twist_entry {N : ℕ} {A : Finset K} {H : ℕ} (σ : K ≃+* K) (P : Numerators N A H) (i : Fin (length N A H)) :
     packing N A H (twist σ P) i=σ (packing N A H P i) := by
   let u : Fin N × Fin ((A.card+1)*H+1) := finProdFinEquiv.symm i
   change ((P u.1 : Polynomial K).map σ.toRingHom).coeff u.2=σ ((P u.1 : Polynomial K).coeff u.2)
@@ -50,7 +58,7 @@ theorem dimension (F : Type) [Field F] [Fintype F] [Algebra F K] [CharP K 2] [Is
   have stable (x) (hx : x∈V) : (fun i => (x i)^Fintype.card F)∈V := by
     obtain ⟨P,hP,rfl⟩ := hx
     refine ⟨twist σ P,(member _).mpr (Lax641446.TowerStability.invariant σ L liftable A fixes H _ P ((member P).mp hP)),?_⟩
-    funext i; exact (coordinates σ P i).trans (action _)
+    funext i; exact (Lax641446.TowerGroundSpace.twist_entry σ P i).trans (action _)
   have equal := Lax641446.TowerDescent.dimension (F:=F) V stable
   refine ⟨rational F V,lower.trans_eq ((e.finrank_map_eq W).symm.trans equal.symm),fun x => ?_⟩
   change extend F K _ x∈W.map e.toLinearMap ↔ _

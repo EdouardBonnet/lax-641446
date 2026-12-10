@@ -40,6 +40,9 @@ axiom coefficients (L : Level K r n) (A : Finset K) (H : ℕ) (P : Numerators (r
     b.repr (localValue L u d (fieldValue L A H P)) i =
       (incl K PowerSeries.X)^d * place K u (coordinates (r^n) A H P i)
 
+axiom finite_coefficients (N : ℕ) (A : Finset K) (H : ℕ) (a : K) (P : Numerators N A H) (i : Fin N) :
+    (incl K PowerSeries.X)^(if a∈A then H else 0)*place K (some a) (coordinates N A H P i)∈Set.range (incl K)
+
 axiom jets (N : ℕ) (A : Finset K) (H : ℕ) (u : Option K) (inside : ∀ a, u=some a → a∈A) :
     ∃ j : Numerators N A H →ₗ[K] (Fin N → PowerSeries K), ∀ P i,
       incl K (j P i)=(incl K PowerSeries.X)^H * place K u (coordinates N A H P i)

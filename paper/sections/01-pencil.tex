@@ -525,8 +525,10 @@ with kernel $\F_r$, hence is onto.  Each equation
 $S(Y)=f(\beta)$ has exactly $r$ distinct roots in
 $F\setminus\F_r$.  Induction proves the count and describes all tuples.
 % lax end
+% lax begin Lax641446Proofs.TowerZeroCount.regular
 All functions in $\cL$ are regular at these tuples, so evaluation is
 well defined.
+% lax end
 
 Let $a$ be a nonzero element of the span of products of two elements
 of $\cL_k$.  It is integral at every finite place, and $t^{2D}a$ is
@@ -556,18 +558,20 @@ values $a_1,\ldots,a_N$, and
    =\sum_{j=1}^N\operatorname{ord}_{x_1-b}(a_j).
 \]
 % lax end
-% lax begin Lax641446Proofs.EvaluationPencil.zero_fraction
+% lax begin Lax641446Proofs.TowerZeroCount.zeros
 Each zero evaluation contributes at least one to this sum.  In
 particular, several zero branches above the same $b$ are counted with
 their full multiplicity.  Equation~\ref{eq:pencil-norm-degree} bounds
 the total number of zero evaluation positions by $2DN$.
 % lax end
 
+% lax begin Lax641446Proofs.TowerEvaluationCode.build
 Evaluation on these positions is injective on $\cL$: if a nonzero
 function vanished everywhere, its product with the constant one would
 contradict $2DN<(q-r)N$, which follows from
 Equation~\ref{eq:pencil-parameters}.  Choose $l$ least such that
 $N=r^{l-1}\geq d$, and choose $d$ independent functions in $\cL$.
+% lax end
 % lax begin Lax641446Proofs.EvaluationPencil.normalize
 Their $d$ by $(q-r)N$ evaluation matrix has rank $d$.  Choose $d$
 independent columns and left-multiply by the inverse of their square
@@ -584,9 +588,11 @@ and Equation~\ref{eq:pencil-parameters} give
  \#\{j:Q(u_j)=0\}\leq2DN\leq\lambda_0(q-r)N=\lambda_0m.
 \]
 % lax end
+% lax begin Lax641446Proofs.TowerPencil.construct
 Since $N<rd$ for this choice of $l$, we have $m=O_r(d)$.
 This proves the algebraic assertions of Lemma~\ref{lem:pencil}; it remains
 to justify the claimed algorithm and running time.
+% lax end
 
 \subsection{A finite algorithm and its precision bounds}
 

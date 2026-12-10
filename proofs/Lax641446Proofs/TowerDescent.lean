@@ -19,7 +19,14 @@ private theorem onto {S : Type} [Field S] {m d : ℕ} (L : Submodule S (Fin m �
   change ∑ i, x i*(f i : Fin m → S) (pivot k)=x k
   simp [id]
 
-private theorem fixed [Fintype F] {x : K} (fix : x^(Fintype.card F)=x) : ∃ a : F, algebraMap F K a=x := by
+/--
+---
+conclusion: Lax641446.TowerDescent.fixed_scalar
+---
+The polynomial X to the field cardinality minus X splits over the
+ground field. Every root in an extension is therefore a ground scalar.
+-/
+theorem fixed_scalar [Fintype F] {x : K} (fix : x^(Fintype.card F)=x) : ∃ a : F, algebraMap F K a=x := by
   let p := (X : Polynomial F)^(Fintype.card F)-X
   have splits : p.Splits := Polynomial.splits_iff_card_roots.mpr (by
     rw [FiniteField.roots_X_pow_card_sub_X, FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]; simp)
@@ -46,7 +53,7 @@ theorem dimension [Fintype F] {m : ℕ} (W : Submodule K (Fin m → K))
   have sur : Function.Surjective E := onto W f t id
   have inj : Function.Injective E := (E.injective_iff_surjective_of_finrank_eq_finrank (by simp [d])).mpr sur
   have entries (i : Fin d) (j : Fin m) : ∃ a : F, algebraMap F K a=(f i : Fin m → K) j := by
-    apply fixed
+    apply Lax641446.TowerDescent.fixed_scalar
     let w : W := ⟨_,stable _ (f i).property⟩
     have eq : w=f i := inj (by
       funext k

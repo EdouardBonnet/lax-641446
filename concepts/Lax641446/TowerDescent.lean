@@ -21,6 +21,8 @@ def extend (F K : Type) [Field F] [Field K] [Algebra F K] (m : ℕ) : (Fin m →
 def rational (F : Type) [Field F] {K : Type} [Field K] [Algebra F K] {m : ℕ} (W : Submodule K (Fin m → K)) :
     Submodule F (Fin m → F) := (W.restrictScalars F).comap (extend F K m)
 
+axiom fixed_scalar [Fintype F] {x : K} (fix : x^(Fintype.card F)=x) : ∃ a : F, algebraMap F K a=x
+
 axiom dimension [Fintype F] {m : ℕ} (W : Submodule K (Fin m → K))
     (stable : ∀ x∈W, (fun i => (x i)^(Fintype.card F))∈W) :
     Module.finrank F (rational F W)=Module.finrank K W
