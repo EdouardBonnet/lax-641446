@@ -134,6 +134,10 @@ The clipped projected amplitudes satisfy both second-moment inequalities in the 
 
 All comparison forms now occur in one finite score source for every formula. Lean constructs a single arity, radius, mesh and rational mass bound before the input formula. At every satisfying input the source satisfies the positive interface, with raw witness cost below 4 and both demand tails. A low-cost lookup on this same source simultaneously satisfies the refresh, cumulative, final variation, marked, projected and forced comparison estimates. Along a shared slot, the full amplitude integral of the absolute gradient on its positive cells bounds the change between any 2 supported amplitudes. [Amplitude oscillation](proofs/Lax641446Proofs/AmplitudeVariation.lean)
 
+The fine amplitude projection under the forced law is bounded by the conditional gradient mass on shared, positive cells under the ordinary law. The bound uses the exact shared probability and holds at every amplitude in $[-1,1]$. [Conditioning on the shared tag](proofs/Lax641446Proofs/SharedConditioning.lean) · [Conditional amplitude bound](proofs/Lax641446Proofs/FineAmplitude.lean)
+
+At each funded stage the shared hits occupy at most a $2p$ fraction on every unmarked cell. The marked cells cost at most $p\nu$ in expected gradient mass. Thus the normalized fine amplitude has first moment at most $32(T_0+2)p\nu$ at each stage and is bounded pointwise by $8U$ on its amplitude support. [Empirical shared hits](proofs/Lax641446Proofs/EmpiricalGradients.lean) · [Stage first moment](proofs/Lax641446Proofs/StageFirstMoment.lean)
+
 The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
 
 

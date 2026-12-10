@@ -749,14 +749,18 @@ background, depending on the current presentation only through the actual
 predicate. We therefore preserve the coarse component as the source of
 the response and use the fine component for derivative estimates.
 
+% lax begin Lax641446Proofs.SharedConditioning.amplitude
 For $i\in I_j$, define $b_i$ as the centered amplitude component of
 $h_{j-1}(B^j)$ divided by $s_j$ under the experiment forcing $i$ shared:
 \[
  s_jb_i=\E^{i,\rm sh}[h_{j-1}(B^j)\mid\cB,a_i]
                  -\E^{i,\rm sh}[h_{j-1}(B^j)\mid\cB].
 \]
+% lax end
+% lax begin Lax641446Proofs.FineAmplitude.endpoints
 Define $b_i^+$ by replacing $h_{j-1}$ with $h_j$, and put
 $g_i=\E[b_i\mid\cZ,\cR_i,a_i]$.
+% lax end
 % lax begin Lax641446Proofs.RedrawnSlot.projection
 Forcing shared does not alter the primary or freeze law. On replacement
 the score and partition ignore the primary amplitude $a_i$. Thus the
@@ -788,6 +792,8 @@ $|I_j|s_j^2\le2/(pM)$.
 
 % lax begin Lax641446Proofs.ScoreCells.derivative
 Fine differentiation along the primary amplitude gives, for every $a$,
+% lax end
+% lax begin Lax641446Proofs.FineAmplitude.component
 \begin{equation}\label{eq:component-gradient}
  |b_i^+(a)|\le\frac4{1-\alpha_j}
  \E\left[\ind_{\{i\ {\rm shared}\}}
@@ -814,15 +820,25 @@ along this amplitude path.
 Lebesgue measure on
 $[-1,1]$ is bounded by $4\lambda$, giving the factor four;
 % lax end
+% lax begin Lax641446Proofs.SharedConditioning.expectation
 conditioning
 a trial to be shared gives $1/(1-\alpha_j)$.
-Average Equation~\ref{eq:component-gradient} over $I_j$. On unmarked
+% lax end
+Average Equation~\ref{eq:component-gradient} over $I_j$.
+% lax begin Lax641446Proofs.EmpiricalGradients.sum
+On unmarked
 cells the shared-hit fraction is at most $2p$, and on marked cells at
-most one. Equations~\ref{eq:funded-bounds} and~\ref{eq:U-mean} imply
+most one.
+% lax end
+% lax begin Lax641446Proofs.StageFirstMoment.mass
+Equations~\ref{eq:funded-bounds} and~\ref{eq:U-mean} imply
+% lax end
+% lax begin Lax641446Proofs.StageFirstMoment.response
 \begin{equation}\label{eq:component-L1}
  \E\operatorname{avg}_{i\in I_j}|b_i^+|
  \le16p(T_0+1)\nu+8p\nu\le K_*p\nu.
 \end{equation}
+% lax end
 
 % lax begin Lax641446Proofs.GradientEnvelope.cutoff
 We now clip the fine component to obtain a bounded signal. Set

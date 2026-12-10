@@ -25,10 +25,12 @@ import Lax641446Proofs.DeletedBackgrounds
 import Lax641446Proofs.DemandSlots
 import Lax641446Proofs.DemandTemplate
 import Lax641446Proofs.EntropyClipping
+import Lax641446Proofs.EmpiricalGradients
 import Lax641446Proofs.EntropyRounding
 import Lax641446Proofs.EvaluationPencil
 import Lax641446Proofs.ExteriorSelection
 import Lax641446Proofs.FieldQuestions
+import Lax641446Proofs.FineAmplitude
 import Lax641446Proofs.FiniteCuts
 import Lax641446Proofs.FiniteSeedLaws
 import Lax641446Proofs.FiniteWeights
@@ -135,10 +137,12 @@ import Lax641446Proofs.ScoreSmoothing
 import Lax641446Proofs.ScoreStageOrientation
 import Lax641446Proofs.ScoreTables
 import Lax641446Proofs.ScoreTestParameters
+import Lax641446Proofs.SharedConditioning
 import Lax641446Proofs.SharedSlotPath
 import Lax641446Proofs.SharedStages
 import Lax641446Proofs.SignedRectangles
 import Lax641446Proofs.StageComparisons
+import Lax641446Proofs.StageFirstMoment
 import Lax641446Proofs.SumRectangles
 import Lax641446Proofs.TagDichotomy
 import Lax641446Proofs.TagFields

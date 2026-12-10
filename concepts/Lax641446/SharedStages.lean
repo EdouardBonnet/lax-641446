@@ -25,6 +25,12 @@ abbrev Index (D : Fin U.stages → Test H M) := (j : Fin U.stages) × Fin (D j).
 
 structure Family (H : Plan U k) (M : Tests b) where
   test : Fin U.stages → Test H M
+  actual : ∀ j,
+    let pre := (before H j).map live
+    let stage := live (choice H j)
+    let post := (afterStage H j).map live
+    ∃ (eq : H.history=pre++stage::post) (pos : 0<stage.count),
+      test j=⟨pre,stage,post,eq,stage.count,pos,id,none⟩
   level : ∀ j, (test j).pre.length=j.val
   shared : ∀ j, (test j).req=none
   indices : Index test ≃ HalfSlot H.history

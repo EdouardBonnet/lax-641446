@@ -84,7 +84,7 @@ theorem family {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
     constructor
     · linarith only [h,(paid j).scale_lower]
     · linarith only [h,(paid j).scale_upper]
-  let D : Family H (Z.tests F).M := ⟨test,level,fun _ => rfl,idx,labels,rates,scales⟩
+  let D : Family H (Z.tests F).M := ⟨test,fun j => ⟨eq j,pos j,rfl⟩,level,fun _ => rfl,idx,labels,rates,scales⟩
   refine ⟨D,?_⟩
   let W := 2*Lax641446.FormulaSchedule.error q*ν
   have total : (∑ _ : Fin Z.calibration.stages, W/Z.calibration.stages)=W := by

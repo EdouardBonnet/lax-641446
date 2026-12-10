@@ -22,7 +22,7 @@ theorem conditional_reg (H : Plan U k) (P : Sampler M k) (S : Finset (Coord (hal
   have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
   exact Lax641446Proofs.ScoreMarginals.regular_reveal _ S (Lax641446Proofs.HistoryGradients.average_regular μ (rf.comp (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable))
 
-private theorem conditional_mean (H : Plan U k) (P : Sampler M k) (S : Finset (Coord (halves H.history)))
+theorem conditional_mean (H : Plan U k) (P : Sampler M k) (S : Finset (Coord (halves H.history)))
     (f : Lax641446.FrozenScoreExperiment.Sample M k 0 H.history → ℝ) (rf : Regular f) :
     (∫ x, conditional H P S f x ∂Measure.pi (raw P.primary))=∫ y, f y ∂Lax641446.FrozenScoreExperiment.law P 0 H.history := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
@@ -34,7 +34,7 @@ private theorem conditional_mean (H : Plan U k) (P : Sampler M k) (S : Finset (C
   apply (integral_prod _ (reg.integrable ((Measure.pi η).prod μ))).symm.trans
   exact Lax641446Proofs.PrimaryPresentations.pushed mp f rf.1
 
-private theorem mono_conditional (H : Plan U k) (P : Sampler M k) (S : Finset (Coord (halves H.history)))
+theorem mono_conditional (H : Plan U k) (P : Sampler M k) (S : Finset (Coord (halves H.history)))
     (f g : Lax641446.FrozenScoreExperiment.Sample M k 0 H.history → ℝ) (rf : Regular f) (rg : Regular g)
     (le : ∀ x, f x≤g x) (x : Labels b k H.history) : conditional H P S f x≤conditional H P S g x := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
