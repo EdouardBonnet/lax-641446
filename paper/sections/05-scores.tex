@@ -175,6 +175,7 @@ coordinate gives
 \end{equation}
 
 % lax end
+% lax begin Lax641446Proofs.ScoreMarginals.projection
 Refine the decomposition on complete primary slots. Let $\mathsf P_i$
 average the whole slot and $\mathsf R_i$ average its amplitude alone.
 The operators
@@ -189,16 +190,21 @@ zero. Operators in distinct slots commute. Write $f_\eta=\prod_i\eta_if$
 for $\eta_i\in\{\mathsf C_i,\mathsf D_i,\mathsf A_i\}$, and let
 $S(\eta)=\{i:\eta_i\ne\mathsf C_i\}$ and
 $A(\eta)=\{i:\eta_i=\mathsf A_i\}$. Equation~\ref{eq:erasure-contraction}
+% lax end
 says that the total squared mass with $A(\eta)\ne\varnothing$ is at
+% lax begin Lax641446Proofs.ScoreNoiseSpectrum.spectrum
 least $\nu/2$. Slot resampling acts on $f_\eta$ by
 $(1-\rho)^{|S(\eta)|}$; hence
 \[
  \E(h(B^0)-h(B^{0,\rho}))^2
  =2\sum_\eta[1-(1-\rho)^{|S(\eta)|}]\|f_\eta\|_2^2.
 \]
+% lax end
+% lax begin Lax641446Proofs.ScoreNoiseSpectrum.tail
 Binary differences have equal absolute and squared values. For
 $|S(\eta)|>k$, the bracketed coefficient multiplied by two is at least
 one. Equation~\ref{eq:resampling-bound} bounds the mass of these
+% lax end
 components by $\nu/16$. In particular,
 \begin{equation}\label{eq:low-degree-amplitude}
  \sum_{A(\eta)\ne\varnothing,\ |S(\eta)|\le k}
@@ -226,6 +232,7 @@ After averaging the observed frozen values as well, orthogonality yields
    \sum_{i\in A(\eta)}
    \Prob_F(i\notin F,\ S(\eta)\setminus\{i\}\subseteq F).
 \]
+% lax begin Lax641446Proofs.ScoreFreezing.capture
 For one component in Equation~\ref{eq:low-degree-amplitude}, distinguish
 an $i\in A(\eta)$ in stage $j$, put $d=|S(\eta)|\le k$, and let
 $q_\ell$ count its active slots in stage $\ell$. With falling factorials,
@@ -237,6 +244,7 @@ the displayed capture probability is
 Each of its $d-1$ ratio factors is at least $1/4$: its numerator is
 at least $n_\ell/2-k+1\ge n_\ell/4$ and denominator at most $n_\ell$.
 The probability is therefore at least $\tfrac12 4^{-(d-1)}\ge4^{-k}$.
+% lax end
 Keeping just the distinguished contribution and using
 Equation~\ref{eq:low-degree-amplitude} gives the claimed $c\nu$.
 \end{proof}

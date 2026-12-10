@@ -63,10 +63,13 @@ import Lax641446.ReweightedInstances
 import Lax641446.RoundedScores
 import Lax641446.ScoreErasure
 import Lax641446.ScoreErasureProduct
+import Lax641446.ScoreFreezing
 import Lax641446.ScoreFunding
 import Lax641446.ScoreKeys
+import Lax641446.ScoreMarginals
 import Lax641446.ScoreMarking
 import Lax641446.ScoreMoments
+import Lax641446.ScoreNoiseSpectrum
 import Lax641446.ScorePathEndpoints
 import Lax641446.ScorePathForcing
 import Lax641446.ScorePathSlope

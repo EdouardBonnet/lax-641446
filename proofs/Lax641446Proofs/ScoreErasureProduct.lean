@@ -8,31 +8,31 @@ open Lax641446.FiniteWeights Lax641446.EntropyRounding Lax641446.ScoreErasurePro
 open Lax641446Proofs.PrefixLaws Lax641446Proofs.PrimaryScoreLaw
 noncomputable section
 
-private def Regular {Ω : Type} [MeasurableSpace Ω] (f : Ω → ℝ) : Prop :=
+def Regular {Ω : Type} [MeasurableSpace Ω] (f : Ω → ℝ) : Prop :=
   Measurable f ∧ ∃ C : ℝ, ∀ x, |f x| ≤ C
 
-private theorem Regular.integrable {Ω : Type} [MeasurableSpace Ω] {f : Ω → ℝ} (h : Regular f)
+theorem Regular.integrable {Ω : Type} [MeasurableSpace Ω] {f : Ω → ℝ} (h : Regular f)
     (μ : Measure Ω) [IsFiniteMeasure μ] : Integrable f μ := by
   obtain ⟨mf,C,hC⟩ := h
   exact .of_bound mf.aestronglyMeasurable C (Eventually.of_forall hC)
 
-private theorem Regular.sub {Ω : Type} [MeasurableSpace Ω] {f g : Ω → ℝ} (h : Regular f) (j : Regular g) :
+theorem Regular.sub {Ω : Type} [MeasurableSpace Ω] {f g : Ω → ℝ} (h : Regular f) (j : Regular g) :
     Regular (fun x => f x-g x) := by
   obtain ⟨mf,C,hC⟩ := h
   obtain ⟨mg,D,hD⟩ := j
   exact ⟨mf.sub mg,C+D,fun x => (abs_sub _ _).trans (add_le_add (hC x) (hD x))⟩
 
-private theorem Regular.sq {Ω : Type} [MeasurableSpace Ω] {f : Ω → ℝ} (h : Regular f) :
+theorem Regular.sq {Ω : Type} [MeasurableSpace Ω] {f : Ω → ℝ} (h : Regular f) :
     Regular (fun x => (f x)^2) := by
   obtain ⟨mf,C,hC⟩ := h
   exact ⟨mf.pow_const 2,C^2,fun x => (abs_pow _ _).le.trans (pow_le_pow_left₀ (abs_nonneg _) (hC x) _)⟩
 
-private theorem Regular.scale {Ω : Type} [MeasurableSpace Ω] {f : Ω → ℝ} (h : Regular f) (q : ℝ) :
+theorem Regular.scale {Ω : Type} [MeasurableSpace Ω] {f : Ω → ℝ} (h : Regular f) (q : ℝ) :
     Regular (fun x => q*f x) := by
   obtain ⟨mf,C,hC⟩ := h
   exact ⟨measurable_const.mul mf,|q| *C,fun x => (abs_mul _ _).le.trans (mul_le_mul_of_nonneg_left (hC x) (abs_nonneg q))⟩
 
-private theorem Regular.comp {Ω A : Type} [MeasurableSpace Ω] [MeasurableSpace A]
+theorem Regular.comp {Ω A : Type} [MeasurableSpace Ω] [MeasurableSpace A]
     {f : Ω → ℝ} (h : Regular f) {g : A → Ω} (mg : Measurable g) : Regular (fun a => f (g a)) := by
   obtain ⟨mf,C,hC⟩ := h
   exact ⟨mf.comp mg,C,fun a => hC _⟩
