@@ -44,7 +44,7 @@ private theorem field_parameters (μ : ℝ) (pos : 0<μ) :
 
 /--
 ---
-conclusion: Lax641446.TowerTestFamily.family
+conclusion: Lax641446.TowerTestFamily.sampled_family
 ---
 Fix a power of two r large enough for the requested mixing, and use
 the field of order r squared for every formula. A nonzero linear
@@ -53,9 +53,9 @@ least tower level reaching the formula address width and apply the
 formula tests to its pencil. The address-width bound turns the count
 of masked matrix positions into a common polynomial size bound.
 -/
-theorem family (mix : ℝ) (positive : 0<mix) :
+theorem sampled_family (mix : ℝ) (positive : 0<mix) :
     ∃ (μ B : ℝ) (extras power : ℕ), 0<μ ∧ μ≤mix ∧ ∀ F : Formula,
-      ∃ (b : ℕ) (D : BitSystem b), b≤(2*(3*formulaSize F+1))^power ∧
+      ∃ (b : ℕ) (D : BitSystem b), Lax641446.FiniteSeedLaws.Input D ∧ b≤(2*(3*formulaSize F+1))^power ∧
         D.mixing=μ ∧ D.B=B ∧ D.extras=extras ∧ (∀ j, (D.ordinary j).arity=22) ∧
         (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
           (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
@@ -104,9 +104,9 @@ theorem family (mix : ℝ) (positive : 0<mix) :
   refine ⟨μ,(Fintype.card Kˣ:ℝ),Fintype.card (Kind K),power,pos,min_le_left _ _,fun F => ?_⟩
   have ⟨hd,small⟩ := Lax641446.FormulaAddresses.size F
   obtain ⟨C,_,_,short,_⟩ := Lax641446.TowerPencil.construct K s hs size rate μ room budget spatial mask (width F) hd
-  obtain ⟨D,props⟩ := Lax641446.FormulaTests.construct F μ (min_le_right _ _) (by rw [units]; omega) times
+  obtain ⟨D,seeded,props⟩ := Lax641446.FormulaTests.with_seeds F μ (min_le_right _ _) (by rw [units]; omega) times
     bit.toAddMonoidHom ⟨1,nb⟩ C
-  refine ⟨bits C,D,?_,props⟩
+  refine ⟨bits C,D,seeded,?_,props⟩
   have qpow : q=2^(2*s) := by rw [size,Nat.mul_comm,pow_mul]
   calc
     bits C ≤ q^(101^2*C.m+1) := positions C
@@ -115,6 +115,26 @@ theorem family (mix : ℝ) (positive : 0<mix) :
       nlinarith [show C.m≤c*width F from short.le]
     _ = (2^width F)^power := by rw [qpow,←pow_mul,←pow_mul]; congr 1; dsimp [power]; ring
     _ ≤ _ := Nat.pow_le_pow_left small _
+
+/--
+---
+conclusion: Lax641446.TowerTestFamily.family
+---
+The formula family over the common tower field gives the stated bounds
+on bit positions and the common rejection gap.
+-/
+theorem family (mix : ℝ) (positive : 0<mix) :
+    ∃ (μ B : ℝ) (extras power : ℕ), 0<μ ∧ μ≤mix ∧ ∀ F : Formula,
+      ∃ (b : ℕ) (D : BitSystem b), b≤(2*(3*formulaSize F+1))^power ∧
+        D.mixing=μ ∧ D.B=B ∧ D.extras=extras ∧ (∀ j, (D.ordinary j).arity=22) ∧
+        (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
+          (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
+          ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
+        (¬Satisfiable F → FieldGap D Lax641446.FormulaTests.tolerance) := by
+  obtain ⟨μ,B,k,n,hμ,hm,all⟩ := sampled_family mix positive
+  refine ⟨μ,B,k,n,hμ,hm,fun F => ?_⟩
+  obtain ⟨b,D,_,rest⟩ := all F
+  exact ⟨b,D,rest⟩
 
 end
 end Lax641446Proofs.TowerTestFamily

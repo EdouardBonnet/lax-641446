@@ -1,4 +1,5 @@
 import Lax641446.FormulaTests
+import Lax641446Proofs.FiniteSeedLaws
 import Mathlib.Tactic
 
 namespace Lax641446Proofs.FormulaTests
@@ -10,7 +11,7 @@ noncomputable section
 
 /--
 ---
-conclusion: Lax641446.FormulaTests.construct
+conclusion: Lax641446.FormulaTests.with_seeds
 ---
 Use the binary addresses of the actual literal occurrences and all kinds
 of ordinary tests with their compiled query lists. The satisfying matrix
@@ -19,10 +20,10 @@ formula, take the common corrected directions and use the estimate on
 each concrete rejection rate to force a satisfying assignment, yielding
 the required contradiction.
 -/
-theorem construct {K : Type} [Field K] [Fintype K] [CharP K 2] (F : Formula) (μ : ℝ) (mixing : μ≤1/10^6)
+theorem with_seeds {K : Type} [Field K] [Fintype K] [CharP K 2] (F : Formula) (μ : ℝ) (mixing : μ≤1/10^6)
     (large : 128≤Fintype.card Kˣ) (times : Nonempty (Times K)) (bit : K →+ ZMod 2) (nb : ∃ a, bit a≠0)
     (C : Pencil K (width F) μ) :
-    ∃ D : BitSystem (bits C), D.mixing=μ ∧ D.B=(Fintype.card Kˣ:ℝ) ∧ D.extras=Fintype.card (Kind K) ∧
+    ∃ D : BitSystem (bits C), Lax641446.FiniteSeedLaws.Input D ∧ D.mixing=μ ∧ D.B=(Fintype.card Kˣ:ℝ) ∧ D.extras=Fintype.card (Kind K) ∧
       (∀ j, (D.ordinary j).arity=22) ∧
       (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
         (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
@@ -41,7 +42,14 @@ theorem construct {K : Type} [Field K] [Fintype K] [CharP K 2] (F : Formula) (μ
     extras := Fintype.card (Kind K)
     ordinary := fun j => tests (ix.symm j)
     uniform := fun j => Lax641446.MatrixQuestions.uniform p C.u C.standard k (Equiv.refl _) F (address F) (ix.symm j) }
-  refine ⟨D,rfl,rfl,rfl,fun _ => rfl,?_,?_⟩
+  have raw : Lax641446.FiniteSeedLaws.Input D := by
+    refine ⟨?_,fun _ => ?_⟩
+    · exact Lax641446Proofs.FiniteSeedLaws.rational_map (Lax641446Proofs.FiniteSeedLaws.rational_joint
+        (Lax641446Proofs.FiniteSeedLaws.rational_uniform _ _) (Lax641446Proofs.FiniteSeedLaws.rational_joint
+        (Lax641446Proofs.FiniteSeedLaws.rational_uniform _ _) (Lax641446Proofs.FiniteSeedLaws.rational_uniform _ _))) _
+    · exact Lax641446Proofs.FiniteSeedLaws.rational_map (Lax641446Proofs.FiniteSeedLaws.rational_joint
+        (Lax641446Proofs.FiniteSeedLaws.rational_uniform _ _) (Lax641446Proofs.FiniteSeedLaws.rational_uniform _ _)) _
+  refine ⟨D,raw,rfl,rfl,rfl,fun _ => rfl,?_,?_⟩
   · intro sat
     obtain ⟨a,ah⟩ := (Lax641446.FormulaAddresses.assignment F).mp sat
     obtain ⟨f,ok⟩ := Lax641446.MatrixVerifier.complete C.u C.standard k F (address F) a ah
@@ -74,6 +82,25 @@ theorem construct {K : Type} [Field K] [Fintype K] [CharP K 2] (F : Formula) (μ
       apply Lax641446.MatrixSoundness.corrected C.u C.standard k F (address F) f _ J (3*δ) μ τ geo hf perm rank (by norm_num [τ,tolerance,δ]) _ small
       dsimp [Lax641446.BankAffinity.kappa,τ,tolerance,δ]
       linarith
+
+/--
+---
+conclusion: Lax641446.FormulaTests.construct
+---
+Use the formula-specific field and bit system constructed from the pencil
+and retain its completeness and soundness properties.
+-/
+theorem construct {K : Type} [Field K] [Fintype K] [CharP K 2] (F : Formula) (μ : ℝ) (mixing : μ≤1/10^6)
+    (large : 128≤Fintype.card Kˣ) (times : Nonempty (Times K)) (bit : K →+ ZMod 2) (nb : ∃ a, bit a≠0)
+    (C : Pencil K (width F) μ) :
+    ∃ D : BitSystem (bits C), D.mixing=μ ∧ D.B=(Fintype.card Kˣ:ℝ) ∧ D.extras=Fintype.card (Kind K) ∧
+      (∀ j, (D.ordinary j).arity=22) ∧
+      (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
+        (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
+        ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
+      (¬Satisfiable F → FieldGap D tolerance) := by
+  obtain ⟨D,_,ok⟩ := with_seeds F μ mixing large times bit nb C
+  exact ⟨D,ok⟩
 
 end
 end Lax641446Proofs.FormulaTests

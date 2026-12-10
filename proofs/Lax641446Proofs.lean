@@ -17,14 +17,17 @@ import Lax641446Proofs.ConditionalComparisons
 import Lax641446Proofs.ConditionalTypes
 import Lax641446Proofs.DeletedBackgrounds
 import Lax641446Proofs.DemandSlots
+import Lax641446Proofs.DemandTemplate
 import Lax641446Proofs.EntropyClipping
 import Lax641446Proofs.EntropyRounding
 import Lax641446Proofs.EvaluationPencil
 import Lax641446Proofs.ExteriorSelection
 import Lax641446Proofs.FieldQuestions
 import Lax641446Proofs.FiniteCuts
+import Lax641446Proofs.FiniteSeedLaws
 import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.FormulaAddresses
+import Lax641446Proofs.FormulaDemand
 import Lax641446Proofs.FormulaSchedule
 import Lax641446Proofs.FormulaTests
 import Lax641446Proofs.FourCalibration

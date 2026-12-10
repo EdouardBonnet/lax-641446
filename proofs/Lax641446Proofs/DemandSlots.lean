@@ -106,17 +106,13 @@ private theorem pow_bounded (k : ℕ) : BoundedOnIntervals (fun x => x^k) := by
   intro R _; refine ⟨R^k,fun x hx => ?_⟩
   rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) hx k
 
-/--
----
-conclusion: Lax641446.DemandSlots.moments
----
-Integrate one uniform amplitude at a time. Each slot of scale $s$ adds $ps^2/6$
-to the second moment. The fourth moment of the sum is at most its variance plus
-3 times the square of its variance. Reflection of each integration variable
-gives the symmetry of the entire law.
--/
-theorem moments (X : Source) (yes : AtWitness X) : Lax641446.ScoreMoments.Moments X := by
-  obtain ⟨w,p,stages,⟨hp,_,length,adm⟩,law,cost⟩ := yes
+theorem template_moments {k : ℕ} (D : Lax641446.NumericalExperiments.Template k)
+    (z : Fin D.seeds → (Fin D.dimension → ℝ) → ℝ) (p : ℝ) (stages : List Stage) (admits : Admissible p stages)
+    (law : ∀ g : ℝ → ℝ, Measurable g → BoundedOnIntervals g → D.average (fun s x => g (z s x))=average p (scales stages) g 0) :
+    (1:ℝ)/6 ≤ D.average (fun s x => (z s x)^2) ∧ D.average (fun s x => (z s x)^4) ≤ 4 ∧
+    ∀ E : Set ℝ, MeasurableSet E → D.average (fun s x => E.indicator (fun _ => 1) (z s x)) =
+      D.average (fun s x => E.indicator (fun _ => 1) (-z s x)) := by
+  obtain ⟨hp,_,length,adm⟩ := admits
   let V := variance p (scales stages)
   have pos : (0:ℝ) < stages.length := by exact_mod_cast length
   have bounds := stage_sum p (stages.length:ℝ) stages (fun j hj => (adm j hj).2)
@@ -126,7 +122,7 @@ theorem moments (X : Source) (yes : AtWitness X) : Lax641446.ScoreMoments.Moment
     obtain ⟨j,hj,hit⟩ := List.mem_flatMap.mp hs
     obtain ⟨_,rfl⟩ := List.mem_replicate.mp hit
     exact (adm j hj).1
-  refine ⟨w,?_,?_,?_,cost⟩
+  refine ⟨?_,?_,?_⟩
   · rw [law _ (by fun_prop) (pow_bounded 2),second_formula]
     simpa using lower
   · rw [law _ (by fun_prop) (pow_bounded 4),fourth_formula]
@@ -142,9 +138,24 @@ theorem moments (X : Source) (yes : AtWitness X) : Lax641446.ScoreMoments.Moment
     have one (x : ℝ) : |f x| ≤ 1 := by by_cases h : x ∈ E <;> simp [f,Set.indicator,h]
     have hb : BoundedOnIntervals f := fun _ _ => ⟨1,fun x _ => one x⟩
     have hr : BoundedOnIntervals (fun x => f (-x)) := fun _ _ => ⟨1,fun x _ => one (-x)⟩
-    change X.demand.average (fun s x => f (X.demandScore s x w)) =
-      X.demand.average (fun s x => f (-(X.demandScore s x w)))
+    change D.average (fun s x => f (z s x)) =
+      D.average (fun s x => f (-(z s x)))
     rw [law _ hm hb,law (fun x => f (-x)) (hm.comp measurable_neg) hr,symmetric,neg_zero]
+
+
+/--
+---
+conclusion: Lax641446.DemandSlots.moments
+---
+Integrate one uniform amplitude at a time. Each slot of scale $s$ adds $ps^2/6$
+to the second moment. The fourth moment of the sum is at most its variance plus
+3 times the square of its variance. Reflection of each integration variable
+gives the symmetry of the entire law.
+-/
+theorem moments (X : Source) (yes : AtWitness X) : Lax641446.ScoreMoments.Moments X := by
+  obtain ⟨w,p,js,adm,law,cost⟩ := yes
+  have h := template_moments X.demand (fun s x => X.demandScore s x w) p js adm law
+  exact ⟨w,h.1,h.2.1,h.2.2,cost⟩
 
 end
 end Lax641446Proofs.DemandSlots

@@ -28,6 +28,12 @@ def amplitude : Measure ℝ :=
   ENNReal.ofReal (1/2) • Measure.dirac 0 +
   ENNReal.ofReal (1/4) • volume.restrict (Ioc (-1 : ℝ) 1)
 
+theorem amplitudeMass : amplitude Set.univ = 1 := by
+  simp only [amplitude, Measure.add_apply, Measure.smul_apply, Measure.dirac_apply_of_mem (mem_univ _),
+    Measure.restrict_apply_univ, Real.volume_Ioc, smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_add (by norm_num) (by positivity)]
+  norm_num
+
 def update {b : ℕ} (s : ℝ) (x : (Predicate b × ℝ) × Score b) : Score b :=
   fun w => x.2 w + s*x.1.2*indicator (x.1.1 w)
 

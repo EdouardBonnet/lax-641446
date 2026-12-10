@@ -64,6 +64,8 @@ structure Presentation (C : Common) (mix lower upper bound : ℝ) (F : Lax641446
   D : BitSystem bits
   M : Tests bits
   sampler : Lax641446.PresentedTrials.Sampler M C.queries
+  publicSeeds : Lax641446.PresentedTrials.UniformSeeds sampler
+  seed_laws : Lax641446.FiniteSeedLaws.Input D
   polynomial : bits ≤ (2*(3*Lax641446.GapReduction.formulaSize F+1))^C.power
   mixing : D.mixing ≤ mix
   source : M.system=system D

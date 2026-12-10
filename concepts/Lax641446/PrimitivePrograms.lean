@@ -1,5 +1,5 @@
 import Lax641446.ScoreCells
-import Lax641446.PrimitiveFamily
+import Lax641446.FiniteSeedLaws
 
 /-!
 ---
@@ -19,6 +19,10 @@ noncomputable section
 
 def bounded {A E : Type} [Fintype A] [Fintype E] (read : E → A) (P : Law A) :=
   ∃ Q : Law E, mapLaw Q read = P
+
+/-- The same public program law has rational weights whenever the supplied input seed laws do. -/
+def sampledFrom {A E : Type} [Fintype A] [Fintype E] (req : Prop) (read : E → A) (P : Law A) :=
+  ∃ Q : Law E, mapLaw Q read=P ∧ (req → Lax641446.FiniteSeedLaws.RationalLaw Q)
 
 def constP (b k : ℕ) (c : Bool) : Program b k := ⟨fun _ => none, fun _ => c⟩
 def pad {b k n : ℕ} (P : Program b k) (le : k ≤ n) : Program b n :=
@@ -43,6 +47,16 @@ def ordinary {b : ℕ} (T : Lax641446.OrdinaryDecoding.Test b) (e : Fin T.seeds)
   ⟨fun j => some (T.query e j),fun v => T.passes e a && decide (a=v)⟩
 
 def pairEval {b k : ℕ} (x : Program b k × Program b k) := (x.1.eval,x.2.eval)
+
+axiom primitive_seeds {b k : ℕ} (D : BitSystem b) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
+    (∀ i, sampledFrom (Lax641446.FiniteSeedLaws.Input D) (Program.eval (b := b) (k := k)) ((system D).law i)) ∧
+    (∀ j, sampledFrom (Lax641446.FiniteSeedLaws.Input D) (pairEval (b := b) (k := k)) ((system D).pair j))
+
+axiom menu_seeds {b k : ℕ} (M : Tests b) (D : BitSystem b) (same : M.system = system D)
+    (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
+    let t := M.context+1
+    (∀ v, sampledFrom (Lax641446.FiniteSeedLaws.Input D) (Program.eval (b := b) (k := t*k)) (Lax641446.WidthThreshold.vertical M v)) ∧
+    (∀ m, sampledFrom (Lax641446.FiniteSeedLaws.Input D) (pairEval (b := b) (k := t*k)) (Lax641446.ScorePathMenu.draw M m))
 
 axiom primitive {b k : ℕ} (D : BitSystem b) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
     (∀ i, bounded (Program.eval (b := b) (k := k)) ((system D).law i)) ∧

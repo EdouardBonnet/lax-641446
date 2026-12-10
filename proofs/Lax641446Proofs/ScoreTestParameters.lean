@@ -270,8 +270,8 @@ a program of the same fixed length across the entire formula family.
 -/
 theorem presentations (mix lower upper bound : ℝ) (hm : 0<mix) (hl : 0<lower) (hu : 0≤upper) :
     ∃ C : Common, ∀ F, Nonempty (Presentation C mix lower upper bound F) := by
-  obtain ⟨μ,B,k,power,_,hmix,all⟩ := Lax641446.TowerTestFamily.family mix hm
-  obtain ⟨_,D₀,_,_,hB₀,hk₀,ord₀,_,_⟩ := all []
+  obtain ⟨μ,B,k,power,_,hmix,all⟩ := Lax641446.TowerTestFamily.sampled_family mix hm
+  obtain ⟨_,D₀,_,_,_,hB₀,hk₀,ord₀,_,_⟩ := all []
   let T := sizes D₀
   let m := Fintype.card D₀.questions.Kˣ
   let arity := max 8 (max ((m+1)*m) (22*m))
@@ -284,7 +284,7 @@ theorem presentations (mix lower upper bound : ℝ) (hm : 0<mix) (hl : 0<lower) 
   let C : Common := ⟨power,t*arity,t,menuSize T t,honest T^t,leastChance T t,ζ,ε,ht,by unfold menuSize; omega,
     pow_pos hp _,pow_le_one₀ hp.le hp1,RingHom.mem_fieldRange.mp (rationals.pow_mem (honestRat T) t),lp,l1,RingHom.mem_fieldRange.mp (leastRat T t),hζ,small,hε⟩
   refine ⟨C,fun F => ?_⟩
-  obtain ⟨b,D,count,hμ,hB,hk,ord,yes,no⟩ := all F
+  obtain ⟨b,D,raw,count,hμ,hB,hk,ord,yes,no⟩ := all F
   have sameM : Fintype.card D.questions.Kˣ=m := by exact_mod_cast hB.trans hB₀.symm
   have ex := hk.trans hk₀.symm
   have shape : sizes D=T := (fixed_sizes D ord).trans (by rw [ex,sameM]; exact (fixed_sizes D₀ ord₀).symm)
@@ -296,10 +296,11 @@ theorem presentations (mix lower upper bound : ℝ) (hm : 0<mix) (hl : 0<lower) 
       apply le_trans _ (le_max_right 8 _)
       exact Fin.cases (le_max_left _ _) (fun _ => le_max_right _ _) i
     exact all
-  have sampler := Lax641446Proofs.PresentedTrials.exists_sampler M D hs (le_max_left _ _) fits
+  have sampler := Lax641446Proofs.PresentedTrials.uniform_sampler M D raw hs (le_max_left _ _) fits
   rw [ctx] at sampler
+  obtain ⟨P,⟨seeds⟩⟩ := sampler
   obtain ⟨R⟩ := Lax641446.PrimitiveFamily.build D
-  refine ⟨⟨b,D,M,sampler.some,count,hμ.le.trans hmix,hs,ctx,?_,?_,?_,?_,lo,up,bd,tol,err,param,slack,yes,no⟩⟩
+  refine ⟨⟨b,D,M,P,seeds,raw,count,hμ.le.trans hmix,hs,ctx,?_,?_,?_,?_,lo,up,bd,tol,err,param,slack,yes,no⟩⟩
   · change Lax641446.ScorePathMenu.modes M=menuSize T t
     rw [actualModes D M hs,shape,ctx]
   · change M.system.honest^(M.context+1)=honest T^t

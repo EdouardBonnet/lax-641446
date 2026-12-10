@@ -23,6 +23,15 @@ abbrev Ground (s : ℕ) := GaloisField 2 (2*s)
 axiom positions {K : Type} [Field K] [Fintype K] {d : ℕ} {μ : ℝ} (C : Pencil K d μ) :
     bits C≤(Fintype.card K)^(101^2*C.m+1)
 
+axiom sampled_family (mix : ℝ) (positive : 0<mix) :
+    ∃ (μ B : ℝ) (extras power : ℕ), 0<μ ∧ μ≤mix ∧ ∀ F : Formula,
+      ∃ (b : ℕ) (D : BitSystem b), Lax641446.FiniteSeedLaws.Input D ∧ b≤(2*(3*formulaSize F+1))^power ∧
+        D.mixing=μ ∧ D.B=B ∧ D.extras=extras ∧ (∀ j, (D.ordinary j).arity=22) ∧
+        (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
+          (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
+          ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
+        (¬Satisfiable F → FieldGap D Lax641446.FormulaTests.tolerance)
+
 axiom family (mix : ℝ) (positive : 0<mix) :
     ∃ (μ B : ℝ) (extras power : ℕ), 0<μ ∧ μ≤mix ∧ ∀ F : Formula,
       ∃ (b : ℕ) (D : BitSystem b), b≤(2*(3*formulaSize F+1))^power ∧

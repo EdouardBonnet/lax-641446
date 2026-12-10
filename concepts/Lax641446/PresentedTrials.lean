@@ -27,6 +27,21 @@ structure Sampler (M : Tests b) (k : ℕ) where
   primary_law : mapLaw primary Program.eval = vertical M none
   fresh_law : ∀ m, mapLaw (fresh m) pairEval = draw M m
 
+/-- One finite uniform public draw realizes each complete program law. -/
+structure UniformSeeds {M : Tests b} {k : ℕ} (P : Sampler M k) where
+  count : ℕ
+  positive : 0<count
+  primary : Fin count → Program b k
+  primary_eq : mapLaw (Lax641446.FourCalibration.uniform (Fin count) ⟨⟨0,positive⟩⟩) primary=P.primary
+  freshCount : Mode M → ℕ
+  freshPos : ∀ m, 0<freshCount m
+  fresh : ∀ m, Fin (freshCount m) → Program b k × Program b k
+  fresh_eq : ∀ m, mapLaw (Lax641446.FourCalibration.uniform (Fin (freshCount m)) ⟨⟨0,freshPos m⟩⟩) (fresh m)=P.fresh m
+
+axiom uniform_sampler (M : Tests b) (D : Lax641446.PrimitiveFamily.BitSystem b) (input : Lax641446.FiniteSeedLaws.Input D)
+    (same : M.system = Lax641446.PrimitiveFamily.system D) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
+    ∃ P : Sampler M ((M.context+1)*k), Nonempty (UniformSeeds P)
+
 axiom exists_sampler (M : Tests b) (D : Lax641446.PrimitiveFamily.BitSystem b)
     (same : M.system = Lax641446.PrimitiveFamily.system D) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
     Nonempty (Sampler M ((M.context+1)*k))

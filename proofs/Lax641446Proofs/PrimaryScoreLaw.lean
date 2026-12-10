@@ -10,12 +10,7 @@ open Lax641446.EntropyRounding MeasureTheory Set Filter
 open scoped Classical
 noncomputable section
 
-instance amplitude_probability : IsProbabilityMeasure amplitude := by
-  constructor
-  simp only [amplitude, Measure.add_apply, Measure.smul_apply, Measure.dirac_apply_of_mem (mem_univ _),
-    Measure.restrict_apply_univ, Real.volume_Ioc, smul_eq_mul, mul_one]
-  rw [← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_add (by norm_num) (by positivity)]
-  norm_num
+instance amplitude_probability : IsProbabilityMeasure amplitude := ⟨amplitudeMass⟩
 
 theorem amplitude_support : ∀ᵐ a ∂amplitude, |a| ≤ 1 := by
   apply ae_add_measure_iff.mpr

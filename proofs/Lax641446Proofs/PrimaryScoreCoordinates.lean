@@ -65,7 +65,7 @@ private theorem add_measurable (ss : List ℝ) (B : Score b) :
     (measurable_of_finite indicator).comp ((measurable_pi_apply w).comp ((measurable_pi_apply j).comp measurable_fst))
   exact (measurable_const.mul ((measurable_pi_apply j).comp measurable_snd)).mul m
 
-private theorem amplitudes (ss : List ℝ) (r : Fin ss.length → Predicate b) (F : Score b → ℝ) (good : Regular F)
+theorem amplitudes (ss : List ℝ) (r : Fin ss.length → Predicate b) (F : Score b → ℝ) (good : Regular F)
     (B : Score b) : (∫ a, F (addSlots ss r a B) ∂Measure.pi (fun _ => amplitude)) = conditioned ss r F B := by
   induction ss generalizing B with
   | nil =>

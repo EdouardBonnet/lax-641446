@@ -28,6 +28,32 @@ theorem exists_sampler (M : Tests b) (D : Lax641446.PrimitiveFamily.BitSystem b)
   choose Q hQ using paths
   exact ⟨⟨P,Q,hP,hQ⟩⟩
 
+private theorem seed_for {Z : Type} [Fintype Z] (P : Law Z) (rat : Lax641446.FiniteSeedLaws.RationalLaw P) :
+    ∃ (d : ℕ) (hd : 0<d) (f : Fin d → Z), mapLaw (Lax641446.FourCalibration.uniform (Fin d) ⟨⟨0,hd⟩⟩) f=P := by
+  obtain ⟨d,hd,n,total,weights⟩ := Lax641446Proofs.FiniteSeedLaws.multiplicities P rat
+  obtain ⟨f,eq⟩ := Lax641446Proofs.FiniteSeedLaws.uniform_seed P d hd n total weights
+  exact ⟨d,hd,f,eq⟩
+
+/--
+---
+conclusion: Lax641446.PresentedTrials.uniform_sampler
+---
+The primitive construction retains rational weights on the complete
+query programs and on the jointly drawn endpoint programs. Enumerating
+their exact integer multiplicities realizes the same laws by a uniform
+public seed for each mode.
+-/
+theorem uniform_sampler (M : Tests b) (D : Lax641446.PrimitiveFamily.BitSystem b) (input : Lax641446.FiniteSeedLaws.Input D)
+    (same : M.system = Lax641446.PrimitiveFamily.system D) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
+    ∃ P : Sampler M ((M.context+1)*k), Nonempty (UniformSeeds P) := by
+  obtain ⟨yes,no⟩ := Lax641446Proofs.PrimitivePrograms.menu_seeds M D same room fits
+  obtain ⟨Q,hQ,qrat⟩ := yes none
+  choose R hR rrat using no
+  let P : Sampler M ((M.context+1)*k) := ⟨Q,R,hQ,hR⟩
+  obtain ⟨d,hd,f,hf⟩ := seed_for Q (qrat input)
+  choose ds hp g hg using fun m => seed_for (R m) (rrat m input)
+  exact ⟨P,⟨⟨d,hd,f,hf,ds,hp,g,hg⟩⟩⟩
+
 private def readData (z : Fresh b k) : Data b := (pairEval z.1,z.2)
 
 private theorem mappedData {M : Tests b} (P : Sampler M k) (m : Mode M) :

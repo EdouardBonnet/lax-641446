@@ -24,27 +24,17 @@ private theorem bit_integrable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω
     funext x; by_cases h : p x <;> simp [Set.indicator,h]
   rw [eq]; exact (integrable_const (μ := μ) _).indicator hp
 
-/--
----
-conclusion: Lax641446.ScoreMoments.tails
----
-Apply the scalar square inequality to the score, splitting at the two tail thresholds.
-Taking expectations gives a lower bound on the sum of the 2 tail probabilities.
-Symmetry makes their masses equal.
--/
-theorem tails (X : Source) (w : Assignment X.bits)
-    (second : (1:ℝ)/6 ≤ X.demand.average (fun s x => (X.demandScore s x w)^2))
-    (fourth : X.demand.average (fun s x => (X.demandScore s x w)^4) ≤ 4)
-    (symmetry : ∀ E : Set ℝ, MeasurableSet E →
-      X.demand.average (fun s x => E.indicator (fun _ => 1) (X.demandScore s x w)) =
-      X.demand.average (fun s x => E.indicator (fun _ => 1) (-X.demandScore s x w))) :
-    (25:ℝ)/18432 ≤ X.demand.average (fun s x => if (1:ℝ)/4 ≤ X.demandScore s x w then 1 else 0) ∧
-    (25:ℝ)/18432 ≤ X.demand.average (fun s x => if X.demandScore s x w ≤ -(1:ℝ)/4 then 1 else 0) := by
-  let D := X.demand
-  let z (s : Fin D.seeds) (x : Fin D.dimension → ℝ) := X.demandScore s x w
+theorem template_tails {k : ℕ} (D : Template k) (z : Fin D.seeds → (Fin D.dimension → ℝ) → ℝ)
+    (mz : ∀ s, Measurable (z s)) (R : ℝ) (bound : ∀ s, ∀ᵐ x ∂D.law (D.pattern s), |z s x|≤R)
+    (mass : Lax641446.FiniteWeights.total D.experiment.law=1)
+    (second : (1:ℝ)/6≤D.average (fun s x => (z s x)^2)) (fourth : D.average (fun s x => (z s x)^4)≤4)
+    (symmetry : ∀ E : Set ℝ, MeasurableSet E → D.average (fun s x => E.indicator (fun _ => 1) (z s x)) =
+      D.average (fun s x => E.indicator (fun _ => 1) (-z s x))) :
+    (25:ℝ)/18432≤D.average (fun s x => if (1:ℝ)/4≤z s x then 1 else 0) ∧
+    (25:ℝ)/18432≤D.average (fun s x => if z s x≤ -(1:ℝ)/4 then 1 else 0) := by
   have even := symmetry (Set.Ici ((1:ℝ)/4)) measurableSet_Ici
   have f (t : ℝ) : (Set.Ici ((1:ℝ)/4)).indicator (fun _ => (1:ℝ)) t = pos t := by
-    by_cases h : 1/4 ≤ t <;> simp [Set.indicator,pos,h]
+    simp [Set.indicator,pos]
   have g (t : ℝ) : (Set.Ici ((1:ℝ)/4)).indicator (fun _ => (1:ℝ)) (-t) = neg t := by
     rw [f]; unfold pos neg
     have eq : (1:ℝ)/4 ≤ -t ↔ t ≤ -(1:ℝ)/4 := by constructor <;> intro h <;> linarith
@@ -59,12 +49,12 @@ theorem tails (X : Source) (w : Assignment X.bits)
         (96/5)*((∫ x, pos (z s x) ∂(D.law (D.pattern s))) + ∫ x, neg (z s x) ∂(D.law (D.pattern s))) := by
     let μ := D.law (D.pattern s)
     let _ : IsFiniteMeasure μ := D.finite _
-    have zm : Measurable (z s) := (measurable_pi_apply w).comp (X.demand_measurable s)
+    have zm := mz s
     have powI (d : ℕ) : Integrable (fun x => (z s x)^d) μ := by
-      apply (integrable_const ((X.coding.radius : ℝ)^d)).mono' (zm.pow_const d).aestronglyMeasurable
-      filter_upwards [X.demand_local s] with x hx
+      apply (integrable_const (R^d)).mono' (zm.pow_const d).aestronglyMeasurable
+      filter_upwards [bound s] with x hx
       rw [Real.norm_eq_abs,abs_pow]
-      exact pow_le_pow_left₀ (abs_nonneg _) (hx.2 w) d
+      exact pow_le_pow_left₀ (abs_nonneg _) hx d
     have posI : Integrable (fun x => pos (z s x)) μ := bit_integrable (zm measurableSet_Ici)
     have negI : Integrable (fun x => neg (z s x)) μ := bit_integrable (zm measurableSet_Iic)
     have addI := ((integrable_const (μ:=μ) ((1:ℝ)/16)).add ((powI 4).const_mul (5/384))).add ((posI.add negI).const_mul (96/5))
@@ -89,10 +79,31 @@ theorem tails (X : Source) (w : Assignment X.bits)
   change D.average (fun s x => (z s x)^4) ≤ 4 at fourth
   have normalized : D.average (fun _ _ => 1) = 1 := by
     simpa only [Lax641446.FiniteWeights.total,mul_one] using
-      (D.integrate (fun _ => 1)).trans (by simpa only [D,Lax641446.FiniteWeights.total,mul_one] using X.norm)
+      (D.integrate (fun _ => 1)).trans (by simpa only [Lax641446.FiniteWeights.total,mul_one] using mass)
   rw [normalized] at average
   change _ ≤ D.average (fun s x => pos (z s x)) ∧ _ ≤ D.average (fun s x => neg (z s x))
   constructor <;> linarith
+
+
+/--
+---
+conclusion: Lax641446.ScoreMoments.tails
+---
+Apply the scalar square inequality to the score, splitting at the two tail thresholds.
+Taking expectations gives a lower bound on the sum of the 2 tail probabilities.
+Symmetry makes their masses equal.
+-/
+theorem tails (X : Source) (w : Assignment X.bits)
+    (second : (1:ℝ)/6 ≤ X.demand.average (fun s x => (X.demandScore s x w)^2))
+    (fourth : X.demand.average (fun s x => (X.demandScore s x w)^4) ≤ 4)
+    (symmetry : ∀ E : Set ℝ, MeasurableSet E →
+      X.demand.average (fun s x => E.indicator (fun _ => 1) (X.demandScore s x w)) =
+      X.demand.average (fun s x => E.indicator (fun _ => 1) (-X.demandScore s x w))) :
+    (25:ℝ)/18432 ≤ X.demand.average (fun s x => if (1:ℝ)/4 ≤ X.demandScore s x w then 1 else 0) ∧
+    (25:ℝ)/18432 ≤ X.demand.average (fun s x => if X.demandScore s x w ≤ -(1:ℝ)/4 then 1 else 0) := by
+  exact template_tails X.demand (fun s x => X.demandScore s x w)
+    (fun s => (measurable_pi_apply w).comp (X.demand_measurable s)) X.coding.radius
+    (fun s => (X.demand_local s).mono (fun _ h => h.2 w)) X.norm second fourth symmetry
 
 end
 end Lax641446Proofs.ScoreMoments
