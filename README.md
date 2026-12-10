@@ -138,7 +138,9 @@ The fine amplitude projection under the forced law is bounded by the conditional
 
 At each funded stage the shared hits occupy at most a $2p$ fraction on every unmarked cell. The marked cells cost at most $p\nu$ in expected gradient mass. Thus the normalized fine amplitude has first moment at most $32(T_0+2)p\nu$ at each stage and is bounded pointwise by $8U$ on its amplitude support. [Empirical shared hits](proofs/Lax641446Proofs/EmpiricalGradients.lean) · [Stage first moment](proofs/Lax641446Proofs/StageFirstMoment.lean)
 
-The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
+Lean selects a stage of the actual reduction with mean deleted-subbatch orientation defect at most $\Delta\nu$. Its coarse response exceeds $\gamma$ on an event of probability at least $b_*p\nu$ where the exterior variation is at most $B_*$. [Good stage of the reduction](proofs/Lax641446Proofs/SelectedStage.lean)
+
+The remaining soundness argument must turn this stage into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
 
 
 

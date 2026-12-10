@@ -137,6 +137,7 @@ import Lax641446Proofs.ScoreSmoothing
 import Lax641446Proofs.ScoreStageOrientation
 import Lax641446Proofs.ScoreTables
 import Lax641446Proofs.ScoreTestParameters
+import Lax641446Proofs.SelectedStage
 import Lax641446Proofs.SharedConditioning
 import Lax641446Proofs.SharedSlotPath
 import Lax641446Proofs.SharedStages
