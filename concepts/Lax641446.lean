@@ -61,7 +61,10 @@ import Lax641446.RationalTables
 import Lax641446.RepresentativeGap
 import Lax641446.ReweightedInstances
 import Lax641446.RoundedScores
+import Lax641446.ScoreErasure
+import Lax641446.ScoreFunding
 import Lax641446.ScoreKeys
+import Lax641446.ScoreMarking
 import Lax641446.ScoreMoments
 import Lax641446.ScorePathEndpoints
 import Lax641446.ScorePathForcing

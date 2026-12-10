@@ -138,6 +138,7 @@ The constants $k,c$ depend only on $T_0$.
 \end{lemma}
 
 \begin{proof}
+% lax begin Lax641446Proofs.ScoreErasure.contraction
 First consider a single slot. Its erasure observation $O$ is a distinguished
 symbol $*$ when $a=0$, and $(\cR,a)$ otherwise. For a square-integrable
 function $\psi(O)$, write $c_*=\psi(*)$, let $\psi_1(\cR,u)$ be its
@@ -150,6 +151,7 @@ nonerased value, and put $m=\E\psi_1$. Then
 \]
 Thus the conditional expectation from centered functions of $O$ to
 functions of $\cR$ has norm at most $2^{-1/2}$.
+% lax end
 
 The centered function $f=h(B^0)-\E h(B^0)$ is a function of the independent
 erasure observations: when a slot has amplitude zero its primary
@@ -410,8 +412,11 @@ At a fixed perfect witness, condition on frozen data and earlier actual
 trials. Indicators in each count are independent over current slots.
 Plain matches have mean $\beta_j$, vertical hit matches have mean
 $\beta_jp_{\rm law}$, and shared hits have mean at most $p$.
+% lax begin Lax641446Proofs.ScoreMarking.tail
 For $m$ independent indicators of mean $b>0$, Chebyshev's inequality
 bounds the probability that their average exceeds $2b$ by $1/(mb)$.
+% lax end
+% lax begin Lax641446Proofs.ScoreMarking.marked
 A zero mean gives a zero count almost surely. If $p_{\min}$ is the
 minimum positive vertical honest probability (including $p$), a union
 bound gives
@@ -420,6 +425,7 @@ bound gives
  \le\frac{2L2^{J_{j-1}}}{m_j\beta_jp_{\min}}+\frac2{n_jp}.
 \end{equation}
 
+% lax end
 We now specify every additional raw form. All expectations below include
 the indicated score experiment; numerical noises are shared whenever
 their levels appear in both arguments.
@@ -496,10 +502,13 @@ Equation~\ref{eq:reference-sign} occurs only in the analysis.
 
 \subsection{A sequential rational funding schedule}\label{subsec:funding}
 
+% lax begin Lax641446Proofs.ScoreFunding.schedule
 The schedule makes all comparison truth costs simultaneously small while
 retaining the variance-relative estimates needed below. Every choice uses
 only parameters already fixed.
 
+% lax end
+% lax begin Lax641446Proofs.ScoreFunding.choose
 Put $\eta=1/[100M(L+1)]$ and $d_{\rm cap}=\eta e/(4T_0M^2)$.
 Choose positive rational $\xi_0\le d_{\rm cap}$. At stage $j$, the
 numbers $J=J_{j-1}$ and $\Lambda=\Lambda_{j-1}$ are already known.
@@ -530,6 +539,8 @@ refinement; the bound $n_j\ge4/(pM)$ ensures $s_j\le1$.
           \frac{\eta s_j\Delta2^{-J}}{T_0}\right).
 \]
 \end{enumerate}
+% lax end
+% lax begin Lax641446Proofs.ScoreFunding.total
 The marked form costs at most $\eta$ by
 Equation~\ref{eq:marking-truth}: its two terms cost at most $\eta/2$
 each after multiplication by $T_0/a_j$. Each projected-gradient form
@@ -543,6 +554,7 @@ $M(5+2L)\eta<1$. Together with resampling and final variation this is
 less than three, and in particular at most four. All earlier truth-cost
 estimates are uniform over the later primary backgrounds, so subsequent
 parameter choices preserve the allocated bounds.
+% lax end
 
 The consequences of Equation~\ref{eq:assumed-score-cut} are
 \begin{equation}\label{eq:funded-bounds}

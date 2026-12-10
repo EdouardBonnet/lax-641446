@@ -77,7 +77,7 @@ theorem probability {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) :
       · rw [Set.ofPred_forall]
         exact MeasurableSet.iInter (fun w => measurableSet_le (continuous_abs.measurable.comp (measurable_pi_apply w)) measurable_const)
 
-private theorem amplitude_average (f : ℝ → ℝ) (mf : Measurable f) (C : ℝ) (bound : ∀ a, |f a| ≤ C) :
+theorem amplitude_average (f : ℝ → ℝ) (mf : Measurable f) (C : ℝ) (bound : ∀ a, |f a| ≤ C) :
     (∫ a, f a ∂amplitude) = (1/2)*f 0 + (1/4)*(∫ a in (-1 : ℝ)..1, f a) := by
   have hi : Integrable f (volume.restrict (Ioc (-1 : ℝ) 1)) :=
     Integrable.of_bound mf.aestronglyMeasurable C (Eventually.of_forall bound)
