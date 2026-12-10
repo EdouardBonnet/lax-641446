@@ -48,6 +48,7 @@ import Lax641446Proofs.PencilPresentation
 import Lax641446Proofs.PrefixInformation
 import Lax641446Proofs.PrefixLaws
 import Lax641446Proofs.PrefixShortening
+import Lax641446Proofs.PrimaryScoreCoordinates
 import Lax641446Proofs.PrimaryScoreLaw
 import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.ProductMixing
@@ -61,6 +62,8 @@ import Lax641446Proofs.RationalTables
 import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.ReweightedInstances
 import Lax641446Proofs.RoundedScores
+import Lax641446Proofs.ScoreAmplitudeBounds
+import Lax641446Proofs.ScoreCapture
 import Lax641446Proofs.ScoreErasure
 import Lax641446Proofs.ScoreErasureProduct
 import Lax641446Proofs.ScoreFreezing

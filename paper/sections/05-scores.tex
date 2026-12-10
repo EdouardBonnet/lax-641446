@@ -128,6 +128,7 @@ For any family $b=(b_i)$ put
  \|b\|_\Sigma^2=\E\sum_j s_j^2\sum_{i\in I_j}|b_i|^2.
 \]
 
+% lax begin Lax641446Proofs.ScoreAmplitudeBounds.amplitude
 \begin{lemma}[Amplitude signal]\label{lem:amplitude-signal}
 Choose $k=\lceil\rho^{-1}\rceil$ and require $n_j\ge4k$. With
 $c=4^{-(k+2)}$, Equation~\ref{eq:resampling-bound} implies
@@ -138,6 +139,7 @@ $c=4^{-(k+2)}$, Equation~\ref{eq:resampling-bound} implies
 \end{equation}
 The constants $k,c$ depend only on $T_0$.
 \end{lemma}
+% lax end
 
 \begin{proof}
 % lax begin Lax641446Proofs.ScoreErasure.contraction
@@ -218,6 +220,7 @@ spaces. Bessel's inequality bounds their conditional squared norms by
 $\Var(h(B^0)\mid\cB)\le1/4$. Averaging and using total variance proves
 the first two assertions.
 
+% lax begin Lax641446Proofs.ScoreAmplitudeBounds.tower
 The tower property and amplitude independence give exactly
 \[
  s_jg_i^0=\E[h(B^0)\mid\cZ,\cR_i,a_i]
@@ -225,6 +228,8 @@ The tower property and amplitude independence give exactly
 \]
 For a fixed freeze set, this is the projection
 $\mathsf A_i\prod_{\ell\notin F\cup\{i\}}\mathsf P_\ell f$.
+% lax end
+% lax begin Lax641446Proofs.ScoreCapture.projection
 After averaging the observed frozen values as well, orthogonality yields
 \[
  \|g^0\|_\Sigma^2
@@ -232,6 +237,7 @@ After averaging the observed frozen values as well, orthogonality yields
    \sum_{i\in A(\eta)}
    \Prob_F(i\notin F,\ S(\eta)\setminus\{i\}\subseteq F).
 \]
+% lax end
 % lax begin Lax641446Proofs.ScoreFreezing.capture
 For one component in Equation~\ref{eq:low-degree-amplitude}, distinguish
 an $i\in A(\eta)$ in stage $j$, put $d=|S(\eta)|\le k$, and let
