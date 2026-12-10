@@ -12,7 +12,7 @@ variable {b k : ℕ} {M : Tests b} {U : Parameters}
 local instance namesSpace (b a : ℕ) : MeasurableSpace (Names b a) := ⊤
 local instance namesDiscrete (b a : ℕ) : DiscreteMeasurableSpace (Names b a) := ⟨fun _ => trivial⟩
 
-private theorem end_m {l : ℕ} (old : Names b l) (js : List Stage) :
+theorem end_m {l : ℕ} (old : Names b l) (js : List Stage) :
     Measurable (ending (M:=M) (k:=k) old js) := by
   induction js generalizing l with
   | nil => exact measurable_const
@@ -24,7 +24,7 @@ private theorem end_m {l : ℕ} (old : Names b l) (js : List Stage) :
 private def join {d a : ℕ} (_fit : d+d≤a) (x y : Names b d) : Names b a :=
   fun i => if h : i.val<d+d then Fin.addCases x y ⟨i.val,h⟩ else none
 
-private theorem split_rows {d a : ℕ} (fit : d+d≤a) (x y : Names b d) {w v : Assignment b}
+theorem split_rows {d a : ℕ} (fit : d+d≤a) (x y : Names b d) {w v : Assignment b}
     (same : restrictBits (join fit x y) w = restrictBits (join fit x y) v) :
     restrictBits x w=restrictBits x v ∧ restrictBits y w=restrictBits y v := by
   have atIndex (t : Fin (d+d)) : join fit x y (t.castLE fit) = Fin.addCases x y t := by
@@ -39,11 +39,11 @@ private theorem split_rows {d a : ℕ} (fit : d+d≤a) (x y : Names b d) {w v : 
     have z := congrFun same ((Fin.natAdd d i).castLE fit)
     simpa only [restrictBits,atIndex,Fin.addCases_right] using z
 
-private def names {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
+def names {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
     (z : WorldPair M k H.history) : Lax641446.NamedComparison.Lists b a :=
   fun _ => join fit (ending Fin.elim0 H.history z.1.1) (ending Fin.elim0 H.history z.1.2)
 
-private theorem named {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
+theorem named {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
     : Measurable (names (M:=M) H fit) := by
   let n := endSize k 0 H.history
   let combine (p : Names b n × Names b n) : Lax641446.NamedComparison.Lists b a := fun _ => join fit p.1 p.2
@@ -55,7 +55,7 @@ private def pair (js : List Stage) (j : ℕ) : Bool → WorldPair M k js → Sco
   | false => first js
   | true => second js j
 
-private theorem measurable_pair (H : Plan U k) (P : Sampler M k) (j : ℕ) (side : Bool) :
+theorem measurable_pair (H : Plan U k) (P : Sampler M k) (j : ℕ) (side : Bool) :
     Measurable (pair (M:=M) (k:=k) H.history j side) := by
   let js := H.history
   let old : Names b 0 := Fin.elim0
@@ -76,7 +76,7 @@ private theorem measurable_pair (H : Plan U k) (P : Sampler M k) (j : ℕ) (side
       ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
     exact ((m.comp (measurable_fst.comp measurable_fst)).add (updated.comp (measurable_snd.comp measurable_fst))).add mn
 
-private theorem local_rows {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
+theorem local_rows {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
     (j : ℕ) (z : WorldPair M k H.history) (side) (w v : Assignment b)
     (same : restrictBits (names H fit z side) w=restrictBits (names H fit z side) v) :
     pair H.history j side z w=pair H.history j side z v := by
@@ -99,7 +99,7 @@ private theorem local_rows {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history
   · exact congrArg₂ (·+·) f (c 0)
   · exact congrArg₂ (·+·) (congrArg₂ (·+·) f (c (j+1))) n
 
-private theorem supported (H : Plan U k) (P : Sampler M k) (j : ℕ) (R : ℕ) (room : radius H j≤R) :
+theorem supported (H : Plan U k) (P : Sampler M k) (j : ℕ) (R : ℕ) (room : radius H j≤R) :
     IsProbabilityMeasure (law H P) ∧ ∀ᵐ z ∂law H P, ∀ side w, |pair H.history j side z w|≤R := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius

@@ -129,7 +129,7 @@ theorem path {n : ℕ} (ξ : ℝ) (pos : 0 < ξ) (F : Vec n → ℝ) (mf : Measu
     _ = D (∑ i, v i • Pi.single i 1) := congrArg D (pi_eq_sum_univ' v)
     _ = _ := by simp only [map_sum,map_smul,smul_eq_mul]
 
-private theorem insert_m {n : ℕ} (i : Fin (n+1)) :
+theorem insert_m {n : ℕ} (i : Fin (n+1)) :
     Measurable (fun z : ℝ × Vec n => i.insertNth (α := fun _ => ℝ) z.1 z.2) := by
   apply measurable_pi_lambda
   intro j

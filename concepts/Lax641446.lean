@@ -4,6 +4,7 @@ import Lax641446.BankShifts
 import Lax641446.BlockDirections
 import Lax641446.BlockLayout
 import Lax641446.CayleySpectrum
+import Lax641446.CellComparisons
 import Lax641446.CellSmoothing
 import Lax641446.ClauseGates
 import Lax641446.ClauseInterpolation
@@ -43,6 +44,7 @@ import Lax641446.GapReduction
 import Lax641446.GoodScoreStage
 import Lax641446.HistoryAmplitudes
 import Lax641446.HistoryNoise
+import Lax641446.HistoryVariation
 import Lax641446.KeyEnumeration
 import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
@@ -170,8 +172,10 @@ import Lax641446.TowerZeroFiber
 import Lax641446.TripleCalibration
 import Lax641446.TruthSlots
 import Lax641446.UniformHardness
+import Lax641446.VariationMeasure
 import Lax641446.WeightNormalization
 import Lax641446.WeightReplacement
 import Lax641446.WeightReplication
+import Lax641446.WeightedComparison
 import Lax641446.WidthThreshold
 import Lax641446.WriterBounds

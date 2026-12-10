@@ -4,6 +4,7 @@ import Lax641446Proofs.BankShifts
 import Lax641446Proofs.BlockDirections
 import Lax641446Proofs.BlockLayout
 import Lax641446Proofs.CayleySpectrum
+import Lax641446Proofs.CellComparisons
 import Lax641446Proofs.CellSmoothing
 import Lax641446Proofs.ClauseGates
 import Lax641446Proofs.ClauseInterpolation
@@ -43,6 +44,7 @@ import Lax641446Proofs.GapReduction
 import Lax641446Proofs.GoodScoreStage
 import Lax641446Proofs.HistoryAmplitudes
 import Lax641446Proofs.HistoryNoise
+import Lax641446Proofs.HistoryVariation
 import Lax641446Proofs.KeyEnumeration
 import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
@@ -170,8 +172,10 @@ import Lax641446Proofs.TowerZeroFiber
 import Lax641446Proofs.TripleCalibration
 import Lax641446Proofs.TruthSlots
 import Lax641446Proofs.UniformHardness
+import Lax641446Proofs.VariationMeasure
 import Lax641446Proofs.WeightNormalization
 import Lax641446Proofs.WeightReplacement
 import Lax641446Proofs.WeightReplication
+import Lax641446Proofs.WeightedComparison
 import Lax641446Proofs.WidthThreshold
 import Lax641446Proofs.WriterBounds
