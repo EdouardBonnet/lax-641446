@@ -41,6 +41,16 @@ axiom components {b a m : ℕ} (hm : 0<m) (S : Fin m → Scheme b a) (i : Fin m)
     (g : Score b → Score b → ℝ) (mg : Measurable (Function.uncurry g)) (nonneg : ∀ x y, 0≤g x y) :
     (S i).raw g≤(combine hm S).raw g
 
+axiom on_grid {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.queries)
+    {mix : ℝ} {F : Formula} (E : Presentation A.common mix (lower q) (upper q) (clip q) F)
+    (G : Grid E.bits A.common.queries (scales H))
+    (fit : Lax641446.ScoreHistory.endSize A.common.queries 0 H.history+Lax641446.ScoreHistory.endSize A.common.queries 0 H.history≤G.coding.arity)
+    (room : ∀ j : Fin A.stages, Lax641446.CumulativeComparison.radius H j≤G.coding.radius) :
+    ∃ U : Scheme E.bits G.coding.arity, U.bounded G.coding.radius ∧ U.raw (fun _ _ => 1)=mass hq A ∧
+      (∀ w, Lax641446.PrimitiveFamily.Perfect E.D w → U.raw (fun X Y => |X w-Y w|)<2) ∧
+      ∀ h : Score E.bits → Bool, Measurable h →
+        U.raw (fun X Y => disagree (h X) (h Y))≤T q*variance E G h → Estimates H E h (variance E G h)
+
 axiom family {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.queries) :
     ∃ a R m : ℕ, ∀ {mix : ℝ} {F : Formula} (E : Presentation A.common mix (lower q) (upper q) (clip q) F),
       ∃ (G : Grid E.bits A.common.queries (scales H)) (U : Scheme E.bits G.coding.arity)

@@ -546,7 +546,7 @@ Taking absolute values under the common integral proves
  \E|\pi K_j-K_{j-1}(A)|_1\le P_j(A).
 \]
 % lax end
-% lax begin Lax641446Proofs.ProjectedGradients.truth
+% lax begin Lax641446Proofs.HistoryProjection.compare
 With $\Lambda_{j-1}=15J_{j-1}/(8\xi_{j-1})$, its unweighted truth
 cost is at most $\Lambda_{j-1}(\delta_j+\xi_j)$ for the first choice
 of $A$, and $\Lambda_{j-1}(m_js_j+\xi_j)$ for the second.
@@ -624,13 +624,19 @@ refinement; the bound $n_j\ge4/(pM)$ ensures $s_j\le1$.
 \]
 \end{enumerate}
 % lax end
-% lax begin Lax641446Proofs.ScoreFunding.total
+% lax begin Lax641446Proofs.StageComparisons.realized
 The marked form costs at most $\eta$ by
 Equation~\ref{eq:marking-truth}: its two terms cost at most $\eta/2$
-each after multiplication by $T_0/a_j$. Each projected-gradient form
+each after multiplication by $T_0/a_j$.
+% lax end
+% lax begin Lax641446Proofs.ProjectionBudget.stage
+Each projected-gradient form
 costs at most $\eta$; for deletion use
 $m_js_j\le\eta/(2T_0M\Lambda)$, which follows from the last lower
-bound on $n_j$. Each forced form costs at most $\eta$. The cumulative
+bound on $n_j$.
+% lax end
+% lax begin Lax641446Proofs.ScoreFunding.total
+Each forced form costs at most $\eta$. The cumulative
 demand comparison costs at most
 $(T_0M/e)2Md_{\rm cap}=\eta/2$. There are $5+2L$ tunable forms per
 stage, so their total truth cost is less than
@@ -640,6 +646,7 @@ estimates are uniform over the later primary backgrounds, so subsequent
 parameter choices preserve the allocated bounds.
 % lax end
 
+% lax begin Lax641446Proofs.FormulaComparisons.family
 The consequences of Equation~\ref{eq:assumed-score-cut} are
 \begin{equation}\label{eq:funded-bounds}
  \begin{gathered}
@@ -650,6 +657,7 @@ The consequences of Equation~\ref{eq:assumed-score-cut} are
  \E|h(B^0)-h_{j-1}(B^j)|^2\le e\nu/M.
  \end{gathered}
 \end{equation}
+% lax end
 % lax begin Lax641446Proofs.CumulativeComparison.transfer
 The square bound follows by averaging raw comparisons and using
 $|u-v|^2\le|u-v|$ for $u,v\in[0,1]$.
@@ -669,7 +677,10 @@ and each uniform-descriptor endpoint experiment satisfies
 
 \subsection{Orientation and clipping}
 
-The comparison measures and all numerical parameters are now fixed. It
+% lax begin Lax641446Proofs.FormulaComparisons.instances
+The comparison measures and all numerical parameters are now fixed.
+% lax end
+It
 remains to locate a stage at which a common amplitude signal survives
 the accumulated approximation and clipping errors.
 

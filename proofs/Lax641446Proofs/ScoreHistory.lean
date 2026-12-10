@@ -115,7 +115,7 @@ theorem names_m {l : ℕ} (old : Names b l) (j : Stage) : Measurable (nextNames 
     refine old (fun i => ⟨(z i).1,(z i).2.1.map (fun _ => (z i).2.2)⟩)
   exact (measurable_of_finite f).comp m
 
-private theorem one {l : ℕ} (P : Sampler M k) (old : Names b l) (j : Stage) (w : Assignment b)
+theorem one {l : ℕ} (P : Sampler M k) (old : Names b l) (j : Stage) (w : Assignment b)
     (p : ℝ) (m : ℕ) (hp : 0 < p) (hm : 0 < m) (hs : j.count*j.scale^2*p*m ≤ 4) :
     let d := fun x : Batch M k l j => actual old j x w-primary j x w
     Measurable d ∧ Integrable d (batchLaw P l j) ∧ (∫ x, |d x| ∂batchLaw P l j) ≤ allocation p m j := by

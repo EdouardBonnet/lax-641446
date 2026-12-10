@@ -34,6 +34,7 @@ import Lax641446.ForcedBudget
 import Lax641446.ForcedHistory
 import Lax641446.FormulaAddresses
 import Lax641446.FormulaCapture
+import Lax641446.FormulaComparisons
 import Lax641446.FormulaDemand
 import Lax641446.FormulaHistory
 import Lax641446.FormulaSchedule
@@ -48,6 +49,8 @@ import Lax641446.GoodScoreStage
 import Lax641446.HistoryAmplitudes
 import Lax641446.HistoryMarks
 import Lax641446.HistoryNoise
+import Lax641446.HistoryProjection
+import Lax641446.HistorySplit
 import Lax641446.HistoryVariation
 import Lax641446.KeyEnumeration
 import Lax641446.KeyExpansion
@@ -82,6 +85,7 @@ import Lax641446.PrimitiveFamily
 import Lax641446.PrimitivePrograms
 import Lax641446.ProductMixing
 import Lax641446.ProjectedGradients
+import Lax641446.ProjectionBudget
 import Lax641446.ProjectionComparisons
 import Lax641446.QuadraticCorrection
 import Lax641446.QuadraticLines
@@ -120,6 +124,7 @@ import Lax641446.ScoreStageOrientation
 import Lax641446.ScoreTables
 import Lax641446.ScoreTestParameters
 import Lax641446.SignedRectangles
+import Lax641446.StageComparisons
 import Lax641446.SumRectangles
 import Lax641446.TagDichotomy
 import Lax641446.TagFields

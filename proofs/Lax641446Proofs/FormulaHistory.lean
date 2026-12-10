@@ -29,37 +29,27 @@ theorem components {b a m : ℕ} (hm : 0<m) (S : Fin m → Scheme b a) (i : Fin 
 
 /--
 ---
-conclusion: Lax641446.FormulaHistory.family
+conclusion: Lax641446.FormulaHistory.on_grid
 ---
-The common grid accommodates both terminal lists and all cumulative
-radii. Sum the refresh form and one numerical comparison for every
-stage. Their exact weights determine the rounding budget. The witness
-costs sum to less than two. Nonnegativity bounds each individual cost
-by the total, yielding simultaneous resampling and history estimates.
+On any grid large enough for all terminal lists and cumulative radii,
+sum the refresh and cumulative comparisons. Their masses add, their
+truth costs fit the bound, and each nonnegative lookup cost is bounded
+by their total.
 -/
-theorem family {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.queries) :
-    ∃ a R m : ℕ, ∀ {mix : ℝ} {F : Formula} (E : Presentation A.common mix (lower q) (upper q) (clip q) F),
-      ∃ (G : Grid E.bits A.common.queries (scales H)) (U : Scheme E.bits G.coding.arity)
-        (D : Lax641446.FormulaScores.Certificate E G U) (fine : 2*G.coding.error*U.raw (fun _ _ => 1)≤1),
-        G.coding.arity=a ∧ G.coding.radius=R ∧ G.coding.mesh=m ∧ U.raw (fun _ _ => 1)=mass hq A ∧
-        (∀ w, Lax641446.PrimitiveFamily.Perfect E.D w → U.raw (fun X Y => |X w-Y w|)<2) ∧
-        (Satisfiable F → Lax641446.TruthSlots.Positive (Lax641446.FormulaScores.source E G U D fine)) ∧
-        ∀ h : Score E.bits → Bool, Measurable h →
-          U.raw (fun X Y => disagree (h X) (h Y))≤T q*variance E G h → Estimates H E h (variance E G h) := by
+theorem on_grid {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.queries)
+    {mix : ℝ} {F : Formula} (E : Presentation A.common mix (lower q) (upper q) (clip q) F)
+    (G : Grid E.bits A.common.queries (scales H))
+    (fit : Lax641446.ScoreHistory.endSize A.common.queries 0 H.history+Lax641446.ScoreHistory.endSize A.common.queries 0 H.history≤G.coding.arity)
+    (room : ∀ j : Fin A.stages, Lax641446.CumulativeComparison.radius H j≤G.coding.radius) :
+    ∃ U : Scheme E.bits G.coding.arity, U.bounded G.coding.radius ∧ U.raw (fun _ _ => 1)=mass hq A ∧
+      (∀ w, Lax641446.PrimitiveFamily.Perfect E.D w → U.raw (fun X Y => |X w-Y w|)<2) ∧
+      ∀ h : Score E.bits → Bool, Measurable h →
+        U.raw (fun X Y => disagree (h X) (h Y))≤T q*variance E G h → Estimates H E h (variance E G h) := by
   let P := A.funding hq
-  let width := endSize A.common.queries 0 H.history
-  let rad := Finset.univ.sup (fun j : Fin A.stages => ⌈Lax641446.CumulativeComparison.radius H j⌉₊)
-  obtain ⟨a,R,m,ha,hR,grid⟩ := Lax641446Proofs.FormulaDemand.grids A.common.queries (scales H) (width+width) rad (mass hq A)
-  refine ⟨a,R,m,?_⟩
-  intro mix F E
-  obtain ⟨G,ga,gr,gm,gf⟩ := grid E.bits
-  have room (j : Fin A.stages) : Lax641446.CumulativeComparison.radius H j≤G.coding.radius := by
-    rw [gr]
-    refine (Nat.le_ceil _).trans (by exact_mod_cast (Finset.le_sup (f:=fun j : Fin A.stages => ⌈Lax641446.CumulativeComparison.radius H j⌉₊) (Finset.mem_univ j)).trans hR)
   let U₀ := Lax641446.ResamplingLaw.formula hq A H E G
   obtain ⟨b₀,ma₀,c₀⟩ := Lax641446Proofs.ResamplingLaw.calibrated hq A H E G
   have instances (j : Fin A.stages) := Lax641446Proofs.CumulativeComparison.realized H E.sampler j j.isLt G.coding.arity
-    G.coding.radius (ga ▸ ha) (room j)
+    G.coding.radius fit (room j)
   choose V rep bounds weights cost count dim using instances
   let C : Fin (A.stages+1) → Scheme E.bits G.coding.arity := Fin.cases U₀ V
   have length : 0<A.stages+1 := Nat.succ_pos _
@@ -85,16 +75,47 @@ theorem family {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq)
     have sum := Finset.sum_le_sum (s:=Finset.univ) (fun j _ => each j)
     simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at sum
     exact (add_lt_add_of_lt_of_le (c₀ w good) sum).trans_le (by change 1+P.stages*(P.budget/2)≤2; linarith)
-  have data := Lax641446Proofs.FormulaScores.certify E G U ub
-  have fine : 2*G.coding.error*U.raw (fun _ _ => 1)≤1 := total ▸ gf
-  refine ⟨G,U,data,fine,ga,gr,gm,total,witness,fun sat => Lax641446Proofs.FormulaScores.positive hq A H E G U data fine sat
-    (fun w good => (witness w good).le.trans (by norm_num)),?_⟩
+  refine ⟨U,ub,total,witness,?_⟩
   intro h mh low
   let g := fun X Y : Score E.bits => disagree (h X) (h Y)
   have mg : Measurable (Function.uncurry g) := (measurable_of_finite (Function.uncurry disagree)).comp ((mh.comp measurable_fst).prodMk (mh.comp measurable_snd))
   have each (i : Fin (A.stages+1)) := (components length C i g mg (fun _ _ => Lax641446Proofs.FiniteWeights.disagree_nonneg _ _)).trans low
   exact ⟨Lax641446Proofs.FormulaCapture.captured hq A H E G h mh (each 0),
     fun j => Lax641446Proofs.CumulativeComparison.transfer H E.sampler j (V j) (rep j) h mh _ (each j.succ)⟩
+
+/--
+---
+conclusion: Lax641446.FormulaHistory.family
+---
+The common grid accommodates both terminal lists and all cumulative
+radii. Sum the refresh form and one numerical comparison for every
+stage. Their exact weights determine the rounding budget. The witness
+costs sum to less than two. Nonnegativity bounds each individual cost
+by the total, yielding simultaneous resampling and history estimates.
+-/
+theorem family {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.queries) :
+    ∃ a R m : ℕ, ∀ {mix : ℝ} {F : Formula} (E : Presentation A.common mix (lower q) (upper q) (clip q) F),
+      ∃ (G : Grid E.bits A.common.queries (scales H)) (U : Scheme E.bits G.coding.arity)
+        (D : Lax641446.FormulaScores.Certificate E G U) (fine : 2*G.coding.error*U.raw (fun _ _ => 1)≤1),
+        G.coding.arity=a ∧ G.coding.radius=R ∧ G.coding.mesh=m ∧ U.raw (fun _ _ => 1)=mass hq A ∧
+        (∀ w, Lax641446.PrimitiveFamily.Perfect E.D w → U.raw (fun X Y => |X w-Y w|)<2) ∧
+        (Satisfiable F → Lax641446.TruthSlots.Positive (Lax641446.FormulaScores.source E G U D fine)) ∧
+        ∀ h : Score E.bits → Bool, Measurable h →
+          U.raw (fun X Y => disagree (h X) (h Y))≤T q*variance E G h → Estimates H E h (variance E G h) := by
+  let width := endSize A.common.queries 0 H.history
+  let rad := Finset.univ.sup (fun j : Fin A.stages => ⌈Lax641446.CumulativeComparison.radius H j⌉₊)
+  obtain ⟨a,R,m,ha,hR,grid⟩ := Lax641446Proofs.FormulaDemand.grids A.common.queries (scales H) (width+width) rad (mass hq A)
+  refine ⟨a,R,m,?_⟩
+  intro mix F E
+  obtain ⟨G,ga,gr,gm,gf⟩ := grid E.bits
+  have room (j : Fin A.stages) : Lax641446.CumulativeComparison.radius H j≤G.coding.radius := by
+    rw [gr]
+    refine (Nat.le_ceil _).trans (by exact_mod_cast (Finset.le_sup (f:=fun j : Fin A.stages => ⌈Lax641446.CumulativeComparison.radius H j⌉₊) (Finset.mem_univ j)).trans hR)
+  obtain ⟨U,ub,total,witness,estimated⟩ := on_grid hq A H E G (ga ▸ ha) room
+  have data := Lax641446Proofs.FormulaScores.certify E G U ub
+  have fine : 2*G.coding.error*U.raw (fun _ _ => 1)≤1 := total ▸ gf
+  refine ⟨G,U,data,fine,ga,gr,gm,total,witness,fun sat => Lax641446Proofs.FormulaScores.positive hq A H E G U data fine sat
+    (fun w good => (witness w good).le.trans (by norm_num)),estimated⟩
 
 end
 end Lax641446Proofs.FormulaHistory
