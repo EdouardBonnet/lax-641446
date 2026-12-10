@@ -104,7 +104,7 @@ theorem demand_marginal (P : Sampler M k) (l : ℕ) (js : List Stage) :
 local instance namesSpace (b k : ℕ) : MeasurableSpace (Names b k) := ⊤
 local instance namesDiscrete (b k : ℕ) : DiscreteMeasurableSpace (Names b k) := ⟨fun _ => trivial⟩
 
-private theorem names_m {l : ℕ} (old : Names b l) (j : Stage) : Measurable (nextNames (M := M) (k := k) old (j := j)) := by
+theorem names_m {l : ℕ} (old : Names b l) (j : Stage) : Measurable (nextNames (M := M) (k := k) old (j := j)) := by
   let code (x : Batch M k l j) (i : Fin j.count) := ((x i).1.1,(x i).2.1,(x i).2.2.1)
   have m : Measurable code := by
     apply measurable_pi_lambda
@@ -148,7 +148,7 @@ private theorem one {l : ℕ} (P : Sampler M k) (old : Names b l) (j : Stage) (w
     exact bound
 
 
-private theorem ancestor {l : ℕ} (old : Names b l) (js : List Stage) (x : World M k l js) (w : Assignment b) :
+theorem ancestor {l : ℕ} (old : Names b l) (js : List Stage) (x : World M k l js) (w : Assignment b) :
     prefixCell k l js (cell (ending old js x) w) = cell old w := by
   induction js generalizing l with
   | nil => rfl
