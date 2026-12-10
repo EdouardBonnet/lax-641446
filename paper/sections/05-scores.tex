@@ -794,8 +794,10 @@ Fine differentiation along the primary amplitude gives, for every $a$,
              \sum_z|K_{j,z}|r_i(z)\,\middle|\,\cB\right]\le8U.
 \end{equation}
 % lax end
+% lax begin Lax641446Proofs.AmplitudeVariation.oscillation
 To check the first inequality, bound the centered amplitude value by
 the integral of absolute derivatives over the whole interval $[-1,1]$.
+% lax end
 % lax begin Lax641446Proofs.CellSmoothing.path
 The derivative of $h_j$ along $a$
 % lax end
@@ -806,10 +808,14 @@ is $s_j\sum_zK_{j,z}r_i(z)$.
 The partition is fixed
 % lax end
 % lax begin Lax641446Proofs.SharedSlotPath.change
-along this amplitude path. Lebesgue measure on
-$[-1,1]$ is bounded by $4\lambda$, giving the factor four; conditioning
-a trial to be shared gives $1/(1-\alpha_j)$.
+along this amplitude path.
 % lax end
+% lax begin Lax641446Proofs.AmplitudeVariation.interval
+Lebesgue measure on
+$[-1,1]$ is bounded by $4\lambda$, giving the factor four;
+% lax end
+conditioning
+a trial to be shared gives $1/(1-\alpha_j)$.
 Average Equation~\ref{eq:component-gradient} over $I_j$. On unmarked
 cells the shared-hit fraction is at most $2p$, and on marked cells at
 most one. Equations~\ref{eq:funded-bounds} and~\ref{eq:U-mean} imply

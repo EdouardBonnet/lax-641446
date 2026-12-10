@@ -1,4 +1,5 @@
 import Lax641446.AdjacentNoise
+import Lax641446.AmplitudeVariation
 import Lax641446.AnalyticSoundness
 import Lax641446.BankAffinity
 import Lax641446.BankShifts

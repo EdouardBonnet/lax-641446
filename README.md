@@ -132,7 +132,9 @@ The maximum conditional gradient norm and its average on the frozen slots each h
 
 The clipped projected amplitudes satisfy both second-moment inequalities in the paper, with lower bound $c_1p\nu$ for the signal and upper bound $c_1p\nu/10$ for its squared distance from the coarse response. On an actual shared slot, varying its amplitude preserves the cells and gives derivative $s_j\sum_z r_i(z)K_{j,z}$. [Clipped signal](proofs/Lax641446Proofs/ClippedMoments.lean) · [Shared-slot amplitude path](proofs/Lax641446Proofs/SharedSlotPath.lean)
 
-All comparison forms now occur in one finite score source for every formula. Lean constructs a single arity, radius, mesh and rational mass bound before the input formula. At every satisfying input the source satisfies the positive interface, with raw witness cost below 4 and both demand tails. A low-cost lookup on this same source simultaneously satisfies the refresh, cumulative, final variation, marked, projected and forced comparison estimates. The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
+All comparison forms now occur in one finite score source for every formula. Lean constructs a single arity, radius, mesh and rational mass bound before the input formula. At every satisfying input the source satisfies the positive interface, with raw witness cost below 4 and both demand tails. A low-cost lookup on this same source simultaneously satisfies the refresh, cumulative, final variation, marked, projected and forced comparison estimates. Along a shared slot, the full amplitude integral of the absolute gradient on its positive cells bounds the change between any 2 supported amplitudes. [Amplitude oscillation](proofs/Lax641446Proofs/AmplitudeVariation.lean)
+
+The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
 
 
 
