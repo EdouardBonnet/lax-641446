@@ -113,6 +113,7 @@ import Lax641446.TowerSectionMap
 import Lax641446.TowerSeries
 import Lax641446.TowerSplit
 import Lax641446.TowerStability
+import Lax641446.TowerTestFamily
 import Lax641446.TowerTrace
 import Lax641446.TowerZeroBranches
 import Lax641446.TowerZeroCount

@@ -113,6 +113,7 @@ import Lax641446Proofs.TowerSectionMap
 import Lax641446Proofs.TowerSeries
 import Lax641446Proofs.TowerSplit
 import Lax641446Proofs.TowerStability
+import Lax641446Proofs.TowerTestFamily
 import Lax641446Proofs.TowerTrace
 import Lax641446Proofs.TowerZeroBranches
 import Lax641446Proofs.TowerZeroCount

@@ -51,6 +51,7 @@ $y_i+y_j$.
 Pad the variable set to addresses in $\{0,1\}^d$, with $d\geq1$ and
 $d=O(\log(\text{input size}+1))$. Dummy addresses impose no clauses.
 % lax end
+% lax begin Lax641446Proofs.TowerTestFamily.family
 Choose the fixed square field $\F=\F_q$ of characteristic two and
 the pencil $u_1,\ldots,u_m\in\F^d$ from Lemma~\ref{lem:pencil}.
 The field will be sufficiently large and the pencil parameter
@@ -62,11 +63,14 @@ $\lambda_0$ sufficiently small. Set
 We regard $G$ as a space of $(bd)\times(bd)$ matrices with $d\times d$
 blocks. We may take $b=101$; the allocation of its blocks is described
 below.
+% lax end
 % lax begin Lax641446Proofs.BlockLayout.diagonal
 Since the pencil contains the standard basis, $G_0$ contains
 every diagonal matrix.
 % lax end
+% lax begin Lax641446Proofs.TowerTestFamily.positions
 Also $\dim_{\F}G\leq b^2m=O(d)$.
+% lax end
 
 Let $\mathsf D$ be the law
 \begin{equation}\label{eq:rank-one-direction}
