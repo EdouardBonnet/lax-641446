@@ -68,6 +68,7 @@ import Lax641446Proofs.ReweightedInstances
 import Lax641446Proofs.RoundedScores
 import Lax641446Proofs.ScoreAmplitudeBounds
 import Lax641446Proofs.ScoreCapture
+import Lax641446Proofs.ScoreCells
 import Lax641446Proofs.ScoreErasure
 import Lax641446Proofs.ScoreErasureProduct
 import Lax641446Proofs.ScoreFreezing

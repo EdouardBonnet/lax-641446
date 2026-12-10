@@ -341,18 +341,22 @@ The score after all replacements through stage $j$ is $B^j$; future
 slots and frozen slots still have their primary summands.
 
 % lax end
+% lax begin Lax641446Proofs.ScoreCells.refinement
 Construct $C_j$ by refining $C_{j-1}$ with all queried positions in the
 current unfrozen primary presentations, including those in replaced
 slots, and all queried positions in the current fresh paths. Use fixed
 orders and pad each list to a deterministic length with coordinates
 whose value is identically zero. Retain all formal binary cells,
 including inconsistent and empty ones. Thus $J_j$ is a deterministic
+% lax end
+% lax begin Lax641446Proofs.ScoreCells.slot
 constant once the sizes through stage $j$ are fixed. A descriptor defines
 the indicated sign function on actual cells; values on empty cells do
 not matter. This construction inspects neither amplitudes, times, nor
 signs when forming the partition after its question lists are known.
 Frozen and future query lists do not enter $C_j$.
 
+% lax end
 The whole experiment first draws primary samples and freeze sets, then
 performs these independent stage trials given the preceding partitions.
 Trials use no lookup and no analytic reference signs. Although a
@@ -407,8 +411,10 @@ Translation of the last density proves continuous differentiability in
 all cell shifts, even for merely measurable $h$. Indeed the translated
 density is continuously differentiable in $L^1$, and $h$ is bounded.
 % lax end
+% lax begin Lax641446Proofs.ScoreCells.empty
 Derivatives on empty cells vanish. Write $K_j=K_j(B^j)$ and
 $|K_j|_1=\sum_z|K_{j,z}|$. The map $\pi$ sums fine coordinates on each
+% lax end
 parent cell. Define the common reference descriptor
 \begin{equation}\label{eq:reference-sign}
  \sigma^j=\operatorname{sign}K_{j-1}(B_\circ^j),
@@ -700,12 +706,14 @@ the two smoothed values. Sum over $i$, use
 Equation~\ref{eq:forced-shared-bound}, and use
 $|I_j|s_j^2\le2/(pM)$.
 
+% lax begin Lax641446Proofs.ScoreCells.derivative
 Fine differentiation along the primary amplitude gives, for every $a$,
 \begin{equation}\label{eq:component-gradient}
  |b_i^+(a)|\le\frac4{1-\alpha_j}
  \E\left[\ind_{\{i\ {\rm shared}\}}
              \sum_z|K_{j,z}|r_i(z)\,\middle|\,\cB\right]\le8U.
 \end{equation}
+% lax end
 To check the first inequality, bound the centered amplitude value by
 the integral of absolute derivatives over the whole interval $[-1,1]$.
 % lax begin Lax641446Proofs.CellSmoothing.path
