@@ -106,6 +106,8 @@ The quartic density’s absolute derivative now defines an explicit finite measu
 
 At each funded stage, the actual history yields the independent labelled batch used to mark cells. Two assignments in the same refined cell agree on every empirical marking test. The sampled marked-coordinate comparison therefore costs at most its stage budget at every perfect assignment and bounds the weighted gradient on those same marked cells for every measurable Boolean lookup. [Marked comparison on the full history](proofs/Lax641446Proofs/HistoryMarks.lean)
 
+The shared experiment now draws a uniform unfrozen slot. Each endpoint experiment draws a tested slot and a fresh uniform descriptor, forces the chosen path, and rebuilds the refined query partition. The funded numerical comparisons bound the expected difference between the two smoothing levels on these laws. Their truth cost fits the stage budget at every perfect assignment. [Forced trial laws](proofs/Lax641446Proofs/ForcedHistory.lean) · [Weights and lookup bounds](proofs/Lax641446Proofs/ForcedBudget.lean)
+
 
 
 

@@ -1,3 +1,4 @@
+import Lax641446.AdjacentNoise
 import Lax641446.AnalyticSoundness
 import Lax641446.BankAffinity
 import Lax641446.BankShifts
@@ -29,6 +30,8 @@ import Lax641446.FieldQuestions
 import Lax641446.FiniteCuts
 import Lax641446.FiniteSeedLaws
 import Lax641446.FiniteWeights
+import Lax641446.ForcedBudget
+import Lax641446.ForcedHistory
 import Lax641446.FormulaAddresses
 import Lax641446.FormulaCapture
 import Lax641446.FormulaDemand

@@ -557,17 +557,23 @@ Include also the following ordinary coupled raw differences:
 % lax begin Lax641446Proofs.CumulativeComparison.realized
 \item Compare $B^0$ to $B^j+\Theta_{<j}$, with weight $T_0M/e$.
 % lax end
+% lax begin Lax641446Proofs.ForcedHistory.comparison
 \item For uniform $i\in I_j$ forced shared, compare
       $B^j+\Theta_{\le j}$ to $B^j+\Theta_{<j}$, with weight
       $T_0/(e\,p\,s_j^2)$.
+% lax end
+% lax begin Lax641446Proofs.AdjacentNoise.realized
 \item For each mode and each of its two endpoints, force uniform
       $i\in S_j$ into that mode with independent uniform descriptor
       and $\chi=+1$. Rebuild $C_j$ using its fresh path data. For
       $B=B^j_{\neg i}+s_jD^\pm$, compare $B+\Theta_{\le j}$ to
       $B+\Theta_{<j}$, with weight $T_0/(s_j\Delta2^{-J_{j-1}})$.
+% lax end
 \end{enumerate}
+% lax begin Lax641446Proofs.ForcedHistory.distribution
 The forced trial has its prescribed conditional law
 given earlier stages, and all other trials retain their ordinary laws.
+% lax end
 % lax begin Lax641446Proofs.HistoryNoise.cumulative
 The primary presentation remains in the query list. The two last types
 of form have unweighted truth cost at most $\xi_j$. The first has cost
@@ -648,6 +654,7 @@ The consequences of Equation~\ref{eq:assumed-score-cut} are
 The square bound follows by averaging raw comparisons and using
 $|u-v|^2\le|u-v|$ for $u,v\in[0,1]$.
 % lax end
+% lax begin Lax641446Proofs.ForcedBudget.stage
 In addition,
 \begin{equation}\label{eq:forced-shared-bound}
  \E^{i\ {\rm uniform\ shared}}
@@ -657,6 +664,8 @@ and each uniform-descriptor endpoint experiment satisfies
 \begin{equation}\label{eq:forced-endpoint-bound}
  \E|h_j(B)-h_{j-1}(B)|\le s_j\Delta2^{-J_{j-1}}\nu.
 \end{equation}
+
+% lax end
 
 \subsection{Orientation and clipping}
 
