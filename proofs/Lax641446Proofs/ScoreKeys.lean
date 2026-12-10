@@ -59,10 +59,8 @@ scaled input by at most one half.
 theorem grid_spec (A m : ℕ) (hm : 0<m) : Measurable (gridIndex A m) ∧
     ∀ x : ℝ, |x| ≤ A → |gridValue A m (gridIndex A m x)-x| ≤ 1/(2*m) := by
   let step (x : ℝ) := (x+A)*m + 1/2
-  have measurable : Measurable step := by unfold step; fun_prop
   constructor
-  · let clamp (i : ℕ) : Fin (2*A*m+1) := ⟨min i (2*A*m),(min_le_right _ _).trans_lt (Nat.lt_succ_self _)⟩
-    exact (measurable_of_countable clamp).comp measurable.nat_floor
+  · exact grid_measurable A m
   · intro x hx
     obtain ⟨lo,hi⟩ := abs_le.mp hx
     have mm : 0 < (m : ℝ) := by exact_mod_cast hm

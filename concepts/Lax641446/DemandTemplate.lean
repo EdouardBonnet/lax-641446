@@ -62,7 +62,7 @@ def template {b k d q : ℕ} (C : Coding b q) (ss : List ℝ) (hd : 0<d) (draw :
   outcome t v := Fintype.equivFin (LocalTable C.arity (2*C.radius*C.mesh+1))
     (fun row => gridIndex C.radius C.mesh (numerical ss fit ((Fintype.equivFin _).symm t) v row))
   measurable t := (measurable_of_finite _).comp (measurable_pi_lambda _ fun row =>
-    (Lax641446.ScoreKeys.grid_spec C.radius C.mesh C.positive).1.comp (numerical_m ss fit _ row))
+    (Lax641446.ScoreKeys.grid_measurable C.radius C.mesh).comp (numerical_m ss fit _ row))
   key s j := let desc := (names draw (decodeSeed d ss.length s),(Fintype.equivFin (LocalTable C.arity (2*C.radius*C.mesh+1))).symm j)
              C.number ⟨evaluate desc,⟨desc,rfl⟩⟩
 

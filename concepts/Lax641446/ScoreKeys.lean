@@ -47,6 +47,11 @@ axiom measurable_round {b k g : ℕ} (d : Fin g) {grid : ℝ → Fin g} (hg : Me
 def gridIndex (A m : ℕ) (x : ℝ) : Fin (2*A*m+1) :=
   ⟨min ⌊(x+A)*m + 1/2⌋₊ (2*A*m),(min_le_right _ _).trans_lt (Nat.lt_succ_self _)⟩
 
+theorem grid_measurable (A m : ℕ) : Measurable (gridIndex A m) := by
+  let clamp (i : ℕ) : Fin (2*A*m+1) := ⟨min i (2*A*m),(min_le_right _ _).trans_lt (Nat.lt_succ_self _)⟩
+  have step : Measurable (fun x : ℝ => (x+A)*m+1/2) := by fun_prop
+  exact (measurable_of_countable clamp).comp step.nat_floor
+
 def gridValue (A m : ℕ) (i : Fin (2*A*m+1)) : ℝ := (i.val : ℝ)/m-A
 
 axiom grid_spec (A m : ℕ) (hm : 0<m) : Measurable (gridIndex A m) ∧
