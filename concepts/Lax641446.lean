@@ -27,6 +27,7 @@ import Lax641446.FiniteWeights
 import Lax641446.FormulaAddresses
 import Lax641446.FormulaTests
 import Lax641446.FourCalibration
+import Lax641446.FrozenScoreExperiment
 import Lax641446.GapEstimates
 import Lax641446.GapReduction
 import Lax641446.GoodScoreStage
