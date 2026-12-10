@@ -27,6 +27,7 @@ import Lax641446Proofs.FormulaTests
 import Lax641446Proofs.FourCalibration
 import Lax641446Proofs.GapEstimates
 import Lax641446Proofs.GapReduction
+import Lax641446Proofs.GoodScoreStage
 import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
 import Lax641446Proofs.LineSupport
@@ -48,6 +49,7 @@ import Lax641446Proofs.PencilPresentation
 import Lax641446Proofs.PrefixInformation
 import Lax641446Proofs.PrefixLaws
 import Lax641446Proofs.PrefixShortening
+import Lax641446Proofs.PrimaryPresentations
 import Lax641446Proofs.PrimaryScoreCoordinates
 import Lax641446Proofs.PrimaryScoreLaw
 import Lax641446Proofs.PrimitiveFamily
@@ -78,6 +80,7 @@ import Lax641446Proofs.ScorePathForcing
 import Lax641446Proofs.ScorePathSlope
 import Lax641446Proofs.ScoreResampling
 import Lax641446Proofs.ScoreSmoothing
+import Lax641446Proofs.ScoreStageOrientation
 import Lax641446Proofs.ScoreTables
 import Lax641446Proofs.ScoreTestParameters
 import Lax641446Proofs.SignedRectangles

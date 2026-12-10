@@ -112,6 +112,7 @@ In particular,
  \E|h(B^0)-h(B^{0,\rho})|\le\nu/16.
 \end{equation}
 
+% lax begin Lax641446Proofs.PrimaryPresentations.labelled
 Independently choose a uniform half of the slots in each stage to freeze.
 Let $F_j$ be that half, $I_j$ its complement, and $F=\bigcup_jF_j$.
 The information $\cZ$ consists of the freeze sets and all complete
@@ -122,6 +123,7 @@ for $i\in I_j$,
  s_jb_i^0=\E[h(B^0)\mid\cB,a_i]-\E[h(B^0)\mid\cB],
  \qquad g_i^0=\E[b_i^0\mid\cZ,\cR_i,a_i].
 \]
+% lax end
 Indices in such formulas are fixed after the freeze sets are specified.
 For any family $b=(b_i)$ put
 \[
@@ -613,6 +615,7 @@ $U\le\E[|K_M|_1\mid\cB]+\sum_jE_j$. Therefore
 \begin{equation}\label{eq:U-mean}
  \E U=\E v\le(T_0+1)\nu.
 \end{equation}
+% lax begin Lax641446Proofs.ScoreStageOrientation.orientation
 Define $d_{j,z}=|K_{j,z}|-\sigma^j_{\operatorname{par}(z)}K_{j,z}\ge0$.
 For vectors $a,b$ and $\sigma=\operatorname{sign}b$,
 $|a|_1-\sigma\cdot a\le2|a-b|_1$. Applying this with
@@ -623,10 +626,13 @@ comparison, gives
        +|\pi K_j-K_{j-1}|_1
        +2|\pi K_j-K_{j-1}(B_\circ^j)|_1.
 \]
+% lax end
+% lax begin Lax641446Proofs.ScoreStageOrientation.telescope
 Summing and dropping $-|K_0|_1$ proves
 \begin{equation}\label{eq:defect-telescope}
  \sum_j\E\sum_zd_{j,z}\le(T_0+3)\nu.
 \end{equation}
+% lax end
 Call $j$ good when its expected defect is at most $\Delta\nu$.
 
 Transferring the amplitude signal requires both smoothing levels.
@@ -757,6 +763,7 @@ Also $|\widetilde g_i|\le8B_*$, its averaged first moment is at most
 $K_*p\nu$ at each stage by Equation~\ref{eq:component-L1}, and it
 vanishes when $v>B_*$.
 
+% lax begin Lax641446Proofs.GoodScoreStage.select
 At most $(T_0+3)/\Delta$ stages are bad. Each contributes at most
 $8B_*K_*p\nu$ to the unaveraged second moment of $\widetilde g$.
 Equation~\ref{eq:stage-number} bounds their average contribution by
@@ -775,4 +782,5 @@ some good stage $j$ satisfies
  \Prob_{\cZ,\,i\ {\rm uniform\ in}\ I_j,\,\cR_i,a_i}
              (|g_i|\ge\gamma,\ v\le B_*)\ge b_*p\nu.
 \end{equation}
+% lax end
 We fix this stage for the rest of the analytic argument.
