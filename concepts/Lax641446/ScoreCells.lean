@@ -1,5 +1,6 @@
 import Lax641446.ScorePathMenu
 import Lax641446.ProjectedGradients
+import Mathlib.Tactic.DeriveFintype
 
 /-!
 ---
@@ -19,6 +20,7 @@ noncomputable section
 structure Program (b k : ℕ) where
   names : Names b k
   test : Cube k → Bool
+  deriving Fintype
 
 def Program.eval {b k : ℕ} (P : Program b k) (w : Assignment b) := P.test (restrictBits P.names w)
 def blank (b k : ℕ) : Program b k := ⟨fun _ => none,fun _ => false⟩

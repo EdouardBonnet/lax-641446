@@ -1,6 +1,5 @@
 import Lax641446.ScoreCells
 import Lax641446.PrimitiveFamily
-import Mathlib.Tactic.DeriveFintype
 
 /-!
 ---
@@ -17,7 +16,6 @@ open Lax641446.ScoreKeys Lax641446.ScoreCells Lax641446.RoundedScores Lax641446.
 open Lax641446.PrefixLaws Lax641446.PrimitiveFamily
 open scoped Classical
 noncomputable section
-deriving instance Fintype for Program
 
 def bounded {A E : Type} [Fintype A] [Fintype E] (read : E → A) (P : Law A) :=
   ∃ Q : Law E, mapLaw Q read = P
