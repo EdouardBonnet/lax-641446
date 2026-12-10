@@ -702,14 +702,19 @@ $h_{j-1}(B^j)$ divided by $s_j$ under the experiment forcing $i$ shared:
 \]
 Define $b_i^+$ by replacing $h_{j-1}$ with $h_j$, and put
 $g_i=\E[b_i\mid\cZ,\cR_i,a_i]$.
+% lax begin Lax641446Proofs.HistoryAmplitudes.centered
 Forcing shared does not alter the primary or freeze law. On replacement
 the score and partition ignore the primary amplitude $a_i$. Thus the
 corresponding amplitude projection under the ordinary law is exactly
-$(1-\alpha_j)s_jb_i$. Conditional Bessel inequalities, applied at each
+$(1-\alpha_j)s_jb_i$.
+% lax end
+% lax begin Lax641446Proofs.ScoreAmplitudeBounds.perturbation
+Conditional Bessel inequalities, applied at each
 stage to the last line of Equation~\ref{eq:funded-bounds}, give
 \[
  \|((1-\alpha_j)b_i-b_i^0)_i\|_\Sigma^2\le e\nu.
 \]
+% lax end
 Since $\alpha_j\le e\le1/2$ and $\|b^0\|_\Sigma\le\sqrt\nu$,
 solving for $b-b^0$ gives
 \begin{equation}\label{eq:component-approximations}

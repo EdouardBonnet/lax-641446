@@ -43,6 +43,20 @@ axiom average [∀ i, IsProbabilityMeasure (μ i)] (H : ((c : Coord h) → X c) 
     let m := ∫ x, f x ∂Measure.pi μ
     mean (freezeLaw h) (fun u => ∫ x, localEnergy μ (frozen u) f x ∂Measure.pi μ) ≤ m*(1-m)
 
+/-- Bessel's inequality for the change in all active amplitude responses after smoothing. -/
+axiom perturbation [∀ i, IsProbabilityMeasure (μ i)] (F S : Finset (Slot h)) (f g : ((c : Coord h) → X c) → ℝ)
+    (mf : Measurable f) (mg : Measurable g) (C D : ℝ) (hf : ∀ x, |f x|≤C) (hg : ∀ x, |g x|≤D) :
+    (∑ i ∈ S, ∫ x, (basic μ F i f x - basic μ F i g x)^2 ∂Measure.pi μ) ≤ ∫ x, (f x-g x)^2 ∂Measure.pi μ
+
+/-- On a replaced slot the smoothed value ignores the old primary amplitude. -/
+def Ignores (i : Slot h) (f : ((c : Coord h) → X c) → ℝ) :=
+  ∀ x y, (∀ c, c≠(i,true) → x c=y c) → f x=f y
+
+axiom shared_projection [∀ i, IsProbabilityMeasure (μ i)] (F : Finset (Slot h)) (i : Slot h)
+    (shared replaced : ((c : Coord h) → X c) → ℝ) (ms : Measurable shared) (mr : Measurable replaced)
+    (C D : ℝ) (hs : ∀ x, |shared x|≤C) (hr : ∀ x, |replaced x|≤D) (ignores : Ignores i replaced) (α : ℝ) :
+    basic μ F i (fun x => (1-α)*shared x+α*replaced x) = fun x => (1-α)*basic μ F i shared x
+
 axiom amplitude {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) (e : Slot h ≃ Fin ss.length)
     (H : Score b → Bool) (mH : Measurable H) (k : ℕ) (room : ∀ j, 2*k ≤ h j)
     (ρ : ℝ) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) (large : 1 ≤ k*ρ) :

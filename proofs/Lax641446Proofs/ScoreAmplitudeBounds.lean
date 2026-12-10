@@ -169,6 +169,77 @@ theorem average (H : ((c : Coord h) → X c) → Bool) (mH : Measurable H) :
   dsimp [m]
   nlinarith only [bound,nonnegative]
 
+private theorem reveal_sub (S : Finset (Coord h)) (f g : ((c : Coord h) → X c) → ℝ)
+    (hf : Regular f) (hg : Regular g) (x : (c : Coord h) → X c) :
+    reveal μ S (fun y => f y-g y) x = reveal μ S f x - reveal μ S g x :=
+  integral_sub ((hf.comp (splice_at S x)).integrable _) ((hg.comp (splice_at S x)).integrable _)
+
+/--
+---
+conclusion: Lax641446.ScoreAmplitudeBounds.perturbation
+---
+Take the difference of the two observables before taking the centered
+amplitude projections. Conditional Bessel bounds their total squared
+norm by the conditional second moment. Integrate the background and
+discard the nonnegative contributions outside the selected stage.
+-/
+theorem perturbation (F S : Finset (Slot h)) (f g : ((c : Coord h) → X c) → ℝ)
+    (mf : Measurable f) (mg : Measurable g) (C D : ℝ) (hf : ∀ x, |f x|≤C) (hg : ∀ x, |g x|≤D) :
+    (∑ i ∈ S, ∫ x, (basic μ F i f x - basic μ F i g x)^2 ∂Measure.pi μ) ≤ ∫ x, (f x-g x)^2 ∂Measure.pi μ := by
+  let d := fun x => f x-g x
+  let B := background F
+  have rf : Regular f := ⟨mf,C,hf⟩
+  have rg : Regular g := ⟨mg,D,hg⟩
+  have reg : Regular d := rf.sub rg
+  have delta (i : Slot h) (x) : basic μ F i f x-basic μ F i g x = basic μ F i d x := by
+    dsimp only [d,basic]
+    rw [reveal_sub μ _ f g rf rg,reveal_sub μ _ f g rf rg]
+    ring
+  let z (i : Slot h) x := (basic μ F i d x)^2
+  have zr i : Regular (z i) := ((regular_reveal μ (insert (i,true) B) reg).sub (regular_reveal μ B reg)).sq
+  have eq : (∫ x, localEnergy μ F d x ∂Measure.pi μ) = ∑ i, ∫ x, z i x ∂Measure.pi μ := by
+    change (∫ x, ∑ i, reveal μ B (z i) x ∂Measure.pi μ) = _
+    rw [integral_finsetSum _ (fun i _ => (regular_reveal μ B (zr i)).integrable _)]
+    exact Finset.sum_congr rfl fun i _ => expectation μ B (zr i)
+  have point (x) : localEnergy μ F d x ≤ reveal μ B (fun y => (d y)^2) x :=
+    (local_bound μ F d reg x).trans (sub_le_self _ (sq_nonneg _))
+  have le := integral_mono ((regular_local μ F d reg).integrable (Measure.pi μ)) ((regular_reveal μ B reg.sq).integrable (Measure.pi μ)) point
+  rw [eq,expectation μ B reg.sq] at le
+  simp_rw [delta]
+  exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun i _ _ => integral_nonneg fun x => sq_nonneg (basic μ F i d x))).trans le
+
+/--
+---
+conclusion: Lax641446.ScoreAmplitudeBounds.shared_projection
+---
+The two spliced inputs to the replaced branch agree off the distinguished
+amplitude, so that branch contributes zero to the centered projection.
+Linearity of integration leaves the shared branch with its original weight.
+-/
+theorem shared_projection (F : Finset (Slot h)) (i : Slot h)
+    (shared replaced : ((c : Coord h) → X c) → ℝ) (ms : Measurable shared) (mr : Measurable replaced)
+    (C D : ℝ) (hs : ∀ x, |shared x|≤C) (hr : ∀ x, |replaced x|≤D) (ignores : Ignores i replaced) (α : ℝ) :
+    basic μ F i (fun x => (1-α)*shared x+α*replaced x) = fun x => (1-α)*basic μ F i shared x := by
+  funext x
+  let B := background F
+  let T := insert (i,true) B
+  have rs : Regular shared := ⟨ms,C,hs⟩
+  have rr : Regular replaced := ⟨mr,D,hr⟩
+  have lin (U : Finset (Coord h)) : reveal μ U (fun y => (1-α)*shared y+α*replaced y) x =
+      (1-α)*reveal μ U shared x+α*reveal μ U replaced x := by
+    unfold reveal
+    rw [integral_add (((rs.comp (splice_at U x)).integrable _).const_mul (1-α)) (((rr.comp (splice_at U x)).integrable _).const_mul α),
+      integral_const_mul,integral_const_mul]
+  have same : reveal μ T replaced x = reveal μ B replaced x := by
+    apply integral_congr_ae
+    filter_upwards with y
+    apply ignores
+    intro c hc
+    simp [T,splice,hc]
+  change reveal μ T _ x - reveal μ B _ x = (1-α)*(reveal μ T shared x-reveal μ B shared x)
+  rw [lin,lin,same]
+  ring
+
 /--
 ---
 conclusion: Lax641446.ScoreAmplitudeBounds.amplitude

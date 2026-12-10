@@ -53,7 +53,7 @@ private theorem fresh_mean (P : Sampler M k) (v : Vertical M) (w : Assignment b)
   rw [freshLaw,integral_fun_fst (fun z : Lax641446.ScoreCells.Program b k × Lax641446.ScoreCells.Program b k => indicator (z.1.eval w)),Lax641446Proofs.PrimaryScoreLaw.pmf_average]
   simpa [Lax641446.PrimitivePrograms.pairEval] using eq
 
-private theorem atTag (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) (c : Option (Tag M J))
+theorem atTag (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) (c : Option (Tag M J))
     (f : Fresh b k → ℝ) (mf : Measurable f) (cap : ∀ x, |f x| ≤ 1) :
     (∫ z, if z.1=c then f z.2 else 0 ∂trialLaw P J α h0 h1) =
       (labels M J α h0 h1).weight c * ∫ y, f y ∂freshLaw P (chosen c) := by

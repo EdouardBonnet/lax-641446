@@ -11,6 +11,7 @@ import Lax641446Proofs.ClauseOracle
 import Lax641446Proofs.CleanRelations
 import Lax641446Proofs.CleanSets
 import Lax641446Proofs.Clusters
+import Lax641446Proofs.ComparisonTemplates
 import Lax641446Proofs.CompiledInstances
 import Lax641446Proofs.CompleteRelations
 import Lax641446Proofs.ConditionalComparisons
@@ -29,6 +30,7 @@ import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.FormulaAddresses
 import Lax641446Proofs.FormulaDemand
 import Lax641446Proofs.FormulaSchedule
+import Lax641446Proofs.FormulaScores
 import Lax641446Proofs.FormulaTests
 import Lax641446Proofs.FourCalibration
 import Lax641446Proofs.FrozenScoreExperiment
@@ -36,6 +38,7 @@ import Lax641446Proofs.FundedHistory
 import Lax641446Proofs.GapEstimates
 import Lax641446Proofs.GapReduction
 import Lax641446Proofs.GoodScoreStage
+import Lax641446Proofs.HistoryAmplitudes
 import Lax641446Proofs.HistoryNoise
 import Lax641446Proofs.KeyEnumeration
 import Lax641446Proofs.KeyExpansion
