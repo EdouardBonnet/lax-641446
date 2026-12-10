@@ -31,20 +31,11 @@ theorem coefficients (L : Level K r n) (A : Finset K) (H : ℕ) (P : Numerators 
   simp [ix,Algebra.smul_def]
   rfl
 
-private theorem constants (u : Option K) (a : K) :
-    place K u (algebraMap K (RatFunc K) a)=incl K (PowerSeries.C a) := by
-  cases u with
-  | some x => exact (Lax641446.TowerParameter.expansions K x 0).2.1 a
-  | none =>
-    change ((RatFunc.C a : RatFunc K):LaurentSeries K)=_
-    rw [←RatFunc.algebraMap_C]
-    exact (RatFunc.coe_coe (C a)).symm.trans (congrArg (incl K) (Polynomial.coe_C a))
-
 private theorem substitute (N : ℕ) (A : Finset K) (H : ℕ) (u : Option K) (P : Numerators N A H) (i : Fin N) :
     place K u (coordinates N A H P i)=value ((incl K).comp PowerSeries.C) (place K u RatFunc.X⁻¹) A H (P i) := by
   change place K u ((_ : Polynomial K).eval₂ _ _ / (_ : Polynomial K).eval₂ _ _) = _
   rw [map_div₀,Polynomial.hom_eval₂,Polynomial.hom_eval₂]
-  have c : (place K u).comp (algebraMap K (RatFunc K))=(incl K).comp PowerSeries.C := RingHom.ext (constants u)
+  have c : (place K u).comp (algebraMap K (RatFunc K))=(incl K).comp PowerSeries.C := RingHom.ext (Lax641446.TowerLocalBasis.constants u)
   rw [c]; rfl
 
 private theorem at_finite (N : ℕ) (A : Finset K) (H : ℕ) (a : K) (P : Numerators N A H) (i : Fin N) :
@@ -89,7 +80,7 @@ theorem jets (N : ℕ) (A : Finset K) (H : ℕ) (u : Option K) (inside : ∀ a, 
   · intro a P; funext i; apply inj
     change J (j (a • P) i)=J (a • j P i)
     rw [hj,map_smul,Pi.smul_apply,Algebra.smul_def,Algebra.smul_def,map_mul,map_mul,hj]
-    rw [show v (algebraMap K (RatFunc K) a)=J (algebraMap K (PowerSeries K) a) from constants u a]
+    rw [show v (algebraMap K (RatFunc K) a)=J (algebraMap K (PowerSeries K) a) from Lax641446.TowerLocalBasis.constants u a]
     ring
 
 /--

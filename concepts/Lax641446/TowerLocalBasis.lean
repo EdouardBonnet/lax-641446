@@ -31,6 +31,9 @@ def place (K : Type) [Field K] : Option K → RatFunc K →+* LaurentSeries K
   | none => atInfinity K
   | some a => chart K a
 
+axiom constants (u : Option K) (a : K) :
+    place K u (algebraMap K (RatFunc K) a)=incl K (PowerSeries.C a)
+
 axiom exceptional [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (n : ℕ)
     (L : Level K (2^s) n) (liftable : AllowsEvaluation L)
     (a : Option K) (exceptional : ∀ x, a=some x → x^(2^s)=x) :

@@ -7,6 +7,22 @@ open scoped Classical BigOperators TensorProduct Matrix
 noncomputable section
 variable {K : Type} [Field K]
 
+/--
+---
+conclusion: Lax641446.TowerLocalBasis.constants
+---
+Every finite Taylor chart and the Laurent chart at infinity embed a
+constant as the same constant power series.
+-/
+theorem constants (u : Option K) (a : K) :
+    place K u (algebraMap K (RatFunc K) a)=incl K (PowerSeries.C a) := by
+  cases u with
+  | some x => exact (Lax641446.TowerParameter.expansions K x 0).2.1 a
+  | none =>
+    change ((RatFunc.C a : RatFunc K):LaurentSeries K)=_
+    rw [←RatFunc.algebraMap_C]
+    exact (RatFunc.coe_coe (Polynomial.C a)).symm.trans (congrArg (incl K) (Polynomial.coe_C a))
+
 private theorem chart_integral {E I : Type} [Field E] [Fintype I] [Algebra (LaurentSeries K) E]
     (b : Basis I (LaurentSeries K) E) (e : E ≃+* LaurentSeries K)
     (coordinates : ∀ x, e x∈Set.range (incl K) ↔ ∀ i,b.repr x i∈Set.range (incl K))
