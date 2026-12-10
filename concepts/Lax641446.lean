@@ -77,6 +77,7 @@ import Lax641446.MaskMixing
 import Lax641446.MaskSpectrum
 import Lax641446.MaskedParity
 import Lax641446.MaskedWalk
+import Lax641446.MatchedGradients
 import Lax641446.MatrixBankMaps
 import Lax641446.MatrixDecoding
 import Lax641446.MatrixQuestions
@@ -89,6 +90,7 @@ import Lax641446.NumericalExperiments
 import Lax641446.OraclePacking
 import Lax641446.OrdinaryDecoding
 import Lax641446.PencilPresentation
+import Lax641446.PredicateSignal
 import Lax641446.PrefixInformation
 import Lax641446.PrefixLaws
 import Lax641446.PrefixShortening

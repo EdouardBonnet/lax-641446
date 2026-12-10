@@ -258,12 +258,16 @@ Then
 Indeed all descriptor counts are tested, so the count for the realized
 $\sigma$ is among them. On an unmarked cell $f_m\le2\beta$;
 everywhere $f_m\le1$ and $0\le d_z\le2|K_{j,z}|$. This is a pointwise
-empirical inequality. It does not presume any independence of a
+empirical inequality.
+% lax end
+% lax begin Lax641446Proofs.MatchedGradients.defect
+It does not presume any independence of a
 gradient and its match indicators. Goodness and the marked-gradient
 budget pay for its last two terms. In particular the unmarked defect
 is not multiplied by the reciprocal match probability.
 % lax end
 
+% lax begin Lax641446Proofs.MatchedGradients.hit
 For a vertical mode, retain the hit in the empirical fraction:
 $f_{m,z}^{\rm hit}=\operatorname{avg}_{i\in S}\ind_{E_i}r_i^{\rm path}(z)$.
 The same calculation, now conditional on $\cZ$, gives
@@ -274,6 +278,7 @@ The same calculation, now conditional on $\cZ$, gives
        +\beta^{-1}\E\left[\sum_{z\text{ marked}}|K_{j,z}|\,
                                                  \middle|\,\cZ\right].
 \end{equation}
+% lax end
 % lax begin Lax641446Proofs.ScorePathForcing.hit
 This uses the hit-match marking rule on each unmarked cell and the
 bound $f_{m,z}^{\rm hit}\le1$ elsewhere.
@@ -421,10 +426,17 @@ the common Boolean response on actual predicates
 \[
  W(r)=\ind_{\{F_{\cZ}(r)>\vartheta\}}.
 \]
+% lax end
+% lax begin Lax641446Proofs.PredicateSignal.good_stage
 Equation~\ref{eq:good-stage-signal} concerns a uniform index in $I$;
+% lax end
+% lax begin Lax641446Proofs.PredicateSignal.distribution
 Equation~\ref{eq:common-amplitude-kernel} makes its response exactly the
 common $g_{\cZ}(r,a)$ under the independent iid conjunction and amplitude
-laws. On $|g_{\cZ}(r,a)|\ge\gamma$ but
+laws.
+% lax end
+% lax begin Lax641446Proofs.WidthThreshold.threshold
+On $|g_{\cZ}(r,a)|\ge\gamma$ but
 $F_{\cZ}(r)\le\gamma/2$, the positive part in
 Equation~\ref{eq:width-amplitude} is at least $\gamma/2$. Consequently
 the lost mass is at most $80\Delta\nu/\gamma$. By
