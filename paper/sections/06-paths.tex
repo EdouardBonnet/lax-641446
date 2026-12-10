@@ -187,7 +187,7 @@ The number of formal parent cells is deterministic; empty cells and
 colliding labels have not reduced $J$. Conditional on $E_i,\cH_i$, the
 path data have their original mode law and $u$ is independent uniform.
 
-% lax begin Lax641446Proofs.ScorePathForcing.force
+% lax begin Lax641446Proofs.PresentedForcing.batch
 Let $\Gamma(\cH_i,T_i)$ construct the entire stage-$j$ state, including
 the score and the fine partition rebuilt from all unchanged primary
 question lists and the trial's new path question list. For every
@@ -255,6 +255,7 @@ bound $f_{m,z}^{\rm hit}\le1$ elsewhere.
 \subsection{Endpoint conversion and path inequalities}
 
 In the forced experiment use $\tau=\sigma$ and $\chi=+1$.
+% lax begin Lax641446Proofs.PresentedForcing.uniform_dominates
 Compared with an independent uniform descriptor, this adaptive choice
 is dominated by the factor $2^J$: conditional on the remaining variables,
 the latter gives that descriptor probability $2^{-J}$. The fine state
@@ -268,6 +269,7 @@ Equation~\ref{eq:forced-endpoint-bound} implies, for either endpoint,
 \end{equation}
 The background and the sign use none of the forced slot's fresh path
 data. This domination therefore changes only the descriptor choice.
+% lax end
 
 For fixed path questions, mode, descriptor, and amplitude data, the
 rebuilt fine partition is fixed as $u$ varies. Along
