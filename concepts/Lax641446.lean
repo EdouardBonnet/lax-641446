@@ -76,6 +76,7 @@ import Lax641446.ScoreErasure
 import Lax641446.ScoreErasureProduct
 import Lax641446.ScoreFreezing
 import Lax641446.ScoreFunding
+import Lax641446.ScoreHistory
 import Lax641446.ScoreKeys
 import Lax641446.ScoreMarginals
 import Lax641446.ScoreMarking

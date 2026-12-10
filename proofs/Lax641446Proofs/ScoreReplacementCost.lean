@@ -97,6 +97,26 @@ private theorem law_ae (M : Tests b) {J : ℕ} (α : ℝ) (h0 : 0 ≤ α) (h1 : 
   | none => exact fun a cap => cap
   | some t => exact fun a _ => bound
 
+theorem state_bound (M : Tests b) (P : Law (Predicate b)) {J : ℕ} (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) :
+    ∀ᵐ z ∂law M P J α h0 h1, ∀ w (cell : Assignment b → Fin J),
+      |z.1.2*indicator (z.1.1 w)| ≤ 1 ∧
+      |update M cell (fun x => z.1.2*indicator (z.1.1 x)) z.2 w| ≤ 1 := by
+  let R := (pmf P).toMeasure.prod amplitude
+  let Q := trial M J α h0 h1
+  have hQ : IsProbabilityMeasure Q := (Lax641446Proofs.ScorePathMenu.distribution M J α h0 h1).1
+  have ha : ∀ᵐ z ∂R, |z.2| ≤ 1 := (Measure.quasiMeasurePreserving_snd (μ := (pmf P).toMeasure) (ν := amplitude)).ae
+    Lax641446Proofs.PrimaryScoreLaw.amplitude_support
+  have all : ∀ᵐ z ∂Q, ∀ c : Fin J, ∀ w : Assignment b, ∀ a : ℝ, |a| ≤ 1 → |chosen M c w a z| ≤ 1 :=
+    ae_all_iff.2 (fun c => ae_all_iff.2 (fun w => law_ae M α h0 h1 c w))
+  filter_upwards [(Measure.quasiMeasurePreserving_fst (μ := R) (ν := Q)).ae ha,
+    (Measure.quasiMeasurePreserving_snd (μ := R) (ν := Q)).ae all] with z amp cap
+  intro w cell
+  have base : |z.1.2*indicator (z.1.1 w)| ≤ 1 := by cases z.1.1 w <;> simp [indicator,amp]
+  refine ⟨base,?_⟩
+  convert cap (cell w) w _ base using 1
+  obtain ⟨a,t,x⟩ := z
+  cases t <;> rfl
+
 private theorem square_choice (M : Tests b) {J : ℕ} (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     (c : Fin J) (w : Assignment b) (a : ℝ) (cap : |a| ≤ 1) :
     (∫ z, (chosen M c w a z-a)^2 ∂trial M J α h0 h1) ≤ 4*α := by
@@ -124,7 +144,7 @@ private theorem square_choice (M : Tests b) {J : ℕ} (α : ℝ) (h0 : 0 ≤ α)
   apply le_of_eq
   field_simp
 
-private theorem difference_m (M : Tests b) {J : ℕ} (cell : Assignment b → Fin J) (w : Assignment b) :
+theorem difference_m (M : Tests b) {J : ℕ} (cell : Assignment b → Fin J) (w : Assignment b) :
     Measurable (difference M cell w) := by
   let old (z : Predicate b × ℝ) := z.2*indicator (z.1 w)
   have mo : Measurable old := measurable_snd.mul ((measurable_of_finite indicator).comp ((measurable_pi_apply w).comp measurable_fst))

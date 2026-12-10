@@ -26,7 +26,7 @@ theorem amplitude_support : ∀ᵐ a ∂amplitude, |a| ≤ 1 := by
     filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) measurableSet_Ioc] with x hx
     exact abs_le.mpr ⟨hx.1.le,hx.2⟩
 
-private theorem update_measurable {b : ℕ} (s : ℝ) : Measurable (@update b s) := by
+theorem update_measurable {b : ℕ} (s : ℝ) : Measurable (@update b s) := by
   apply measurable_pi_lambda
   intro w
   have hi : Measurable (fun x : (Predicate b × ℝ) × Score b => indicator (x.1.1 w)) :=
