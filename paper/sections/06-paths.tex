@@ -237,9 +237,12 @@ Deleting the whole subbatch in
 $B_\circ^j$ ensures that the reference sign stays fixed as $T_i$ is
 redrawn.
 % lax end
+% lax begin Lax641446Proofs.AdaptiveSlot.ordinary
 It is essential here that we do not retain the old trial's fine
 partition after replacing its path data.
+% lax end
 
+% lax begin Lax641446Proofs.ForcedMatchCost.transfer
 Apply Equation~\ref{eq:full-state-forcing} for each $i\in S$, then
 average. On the resulting single actual state there is one common
 $C_j$, one $K_j$, and one $\sigma$. Put
@@ -247,6 +250,8 @@ $C_j$, one $K_j$, and one $\sigma$. Put
  d_z=|K_{j,z}|-\sigma_{\operatorname{par}(z)}K_{j,z},\qquad
  f_m=\operatorname{avg}_{i\in S}\ind_{E_i}.
 \]
+% lax end
+% lax begin Lax641446Proofs.ForcedMatchCost.bound
 Then
 \begin{equation}\label{eq:match-defect-transfer}
  \operatorname{avg}_{i\in S}\E_{\rm forced}\sum_zd_z
@@ -254,6 +259,7 @@ Then
  \le2\E\sum_zd_z+\frac2\beta\E\sum_{z\text{ marked}}|K_{j,z}|
  \le4\Delta\nu.
 \end{equation}
+% lax end
 % lax begin Lax641446Proofs.ScorePathForcing.defect
 Indeed all descriptor counts are tested, so the count for the realized
 $\sigma$ is among them. On an unmarked cell $f_m\le2\beta$;
@@ -262,8 +268,14 @@ empirical inequality.
 % lax end
 % lax begin Lax641446Proofs.MatchedGradients.defect
 It does not presume any independence of a
-gradient and its match indicators. Goodness and the marked-gradient
-budget pay for its last two terms. In particular the unmarked defect
+gradient and its match indicators.
+% lax end
+% lax begin Lax641446Proofs.MatchedBudget.payment
+Goodness and the marked-gradient
+budget pay for its last two terms.
+% lax end
+% lax begin Lax641446Proofs.MatchedBudget.orientation
+In particular the unmarked defect
 is not multiplied by the reciprocal match probability.
 % lax end
 
@@ -290,8 +302,14 @@ In the forced experiment use $\tau=\sigma$ and $\chi=+1$.
 % lax begin Lax641446Proofs.PresentedForcing.uniform_dominates
 Compared with an independent uniform descriptor, this adaptive choice
 is dominated by the factor $2^J$: conditional on the remaining variables,
-the latter gives that descriptor probability $2^{-J}$. The fine state
-is rebuilt in both experiments by the same rule. Thus
+the latter gives that descriptor probability $2^{-J}$.
+% lax end
+% lax begin Lax641446Proofs.AdaptiveEndpoints.domination
+The fine state
+is rebuilt in both experiments by the same rule.
+% lax end
+% lax begin Lax641446Proofs.AdaptiveEndpoints.funded
+Thus
 Equation~\ref{eq:forced-endpoint-bound} implies, for either endpoint,
 \begin{equation}\label{eq:adaptive-endpoint-bound}
  \operatorname{avg}_{i\in S}\E_{\rm forced}

@@ -196,12 +196,12 @@ theorem deleted_regular (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) 
     change |Lax641446.FiniteWeights.indicator _|≤1
     cases h _ <;> norm_num [Lax641446.FiniteWeights.indicator]
 
-private theorem defect_int {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] {m n : ℕ}
+theorem defect_regular {X : Type} [MeasurableSpace X] {m n : ℕ}
     (π : Fin m → Fin n) (f : X → Fin m → ℝ) (g : X → Fin n → ℝ)
     (rf : ∀ u, Regular (fun x => f x u)) (mg : ∀ i, Measurable (fun x => g x i)) :
-    Integrable (fun x => Lax641446.ScoreStageOrientation.defect π (f x) (g x)) μ := by
+    Regular (fun x => Lax641446.ScoreStageOrientation.defect π (f x) (g x)) := by
   classical
-  apply integrable_finsetSum
+  apply Lax641446Proofs.ScoreMarginals.reg_sum
   intro u _
   let s := fun x => direction (g x (π u))
   have ms : Measurable s := Measurable.ite (measurableSet_le measurable_const (mg _)) measurable_const measurable_const
@@ -209,7 +209,15 @@ private theorem defect_int {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFi
   obtain ⟨C,bd⟩ := (rf u).2
   have term : Regular (fun x => s x*f x u) :=
     ⟨ms.mul (rf u).1,C,fun x => by rw [abs_mul,h₁,one_mul]; exact bd x⟩
-  exact ((rf u).integrable μ).abs.sub (term.integrable μ)
+  have absolute : Regular (fun x => |f x u|) :=
+    ⟨continuous_abs.measurable.comp (rf u).1,C,fun x => (abs_abs _).le.trans (bd x)⟩
+  exact absolute.sub term
+
+theorem defect_int {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] {m n : ℕ}
+    (π : Fin m → Fin n) (f : X → Fin m → ℝ) (g : X → Fin n → ℝ)
+    (rf : ∀ u, Regular (fun x => f x u)) (mg : ∀ i, Measurable (fun x => g x i)) :
+    Integrable (fun x => Lax641446.ScoreStageOrientation.defect π (f x) (g x)) μ :=
+  (defect_regular π f g rf mg).integrable μ
 
 /--
 ---

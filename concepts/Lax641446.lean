@@ -1,3 +1,4 @@
+import Lax641446.AdaptiveEndpoints
 import Lax641446.AdaptiveSlot
 import Lax641446.AdjacentNoise
 import Lax641446.AmplitudeVariation
@@ -40,6 +41,7 @@ import Lax641446.FiniteSeedLaws
 import Lax641446.FiniteWeights
 import Lax641446.ForcedBudget
 import Lax641446.ForcedHistory
+import Lax641446.ForcedMatchCost
 import Lax641446.ForcedProjections
 import Lax641446.FormulaAddresses
 import Lax641446.FormulaCapture
@@ -77,6 +79,7 @@ import Lax641446.MaskMixing
 import Lax641446.MaskSpectrum
 import Lax641446.MaskedParity
 import Lax641446.MaskedWalk
+import Lax641446.MatchedBudget
 import Lax641446.MatchedGradients
 import Lax641446.MatrixBankMaps
 import Lax641446.MatrixDecoding

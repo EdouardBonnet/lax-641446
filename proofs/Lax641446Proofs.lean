@@ -1,3 +1,4 @@
+import Lax641446Proofs.AdaptiveEndpoints
 import Lax641446Proofs.AdaptiveSlot
 import Lax641446Proofs.AdjacentNoise
 import Lax641446Proofs.AmplitudeVariation
@@ -40,6 +41,7 @@ import Lax641446Proofs.FiniteSeedLaws
 import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.ForcedBudget
 import Lax641446Proofs.ForcedHistory
+import Lax641446Proofs.ForcedMatchCost
 import Lax641446Proofs.ForcedProjections
 import Lax641446Proofs.FormulaAddresses
 import Lax641446Proofs.FormulaCapture
@@ -77,6 +79,7 @@ import Lax641446Proofs.MaskMixing
 import Lax641446Proofs.MaskSpectrum
 import Lax641446Proofs.MaskedParity
 import Lax641446Proofs.MaskedWalk
+import Lax641446Proofs.MatchedBudget
 import Lax641446Proofs.MatchedGradients
 import Lax641446Proofs.MatrixBankMaps
 import Lax641446Proofs.MatrixDecoding

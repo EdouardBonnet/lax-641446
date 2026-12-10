@@ -36,7 +36,7 @@ private theorem sum_paid (D : Test H M) (eq : n+r=D.count) (h : Score b → Bool
     · exact if_neg (not_or.mpr ⟨bad,not_not.mpr yes⟩)
     · rw [if_pos (Or.inr yes),Lax641446Proofs.TimedSlot.empty H t valid x h mh u (fun w eq => yes ⟨w,eq⟩),abs_zero]
 
-private theorem range (D : Test H M) (eq : n+r=D.count) (hn : 0<n) (x : History H M)
+theorem range (D : Test H M) (eq : n+r=D.count) (hn : 0<n) (x : History H M)
     (a : Sample M k (2^(endSize k 0 D.pre)) → Bool) : 0≤frequency D eq x a ∧ frequency D eq x a≤1 := by
   have np : (0:ℝ)<n := by exact_mod_cast hn
   unfold frequency

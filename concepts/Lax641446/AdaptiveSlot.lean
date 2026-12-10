@@ -36,5 +36,12 @@ axiom expectation (D : Test H M) (P : Sampler M k) (i : Fin D.count) (m : Mode M
     let β := Lax641446.MarkedTrials.beta M (2^(endSize k 0 D.pre)) D.stage.rate
     (∫ y, matched D i m σ f (Lax641446.PrimaryHistories.rebuild H.history x y) ∂ρ) =
       β * ∫ z, f (draw D i m σ (Lax641446.PrimaryHistories.rebuild H.history x z.1) z.2) ∂ρ.prod (freshLaw P m)
+
+axiom ordinary (D : Test H M) (P : Sampler M k) (i : Fin D.count) (m : Mode M)
+    (σ : History H M → Descriptor D) (ms : Measurable σ) (stable : ∀ y z, σ (redraw D i (y,z))=σ y)
+    (f : History H M → ℝ) (mf : Measurable f) (C : ℝ) (cap : ∀ y, |f y|≤C) :
+    let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
+    let β := Lax641446.MarkedTrials.beta M (2^(endSize k 0 D.pre)) D.stage.rate
+    (∫ y, matched D i m σ f y ∂ρ)=β*∫ z, f (Lax641446.AdaptiveSlot.draw D i m σ z.1 z.2) ∂ρ.prod (freshLaw P m)
 end
 end Lax641446.AdaptiveSlot
