@@ -12,6 +12,7 @@ import Lax641446Proofs.ClauseInterpolation
 import Lax641446Proofs.ClauseOracle
 import Lax641446Proofs.CleanRelations
 import Lax641446Proofs.CleanSets
+import Lax641446Proofs.ClippedMoments
 import Lax641446Proofs.Clusters
 import Lax641446Proofs.ComparisonTemplates
 import Lax641446Proofs.CompiledInstances
@@ -133,6 +134,7 @@ import Lax641446Proofs.ScoreSmoothing
 import Lax641446Proofs.ScoreStageOrientation
 import Lax641446Proofs.ScoreTables
 import Lax641446Proofs.ScoreTestParameters
+import Lax641446Proofs.SharedSlotPath
 import Lax641446Proofs.SharedStages
 import Lax641446Proofs.SignedRectangles
 import Lax641446Proofs.StageComparisons

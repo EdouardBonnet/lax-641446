@@ -734,7 +734,10 @@ A current predicate $r_i$ can split a cell of $C_{j-1}$, so smoothing
 along the preceding cells need not permit differentiation in its
 direction.
 % lax begin Lax641446Proofs.HistoryPath.smoothing
-Fine smoothing $h_j$ does: $r_i$ is constant on every cell
+Fine smoothing $h_j$ does:
+% lax end
+% lax begin Lax641446Proofs.SharedSlotPath.cells
+$r_i$ is constant on every cell
 of $C_j$. Its smoothing law, however, retains the current query partition
 and can depend on the predicate's presentation.
 % lax end
@@ -794,10 +797,16 @@ Fine differentiation along the primary amplitude gives, for every $a$,
 To check the first inequality, bound the centered amplitude value by
 the integral of absolute derivatives over the whole interval $[-1,1]$.
 % lax begin Lax641446Proofs.CellSmoothing.path
-The derivative of $h_j$ along $a$ is $s_j\sum_zK_{j,z}r_i(z)$.
+The derivative of $h_j$ along $a$
+% lax end
+% lax begin Lax641446Proofs.SharedSlotPath.derivative
+is $s_j\sum_zK_{j,z}r_i(z)$.
 % lax end
 % lax begin Lax641446Proofs.HistoryPath.derivative
-The partition is fixed along this amplitude path. Lebesgue measure on
+The partition is fixed
+% lax end
+% lax begin Lax641446Proofs.SharedSlotPath.change
+along this amplitude path. Lebesgue measure on
 $[-1,1]$ is bounded by $4\lambda$, giving the factor four; conditioning
 a trial to be shared gives $1/(1-\alpha_j)$.
 % lax end
@@ -858,14 +867,17 @@ and the triangle inequality now give
  &\le[10\sqrt e+\sqrt{2(T_0+1)/B_*}]\sqrt\nu.
        \label{eq:clipped-comparison-distance}
 \end{align}
+% lax begin Lax641446Proofs.ClippedMoments.scaling
 For every family $q_i$, Equation~\ref{eq:score-scales} implies
 \begin{equation}\label{eq:norm-conversion}
  \frac p2\|q\|_\Sigma^2
  \le\operatorname{avg}_j\E\operatorname{avg}_{i\in I_j}|q_i|^2
  \le2p\|q\|_\Sigma^2.
 \end{equation}
+% lax end
 The first bracket above is at most $\sqrt c/25$ and the second at
 most $\sqrt c/20$ by Equation~\ref{eq:preconjunction-constants}.
+% lax begin Lax641446Proofs.ClippedMoments.signal
 Using the amplitude signal and Equation~\ref{eq:norm-conversion},
 we obtain
 \begin{equation}\label{eq:clipped-signal}
@@ -874,6 +886,7 @@ we obtain
  \operatorname{avg}_j\E\operatorname{avg}_{i\in I_j}
        |\widetilde g_i-g_i|^2\le\tfrac1{10}c_1p\nu.
 \end{equation}
+% lax end
 Also $|\widetilde g_i|\le8B_*$, its averaged first moment is at most
 $K_*p\nu$ at each stage by Equation~\ref{eq:component-L1}, and it
 vanishes when $v>B_*$.

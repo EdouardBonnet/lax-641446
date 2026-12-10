@@ -105,29 +105,29 @@ private theorem frozen_left (js : List Stage) (i : HalfSlot js) : halvesEquiv (h
   simp only [exterior,frozen,Finset.mem_filter,Finset.mem_univ,true_and]
   exact Finset.mem_map.mpr ⟨v,Finset.mem_univ _,rfl⟩
 
-private theorem zero_frozen (P : Sampler M k) (js : List Stage) (f : Labels b k js → ℝ) (i : Slot (halves js)) (hi : i∈exterior js) (x : Labels b k js) :
+theorem zero_frozen (P : Sampler M k) (js : List Stage) (f : Labels b k js → ℝ) (i : Slot (halves js)) (hi : i∈exterior js) (x : Labels b k js) :
     basic (raw P.primary) (exterior js) i f x=0 := by
   have mem : (i,true)∈background (exterior js) := Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩)
   simp only [basic,Finset.insert_eq_of_mem mem,sub_self]
 
-private theorem live_sum (D : Family H M) (f : Slot (halves H.history) → ℝ)
+theorem live_sum (D : Family H M) (f : Slot (halves H.history) → ℝ)
     (zero : ∀ i, i∈exterior H.history → f i=0) : (∑ i, f i)=∑ u : Index D.test, f (D.slot u) := by
   rw [←(halvesEquiv (halves H.history)).sum_comp f,Fintype.sum_sum_type,Finset.sum_eq_zero (fun i _ => zero _ (frozen_left _ i)),zero_add]
   exact (D.indices.sum_comp (fun u => f (halvesEquiv (halves H.history) (.inr u)))).symm.trans
     (Finset.sum_congr rfl fun u _ => congrArg f (D.labels u).symm)
 
-private theorem raw_regular (P : Sampler M k) (js : List Stage) (ss : List ℝ)
+theorem raw_regular (P : Sampler M k) (js : List Stage) (ss : List ℝ)
     (e : Slot (halves js) ≃ Fin ss.length) (g : Score b → Bool) (mg : Measurable g) :
     Regular (fun x : Labels b k js => indicator (g (Lax641446.PrimaryScoreCoordinates.score ss e (applyEach (read Program.eval) x)))) := by
   have m : Measurable (applyEach (read (h:=halves js) (Program.eval (b:=b) (k:=k)))) := measurable_pi_lambda _ fun c =>
     (Lax641446Proofs.PrimaryPresentations.laws P.primary Program.eval c).measurable.comp (measurable_pi_apply c)
   exact Lax641446Proofs.PrimaryHistories.boolean_regular _ (mg.comp ((Lax641446Proofs.PrimaryScoreCoordinates.score_m ss e).comp m))
 
-private theorem basic_regular (P : Sampler M k) (js : List Stage) (f : Labels b k js → ℝ) (rf : Regular f)
+theorem basic_regular (P : Sampler M k) (js : List Stage) (f : Labels b k js → ℝ) (rf : Regular f)
     (i : Slot (halves js)) : Regular (basic (raw P.primary) (exterior js) i f) :=
   (Lax641446Proofs.ScoreMarginals.regular_reveal _ _ rf).sub (Lax641446Proofs.ScoreMarginals.regular_reveal _ _ rf)
 
-private theorem response_regular (D : Family H M) (P : Sampler M k) (g : Score b → Bool) (mg : Measurable g)
+theorem response_regular (D : Family H M) (P : Sampler M k) (g : Score b → Bool) (mg : Measurable g)
     (fine : Bool) (i : Index D.test) : Regular (D.response P g fine i) := by
   let t := D.test i.1
   let n := if fine then t.pre.length+1 else t.pre.length
