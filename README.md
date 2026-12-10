@@ -116,6 +116,8 @@ The captured amplitude bound holds for each prescribed choice of half the slots 
 
 Rebuilding the frozen and processed histories from those labels and independent trial data preserves their complete joint law. The primary score agrees pointwise for every assignment. Averaging the updated lookup conditional on the labels transfers the cumulative squared error to the amplitude projections across all stages. [Coupling and projection error](proofs/Lax641446Proofs/PrimaryHistories.lean)
 
+Forcing a uniformly chosen slot to be shared gives the coarse and fine lookups on those same labelled coordinates. The total squared change of their distinguished amplitude projections is at most $2e\nu/M$ at each stage. [Forced projections](proofs/Lax641446Proofs/ForcedProjections.lean)
+
 All comparison forms now occur in one finite score source for every formula. Lean constructs a single arity, radius, mesh and rational mass bound before the input formula. At every satisfying input the source satisfies the positive interface, with raw witness cost below 4 and both demand tails. A low-cost lookup on this same source simultaneously satisfies the refresh, cumulative, final variation, marked, projected and forced comparison estimates. The remaining soundness argument must turn these estimates into the common exterior response. The explicit polynomial-time graph writer is also still required. [Construction for all formulas](proofs/Lax641446Proofs/FormulaComparisons.lean)
 
 

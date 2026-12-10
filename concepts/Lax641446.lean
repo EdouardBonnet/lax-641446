@@ -33,6 +33,7 @@ import Lax641446.FiniteWeights
 import Lax641446.ForcedBudget
 import Lax641446.ForcedHistory
 import Lax641446.FormulaAddresses
+import Lax641446.ForcedProjections
 import Lax641446.FormulaCapture
 import Lax641446.FormulaComparisons
 import Lax641446.FormulaDemand
