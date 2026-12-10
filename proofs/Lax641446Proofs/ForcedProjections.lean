@@ -41,7 +41,7 @@ theorem coupling (D : Test H M) (P : Sampler M k) :
   have force := (Lax641446Proofs.ForcedHistory.distribution H P D.pre D.stage D.post D.split D.pos D.slot D.req).1
   exact force.comp ((measurePreserving_prodAssoc ρ D.indexLaw (D.extraLaw P)).symm.comp (ordinary.comp reshuffle))
 
-private theorem noise_range (P : Sampler M k) (j t : ℕ) (g : Score b → Bool) (mg : Measurable g) :
+theorem noise_range (P : Sampler M k) (j t : ℕ) (g : Score b → Bool) (mg : Measurable g) :
     let f := Lax641446.AdjacentNoise.average (M:=M) H j t g
     Measurable f ∧ ∀ x, 0≤f x ∧ f x≤1 := by
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius

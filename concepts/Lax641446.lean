@@ -98,6 +98,7 @@ import Lax641446.RankWalk
 import Lax641446.RareConjunction
 import Lax641446.RationalTables
 import Lax641446.RepresentativeGap
+import Lax641446.RedrawnSlot
 import Lax641446.ResamplingLaw
 import Lax641446.ResamplingSignal
 import Lax641446.ResamplingTemplate
