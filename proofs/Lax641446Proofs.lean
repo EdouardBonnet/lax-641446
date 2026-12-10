@@ -62,6 +62,7 @@ import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.ReweightedInstances
 import Lax641446Proofs.RoundedScores
 import Lax641446Proofs.ScoreErasure
+import Lax641446Proofs.ScoreErasureProduct
 import Lax641446Proofs.ScoreFunding
 import Lax641446Proofs.ScoreKeys
 import Lax641446Proofs.ScoreMarking
