@@ -17,9 +17,9 @@ namespace Lax641446.TowerPencil
 open Lax641446.PencilPresentation
 open scoped Classical
 noncomputable section
-variable (F : Type) [Field F] [Fintype F] [CharP F 2]
+variable (F : Type) [Field F] [Fintype F]
 
-axiom construct (s : ℕ) (positive : 0<s) (size : Fintype.card F=(2^s)^2)
+axiom construct [CharP F 2] (s : ℕ) (positive : 0<s) (size : Fintype.card F=(2^s)^2)
     (rate μ : ℝ) (room : 2^s+1<Fintype.card F-2^s)
     (budget : 2*((2^s:ℕ)+1:ℕ)≤rate*(Fintype.card F-2^s:ℕ))
     (spatial : rate+1/(Fintype.card F:ℝ)≤μ) (mask : 2/((Fintype.card Fˣ:ℝ)-2)≤μ)
