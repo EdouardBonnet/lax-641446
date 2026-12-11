@@ -93,6 +93,7 @@ import Lax641446.MatchedBudget
 import Lax641446.MatchedGradients
 import Lax641446.MatrixBankMaps
 import Lax641446.MatrixDecoding
+import Lax641446.MatrixEncoding
 import Lax641446.MatrixQuestions
 import Lax641446.MatrixSoundness
 import Lax641446.MatrixStability
@@ -168,6 +169,7 @@ import Lax641446.SignedRectangles
 import Lax641446.StageComparisons
 import Lax641446.StageFirstMoment
 import Lax641446.SumRectangles
+import Lax641446.TableWriters
 import Lax641446.TagDichotomy
 import Lax641446.TagFields
 import Lax641446.ThresholdCuts

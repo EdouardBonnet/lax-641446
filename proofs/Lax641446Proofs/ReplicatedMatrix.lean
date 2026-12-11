@@ -69,7 +69,7 @@ theorem locate (T : Tables) (κ : ℕ) (v : Fin (T.blocks κ).order) :
   · change I.start u.1= (B.number ⟨u.1,⟨0,B.positive _⟩⟩).val
     exact (offset T κ u.1 ⟨0,B.positive _⟩).symm
 
-private theorem cell (T : Tables) (κ : ℕ) (a b c : ℚ≥0) (u v : Fin (T.blocks κ).order) :
+theorem cell (T : Tables) (κ : ℕ) (a b c : ℚ≥0) (u v : Fin (T.blocks κ).order) :
     (input T κ).capacity κ a b c u v=(graphAt (T.core κ) a b c).capacity u v := by
   let B := T.blocks κ
   let I := input T κ

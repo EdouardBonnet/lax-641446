@@ -99,6 +99,8 @@ and $l_i$ such that
  &0\le l_i\le\mu_i,\qquad L:=\sum_i l_i\ge1-10^{-6}.
    \label{eq:demand-lower}
 \end{align}
+% lax end
+% lax begin Lax641446Proofs.MatrixEncoding.fraction
 Their binary encoding lengths are polynomial.  Every positive $l_i$ is at
 least an inverse polynomial in the input size, with the polynomial depending
 only on $C$.
@@ -183,7 +185,10 @@ true over all mesh depths up to the fixed bound. Each therefore
 has a positive constant lower bound.  A positive $l_i$ includes one of
 these masses multiplied by a positive discrete seed probability, proving
 the inverse-polynomial lower bound.  There are polynomially many seeds
-and a constant number of boxes and table entries per seed.  Their rational
+and a constant number of boxes and table entries per seed.
+% lax end
+% lax begin Lax641446Proofs.TableWriters.writers
+Their rational
 arithmetic, including the final sums, has polynomial bit complexity.
 % lax end
 \end{proof}
@@ -247,6 +252,8 @@ between their representatives.  These last edges are the \emph{tethers}.
 % lax begin Lax641446Proofs.IntegerReplication.capacity
 Add capacities when edges coincide, and set all diagonal capacities to
 zero.  Give every unordered pair of distinct vertices demand exactly one.
+% lax end
+% lax begin Lax641446Proofs.MatrixEncoding.matrix
 The output threshold is the positive rational number
 \begin{equation}\label{eq:final-threshold}
  a=\frac{A_0}{N^2}.
