@@ -29,6 +29,23 @@ theorem retime_m (D : Test H M) : Measurable (Function.uncurry (retime D)) :=
     ((measurable_fst.comp (measurable_snd.comp measurable_fst)).prodMk
       ((measurable_fst.comp (measurable_snd.comp (measurable_snd.comp measurable_fst))).prodMk measurable_snd))
 
+theorem retime_law (D : Test H M) (P : Sampler M k) (m : Mode M) (ρ : Measure (History H M)) [IsProbabilityMeasure ρ] :
+    let μ := (ρ.prod D.indexLaw).prod (freshLaw P m)
+    MeasurePreserving (Function.uncurry (retime D)) (μ.prod time) μ := by
+  let B := ρ.prod D.indexLaw
+  let γ := (Lax641446.PrimaryScoreLaw.pmf (P.fresh m)).toMeasure
+  let A := Lax641446.PrimaryScoreLaw.amplitude
+  have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
+  have pB : IsProbabilityMeasure B := inferInstanceAs (IsProbabilityMeasure (ρ.prod D.indexLaw))
+  have pγ : IsProbabilityMeasure γ := inferInstanceAs (IsProbabilityMeasure (Lax641446.PrimaryScoreLaw.pmf _).toMeasure)
+  have pA : IsProbabilityMeasure A := inferInstanceAs (IsProbabilityMeasure Lax641446.PrimaryScoreLaw.amplitude)
+  have group := ((MeasurePreserving.id B).prod (measurePreserving_prodAssoc γ A time).symm)
+  have pack := (measurePreserving_prodAssoc B (γ.prod A) time).symm.comp group
+  have put := (measurePreserving_fst (μ:=B.prod (γ.prod A)) (ν:=time)).prod (MeasurePreserving.id time)
+  have unpack := ((MeasurePreserving.id B).prod (measurePreserving_prodAssoc γ A time)).comp
+    (measurePreserving_prodAssoc B (γ.prod A) time)
+  exact unpack.comp (put.comp (pack.prod (MeasurePreserving.id time)))
+
 /--
 ---
 conclusion: Lax641446.ForcedPathLaw.uniform_time
@@ -40,21 +57,8 @@ uniform time. Restoring the original grouping gives the stated law.
 -/
 theorem uniform_time (D : Test H M) (P : Sampler M k) (m : Mode M) :
     MeasurePreserving (Function.uncurry (retime D)) ((law D P m).prod time) (law D P m) := by
-  let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
-  let B := ρ.prod D.indexLaw
-  let γ := (Lax641446.PrimaryScoreLaw.pmf (P.fresh m)).toMeasure
-  let A := Lax641446.PrimaryScoreLaw.amplitude
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
-  have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
-  have pB : IsProbabilityMeasure B := inferInstanceAs (IsProbabilityMeasure (ρ.prod D.indexLaw))
-  have pγ : IsProbabilityMeasure γ := inferInstanceAs (IsProbabilityMeasure (Lax641446.PrimaryScoreLaw.pmf _).toMeasure)
-  have pA : IsProbabilityMeasure A := inferInstanceAs (IsProbabilityMeasure Lax641446.PrimaryScoreLaw.amplitude)
-  have group := ((MeasurePreserving.id B).prod (measurePreserving_prodAssoc γ A time).symm)
-  have pack := (measurePreserving_prodAssoc B (γ.prod A) time).symm.comp group
-  have put := (measurePreserving_fst (μ:=B.prod (γ.prod A)) (ν:=time)).prod (MeasurePreserving.id time)
-  have unpack := ((MeasurePreserving.id B).prod (measurePreserving_prodAssoc γ A time)).comp
-    (measurePreserving_prodAssoc B (γ.prod A) time)
-  exact unpack.comp (put.comp (pack.prod (MeasurePreserving.id time)))
+  have pr := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  exact retime_law D P m _
 
 theorem uniform_slot (D : Test H M) (P : Sampler M k) (m : Mode M) (σ : History H M → Descriptor D) (ms : Measurable σ)
     (f : History H M → ℝ) (rf : Regular f) :

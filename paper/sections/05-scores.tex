@@ -15,9 +15,11 @@ Its truth cost at an assignment $x$ is
 $\int|B(x)-B'(x)|\dd\mathfrak m(B,B')$.
 
 \begin{theorem}[Analytic score gap]\label{thm:score-gap}
+% lax begin Lax641446Proofs.FormulaSoundness.experiments
 For each fixed $T_0\ge1$, the primitive system of
 Section~\ref{sec:events} admits a demand law $\mu$ of scores and a finite
 sum $\cD$ of raw comparison forms with the following properties.
+% lax end
 All arities, score bounds, numerical dimensions, and total comparison
 weight are bounded by constants independent of the input size. The laws
 and weights do not depend on a lookup. At a perfect witness $x$,
@@ -26,8 +28,10 @@ and weights do not depend on a lookup. At a perfect witness $x$,
  \qquad
  \mu\{B:B(x)\ge1/4\},\ \mu\{B:B(x)\le-1/4\}\ge10^{-4}.
 \]
+% lax begin Lax641446Proofs.FormulaSoundness.negative
 In a NO instance, every binary measurable lookup with
 $\nu=\Var_\mu(h)>0$ satisfies $\cD(h)>T_0\nu$.
+% lax end
 Conditional on the discrete sampling data, the numerical laws and score
 entries belong to fixed finite families of polynomials with rational
 coefficients on rational boxes, with atoms represented as separate cases.

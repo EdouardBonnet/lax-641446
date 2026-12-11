@@ -18,6 +18,7 @@ import Lax641446.CleanSets
 import Lax641446.ClippedMoments
 import Lax641446.Clusters
 import Lax641446.CoarseBackground
+import Lax641446.CommonWidthLoss
 import Lax641446.ComparisonTemplates
 import Lax641446.CompiledInstances
 import Lax641446.CompleteRelations
@@ -28,14 +29,15 @@ import Lax641446.DeletedBackgrounds
 import Lax641446.DeletedOrientation
 import Lax641446.DemandSlots
 import Lax641446.DemandTemplate
+import Lax641446.EmpiricalGradients
 import Lax641446.EndpointCosts
 import Lax641446.EntropyClipping
-import Lax641446.EmpiricalGradients
 import Lax641446.EntropyRounding
 import Lax641446.EvaluationPencil
 import Lax641446.ExteriorCoordinates
 import Lax641446.ExteriorHistories
 import Lax641446.ExteriorIntegration
+import Lax641446.ExteriorPaths
 import Lax641446.ExteriorSelection
 import Lax641446.FieldQuestions
 import Lax641446.FineAmplitude
@@ -56,6 +58,7 @@ import Lax641446.FormulaDemand
 import Lax641446.FormulaHistory
 import Lax641446.FormulaSchedule
 import Lax641446.FormulaScores
+import Lax641446.FormulaSoundness
 import Lax641446.FormulaTests
 import Lax641446.FourCalibration
 import Lax641446.FrozenCapture
@@ -75,6 +78,7 @@ import Lax641446.HistoryPath
 import Lax641446.HistoryProjection
 import Lax641446.HistorySplit
 import Lax641446.HistoryVariation
+import Lax641446.IntegerReplication
 import Lax641446.KeyEnumeration
 import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
@@ -123,6 +127,7 @@ import Lax641446.RankWalk
 import Lax641446.RareConjunction
 import Lax641446.RationalTables
 import Lax641446.RedrawnSlot
+import Lax641446.ReplicatedMatrix
 import Lax641446.RepresentativeGap
 import Lax641446.ResamplingLaw
 import Lax641446.ResamplingSignal
@@ -222,10 +227,15 @@ import Lax641446.TruthSlots
 import Lax641446.UniformHardness
 import Lax641446.VariationMeasure
 import Lax641446.VerticalBudget
+import Lax641446.VerticalLaw
 import Lax641446.VerticalMatch
+import Lax641446.VerticalPath
+import Lax641446.VerticalPayments
 import Lax641446.WeightNormalization
 import Lax641446.WeightReplacement
 import Lax641446.WeightReplication
 import Lax641446.WeightedComparison
+import Lax641446.WidthModeCosts
+import Lax641446.WidthPayments
 import Lax641446.WidthThreshold
 import Lax641446.WriterBounds

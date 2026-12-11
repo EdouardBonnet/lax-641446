@@ -78,9 +78,9 @@ private theorem parent_sign (d : Frame H j) (h : Score b → Bool) (x y : Histor
   rw [par]
   simp [direction,sign]
 
-private def data (v : Fresh b k) : Data b := (Lax641446.PrimitivePrograms.pairEval v.1,v.2)
+def data (v : Fresh b k) : Data b := (Lax641446.PrimitivePrograms.pairEval v.1,v.2)
 
-private theorem jump (old : Names b l) (y : Lax641446.PresentedTrials.Sample M k (2^l))
+theorem jump (old : Names b l) (y : Lax641446.PresentedTrials.Sample M k (2^l))
     (m : Mode M) (σ : Fin (2^l) → Bool) (v : Fresh b k) (eq : y.2=(some (m,σ,true),v)) (w : Assignment b) :
     trialScore old (atTime y 1) w-trialScore old (atTime y 0) w=
       (endpoints M m (σ (cell old w)) (data v) w).2-(endpoints M m (σ (cell old w)) (data v) w).1 := by

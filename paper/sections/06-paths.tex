@@ -237,6 +237,8 @@ preserves the ordinary marginal law of $\cH_i$ and satisfies
 \end{equation}
 This is just conditional expectation under the event in
 Equation~\ref{eq:match-probability}; it applies because the event
+% lax end
+% lax begin Lax641446Proofs.ExteriorPaths.average
 constrains only the mode, descriptor, and sign. It also holds for
 integrable signed functions by subtraction. One may include independent
 numerical noises in $\Gamma$, or integrate them in $h_j$ first.
@@ -299,8 +301,10 @@ is not multiplied by the reciprocal match probability.
 For a vertical mode, retain the hit in the empirical fraction:
 $f_{m,z}^{\rm hit}=\operatorname{avg}_{i\in S}\ind_{E_i}r_i^{\rm path}(z)$.
 % lax end
-% lax begin Lax641446Proofs.VerticalMatch.conditional
+% lax begin Lax641446Proofs.VerticalLaw.hit_law
 The same calculation, now conditional on $\cZ$, gives
+% lax end
+% lax begin Lax641446Proofs.VerticalMatch.conditional
 \begin{equation}\label{eq:match-hit-transfer}
  \operatorname{avg}_{i\in S}\E_{\rm forced}
              \left[\sum_z|K_{j,z}|r_i^{\rm path}(z)\,\middle|\,\cZ\right]
@@ -366,8 +370,10 @@ $2\sum_zd_z(B(u))$: if $\sigma K\ge0$ the coordinate contributes
 no negative part, whereas if $\sigma K<0$, then
 $-w_z\sigma K\le2(-\sigma K)\le2d_z$.
 % lax end
-% lax begin Lax641446Proofs.ForcedPathLaw.uniform_time
+% lax begin Lax641446Proofs.ExteriorPaths.retime
 Integrating in $u$ and using Equation~\ref{eq:full-state-forcing}
+% lax end
+% lax begin Lax641446Proofs.ForcedPathLaw.uniform_time
 identifies the uniform-time law with the actual gradient law in
 Equation~\ref{eq:match-defect-transfer}.
 % lax end
@@ -389,9 +395,13 @@ endpoints. The estimates are uniform in the number of slots, cells,
 and descriptors.
 % lax end
 
+% lax begin Lax641446Proofs.VerticalPath.speed
 For a vertical mode, the absolute slope in
 Equation~\ref{eq:path-derivative} is at most
+% lax end
+% lax begin Lax641446Proofs.VerticalPath.change
 $2\sum_z|K_{j,z}|r(z)$. Equation~\ref{eq:match-hit-transfer}, together
+% lax end
 % lax begin Lax641446Proofs.VerticalBudget.payment
 with $\E[|K_j|_1\mid\cZ]\le v$, bounds its conditional expected
 integral by $4p_{\rm law}v$ plus a nonnegative error whose expectation
@@ -400,8 +410,12 @@ is at most $2\Delta\nu$.
 The two conditional endpoint errors add at
 % lax begin Lax641446Proofs.ScorePathEndpoints.vertical
 most $2\Delta\nu$ in expectation. Conditional Jensen's inequality and
+% lax end
+% lax begin Lax641446Proofs.VerticalLaw.width_bound
 Equation~\ref{eq:coarse-width} therefore give a nonnegative function
 $e_{\rm law}(\cZ)$ such that
+% lax end
+% lax begin Lax641446Proofs.VerticalPayments.bound
 \begin{equation}\label{eq:width-vertical}
  \E_{r\sim P_{\rm law}}|F_{\cZ}(r)|
  \le4p_{\rm law}v+e_{\rm law}(\cZ),\qquad
@@ -416,10 +430,16 @@ probability has been used.
 For an ordered coupling $(r,r')$, write the difference of coarse widths
 as the sum of the difference of their upper endpoints and the reversed
 difference of their lower endpoints. The two corresponding menu entries
+% lax end
+% lax begin Lax641446Proofs.WidthModeCosts.ordered
 are $+\sigma r\to+\sigma r'$ and
 $-\sigma r'\to-\sigma r$. The positive part of a sum is at most the
+% lax end
+% lax begin Lax641446Proofs.CommonWidthLoss.ordered
 sum of positive parts. Applying conditional Jensen and
 Equation~\ref{eq:oriented-path-bound} twice yields
+% lax end
+% lax begin Lax641446Proofs.WidthPayments.bounds
 \begin{equation}\label{eq:width-order}
  \E_{\cZ,r,r'}(F_{\cZ}(r)-F_{\cZ}(r'))_+\le20\Delta\nu.
 \end{equation}
@@ -429,12 +449,14 @@ The same background kernel is used for both endpoints because fresh
 comparison data are drawn independently after the background.
 % lax end
 
+% lax begin Lax641446Proofs.WidthModeCosts.amplitude
 For the amplitude comparison, use the common extended kernel described
 after Equation~\ref{eq:coarse-width}. At one realization abbreviate
 \[
  H_a=\phi_C(B+sar),\qquad H_-=\phi_C(B-s\sigma r),\qquad
  H_+=\phi_C(B+s\sigma r).
 \]
+% lax end
 Let $a'$ be an independent fresh amplitude. For any four real numbers
 of this form,
 \begin{equation}\label{eq:amplitude-sandwich}
@@ -456,13 +478,19 @@ Divide Equation~\ref{eq:amplitude-sandwich} by $s$ and average over
 the background and $a'$ with $\cZ,r,a$ fixed. The absolute value of the
 averaged left difference is $|g_{\cZ}(r,a)|$ by
 Equation~\ref{eq:common-amplitude-kernel}; the width term averages to
+% lax end
+% lax begin Lax641446Proofs.CommonWidthLoss.amplitude
 $F_{\cZ}(r)$. The four positive-part errors are supplied by the two
 amplitude modes, once for $a$ and once for $a'$. Integrating the iid
 predicate and amplitude laws and applying
 Equation~\ref{eq:oriented-path-bound} four times proves
+% lax end
+% lax begin Lax641446Proofs.WidthPayments.bounds
 \begin{equation}\label{eq:width-amplitude}
  \E_{\cZ,r,a}(|g_{\cZ}(r,a)|-F_{\cZ}(r))_+\le40\Delta\nu.
 \end{equation}
+% lax end
+% lax begin Lax641446Proofs.FormulaSoundness.widths
 Equations~\ref{eq:width-vertical}, \ref{eq:width-order}, and
 \ref{eq:width-amplitude} have constants $4,20,40$ independent of all
 later scales. In their proof the oriented-path constant was ten.

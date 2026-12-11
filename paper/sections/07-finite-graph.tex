@@ -206,13 +206,18 @@ $\mu(E)-l(E)\le1-L$.
 Let $m$ be the number of keys, and choose an integer $K$ at least
 $4\kappa m$ and at least the reciprocal of the smallest positive
 $\widehat\mu_i$.  Lemma~\ref{lem:rational-compilation} permits $K$ of
-polynomial magnitude.  Replace key $i$ by a cluster of
+polynomial magnitude.
+% lax end
+% lax begin Lax641446Proofs.IntegerReplication.population
+Replace key $i$ by a cluster of
 \[
  n_i=\begin{cases}
  \lceil K\widehat\mu_i\rceil,&\widehat\mu_i>0,\\
  1,&\widehat\mu_i=0
  \end{cases}
 \]
+% lax end
+% lax begin Lax641446Proofs.ReplicatedMatrix.locate
 vertices, designating one representative.  Put $N=\sum_i n_i$ and
 $w_i=n_i/N$.  Since $K\le N\le K+m$, we obtain
 \begin{equation}\label{eq:replication-weights}
@@ -225,13 +230,21 @@ $K\ge m$.  Every key has a positive number of copies.
 % lax end
 
 % lax begin Lax641446.ScoreTables
-Place capacity $c_{ij}$ between representatives $i,j$.  Join every other
+Place capacity $c_{ij}$ between representatives $i,j$.
+% lax end
+% lax begin Lax641446Proofs.ReplicatedMatrix.encode
+Join every other
 vertex in cluster $i$ to its representative by an edge of capacity
-$2\kappa$.  Finally, if $\widehat\mu_i=0$ and $\widehat\mu_j>0$, add capacity
+$2\kappa$.
+% lax end
+% lax begin Lax641446.ScoreTables
+Finally, if $\widehat\mu_i=0$ and $\widehat\mu_j>0$, add capacity
 \[
  2\kappa w_i\widehat\mu_j
 \]
 between their representatives.  These last edges are the \emph{tethers}.
+% lax end
+% lax begin Lax641446Proofs.IntegerReplication.capacity
 Add capacities when edges coincide, and set all diagonal capacities to
 zero.  Give every unordered pair of distinct vertices demand exactly one.
 The output threshold is the positive rational number

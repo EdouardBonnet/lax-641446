@@ -45,17 +45,8 @@ private theorem translateLaw (t : Test H M) (P : Sampler M k) (x : Labels b k H.
     background Fin.elim0 t.pre t.stage t.post B z.1+∑ j, V z.1 (z.2 j)
   simp only [background,zero_add,add_assoc]
 
-/--
----
-conclusion: Lax641446.PredicateSignal.measurable
----
-Absorb the exterior into a translation of the zero-exterior score
-law. The integrand is a bounded jointly measurable lookup of the
-exterior, amplitude and random background. Integrate the background,
-then subtract the independent amplitude average.
--/
-theorem measurable (t : Test H M) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h) (r : Predicate b) :
-    Measurable (fun z : Labels b k H.history × ℝ => Lax641446.SharedLookupKernel.response t P h z.1 r z.2) := by
+theorem response_regular (t : Test H M) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h) (r : Predicate b) :
+    Regular (fun z : Labels b k H.history × ℝ => Lax641446.SharedLookupKernel.response t P h z.1 r z.2) := by
   let κ := kernel P Fin.elim0 t.pre t.stage t.post (0 : Score b) H.radius (t.stage.count-1)
   have radii := fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1
   have pr : IsProbabilityMeasure κ := Lax641446Proofs.CoarseBackground.kernel_probability P _ _ _ _ _ _ radii _
@@ -76,7 +67,20 @@ theorem measurable (t : Test H M) (P : Sampler M k) (h : Score b → Bool) (mh :
       fun z => value t P h z.1 r z.2 := funext fun ⟨x,a⟩ => eq x a
   rw [vv] at rv
   have avg := Lax641446Proofs.PrimaryHistories.regular_average Lax641446.PrimaryScoreLaw.amplitude rv
-  exact (rv.1.sub (avg.1.comp measurable_fst)).div_const _
+  have c := (rv.sub (avg.comp measurable_fst)).scale (t.stage.scale:ℝ)⁻¹
+  simpa only [Lax641446.SharedLookupKernel.response,div_eq_inv_mul] using c
+
+/--
+---
+conclusion: Lax641446.PredicateSignal.measurable
+---
+Absorb the exterior into a translation of the zero-exterior score
+law. The integrand is a bounded jointly measurable lookup of the
+exterior, amplitude and random background. Integrate the background,
+then subtract the independent amplitude average.
+-/
+theorem measurable (t : Test H M) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h) (r : Predicate b) :
+    Measurable (fun z : Labels b k H.history × ℝ => Lax641446.SharedLookupKernel.response t P h z.1 r z.2) := (response_regular t P h mh r).1
 
 private def trial (t : Test H M) (P : Sampler M k) (h : Score b → Bool) (γ B : ℝ)
     (x : Labels b k H.history) (z : Program b k × ℝ) : ℝ :=

@@ -18,6 +18,7 @@ import Lax641446Proofs.CleanSets
 import Lax641446Proofs.ClippedMoments
 import Lax641446Proofs.Clusters
 import Lax641446Proofs.CoarseBackground
+import Lax641446Proofs.CommonWidthLoss
 import Lax641446Proofs.ComparisonTemplates
 import Lax641446Proofs.CompiledInstances
 import Lax641446Proofs.CompleteRelations
@@ -28,14 +29,15 @@ import Lax641446Proofs.DeletedBackgrounds
 import Lax641446Proofs.DeletedOrientation
 import Lax641446Proofs.DemandSlots
 import Lax641446Proofs.DemandTemplate
+import Lax641446Proofs.EmpiricalGradients
 import Lax641446Proofs.EndpointCosts
 import Lax641446Proofs.EntropyClipping
-import Lax641446Proofs.EmpiricalGradients
 import Lax641446Proofs.EntropyRounding
 import Lax641446Proofs.EvaluationPencil
 import Lax641446Proofs.ExteriorCoordinates
 import Lax641446Proofs.ExteriorHistories
 import Lax641446Proofs.ExteriorIntegration
+import Lax641446Proofs.ExteriorPaths
 import Lax641446Proofs.ExteriorSelection
 import Lax641446Proofs.FieldQuestions
 import Lax641446Proofs.FineAmplitude
@@ -56,6 +58,7 @@ import Lax641446Proofs.FormulaDemand
 import Lax641446Proofs.FormulaHistory
 import Lax641446Proofs.FormulaSchedule
 import Lax641446Proofs.FormulaScores
+import Lax641446Proofs.FormulaSoundness
 import Lax641446Proofs.FormulaTests
 import Lax641446Proofs.FourCalibration
 import Lax641446Proofs.FrozenCapture
@@ -75,6 +78,7 @@ import Lax641446Proofs.HistoryPath
 import Lax641446Proofs.HistoryProjection
 import Lax641446Proofs.HistorySplit
 import Lax641446Proofs.HistoryVariation
+import Lax641446Proofs.IntegerReplication
 import Lax641446Proofs.KeyEnumeration
 import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
@@ -123,6 +127,7 @@ import Lax641446Proofs.RankWalk
 import Lax641446Proofs.RareConjunction
 import Lax641446Proofs.RationalTables
 import Lax641446Proofs.RedrawnSlot
+import Lax641446Proofs.ReplicatedMatrix
 import Lax641446Proofs.RepresentativeGap
 import Lax641446Proofs.ResamplingLaw
 import Lax641446Proofs.ResamplingSignal
@@ -222,10 +227,15 @@ import Lax641446Proofs.TruthSlots
 import Lax641446Proofs.UniformHardness
 import Lax641446Proofs.VariationMeasure
 import Lax641446Proofs.VerticalBudget
+import Lax641446Proofs.VerticalLaw
 import Lax641446Proofs.VerticalMatch
+import Lax641446Proofs.VerticalPath
+import Lax641446Proofs.VerticalPayments
 import Lax641446Proofs.WeightNormalization
 import Lax641446Proofs.WeightReplacement
 import Lax641446Proofs.WeightReplication
 import Lax641446Proofs.WeightedComparison
+import Lax641446Proofs.WidthModeCosts
+import Lax641446Proofs.WidthPayments
 import Lax641446Proofs.WidthThreshold
 import Lax641446Proofs.WriterBounds
