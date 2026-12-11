@@ -16,6 +16,15 @@ open scoped Classical
 noncomputable section
 variable {K : Type} [Field K]
 
+axiom at_exponent {A : Type} [CommRing A] [Algebra (LaurentSeries K) A] (N δ h : ℕ)
+    (b c : Basis (Fin N) (LaurentSeries K) A) (integral : integralBasis c)
+    (nz : (b.toMatrix c).det≠0) (order : (b.toMatrix c).det.order=δ)
+    (entries : ∀ i j, (incl K PowerSeries.X)^h*(b.toMatrix c) i j∈Set.range (incl K)) :
+    ∃ f : LatticeMap K N, Function.Injective f ∧ f.det.order.toNat=N*h+δ ∧
+      ∀ (x : A) (w : Fin N → PowerSeries K),
+        (∀ i, incl K (w i)=(incl K PowerSeries.X)^h*b.repr x i) →
+        (w∈LinearMap.range f ↔ regular (K:=K) x)
+
 axiom construct {A : Type} [CommRing A] [Algebra (LaurentSeries K) A] (N δ : ℕ)
     (b c : Basis (Fin N) (LaurentSeries K) A) (integral : integralBasis c)
     (nz : (b.toMatrix c).det≠0) (order : (b.toMatrix c).det.order=δ) :

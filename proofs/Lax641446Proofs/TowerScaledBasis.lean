@@ -9,18 +9,17 @@ variable {K : Type} [Field K]
 
 /--
 ---
-conclusion: Lax641446.TowerScaledBasis.construct
+conclusion: Lax641446.TowerScaledBasis.at_exponent
 ---
-Clear the negative orders of every transition coefficient at once.
-The scaled matrix over the power series ring represents an injective map
-because its Laurent determinant is nonzero. Cancel the common parameter
-power and use uniqueness of both sets of basis coordinates for the range
-criterion. The determinant index formula supplies its exact codimension.
+Use the given exponent to lift the scaled transition matrix to power
+series. Its determinant gives the index. Cancel the parameter power
+to recover the exact membership criterion for the unscaled element.
 -/
-theorem construct {A : Type} [CommRing A] [Algebra (LaurentSeries K) A] (N δ : ℕ)
+theorem at_exponent {A : Type} [CommRing A] [Algebra (LaurentSeries K) A] (N δ h : ℕ)
     (b c : Basis (Fin N) (LaurentSeries K) A) (integral : integralBasis c)
-    (nz : (b.toMatrix c).det≠0) (order : (b.toMatrix c).det.order=δ) :
-    ∃ h₀ : ℕ, ∀ h≥h₀, ∃ f : LatticeMap K N, Function.Injective f ∧ f.det.order.toNat=N*h+δ ∧
+    (nz : (b.toMatrix c).det≠0) (order : (b.toMatrix c).det.order=δ)
+    (entries : ∀ i j, (incl K PowerSeries.X)^h*(b.toMatrix c) i j∈Set.range (incl K)) :
+    ∃ f : LatticeMap K N, Function.Injective f ∧ f.det.order.toNat=N*h+δ ∧
       ∀ (x : A) (w : Fin N → PowerSeries K),
         (∀ i, incl K (w i)=(incl K PowerSeries.X)^h*b.repr x i) →
         (w∈LinearMap.range f ↔ regular (K:=K) x) := by
@@ -30,18 +29,8 @@ theorem construct {A : Type} [CommRing A] [Algebra (LaurentSeries K) A] (N δ : 
   let t := J PowerSeries.X
   let M := b.toMatrix c
   have tnz : t≠0 := (map_ne_zero_iff J (IsFractionRing.injective R T)).mpr PowerSeries.X_ne_zero
-  have to1 : t.order=1 := Lax641446.TowerNorm.regular _ 1 PowerSeries.order_X
-  let pole (u : Fin N × Fin N) := (-(M u.1 u.2).order).toNat
-  refine ⟨Finset.univ.sup pole,fun h bound => ?_⟩
-  have entry (i j : Fin N) : t^h*M i j∈Set.range J := by
-    apply (Lax641446.TowerIntegralCriterion.nonnegative _).mpr
-    by_cases zero : M i j=0
-    · simp [zero]
-    have le : pole (i,j)≤h := (Finset.le_sup (f:=pole) (Finset.mem_univ (i,j))).trans bound
-    dsimp only [pole] at le
-    rw [HahnSeries.order_mul (pow_ne_zero h tnz) zero,HahnSeries.order_pow,to1,nsmul_eq_mul,mul_one]
-    omega
-  choose P hP using entry
+  choose P hP using entries
+
   let B : Matrix (Fin N) (Fin N) R := P
   let f := B.mulVecLin
   have changed : B.map J=t^h • M := Matrix.ext (fun i j => hP i j)
@@ -75,6 +64,43 @@ theorem construct {A : Type} [CommRing A] [Algebra (LaurentSeries K) A] (N δ : 
     funext i; apply IsFractionRing.injective R T
     change J (f y i)=J (w i)
     rw [mapped,hw,show J ∘ y=c.repr x from funext hy,same]
+
+
+/--
+---
+conclusion: Lax641446.TowerScaledBasis.construct
+---
+Clear the negative orders of every transition coefficient at once.
+The scaled matrix over the power series ring represents an injective map
+because its Laurent determinant is nonzero. Cancel the common parameter
+power and use uniqueness of both sets of basis coordinates for the range
+criterion. The determinant index formula supplies its exact codimension.
+-/
+theorem construct {A : Type} [CommRing A] [Algebra (LaurentSeries K) A] (N δ : ℕ)
+    (b c : Basis (Fin N) (LaurentSeries K) A) (integral : integralBasis c)
+    (nz : (b.toMatrix c).det≠0) (order : (b.toMatrix c).det.order=δ) :
+    ∃ h₀ : ℕ, ∀ h≥h₀, ∃ f : LatticeMap K N, Function.Injective f ∧ f.det.order.toNat=N*h+δ ∧
+      ∀ (x : A) (w : Fin N → PowerSeries K),
+        (∀ i, incl K (w i)=(incl K PowerSeries.X)^h*b.repr x i) →
+        (w∈LinearMap.range f ↔ regular (K:=K) x) := by
+  let J := incl K
+  let R := PowerSeries K
+  let T := LaurentSeries K
+  let t := J PowerSeries.X
+  let M := b.toMatrix c
+  have tnz : t≠0 := (map_ne_zero_iff J (IsFractionRing.injective R T)).mpr PowerSeries.X_ne_zero
+  have to1 : t.order=1 := Lax641446.TowerNorm.regular _ 1 PowerSeries.order_X
+  let pole (u : Fin N × Fin N) := (-(M u.1 u.2).order).toNat
+  refine ⟨Finset.univ.sup pole,fun h bound => ?_⟩
+  have entry (i j : Fin N) : t^h*M i j∈Set.range J := by
+    apply (Lax641446.TowerIntegralCriterion.nonnegative _).mpr
+    by_cases zero : M i j=0
+    · simp [zero]
+    have le : pole (i,j)≤h := (Finset.le_sup (f:=pole) (Finset.mem_univ (i,j))).trans bound
+    dsimp only [pole] at le
+    rw [HahnSeries.order_mul (pow_ne_zero h tnz) zero,HahnSeries.order_pow,to1,nsmul_eq_mul,mul_one]
+    omega
+  exact at_exponent N δ h b c integral nz order entry
 
 end
 end Lax641446Proofs.TowerScaledBasis

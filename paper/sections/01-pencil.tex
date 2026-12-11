@@ -399,21 +399,37 @@ determinant order zero.
 % lax end
 
 We next give a bound that makes the lattice conditions finite.
+% lax begin Lax641446Proofs.TowerOrderGrowth.shifted
 At every exceptional place, and in every partial branch, each nonzero
 $x_i-c$, $c\in\F_r$, has absolute order at most $N^2$ in the current
-parameter.  Before a later ramified extension, the zero-branch orders
+parameter.
+% lax end
+% lax begin Lax641446Proofs.TowerOrderGrowth.step
+Before a later ramified extension, the zero-branch orders
 and the descending pole orders in the preceding subsection are at
 most $N$; the order of $x_i-c$ is zero unless its residue equals $c$
-or it has a pole.  Subsequent ramification multiplies these orders
+or it has a pole.
+% lax end
+% lax begin Lax641446Proofs.TowerOrderGrowth.generators
+Subsequent ramification multiplies these orders
 by a total factor at most $N$.  This proves the bound for every such
 factor, including variables retained from an earlier level.
+% lax end
+% lax begin Lax641446Proofs.TowerFiniteWindow.dimension
 Set
 \begin{equation}\label{eq:pencil-FH}
  F_0=(l+1)rN^2,\qquad H=(2N-1)F_0+D.
 \end{equation}
+% lax end
+% lax begin Lax641446Proofs.TowerMonomialBounds.branch
 In every branch, $t^{F_0}e_{\boldsymbol a}$ is integral: the pole order
 of the monomial is at most $(l-1)(r-1)N^2$, while $t$ has positive
-integral order.  Hence $t^{F_0}R^N\subseteq\Lambda$.
+integral order.
+% lax end
+% lax begin Lax641446Proofs.TowerMonomialBounds.exceptional
+Hence $t^{F_0}R^N\subseteq\Lambda$.
+
+% lax end
 
 Multiplication by an integral element acts on the integral lattice,
 so its trace belongs to $R$.  Each entry of $G$ therefore has order at
@@ -468,7 +484,10 @@ place and becomes integral at infinity after multiplication by $t^D$.
 
 % lax begin Lax641446Proofs.TowerScaledBasis.construct
 The finite-place quotient by $\Lambda_a$ has dimension
-$NH+\delta_a$: scale the inclusion into an integral matrix and apply
+$NH+\delta_a$:
+% lax end
+% lax begin Lax641446Proofs.TowerScaledBasis.at_exponent
+scale the inclusion into an integral matrix and apply
 the diagonalization argument preceding
 Equation~\ref{eq:pencil-norm-order}.
 % lax end
