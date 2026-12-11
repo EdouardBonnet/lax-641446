@@ -180,6 +180,7 @@ import Lax641446Proofs.TowerAmbient
 import Lax641446Proofs.TowerBranchData
 import Lax641446Proofs.TowerCodimension
 import Lax641446Proofs.TowerConjugation
+import Lax641446Proofs.TowerCoordinateBounds
 import Lax641446Proofs.TowerDescent
 import Lax641446Proofs.TowerDiscriminant
 import Lax641446Proofs.TowerEvaluationCode
