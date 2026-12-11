@@ -46,3 +46,45 @@ sides and exactly $m$ new edges cross. Thus
 Dividing by $D(S)$ gives the claim for every nonempty proper cut.
 % lax end
 \end{proof}
+
+\subsection*{A finite polynomial test for the local conditions in Section 2}
+
+The following argument gives another way to test the local conditions
+defining $\mathcal L$ in the pencil construction. Write $r=2^s$,
+$n=l-1$, and $N=r^n$. At an exceptional base point let $t$ be its
+local parameter. Put $B=nr^{n+2}$ and $H_0=(N-1)B$.
+
+% lax begin Lax641446Proofs.TowerPowerTest.criterion
+Fix an integer $Q>N(H_0+B)$. An element $y$ of the local algebra is
+integral if and only if every monomial coordinate of $y^Q$ belongs
+to $t^{-H_0}k[[t]]$. Indeed, an integral element has integral powers,
+and the cofactor bound applies to every integral element. Conversely,
+the coordinate bounds imply that $t^{H_0+B}y^Q$ is integral because
+$t^B$ clears all monomials.
+% lax end
+% lax begin Lax641446Proofs.TowerPowerTest.unscale
+On a branch of degree $e\leq N$, the order of $t$ is $e$.
+A negative order of $y$ would give $t^{H_0+B}y^Q$ order at most
+$e(H_0+B)-Q<0$ in that branch.
+% lax end
+
+% lax begin Lax641446Proofs.TowerPowerTest.rational_coordinates
+For a global element $x$, take $y=t^dx$ in the local algebra, with
+$d=0$ at a finite point and $d=D$ at infinity. Write $a_j$ for the
+monomial coordinates of $x^Q$ in the global rational function field.
+The condition above is that $t^{H_0+dQ}a_j$ is regular for every $j$.
+% lax end
+% lax begin Lax641446Proofs.TowerPowerTest.cleared
+In the base chart write $a_j=P_j(t)/R_j(t)$, with $R_j\ne0$.
+For a nonzero polynomial $P$ let $v(P)$ be its smallest exponent
+with nonzero coefficient.
+% lax end
+% lax begin Lax641446Proofs.TowerPowerTest.polynomial_test
+The test for coordinate $j$ is $P_j=0$ or
+$v(R_j)\leq H_0+dQ+v(P_j)$. These are finite polynomial computations.
+% lax end
+% lax begin Lax641446Proofs.TowerPowerTest.linear_power
+For a constant field of size $q$, choose $M=N(H_0+B)$ and
+$Q=q^{1+\lfloor\log_q(M+1)\rfloor}$. Then $M<Q\leq q(M+1)$,
+and $x\mapsto x^Q$ is linear over that field by iterated Frobenius.
+% lax end

@@ -214,6 +214,7 @@ import Lax641446Proofs.TowerPoints
 import Lax641446Proofs.TowerPole
 import Lax641446Proofs.TowerPoleBounds
 import Lax641446Proofs.TowerPoleFiber
+import Lax641446Proofs.TowerPowerTest
 import Lax641446Proofs.TowerProduct
 import Lax641446Proofs.TowerRamification
 import Lax641446Proofs.TowerRamifiedModel

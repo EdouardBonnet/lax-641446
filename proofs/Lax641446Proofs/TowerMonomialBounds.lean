@@ -67,7 +67,7 @@ theorem branch (r : ℕ) (large : 1<r) (n e : ℕ) (t : LaurentSeries K) (ord : 
 private theorem map_rhs {F G : Type} [Field F] [Field G] (f : F →+* G) (r : ℕ) (x : F) :
     f (rhs r x)=rhs r (f x) := by simp only [rhs,map_inv₀,map_add,map_pow]
 
-private theorem scalar_order {E I : Type} [Field E] [Fintype I] [Algebra (LaurentSeries K) E]
+theorem scalar_order {E I : Type} [Field E] [Fintype I] [Algebra (LaurentSeries K) E]
     (b : Basis I (LaurentSeries K) E) (φ : E ≃+* LaurentSeries K)
     (norm : ∀ z : E, z≠0 → (Algebra.norm (LaurentSeries K) z).order=(φ z).order)
     (z : LaurentSeries K) :
@@ -129,15 +129,15 @@ private theorem base_bound [CharP K 2] (s : ℕ) (positive : 0<s) (a : Option K)
         (Lax641446Proofs.TowerPoleFiber.places s positive).2 a (bad a rfl) Z]
       simpa only [abs_neg,abs_one] using one
 
-private theorem pull_regular {A S : Type} [CommRing A] [CommRing S]
+theorem regular_equiv {A S : Type} [CommRing A] [CommRing S]
     [Algebra (LaurentSeries K) A] [Algebra (LaurentSeries K) S]
-    (e : A ≃ₐ[LaurentSeries K] S) (x : A) (h : regular (K:=K) (e x)) : regular (K:=K) x := by
+    (e : A ≃ₐ[LaurentSeries K] S) (x : A) : regular (K:=K) (e x) ↔ regular (K:=K) x := by
   have same := RingHom.IsIntegralElem.map_iff
     (f:=(algebraMap (LaurentSeries K) A).comp (incl K)) (g:=e.toRingHom) (x:=x) e.injective
   have comm : e.toRingHom.comp ((algebraMap (LaurentSeries K) A).comp (incl K))=
       (algebraMap (LaurentSeries K) S).comp (incl K) := by ext a; exact e.commutes _
   rw [comm] at same
-  exact same.mp h
+  exact same
 
 private theorem zero_clears [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (n : ℕ)
     (L : Level K (2^s) n) (liftable : AllowsEvaluation L) (u : Fin n → Fin (2^s)) :
@@ -155,7 +155,7 @@ private theorem zero_clears [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<
     simp)
   change regular (K:=K) ((incl K PowerSeries.X)^(exponent r n) • g (L.basis u))
   obtain ⟨D,e,values,_,_⟩ := Lax641446Proofs.TowerZeroFiber.identify s positive n L liftable
-  apply pull_regular e
+  apply (regular_equiv e _).mp
   let (j : D.I) := ((algebraMap (LaurentSeries K) (D.E j)).comp (incl K)).toAlgebra
   change IsIntegral (PowerSeries K) _
   rw [Lax641446Proofs.TowerIntegralCriterion.product D.E]
@@ -204,7 +204,7 @@ theorem exceptional [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (n : 
       | none => exact (Lax641446Proofs.TowerPoleFiber.places (K:=K) s positive).1
       | some z => exact (Lax641446Proofs.TowerPoleFiber.places s positive).2 z (bad z rfl) (by simpa using zero)
     obtain ⟨D,e,values,_⟩ := Lax641446Proofs.TowerPoleFiber.identify s positive n L liftable v pole
-    apply pull_regular e
+    apply (regular_equiv e _).mp
     have product : e (g (L.basis u))=∏ l : Fin n, (D.y l.castSucc)^(u l:ℕ) := by
       rw [L.monomials]
       simp only [map_prod,map_pow]
