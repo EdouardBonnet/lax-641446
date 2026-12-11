@@ -160,9 +160,13 @@ unresolved mass.  Take the mesh fine enough that demand loses at most
 $10^{-6}$ and capacity gains at most $1$ in total.  Because the numerical
 patterns form a fixed finite collection, one fixed mesh works for every
 seed and every input.  Equivalently, rational subdivision can continue
-until the explicit unresolved-mass bounds meet these tolerances.  Averaging
+until the explicit unresolved-mass bounds meet these tolerances.
+% lax begin Lax641446Proofs.SeedTables.rounded
+Averaging
 these bounds with the seed probabilities gives the stated errors; the
-errors are not summed without those probabilities. More explicitly, let
+errors are not summed without those probabilities.
+% lax end
+More explicitly, let
 $U_{f,\omega,\ell}$ be the unresolved polynomial mass of rectangular
 piece $\ell$ in comparison form $f$, conditional on seed $\omega$,
 with its external form weight included. If $\pi_{f,\omega}$ is the seed
@@ -184,7 +188,10 @@ belong to a fixed finite set of positive rational numbers. The same is
 true over all mesh depths up to the fixed bound. Each therefore
 has a positive constant lower bound.  A positive $l_i$ includes one of
 these masses multiplied by a positive discrete seed probability, proving
-the inverse-polynomial lower bound.  There are polynomially many seeds
+the inverse-polynomial lower bound.
+% lax end
+% lax begin Lax641446Proofs.SeedTables.writers
+There are polynomially many seeds
 and a constant number of boxes and table entries per seed.
 % lax end
 % lax begin Lax641446Proofs.TableWriters.writers
