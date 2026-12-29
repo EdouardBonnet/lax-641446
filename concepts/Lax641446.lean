@@ -15,6 +15,7 @@ import Lax641446.ClauseInterpolation
 import Lax641446.ClauseNumbering
 import Lax641446.ClauseOracle
 import Lax641446.ClauseSubsetSums
+import Lax641446.ClauseTableWriters
 import Lax641446.CleanRelations
 import Lax641446.CleanSets
 import Lax641446.ClippedMoments

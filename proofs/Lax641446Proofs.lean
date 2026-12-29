@@ -15,6 +15,7 @@ import Lax641446Proofs.ClauseInterpolation
 import Lax641446Proofs.ClauseNumbering
 import Lax641446Proofs.ClauseOracle
 import Lax641446Proofs.ClauseSubsetSums
+import Lax641446Proofs.ClauseTableWriters
 import Lax641446Proofs.CleanRelations
 import Lax641446Proofs.CleanSets
 import Lax641446Proofs.ClippedMoments

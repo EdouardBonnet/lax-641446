@@ -313,6 +313,17 @@ The counts and the resulting field operations have polynomial-time
 finite-alphabet machines.
 % lax end
 
+% lax begin Lax641446Proofs.ClauseTableWriters.machine
+For a query matrix with polynomial-time entry readers, the
+polynomial-time computation of the public interpolation follows.
+Compute the address width, enumerate the three address numbers
+and use bounded bit tests for containment of subsets. Apply the
+finite-field loops to the Boolean table, the selected column sums
+and their products, and finally the outer sum of principal minors
+times their coefficients. The numbered subset identity identifies
+the output on every encoded formula.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
