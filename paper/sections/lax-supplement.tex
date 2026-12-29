@@ -170,3 +170,30 @@ One endpoint checks acceptance and agreement with the target. The other
 compares a selected bit with the corresponding target coordinate. Both
 endpoints use the same seed even if the target is rejected.
 % lax end
+
+% lax begin Lax641446Proofs.QuestionWriters.indices
+For the literal positions the seed count is the number of bits.
+Adding $1$ to the seed leaves $0$ available for padding.
+% lax end
+% lax begin Lax641446Proofs.QuestionWriters.independent
+Two independent lists with $d$ choices each use the quotient and
+remainder of a uniform seed from $0$ to $d^2-1$ on division by $d$.
+% lax end
+% lax begin Lax641446Proofs.QuestionWriters.endpoints
+Attach an independent target to a sampled list, keeping the list
+and target common to both endpoint predicates.
+% lax end
+% lax begin Lax641446Proofs.ParityWriters.literals
+For a sum literal the two independent indices give the uniform
+distribution on ordered pairs, including equal indices.
+% lax end
+% lax begin Lax641446Proofs.ParityWriters.tuples
+Use one list of $4$ questions for the first parity test. For the
+second use two such lists and sum corresponding answers modulo $2$.
+Both tests use a uniform even target. For a complemented event,
+reverse the order of the endpoints and flip the selected target bit.
+% lax end
+% lax begin Lax641446Proofs.ParityWriters.triples
+In the triple test, draw two indices and two target bits independently.
+The last comparison uses the sum of the answers and the sum of the targets.
+% lax end

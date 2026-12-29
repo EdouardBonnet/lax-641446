@@ -106,6 +106,7 @@ import Lax641446.NamedComparison
 import Lax641446.NumericalExperiments
 import Lax641446.OraclePacking
 import Lax641446.OrdinaryDecoding
+import Lax641446.ParityWriters
 import Lax641446.PencilPresentation
 import Lax641446.PredicateSignal
 import Lax641446.PrefixInformation
@@ -127,6 +128,7 @@ import Lax641446.ProjectionComparisons
 import Lax641446.QuadraticCorrection
 import Lax641446.QuadraticLines
 import Lax641446.QueryLists
+import Lax641446.QuestionWriters
 import Lax641446.RankMinors
 import Lax641446.RankWalk
 import Lax641446.RareConjunction

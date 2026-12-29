@@ -106,6 +106,7 @@ import Lax641446Proofs.NamedComparison
 import Lax641446Proofs.NumericalExperiments
 import Lax641446Proofs.OraclePacking
 import Lax641446Proofs.OrdinaryDecoding
+import Lax641446Proofs.ParityWriters
 import Lax641446Proofs.PencilPresentation
 import Lax641446Proofs.PredicateSignal
 import Lax641446Proofs.PrefixInformation
@@ -127,6 +128,7 @@ import Lax641446Proofs.ProjectionComparisons
 import Lax641446Proofs.QuadraticCorrection
 import Lax641446Proofs.QuadraticLines
 import Lax641446Proofs.QueryLists
+import Lax641446Proofs.QuestionWriters
 import Lax641446Proofs.RankMinors
 import Lax641446Proofs.RankWalk
 import Lax641446Proofs.RareConjunction
