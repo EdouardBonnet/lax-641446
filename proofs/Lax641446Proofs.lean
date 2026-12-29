@@ -35,6 +35,7 @@ import Lax641446Proofs.DeletedOrientation
 import Lax641446Proofs.DemandSlots
 import Lax641446Proofs.DemandTemplate
 import Lax641446Proofs.DemandWriters
+import Lax641446Proofs.EliminationWriters
 import Lax641446Proofs.EmpiricalGradients
 import Lax641446Proofs.EndpointCosts
 import Lax641446Proofs.EntropyClipping
@@ -107,9 +108,11 @@ import Lax641446Proofs.MatchedGradients
 import Lax641446Proofs.MatrixBankMaps
 import Lax641446Proofs.MatrixDecoding
 import Lax641446Proofs.MatrixEncoding
+import Lax641446Proofs.MatrixIteration
 import Lax641446Proofs.MatrixQuestions
 import Lax641446Proofs.MatrixSoundness
 import Lax641446Proofs.MatrixStability
+import Lax641446Proofs.MatrixTape
 import Lax641446Proofs.MatrixVerifier
 import Lax641446Proofs.MinorSlack
 import Lax641446Proofs.NamedComparison

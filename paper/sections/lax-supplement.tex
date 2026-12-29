@@ -358,6 +358,34 @@ same pencil order. Given an entry reader for the computed pencil,
 the resulting numbering of the span agrees on all such tapes.
 % lax end
 
+% lax begin Lax641446Proofs.MatrixTape.exact_entry
+Store a rectangular field matrix in row order using $q$ bits per
+entry. Mark only the position corresponding to its value. Two
+quotients and remainders recover the row, column and position.
+% lax end
+% lax begin Lax641446Proofs.MatrixTape.write
+Given the dimensions and the entry reader, write each successive
+bit by comparing the selected field element with the entry.
+% lax end
+% lax begin Lax641446Proofs.MatrixTape.read
+Conversely, sum the field elements whose bits are set in the
+selected block. This recovers the stored entry.
+% lax end
+% lax begin Lax641446Proofs.MatrixIteration.run
+For repeated updates store the original input, a unary counter and
+the packed matrix. For $n$ rows and $m$ columns the matrix portion
+always has length $nmq$. Agreement inside the rectangle suffices
+for each update and hence for every subsequent state.
+% lax end
+% lax begin Lax641446Proofs.EliminationWriters.kernel
+Begin with the identity matrix. For each equation compute its value
+on each current generator by a bounded field sum, find the first
+nonzero value and normalize. If no such value exists use the zero
+pivot. Replacing all the rows by the corresponding projections
+realizes the ordered elimination algorithm in polynomial time
+given entry readers for the equations and their dimensions.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
