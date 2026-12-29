@@ -23,7 +23,8 @@ def BankReads {α : Type} (c : α → BitString) (F : α → Formula) (B : ∀ x
   ∀ i j, Cells e c (fun x => width (F x)) (fun x => width (F x))
     (fun x => table (B x i j))
 
-axiom machine [CharP K 2] {α : Type} (c : α → BitString) (F : α → Formula)
+axiom machine {K : Type} [Field K] [Fintype K] {q s : ℕ} {e : Fin q ≃ K}
+    [CharP K 2] {α : Type} (c : α → BitString) (F : α → Formula)
     (src : Polytime c encodeFormula F) (A : ∀ x, Mat e s (F x)) (h : Entry c F A)
     (a : Pattern) :
     Polytime c (code e.symm) (fun x => publicTable (F x) (address (F x)) a
