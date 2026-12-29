@@ -180,6 +180,7 @@ import Lax641446.SumRectangles
 import Lax641446.TableWriters
 import Lax641446.TagDichotomy
 import Lax641446.TagFields
+import Lax641446.TargetWriters
 import Lax641446.ThresholdCuts
 import Lax641446.TimedSlot
 import Lax641446.TowerAlgorithmBounds

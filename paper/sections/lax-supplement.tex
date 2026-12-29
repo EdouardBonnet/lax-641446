@@ -157,3 +157,16 @@ This gives a primary program sampler with $(t\prod_i d_i)^n$ draws.
 It can replace the original primary sampler in the test presentation
 without changing the fresh endpoint laws.
 % lax end
+
+% lax begin Lax641446Proofs.TargetWriters.transform
+To include an independent finite parameter, divide the public seed by
+the number of possible parameter values. The quotient selects a program.
+The remainder selects the rule for reusing its names and transforming
+its Boolean table.
+% lax end
+% lax begin Lax641446Proofs.TargetWriters.ordinary
+For an ordinary test this parameter is a uniform target answer vector.
+One endpoint checks acceptance and agreement with the target. The other
+compares a selected bit with the corresponding target coordinate. Both
+endpoints use the same seed even if the target is rejected.
+% lax end
