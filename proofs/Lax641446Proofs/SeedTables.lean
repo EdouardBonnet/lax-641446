@@ -119,13 +119,13 @@ private theorem popBlock_block (x t : BitString) : popBlock (block x ++ t) = t :
   have len : (block x).length = 2*x.length+1 := by simp [block]; omega
   rw [← len,List.drop_left]
 
-private theorem indexed_one {f : BitString × ℕ → ℕ}
+theorem indexed_one {f : BitString × ℕ → ℕ}
     (run : ∀ {x : BitString → BitString} {i : BitString → ℕ}, x∈FP → UnaryFn i → UnaryFn (fun z => f (x z,i z))) :
     Polytime oneIndex unary f :=
   realize _ _ _ _ (run payload_fp (UnaryFn.length popBlock_fp)).mem_FP (fun p => by
     simp only [oneIndex,encodePair,payload_block,popBlock_block,unary,List.length_replicate])
 
-private theorem indexed_two {f : (BitString × ℕ) × ℕ → ℕ}
+theorem indexed_two {f : (BitString × ℕ) × ℕ → ℕ}
     (run : ∀ {x : BitString → BitString} {i j : BitString → ℕ}, x∈FP → UnaryFn i → UnaryFn j →
       UnaryFn (fun z => f ((x z,i z),j z))) : Polytime indexCode unary f :=
   realize _ _ _ _ (run (mem_FP_comp payload_fp payload_fp)

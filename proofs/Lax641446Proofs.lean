@@ -29,6 +29,7 @@ import Lax641446Proofs.DeletedBackgrounds
 import Lax641446Proofs.DeletedOrientation
 import Lax641446Proofs.DemandSlots
 import Lax641446Proofs.DemandTemplate
+import Lax641446Proofs.DemandWriters
 import Lax641446Proofs.EmpiricalGradients
 import Lax641446Proofs.EndpointCosts
 import Lax641446Proofs.EntropyClipping
@@ -80,6 +81,7 @@ import Lax641446Proofs.HistorySplit
 import Lax641446Proofs.HistoryVariation
 import Lax641446Proofs.IntegerReplication
 import Lax641446Proofs.KeyEnumeration
+import Lax641446Proofs.KeyWriters
 import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
 import Lax641446Proofs.LevelNoise

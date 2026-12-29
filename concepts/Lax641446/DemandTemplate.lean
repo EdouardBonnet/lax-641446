@@ -21,7 +21,8 @@ noncomputable section
 abbrev Seeds (d n : ℕ) := Fin n → Fin d
 abbrev Pattern (k n : ℕ) := Fin n → Cube k → Bool
 abbrev LocalTable (a g : ℕ) := Cube a → Fin g
-def decodeSeed (d n : ℕ) := (Fintype.equivFin (Seeds d n)).symm
+def decodeSeed (d n : ℕ) : Fin (Fintype.card (Seeds d n)) ≃ Seeds d n :=
+  (finCongr (by simp [Seeds] : Fintype.card (Seeds d n) = d^n)).trans finFunctionFinEquiv.symm
 
 def names {b k d n a : ℕ} (draw : Fin d → Program b k) (s : Seeds d n) : Names b a :=
   fun i => if h : i.val<n*k then
