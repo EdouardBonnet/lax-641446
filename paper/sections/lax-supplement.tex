@@ -555,6 +555,36 @@ Number this matrix with the requested mask. The acceptance table
 is constant because the field and the linear functional are fixed.
 % lax end
 
+% lax begin Lax641446Proofs.AddressReaders.machine
+Use the nine pairs of address groups for the entries of the
+flattened matrix. The interpolation machine reads these entries
+and extracts the original formula from the same input.
+% lax end
+
+% lax begin Lax641446Proofs.ExpressionReaders.compile
+Each matrix expression has a length independent of the seed.
+Concatenation adds lengths and splits the answer vector at the
+first length. A change of base applies the relevant permutation,
+translation or shear before running the two readers. The public
+clause polynomial is evaluated by interpolation. For padding use
+the unchanged base.
+% lax end
+
+% lax begin Lax641446Proofs.ParamIndex.build
+An auxiliary bank consists of a $3$ by $3$ array of blocks. Use
+a product for the two banks in the additivity test. For invariance,
+omit the single block fixed to zero. Restoring it gives the inverse
+of the restriction map.
+% lax end
+
+% lax begin Lax641446Proofs.ExtraSampler.sampler
+A uniform seed for each remaining test is a pair consisting of
+the auxiliary parameters and the base. Use its 22 padded matrix
+queries with every mask. Each possible bit vector gives a fixed
+mask check and fixed decoded field answers. Evaluate the expression
+on those answers, test for zero and number the resulting truth table.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
