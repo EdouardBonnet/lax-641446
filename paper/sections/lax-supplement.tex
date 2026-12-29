@@ -386,6 +386,38 @@ realizes the ordered elimination algorithm in polynomial time
 given entry readers for the equations and their dimensions.
 % lax end
 
+% lax begin Lax641446Proofs.NormalizationWriters.normalize
+Reserve $d$ additional rows to store successive normalized pivots.
+At each step search the original rows for the first supported
+coordinate and normalize the first row supported there. Project
+that coordinate out of all other rows, including earlier pivots.
+Induction on the remaining steps identifies this update of the
+saved rows with the back substitution in the selection algorithm.
+% lax end
+
+% lax begin Lax641446Proofs.TowerTupleWriters.coordinates
+Each good head has exactly $r$ successors in the fixed field order.
+Tuple $j$ therefore comes from parent $\lfloor j/r\rfloor$ and
+successor $j\bmod r$. Keep the final rectangle of tuple coordinates
+throughout the iteration. Shift the parent coordinates by $1$ and
+read the new head from the fixed successor table.
+% lax end
+
+% lax begin Lax641446Proofs.TowerValueWriters.entries
+The remainder of the column number modulo the coefficient window
+gives the base exponent. The base-$r$ digits of the quotient are
+the exponents of the other generators. Bounded field products on
+the computed tuple coordinates give the evaluation entry.
+% lax end
+
+% lax begin Lax641446Proofs.TowerPencilWriters.compile
+Given a polynomial-time reader for the equations, compute the
+solution generators and multiply them by the evaluation matrix
+using bounded field sums. Their image has dimension at least $d$.
+Consequently normalization always supplies $d$ rows and reading
+their transpose gives exactly the computed pencil.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

@@ -116,6 +116,7 @@ import Lax641446Proofs.MatrixTape
 import Lax641446Proofs.MatrixVerifier
 import Lax641446Proofs.MinorSlack
 import Lax641446Proofs.NamedComparison
+import Lax641446Proofs.NormalizationWriters
 import Lax641446Proofs.NumericalExperiments
 import Lax641446Proofs.OraclePacking
 import Lax641446Proofs.OrdinaryDecoding
@@ -250,6 +251,7 @@ import Lax641446Proofs.TowerPackedColumns
 import Lax641446Proofs.TowerParameter
 import Lax641446Proofs.TowerParameterWriters
 import Lax641446Proofs.TowerPencil
+import Lax641446Proofs.TowerPencilWriters
 import Lax641446Proofs.TowerPlaces
 import Lax641446Proofs.TowerPoints
 import Lax641446Proofs.TowerPole
@@ -272,6 +274,8 @@ import Lax641446Proofs.TowerStability
 import Lax641446Proofs.TowerTestFamily
 import Lax641446Proofs.TowerTrace
 import Lax641446Proofs.TowerTupleList
+import Lax641446Proofs.TowerTupleWriters
+import Lax641446Proofs.TowerValueWriters
 import Lax641446Proofs.TowerZeroBranches
 import Lax641446Proofs.TowerZeroCount
 import Lax641446Proofs.TowerZeroFiber
