@@ -7,6 +7,7 @@ import Lax641446Proofs.ArrayWriters
 import Lax641446Proofs.BankAffinity
 import Lax641446Proofs.BankShifts
 import Lax641446Proofs.BlockDirections
+import Lax641446Proofs.BlockIndex
 import Lax641446Proofs.BlockLayout
 import Lax641446Proofs.CayleySpectrum
 import Lax641446Proofs.CellComparisons
@@ -30,6 +31,7 @@ import Lax641446Proofs.ComparisonTemplates
 import Lax641446Proofs.ComparisonWriters
 import Lax641446Proofs.CompiledInstances
 import Lax641446Proofs.CompleteRelations
+import Lax641446Proofs.ComputedTests
 import Lax641446Proofs.ConditionalComparisons
 import Lax641446Proofs.ConditionalTypes
 import Lax641446Proofs.ConjunctionWriters
@@ -55,6 +57,7 @@ import Lax641446Proofs.FieldLoops
 import Lax641446Proofs.FieldQuestions
 import Lax641446Proofs.FineAmplitude
 import Lax641446Proofs.FiniteCuts
+import Lax641446Proofs.FiniteIndex
 import Lax641446Proofs.FiniteSeedLaws
 import Lax641446Proofs.FiniteWeights
 import Lax641446Proofs.ForcedBudget
@@ -102,6 +105,7 @@ import Lax641446Proofs.KeyWriters
 import Lax641446Proofs.KeyExpansion
 import Lax641446Proofs.KeyGraphs
 import Lax641446Proofs.LevelNoise
+import Lax641446Proofs.LineSampler
 import Lax641446Proofs.LineSupport
 import Lax641446Proofs.LineWriters
 import Lax641446Proofs.LocalBlockWriters
@@ -292,6 +296,7 @@ import Lax641446Proofs.TowerZeroFiber
 import Lax641446Proofs.TripleCalibration
 import Lax641446Proofs.TruthSlots
 import Lax641446Proofs.UniformHardness
+import Lax641446Proofs.UniformPrograms
 import Lax641446Proofs.VariationMeasure
 import Lax641446Proofs.VerticalBudget
 import Lax641446Proofs.VerticalLaw

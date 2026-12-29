@@ -513,6 +513,48 @@ matrix since the numbering is injective. This works with arbitrary
 additional tape data whenever the formula itself can be read.
 % lax end
 
+% lax begin Lax641446Proofs.FiniteIndex.two
+If the second factor has size $m$, number a pair with indices $i,j$
+by $mi+j$. Division and remainder recover the two indices on any
+tape from which the formula can be read.
+% lax end
+
+% lax begin Lax641446Proofs.FiniteIndex.many
+For a tuple of fixed length use one digit per coordinate in the
+base given by the cardinality of the coordinate space. The powers
+of this base have polynomial size since the length is fixed.
+% lax end
+
+% lax begin Lax641446Proofs.BlockIndex.build
+Number the $101$ rows and the $101$ blocks in each row using the
+span numbering and fixed tuples. Attaching the mask by a product
+gives a bijection between the bit positions and an initial segment.
+% lax end
+
+% lax begin Lax641446Proofs.UniformPrograms.sampler
+Pair a formula with a unary seed index and run the query and
+acceptance readers. Extend each machine to all strings. The
+bijection sends a uniform index to a uniform seed, so the resulting
+programs have exactly the specified law even when the map from
+seeds to tests has repetitions.
+% lax end
+
+% lax begin Lax641446Proofs.ComputedTests.build
+The computed column list agrees with the systematic pencil in
+length and at every position. Thus it inherits the evaluation
+space, the standard columns and the quadratic bound. Use this
+list and the same numbering of masked positions for every test.
+% lax end
+
+% lax begin Lax641446Proofs.LineSampler.sampler
+A seed for the line test consists of an origin, a pencil column
+and two coefficient vectors, all independent and uniform. At a
+fixed time each requested entry is the origin entry plus the time
+times a product of two coefficients and two column entries.
+Number this matrix with the requested mask. The acceptance table
+is constant because the field and the linear functional are fixed.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

@@ -7,6 +7,7 @@ import Lax641446.ArrayWriters
 import Lax641446.BankAffinity
 import Lax641446.BankShifts
 import Lax641446.BlockDirections
+import Lax641446.BlockIndex
 import Lax641446.BlockLayout
 import Lax641446.CayleySpectrum
 import Lax641446.CellComparisons
@@ -30,6 +31,7 @@ import Lax641446.ComparisonTemplates
 import Lax641446.ComparisonWriters
 import Lax641446.CompiledInstances
 import Lax641446.CompleteRelations
+import Lax641446.ComputedTests
 import Lax641446.ConditionalComparisons
 import Lax641446.ConditionalTypes
 import Lax641446.ConjunctionWriters
@@ -55,6 +57,7 @@ import Lax641446.FieldLoops
 import Lax641446.FieldQuestions
 import Lax641446.FineAmplitude
 import Lax641446.FiniteCuts
+import Lax641446.FiniteIndex
 import Lax641446.FiniteSeedLaws
 import Lax641446.FiniteWeights
 import Lax641446.ForcedBudget
@@ -102,6 +105,7 @@ import Lax641446.KeyWriters
 import Lax641446.KeyExpansion
 import Lax641446.KeyGraphs
 import Lax641446.LevelNoise
+import Lax641446.LineSampler
 import Lax641446.LineSupport
 import Lax641446.LineWriters
 import Lax641446.LocalBlockWriters
@@ -292,6 +296,7 @@ import Lax641446.TowerZeroFiber
 import Lax641446.TripleCalibration
 import Lax641446.TruthSlots
 import Lax641446.UniformHardness
+import Lax641446.UniformPrograms
 import Lax641446.VariationMeasure
 import Lax641446.VerticalBudget
 import Lax641446.VerticalLaw
