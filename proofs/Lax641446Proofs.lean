@@ -25,6 +25,7 @@ import Lax641446Proofs.CompiledInstances
 import Lax641446Proofs.CompleteRelations
 import Lax641446Proofs.ConditionalComparisons
 import Lax641446Proofs.ConditionalTypes
+import Lax641446Proofs.ConjunctionWriters
 import Lax641446Proofs.CumulativeComparison
 import Lax641446Proofs.DeletedBackgrounds
 import Lax641446Proofs.DeletedOrientation

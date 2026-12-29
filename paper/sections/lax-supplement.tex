@@ -209,3 +209,18 @@ Given the four-question and ordinary readers, this entire family
 provides the input to the primary mixture and repetition algorithm.
 Its output law is the primary law in the formula presentation.
 % lax end
+
+% lax begin Lax641446Proofs.ConjunctionWriters.concatenate
+For the conjunction of two programs, append the query lists and
+use the truth table of their conjunction. Each program reads its
+own part of the resulting answer vector.
+% lax end
+% lax begin Lax641446Proofs.ConjunctionWriters.conjunctions
+Iterating this operation samples a prescribed list of independent
+factors. The empty conjunction is the constant true predicate.
+% lax end
+% lax begin Lax641446Proofs.ConjunctionWriters.ordered
+For an ordered comparison, use a single seed for the initial pair.
+Use a second independent seed for the entire remaining conjunction,
+with precisely the same factors on both sides.
+% lax end

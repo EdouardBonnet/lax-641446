@@ -240,7 +240,7 @@ theorem repeated_law (n : ℕ) (hd : 0<d) (draw : Fin d → Program b k) :
 
 open Lax641446.ScoreTestParameters Lax641446.PresentedTrials
 
-private theorem uniform_draw (ht : 0<t) (D : Fin t → Draws k) (n : ℕ) :
+theorem uniform_draw (ht : 0<t) (D : Fin t → Draws k) (n : ℕ) :
     ∃ P : Draws (n*k), ∀ {b : ℕ} (S : Primitive b) (x : BitString),
       (∀ h : Nonempty (Fin S.types), S.mix = uniform _ h) → Covers D S x →
       ∃ (d : ℕ) (hd : 0<d) (f : Fin d → Program b (n*k)), Reads P x f ∧
