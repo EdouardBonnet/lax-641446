@@ -56,9 +56,11 @@ import Lax641446.ForcedProjections
 import Lax641446.ForcedVelocity
 import Lax641446.FormulaAddresses
 import Lax641446.FormulaCapture
+import Lax641446.FormulaClauseWriters
 import Lax641446.FormulaComparisons
 import Lax641446.FormulaDemand
 import Lax641446.FormulaHistory
+import Lax641446.FormulaNameWriters
 import Lax641446.FormulaSchedule
 import Lax641446.FormulaScores
 import Lax641446.FormulaSoundness

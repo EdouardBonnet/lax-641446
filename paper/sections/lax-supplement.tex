@@ -257,6 +257,25 @@ polynomial size bounds just proved. On formula encodings these
 truncations leave the results unchanged.
 % lax end
 
+% lax begin Lax641446Proofs.FormulaNameWriters.read
+Remove the initial block. Skipping a sign bit and the following
+block advances by one literal. Equality of two names is decided by
+checking the lengths and then every bit, so even large variable
+indices need no unary expansion. Search for the first matching
+index in this list.
+% lax end
+% lax begin Lax641446Proofs.FormulaNameWriters.entry
+Literal $i$ of clause $j$ is at offset $3j+i$ with indices starting
+at $0$. Its first occurrence gives the binary address and the
+complement of its sign gives the falsifying bit.
+% lax end
+% lax begin Lax641446Proofs.FormulaClauseWriters.lookup
+Given three address numbers and a fixed pattern, search the clauses
+for a simultaneous match. Below $2^d$, two address numbers are
+equal exactly when their sets of occupied bits agree. This search
+therefore computes the public Boolean table used in interpolation.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
