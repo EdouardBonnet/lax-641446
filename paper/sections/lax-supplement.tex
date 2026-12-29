@@ -116,6 +116,14 @@ is $Ki+j$. Round the conditional mass up before multiplying by the
 rational seed weight.
 % lax end
 
+% lax begin Lax641446Proofs.SamplerSums.combine_readers
+For a fixed sum of $t$ comparisons, concatenate the seed lists.
+With denominators $d_i$, the common denominator is $t\prod_i d_i$.
+Multiply each numerator from list $i$ by $\prod_{j\ne i}d_j$ and
+its conditional masses by $t$. Padding the numerical vectors with
+zeros leaves the two local tables unchanged.
+% lax end
+
 % lax begin Lax641446Proofs.ScoreWriters.assemble
 Suppose the program and comparison readers run in polynomial time with
 unary outputs, including the common denominator of the seed weights.

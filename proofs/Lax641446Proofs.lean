@@ -139,6 +139,7 @@ import Lax641446Proofs.ResamplingTemplate
 import Lax641446Proofs.ResamplingWriters
 import Lax641446Proofs.ReweightedInstances
 import Lax641446Proofs.RoundedScores
+import Lax641446Proofs.SamplerSums
 import Lax641446Proofs.ScoreAmplitudeBounds
 import Lax641446Proofs.ScoreCapture
 import Lax641446Proofs.ScoreCells
