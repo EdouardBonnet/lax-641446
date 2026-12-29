@@ -124,6 +124,7 @@ import Lax641446.MatrixVerifier
 import Lax641446.MinorSlack
 import Lax641446.NamedComparison
 import Lax641446.NormalizationWriters
+import Lax641446.NumberedTests
 import Lax641446.NumericalExperiments
 import Lax641446.OraclePacking
 import Lax641446.OrdinaryDecoding
@@ -201,6 +202,7 @@ import Lax641446.SharedStages
 import Lax641446.SignedBackground
 import Lax641446.SignedLookups
 import Lax641446.SignedRectangles
+import Lax641446.SpanIndex
 import Lax641446.SpanWriters
 import Lax641446.StageComparisons
 import Lax641446.StageFirstMoment

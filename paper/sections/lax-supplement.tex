@@ -497,6 +497,22 @@ Reading the transposed answer yields any requested pencil entry in
 polynomial time in the input length at the prescribed address width.
 % lax end
 
+% lax begin Lax641446Proofs.NumberedTests.correct
+Use a prescribed bijection between masked positions and bit names.
+The field sampler, direction law and checks on field values are
+unchanged. Thus both the honest and corrected oracle arguments
+remain valid for this concrete numbering.
+% lax end
+
+% lax begin Lax641446Proofs.SpanIndex.build
+For the computed pencil number the span by the first occurrence
+of each sum of outer products. In the other direction search the
+polynomially many coefficient vectors for the given number.
+Surjectivity ensures a match, and any match gives the desired
+matrix since the numbering is injective. This works with arbitrary
+additional tape data whenever the formula itself can be read.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
