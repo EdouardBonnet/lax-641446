@@ -71,7 +71,7 @@ private theorem renumber {N n : ℕ} (e : n=N) {Y : Type} [MeasurableSpace Y] (�
   subst N
   exact MeasurePreserving.id _
 
-private theorem released (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage) (eq : H.history=pre++s::post)
+theorem released (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage) (eq : H.history=pre++s::post)
     (n r : ℕ) (cnt : n+r=s.count) :
     (∀ i, MeasurableSet (active (M:=M) H pre s post eq n r cnt i)) ∧
     ∀ w, (law H P).real {z | z∈active H pre s post eq n r cnt (label H pre.length z w)} =
@@ -97,6 +97,71 @@ private theorem released (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s 
       · intro mem; exact ⟨w,rfl,mem⟩
     rw [same,Measure.real,Measure.real,←rnd.map_eq,Measure.map_apply rnd.measurable (evt w)]
 
+theorem compare_raw (H : Plan U k) (P : Sampler M k) (D : BitSystem b) (same : M.system=system D)
+    (before : List StageChoice) (S : StageChoice) (later : List StageChoice) (split : H.choices.reverse=before++S::later)
+    (hm : U.modes=modes M) (hp : U.p=M.p) (hu : U.least≤1) (floor : ∀ v, 0<target M v → U.least≤target M v)
+    (a R : ℕ) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
+    (room : (⌈radius H before.length⌉₊:ℝ)+H.radius (before.length+1)≤R) :
+    let J := 2^(endSize k 0 (before.map live))
+    let c := U.T/U.marked J S
+    ∃ (eq : H.history=before.map live++live S::later.map live) (cnt : S.batch+(S.slots/2-S.batch)=(live S).count)
+      (V : Scheme b a), Lax641446.HistoryPrices.Accounts V (fun g => c *
+        Lax641446.HistoryPrices.variationCost H (before.map live).length
+          (active H (before.map live) (live S) (later.map live) eq _ _ cnt) (law H P) g) ∧
+      V.bounded R ∧ V.raw (fun _ _ => 1)≤c*Lax641446.HistoryVariation.cells H before.length*(15/(8*H.radius (before.length+1))) ∧
+      (∀ w, Perfect D w → V.raw (fun X Y => |X w-Y w|)≤U.budget) ∧
+      ∀ h : Score b → Bool, Measurable h →
+        c*variation H P (before.map live).length (active H (before.map live) (live S) (later.map live) eq _ _ cnt) h ≤
+            V.raw (fun X Y => disagree (h X) (h Y)) := by
+  let pre := before.map live
+  let l := endSize k 0 pre
+  let J := 2^l
+  let s := live S
+  let r := S.slots/2-S.batch
+  have paid := Lax641446Proofs.FundedHistory.at_stage H before S later split
+  have cnt : S.batch+r=s.count := by have h := paid.fits; change S.batch+(S.slots/2-S.batch)=S.slots/2; omega
+  have eq : H.history=pre++s::later.map live := by simp [Plan.history,split,pre,s]
+  let act := active (M:=M) H pre s (later.map live) eq S.batch r cnt
+  have rel := released H P pre s (later.map live) eq S.batch r cnt
+  have rate : s.rate=(S.replacement:ℝ) := by
+    have hp : 0≤(S.replacement:ℝ) := by exact_mod_cast paid.rate_pos.le
+    simp [s,live,min_eq_right (paid.rate_half.trans (by norm_num : (1:ℝ)/2≤1)),max_eq_right hp]
+  have raw := Lax641446Proofs.HistoryVariation.stage_raw H P pre.length act rel.1 a R fit (by simpa [pre] using room)
+  obtain ⟨V,rep,bounded,mass,witness,grad⟩ := raw
+  have markedPos : 0 < U.marked J S := lt_min U.p_pos (mul_pos (by exact_mod_cast U.delta_pos) (by
+    unfold Parameters.matchRate Parameters.families
+    have h : 0<(S.replacement:ℝ) := by exact_mod_cast paid.rate_pos
+    have m : 0<(U.modes:ℝ) := by exact_mod_cast U.modes_pos
+    positivity))
+  let W : ℝ≥0 := ⟨U.T/U.marked J S,(div_pos U.T_pos markedPos).le⟩
+  let Y := Lax641446.WeightedComparison.scale V W
+  refine ⟨eq,cnt,Y,?_,Lax641446Proofs.WeightedComparison.bounded V W R bounded,?_,?_,?_⟩
+  · intro g mg
+    rw [Lax641446Proofs.WeightedComparison.raw,rep g mg]
+    rfl
+  · rw [Lax641446Proofs.WeightedComparison.raw]
+    change (W:ℝ)*V.raw (fun _ _ => 1) ≤ (W:ℝ)*Lax641446.HistoryVariation.cells H before.length*(15/(8*H.radius (before.length+1)))
+    rw [mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ W.coe_nonneg
+    simpa only [pre,List.length_map] using mass
+  · intro w good
+    rw [Lax641446Proofs.WeightedComparison.raw,witness,rel.2 w]
+    let old : Names b l := fun _ => none
+    have pay := Lax641446Proofs.MarkedTrials.funded P D same w good old U S paid hm hp hu floor
+    have ev : {x | cell (refine old (fun i => questions (x i))) w ∈ marks M k S.batch r S.replacement old x} =
+        marked M k J S.batch r S.replacement w := by ext x; exact Lax641446Proofs.MarkedTrials.cell_event _ _ _ _ _ _ _ _
+    dsimp only at pay
+    rw [ev] at pay
+    have changeRate (u v : ℝ) (lo : 0≤u) (hi : u≤1) (lv : 0≤v) (hv : v≤1) (eq : u=v) :
+        (Measure.pi (fun _ : Fin (S.batch+r) => sampleLaw P J u lo hi)).real (marked M k J S.batch r u w) =
+        (Measure.pi (fun _ : Fin (S.batch+r) => sampleLaw P J v lv hv)).real (marked M k J S.batch r v w) := by subst v; rfl
+    rw [changeRate s.rate S.replacement s.lower s.upper (by exact_mod_cast paid.rate_pos.le)
+      (paid.rate_half.trans (by norm_num)) rate]
+    exact pay
+  · intro h mh
+    rw [Lax641446Proofs.WeightedComparison.raw]
+    exact mul_le_mul_of_nonneg_left (grad h mh) W.coe_nonneg
+
 /--
 ---
 conclusion: Lax641446.HistoryMarks.compare
@@ -120,51 +185,8 @@ theorem compare (H : Plan U k) (P : Sampler M k) (D : BitSystem b) (same : M.sys
       ∀ h : Score b → Bool, Measurable h →
         c*variation H P (before.map live).length (active H (before.map live) (live S) (later.map live) eq _ _ cnt) h ≤
             V.raw (fun X Y => disagree (h X) (h Y)) := by
-  let pre := before.map live
-  let l := endSize k 0 pre
-  let J := 2^l
-  let s := live S
-  let r := S.slots/2-S.batch
-  have paid := Lax641446Proofs.FundedHistory.at_stage H before S later split
-  have cnt : S.batch+r=s.count := by have h := paid.fits; change S.batch+(S.slots/2-S.batch)=S.slots/2; omega
-  have eq : H.history=pre++s::later.map live := by simp [Plan.history,split,pre,s]
-  let act := active (M:=M) H pre s (later.map live) eq S.batch r cnt
-  have rel := released H P pre s (later.map live) eq S.batch r cnt
-  have rate : s.rate=(S.replacement:ℝ) := by
-    have hp : 0≤(S.replacement:ℝ) := by exact_mod_cast paid.rate_pos.le
-    simp [s,live,min_eq_right (paid.rate_half.trans (by norm_num : (1:ℝ)/2≤1)),max_eq_right hp]
-  have raw := Lax641446Proofs.HistoryVariation.stage H P pre.length act rel.1 a R fit (by simpa [pre] using room)
-  obtain ⟨V,bounded,mass,witness,grad⟩ := raw
-  have markedPos : 0 < U.marked J S := lt_min U.p_pos (mul_pos (by exact_mod_cast U.delta_pos) (by
-    unfold Parameters.matchRate Parameters.families
-    have h : 0<(S.replacement:ℝ) := by exact_mod_cast paid.rate_pos
-    have m : 0<(U.modes:ℝ) := by exact_mod_cast U.modes_pos
-    positivity))
-  let W : ℝ≥0 := ⟨U.T/U.marked J S,(div_pos U.T_pos markedPos).le⟩
-  let Y := Lax641446.WeightedComparison.scale V W
-  refine ⟨eq,cnt,Y,Lax641446Proofs.WeightedComparison.bounded V W R bounded,?_,?_,?_⟩
-  · rw [Lax641446Proofs.WeightedComparison.raw]
-    change (W:ℝ)*V.raw (fun _ _ => 1) ≤ (W:ℝ)*Lax641446.HistoryVariation.cells H before.length*(15/(8*H.radius (before.length+1)))
-    rw [mul_assoc]
-    apply mul_le_mul_of_nonneg_left _ W.coe_nonneg
-    simpa only [pre,List.length_map] using mass
-  · intro w good
-    rw [Lax641446Proofs.WeightedComparison.raw,witness,rel.2 w]
-    let old : Names b l := fun _ => none
-    have pay := Lax641446Proofs.MarkedTrials.funded P D same w good old U S paid hm hp hu floor
-    have ev : {x | cell (refine old (fun i => questions (x i))) w ∈ marks M k S.batch r S.replacement old x} =
-        marked M k J S.batch r S.replacement w := by ext x; exact Lax641446Proofs.MarkedTrials.cell_event _ _ _ _ _ _ _ _
-    dsimp only at pay
-    rw [ev] at pay
-    have changeRate (u v : ℝ) (lo : 0≤u) (hi : u≤1) (lv : 0≤v) (hv : v≤1) (eq : u=v) :
-        (Measure.pi (fun _ : Fin (S.batch+r) => sampleLaw P J u lo hi)).real (marked M k J S.batch r u w) =
-        (Measure.pi (fun _ : Fin (S.batch+r) => sampleLaw P J v lv hv)).real (marked M k J S.batch r v w) := by subst v; rfl
-    rw [changeRate s.rate S.replacement s.lower s.upper (by exact_mod_cast paid.rate_pos.le)
-      (paid.rate_half.trans (by norm_num)) rate]
-    exact pay
-  · intro h mh
-    rw [Lax641446Proofs.WeightedComparison.raw]
-    exact mul_le_mul_of_nonneg_left (grad h mh) W.coe_nonneg
+  obtain ⟨eq,cnt,V,_,rest⟩ := compare_raw H P D same before S later split hm hp hu floor a R fit room
+  exact ⟨eq,cnt,V,rest⟩
 
 end
 end Lax641446Proofs.HistoryMarks

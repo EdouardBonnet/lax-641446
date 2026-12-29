@@ -20,22 +20,14 @@ private theorem form_count {b : ℕ} (M : Tests b) : Fintype.card (Lax641446.Sta
 private theorem bound_sum {n : ℕ} (f : Fin n → ℝ) (C : ℝ) (le : ∀ i, f i≤C) : (∑ i, f i)≤n*C := by
   simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using Finset.sum_le_sum (s:=Finset.univ) fun i _ => le i
 
-/--
----
-conclusion: Lax641446.FormulaComparisons.family
----
-Take a common upper bound on all stage radii and numerical masses,
-then choose the grid. Combine the refresh and cumulative forms, the
-final variation and all remaining stage forms. There are four plus
-twice the mode count of these remaining forms per stage. Their total
-witness cost is below one. Nonnegativity of all the comparison costs
-transfers a low-cost lookup to every required individual estimate.
--/
-theorem family (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.queries) :
+theorem family_raw (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.queries) :
     ∃ (a R m W : ℕ), ∀ {mix : ℝ} {F : Formula} (E : Presentation A.common mix (lower q) (upper q) (clip q) F),
       ∃ (G : Grid E.bits A.common.queries (scales H)) (V : Scheme E.bits G.coding.arity)
         (D : Lax641446.FormulaScores.Certificate E G V) (fine : 2*G.coding.error*V.raw (fun _ _ => 1)≤1),
-        G.coding.arity=a ∧ G.coding.radius=R ∧ G.coding.mesh=m ∧ V.raw (fun _ _ => 1)≤W ∧
+        Lax641446.HistoryPrices.Accounts V (fun g =>
+          (Lax641446.ResamplingLaw.formula hq A H E G).raw g +
+          Lax641446.HistoryPrices.total H (Lax641446.HistoryPrices.original H E.sampler) g) ∧
+      G.coding.arity=a ∧ G.coding.radius=R ∧ G.coding.mesh=m ∧ V.raw (fun _ _ => 1)≤W ∧
         (∀ w, Lax641446.PrimitiveFamily.Perfect E.D w → V.raw (fun X Y => |X w-Y w|)<4) ∧
         (Satisfiable F → Lax641446.TruthSlots.Positive (Lax641446.FormulaScores.source E G V D fine)) ∧
         ∀ h : Score E.bits → Bool, Measurable h →
@@ -64,13 +56,13 @@ theorem family (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.
     apply (Nat.le_ceil _).trans
     exact_mod_cast (Nat.le_add_right _ _).trans (room j)
   have stageRoom (j : Fin A.stages) : Lax641446.StageComparisons.radius H (before H j) (choice H j)≤G.coding.radius := (Nat.le_add_left _ _).trans (room j)
-  obtain ⟨V₀,b₀,m₀,tr₀,lo₀⟩ := Lax641446Proofs.FormulaHistory.on_grid hq A H E G fit cum
-  obtain ⟨V₁,b₁,m₁,tr₁,lo₁⟩ := Lax641446Proofs.HistoryVariation.final_level H E.sampler G.coding.arity G.coding.radius fit lastRoom
+  obtain ⟨V₀,rp₀,b₀,m₀,tr₀,lo₀⟩ := Lax641446Proofs.FormulaHistory.on_grid_raw hq A H E G fit cum
+  obtain ⟨V₁,rp₁,b₁,m₁,tr₁,lo₁⟩ := Lax641446Proofs.HistoryVariation.final_level_raw H E.sampler G.coding.arity G.coding.radius fit lastRoom
   let I := Fin A.stages × Lax641446.StageComparisons.Form E.M
   let e := Fintype.equivFin I
   have num : Fintype.card I=N := by simp only [I,Fintype.card_prod,Fintype.card_fin,form_count,E.modes_eq,N]
-  have parts (x : I) := Lax641446Proofs.StageComparisons.realized hq A H E (before H x.1) (choice H x.1) (afterStage H x.1) (split H x.1) x.2 G.coding.arity G.coding.radius fit (stageRoom x.1)
-  choose Z bz mz trz loz using parts
+  have parts (x : I) := Lax641446Proofs.StageComparisons.realized_raw hq A H E (before H x.1) (choice H x.1) (afterStage H x.1) (split H x.1) x.2 G.coding.arity G.coding.radius fit (stageRoom x.1)
+  choose Z rpz bz mz trz loz using parts
   let n := Fintype.card I
   let S : Fin (n+2) → Scheme E.bits G.coding.arity := Fin.cases V₀ (Fin.cases V₁ (fun i => Z (e.symm i)))
   have nh : 0<n+2 := Nat.succ_pos _
@@ -113,7 +105,16 @@ theorem family (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.
     linarith only [tail,cheaper,small]
   have data := Lax641446Proofs.FormulaScores.certify E G V bd
   have fine : 2*G.coding.error*V.raw (fun _ _ => 1)≤1 := (mul_le_mul_of_nonneg_left mass (mul_nonneg (by norm_num) (by unfold Lax641446.ScoreKeys.Coding.error; positivity))).trans mesh
-  refine ⟨G,V,data,fine,ga,gr,gm,mass,witness,fun sat => Lax641446Proofs.FormulaScores.positive hq A H E G V data fine sat (fun w good => (witness w good).le),?_⟩
+  have integral : Lax641446.HistoryPrices.Accounts V (fun g =>
+      (Lax641446.ResamplingLaw.formula hq A H E G).raw g +
+      Lax641446.HistoryPrices.total H (Lax641446.HistoryPrices.original H E.sampler) g) := by
+    intro g mg
+    rw [total g mg.1,rp₀ g mg,rp₁ g mg,add_assoc]
+    have rename : (∑ i, (Z (e.symm i)).raw g) = ∑ x, (Z x).raw g := e.symm.sum_comp (fun x => (Z x).raw g)
+    rw [rename]
+    simp_rw [fun i => rpz i g mg]
+    rfl
+  refine ⟨G,V,data,fine,integral,ga,gr,gm,mass,witness,fun sat => Lax641446Proofs.FormulaScores.positive hq A H E G V data fine sat (fun w good => (witness w good).le),?_⟩
   intro h mh low
   let g := fun X Y : Score E.bits => disagree (h X) (h Y)
   have mg : Measurable (Function.uncurry g) := (measurable_of_finite (Function.uncurry disagree)).comp ((mh.comp measurable_fst).prodMk (mh.comp measurable_snd))
@@ -126,6 +127,33 @@ theorem family (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.
     change (Z (e.symm (e x))).raw g≤_ at i
     simpa only [Equiv.symm_apply_apply] using i
   exact loz x h mh _ localCost
+
+/--
+---
+conclusion: Lax641446.FormulaComparisons.family
+---
+Take a common upper bound on all stage radii and numerical masses,
+then choose the grid. Combine the refresh and cumulative forms, the
+final variation and all remaining stage forms. There are four plus
+twice the mode count of these remaining forms per stage. Their total
+witness cost is below one. Nonnegativity of all the comparison costs
+transfers a low-cost lookup to every required individual estimate.
+-/
+theorem family (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) A.common.queries) :
+    ∃ (a R m W : ℕ), ∀ {mix : ℝ} {F : Formula} (E : Presentation A.common mix (lower q) (upper q) (clip q) F),
+      ∃ (G : Grid E.bits A.common.queries (scales H)) (V : Scheme E.bits G.coding.arity)
+        (D : Lax641446.FormulaScores.Certificate E G V) (fine : 2*G.coding.error*V.raw (fun _ _ => 1)≤1),
+        G.coding.arity=a ∧ G.coding.radius=R ∧ G.coding.mesh=m ∧ V.raw (fun _ _ => 1)≤W ∧
+        (∀ w, Lax641446.PrimitiveFamily.Perfect E.D w → V.raw (fun X Y => |X w-Y w|)<4) ∧
+        (Satisfiable F → Lax641446.TruthSlots.Positive (Lax641446.FormulaScores.source E G V D fine)) ∧
+        ∀ h : Score E.bits → Bool, Measurable h →
+          V.raw (fun X Y => disagree (h X) (h Y))≤T q*Lax641446.FormulaHistory.variance E G h →
+          Estimates H E h (Lax641446.FormulaHistory.variance E G h) := by
+  obtain ⟨a,R,m,W,all⟩ := family_raw hq A H
+  refine ⟨a,R,m,W,?_⟩
+  intro mix F E
+  obtain ⟨G,V,D,fine,_,rest⟩ := all E
+  exact ⟨G,V,D,fine,rest⟩
 
 /--
 ---

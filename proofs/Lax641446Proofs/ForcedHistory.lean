@@ -1,3 +1,5 @@
+import Lax641446.HistoryPrices
+import Lax641446Proofs.ScoreIntegrals
 import Lax641446.ForcedHistory
 import Lax641446Proofs.AdjacentNoise
 import Lax641446Proofs.HistoryMarks
@@ -182,6 +184,29 @@ theorem distribution (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : St
     exact MeasurableSet.iInter fun w => measurableSet_le (continuous_abs.measurable.comp ((measurable_pi_apply w).comp measurable)) measurable_const
   exact (ae_map_iff m.aemeasurable ms).2 (numeric P pre s post eq pos slot req)
 
+theorem comparison_raw (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage)
+    (eq : H.history=pre++s::post) {N : ℕ} (pos : 0<N) (slot : Fin N → Fin s.count) (req : Request M)
+    (a R : ℕ) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
+    (room : ∀ t∈[pre.length,pre.length+1], bound H.history s+Lax641446.HistoryNoise.budget H.history H.radius t≤R) (c : ℝ≥0) :
+    let j := pre.length
+    let Q := Lax641446.ForcedHistory.law H P pre s post eq pos slot req
+    ∃ S : Scheme b a, Lax641446.HistoryPrices.Accounts S
+      (fun g => c * Lax641446.HistoryPrices.adjacent H j Q g) ∧
+      S.bounded R ∧ S.raw (fun _ _ => 1)=c ∧
+      (∀ w, S.raw (fun X Y => |X w-Y w|)≤c*H.radius (j+1)) ∧
+      ∀ h : Score b → Bool, Measurable h →
+        c*(∫ x, |average H j j h x-average H j (j+1) h x| ∂Q) ≤ S.raw (fun X Y => disagree (h X) (h Y)) := by
+  obtain ⟨_,pr,sup⟩ := distribution H P pre s post eq pos slot req
+  have len := (Lax641446Proofs.FundedHistory.stages H).1
+  rw [eq,List.length_append,List.length_cons] at len
+  obtain ⟨V,bd,mass,rep,truth,low⟩ := Lax641446Proofs.AdjacentNoise.realized H P pre.length (by omega) _ c a R fit _ sup room
+  refine ⟨V,?_,bd,mass,truth,low⟩
+  intro g mg
+  apply rep g mg.1
+  have positive := fun i => ((FundedHistory.stages H).2.2.2 i).1
+  have := (HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
+  exact ScoreIntegrals.integrable _ mg (AdjacentNoise.score_m H P _ _) (AdjacentNoise.score_m H P _ _)
+
 /--
 ---
 conclusion: Lax641446.ForcedHistory.comparison
@@ -201,11 +226,8 @@ theorem comparison (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stag
       (∀ w, S.raw (fun X Y => |X w-Y w|)≤c*H.radius (j+1)) ∧
       ∀ h : Score b → Bool, Measurable h →
         c*(∫ x, |average H j j h x-average H j (j+1) h x| ∂Q) ≤ S.raw (fun X Y => disagree (h X) (h Y)) := by
-  obtain ⟨_,pr,sup⟩ := distribution H P pre s post eq pos slot req
-  have len := (Lax641446Proofs.FundedHistory.stages H).1
-  rw [eq,List.length_append,List.length_cons] at len
-  obtain ⟨V,bd,mass,_,truth,low⟩ := Lax641446Proofs.AdjacentNoise.realized H P pre.length (by omega) _ c a R fit _ sup room
-  exact ⟨V,bd,mass,truth,low⟩
+  obtain ⟨V,_,rest⟩ := comparison_raw H P pre s post eq pos slot req a R fit room c
+  exact ⟨V,rest⟩
 
 end
 end Lax641446Proofs.ForcedHistory

@@ -17,23 +17,15 @@ private theorem preceding (H : Plan U k) (before : List StageChoice) (S : StageC
   | succ n =>
     rw [Plan.radius,split,List.getElem?_append_left (by omega : n<before.length),List.getLast?_eq_getElem?,h,Nat.succ_sub_one]
 
-/--
----
-conclusion: Lax641446.ProjectionBudget.stage
----
-At the chosen prefix the two radii are the preceding radius and the
-newly funded radius. The deleted subbatch has exactly the first tested
-slots. Multiply each constructed comparison by its common weight and
-apply the appropriate witness bound. Division by the positive weight
-gives the gradient error per stage.
--/
-theorem stage (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (S : StageChoice) (later : List StageChoice)
+theorem stage_raw (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (S : StageChoice) (later : List StageChoice)
     (split : H.choices.reverse=before++S::later) (dropBatch : Bool) (a R : ℕ)
     (fit : endSize k 0 H.history+endSize k 0 H.history≤a) (room : limit H before.length (live S)≤R) :
     let pre := before.map live
     let j := before.length
     ∃ (eq : H.history=pre++live S::later.map live) (small : S.batch≤(live S).count) (V : Scheme b a),
       let erased := if dropBatch then some (subbatch S small) else none
+      Lax641446.HistoryPrices.Accounts V (fun g => U.T*U.stages *
+        Lax641446.HistoryPrices.projection H pre (live S) (later.map live) eq erased (law H P) g) ∧
       V.bounded R ∧ V.raw (fun _ _ => 1)=U.T*U.stages*((2^(endSize k 0 pre):ℕ)*(15/(8*H.radius j))) ∧
       (∀ w, V.raw (fun X Y => |X w-Y w|)≤U.budget) ∧
       ∀ h : Score b → Bool, Measurable h → ∀ ν : ℝ, V.raw (fun X Y => disagree (h X) (h Y))≤U.T*ν →
@@ -46,14 +38,17 @@ theorem stage (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (S : 
   have paid := Lax641446Proofs.FundedHistory.at_stage H before S later split
   have small : S.batch≤(live S).count := by change S.batch≤S.slots/2; have f := paid.fits; omega
   let erased := if dropBatch then some (subbatch S small) else none
-  obtain ⟨V,bd,ms,tr,lo⟩ := Lax641446Proofs.HistoryProjection.compare H P pre (live S) (later.map live) eq erased a R fit (len ▸ room)
+  obtain ⟨V,rep,bd,ms,tr,lo⟩ := Lax641446Proofs.HistoryProjection.compare_raw H P pre (live S) (later.map live) eq erased a R fit (len ▸ room)
   rw [len] at ms tr lo
   let W : ℝ≥0 := ⟨U.T*U.stages,mul_nonneg U.T_pos.le (Nat.cast_nonneg _)⟩
   let Q := Lax641446.WeightedComparison.scale V W
   have curr : H.radius (j+1)=(S.noise:ℝ) := by simp [j,Plan.radius,split]
   have par := preceding H before S later split
   have Λ : (J:ℝ)*(15/(8*H.radius j)) = 15*(J:ℝ)/(8*((before.getLast?.map StageChoice.noise).getD H.initial:ℚ)) := by rw [show H.radius j=_ from par]; ring
-  refine ⟨eq,small,Q,Lax641446Proofs.WeightedComparison.bounded V W R bd,?_,?_,?_⟩
+  refine ⟨eq,small,Q,?_,Lax641446Proofs.WeightedComparison.bounded V W R bd,?_,?_,?_⟩
+  · intro g mg
+    rw [Lax641446Proofs.WeightedComparison.raw,rep g mg]
+    rfl
   · rw [Lax641446Proofs.WeightedComparison.raw,ms]; rfl
   · intro w
     rw [Lax641446Proofs.WeightedComparison.raw]
@@ -77,6 +72,30 @@ theorem stage (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (S : 
     change U.T*U.stages*v≤U.T*ν at y
     change U.T*(v*U.stages)≤U.T*ν
     linarith only [y]
+
+/--
+---
+conclusion: Lax641446.ProjectionBudget.stage
+---
+At the chosen prefix the two radii are the preceding radius and the
+newly funded radius. The deleted subbatch has exactly the first tested
+slots. Multiply each constructed comparison by its common weight and
+apply the appropriate witness bound. Division by the positive weight
+gives the gradient error per stage.
+-/
+theorem stage (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (S : StageChoice) (later : List StageChoice)
+    (split : H.choices.reverse=before++S::later) (dropBatch : Bool) (a R : ℕ)
+    (fit : endSize k 0 H.history+endSize k 0 H.history≤a) (room : limit H before.length (live S)≤R) :
+    let pre := before.map live
+    let j := before.length
+    ∃ (eq : H.history=pre++live S::later.map live) (small : S.batch≤(live S).count) (V : Scheme b a),
+      let erased := if dropBatch then some (subbatch S small) else none
+      V.bounded R ∧ V.raw (fun _ _ => 1)=U.T*U.stages*((2^(endSize k 0 pre):ℕ)*(15/(8*H.radius j))) ∧
+      (∀ w, V.raw (fun X Y => |X w-Y w|)≤U.budget) ∧
+      ∀ h : Score b → Bool, Measurable h → ∀ ν : ℝ, V.raw (fun X Y => disagree (h X) (h Y))≤U.T*ν →
+        (∫ z, defect H.history pre (live S) (later.map live) eq erased (H.radius j) (H.radius (j+1)) h z ∂law H P)≤ν/U.stages := by
+  obtain ⟨eq,small,V,_,rest⟩ := stage_raw H P before S later split dropBatch a R fit room
+  exact ⟨eq,small,V,rest⟩
 
 end
 end Lax641446Proofs.ProjectionBudget

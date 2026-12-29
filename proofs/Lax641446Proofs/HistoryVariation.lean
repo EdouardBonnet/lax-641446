@@ -1,3 +1,5 @@
+import Lax641446.HistoryPrices
+import Lax641446Proofs.ScoreIntegrals
 import Lax641446.HistoryVariation
 import Lax641446Proofs.CellComparisons
 import Lax641446Proofs.CumulativeComparison
@@ -39,19 +41,12 @@ theorem cell_m (H : Plan U k) (j : ℕ) (w : Assignment b) : Measurable (fun x :
   rw [show (fun x : WorldPair M k H.history => label H j x w)=(fun x => whole (ending Fin.elim0 H.history x.1.2)) from funext (observed H j w)]
   exact (measurable_of_finite whole).comp ((Lax641446Proofs.CumulativeComparison.end_m Fin.elim0 H.history).comp (measurable_snd.comp measurable_fst))
 
-/--
----
-conclusion: Lax641446.HistoryVariation.stage
----
-Read both histories' terminal lists. They determine the updated score
-and all preceding shifts, while the active list also determines the
-label at this level. Apply the numerical variation comparison with
-these labels and the scheduled fresh radius.
--/
-theorem stage (H : Plan U k) (P : Sampler M k) (j : ℕ) (mark : Fin (cells H j-1+1) → Set (WorldPair M k H.history))
+theorem stage_raw (H : Plan U k) (P : Sampler M k) (j : ℕ) (mark : Fin (cells H j-1+1) → Set (WorldPair M k H.history))
     (mm : ∀ i, MeasurableSet (mark i)) (a R : ℕ) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
     (room : (⌈radius H j⌉₊:ℝ)+H.radius (j+1)≤R) :
-    ∃ S : Scheme b a, S.bounded R ∧ S.raw (fun _ _ => 1)≤cells H j*(15/(8*H.radius (j+1))) ∧
+    ∃ S : Scheme b a, Lax641446.HistoryPrices.Accounts S
+      (Lax641446.HistoryPrices.variationCost H j mark (law H P)) ∧
+      S.bounded R ∧ S.raw (fun _ _ => 1)≤cells H j*(15/(8*H.radius (j+1))) ∧
       (∀ w, S.raw (fun X Y => |X w-Y w|)=(law H P).real {z | z∈mark (label H j z w)}) ∧
       ∀ h : Score b → Bool, Measurable h → variation H P j mark h≤S.raw (fun X Y => disagree (h X) (h Y)) := by
   obtain ⟨pr,sup⟩ := Lax641446Proofs.CumulativeComparison.supported H P j ⌈radius H j⌉₊ (Nat.le_ceil _)
@@ -71,10 +66,52 @@ theorem stage (H : Plan U k) (P : Sampler M k) (j : ℕ) (mark : Fin (cells H j-
   have pos := ((Lax641446Proofs.FundedHistory.stages H).2.2.2 (j+1)).1
   have bound : ∀ᵐ z ∂X.law, ∀ w, |X.base z w|+H.radius (j+1)≤R :=
     sup.mono fun z hz w => (add_le_add (hz true w) le_rfl).trans room
-  obtain ⟨S,hs,mass,_,truth,grad⟩ := Lax641446Proofs.CellComparisons.realized X (H.radius (j+1)) pos R bound
+  obtain ⟨S,hs,mass,rep,truth,grad⟩ := Lax641446Proofs.CellComparisons.realized X (H.radius (j+1)) pos R bound
   have fixSize : cells H j-1+1=cells H j := by have pos : 0<cells H j := Nat.pow_pos (by decide); omega
-  refine ⟨S,hs,?_,truth,grad⟩
+  have integral : Lax641446.HistoryPrices.Accounts S
+      (Lax641446.HistoryPrices.variationCost H j mark (law H P)) := by
+    intro g mg
+    apply rep g mg.1
+    intro i
+    let Y := CellComparisons.sample X _ pos i
+    have hf : IsFiniteMeasure (X.measure (H.radius (j+1)) i) := Y.finite
+    exact ScoreIntegrals.integrable _ mg (Y.score_m false) (Y.score_m true)
+  refine ⟨S,integral,hs,?_,truth,grad⟩
   simpa only [fixSize] using mass
+
+/--
+---
+conclusion: Lax641446.HistoryVariation.stage
+---
+Read both histories' terminal lists. They determine the updated score
+and all preceding shifts, while the active list also determines the
+label at this level. Apply the numerical variation comparison with
+these labels and the scheduled fresh radius.
+-/
+theorem stage (H : Plan U k) (P : Sampler M k) (j : ℕ) (mark : Fin (cells H j-1+1) → Set (WorldPair M k H.history))
+    (mm : ∀ i, MeasurableSet (mark i)) (a R : ℕ) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
+    (room : (⌈radius H j⌉₊:ℝ)+H.radius (j+1)≤R) :
+    ∃ S : Scheme b a, S.bounded R ∧ S.raw (fun _ _ => 1)≤cells H j*(15/(8*H.radius (j+1))) ∧
+      (∀ w, S.raw (fun X Y => |X w-Y w|)=(law H P).real {z | z∈mark (label H j z w)}) ∧
+      ∀ h : Score b → Bool, Measurable h → variation H P j mark h≤S.raw (fun X Y => disagree (h X) (h Y)) := by
+  obtain ⟨V,_,rest⟩ := stage_raw H P j mark mm a R fit room
+  exact ⟨V,rest⟩
+
+theorem final_level_raw (H : Plan U k) (P : Sampler M k) (a R : ℕ) (fit : endSize k 0 H.history+endSize k 0 H.history≤a)
+    (room : (⌈radius H (U.stages-1)⌉₊:ℝ)+H.radius U.stages≤R) :
+    let j := U.stages-1
+    ∃ S : Scheme b a, Lax641446.HistoryPrices.Accounts S
+      (Lax641446.HistoryPrices.variationCost H j (fun _ => Set.univ) (law H P)) ∧
+      S.bounded R ∧ S.raw (fun _ _ => 1)≤cells H j*(15/(8*H.radius U.stages)) ∧
+      (∀ w, S.raw (fun X Y => |X w-Y w|)=1) ∧
+      ∀ h : Score b → Bool, Measurable h → variation H P j (fun _ => Set.univ) h≤S.raw (fun X Y => disagree (h X) (h Y)) := by
+  let j := U.stages-1
+  have len : j+1=U.stages := by have pos := U.stages_pos; dsimp [j]; omega
+  obtain ⟨pr,_⟩ := Lax641446Proofs.CumulativeComparison.supported H P j ⌈radius H j⌉₊ (Nat.le_ceil _)
+  obtain ⟨S,rep,hs,mass,truth,grad⟩ := stage_raw H P j (fun _ => Set.univ) (fun _ => MeasurableSet.univ) a R fit (by rw [len]; exact room)
+  refine ⟨S,rep,hs,by simpa only [len] using mass,?_,grad⟩
+  intro w
+  exact (truth w).trans (probReal_univ (μ:=law H P))
 
 /--
 ---
@@ -90,13 +127,8 @@ theorem final_level (H : Plan U k) (P : Sampler M k) (a R : ℕ) (fit : endSize 
     ∃ S : Scheme b a, S.bounded R ∧ S.raw (fun _ _ => 1)≤cells H j*(15/(8*H.radius U.stages)) ∧
       (∀ w, S.raw (fun X Y => |X w-Y w|)=1) ∧
       ∀ h : Score b → Bool, Measurable h → variation H P j (fun _ => Set.univ) h≤S.raw (fun X Y => disagree (h X) (h Y)) := by
-  let j := U.stages-1
-  have len : j+1=U.stages := by have pos := U.stages_pos; dsimp [j]; omega
-  obtain ⟨pr,_⟩ := Lax641446Proofs.CumulativeComparison.supported H P j ⌈radius H j⌉₊ (Nat.le_ceil _)
-  obtain ⟨S,hs,mass,truth,grad⟩ := stage H P j (fun _ => Set.univ) (fun _ => MeasurableSet.univ) a R fit (by rw [len]; exact room)
-  refine ⟨S,hs,by simpa only [len] using mass,?_,grad⟩
-  intro w
-  exact (truth w).trans (probReal_univ (μ:=law H P))
+  obtain ⟨V,_,rest⟩ := final_level_raw H P a R fit room
+  exact ⟨V,rest⟩
 
 end
 end Lax641446Proofs.HistoryVariation

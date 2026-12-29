@@ -106,6 +106,7 @@ import Lax641446.HistoryKernel
 import Lax641446.HistoryMarks
 import Lax641446.HistoryNoise
 import Lax641446.HistoryPath
+import Lax641446.HistoryPrices
 import Lax641446.HistoryProjection
 import Lax641446.HistorySplit
 import Lax641446.HistoryVariation
@@ -129,6 +130,7 @@ import Lax641446.MaskedParity
 import Lax641446.MaskedWalk
 import Lax641446.MatchedBudget
 import Lax641446.MatchedGradients
+import Lax641446.MatchedPrices
 import Lax641446.MatrixBankMaps
 import Lax641446.MatrixDecoding
 import Lax641446.MatrixEncoding
@@ -200,6 +202,7 @@ import Lax641446.ScoreErasureProduct
 import Lax641446.ScoreFreezing
 import Lax641446.ScoreFunding
 import Lax641446.ScoreHistory
+import Lax641446.ScoreIntegrals
 import Lax641446.ScoreKeys
 import Lax641446.ScoreMarginals
 import Lax641446.ScoreMarking
@@ -227,6 +230,7 @@ import Lax641446.SignedLookups
 import Lax641446.SignedRectangles
 import Lax641446.SpanIndex
 import Lax641446.SpanWriters
+import Lax641446.SplitPrices
 import Lax641446.StageComparisons
 import Lax641446.StageFirstMoment
 import Lax641446.SumRectangles

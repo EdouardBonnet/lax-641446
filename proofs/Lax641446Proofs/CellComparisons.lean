@@ -47,7 +47,7 @@ private theorem bounded (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (n
   · cases side <;> simpa [Fin.insertNth_apply_same,abs_of_nonneg h.1.1] using h.1.2
   · simpa only [Fin.insertNth_apply_succAbove] using h.2 k
 
-private def sample (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (n+1)) :
+def sample (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (n+1)) :
     Lax641446.NamedComparison.Sample b a (Ω × ℝ × Vec n) where
   law := X.measure ξ i
   finite := by

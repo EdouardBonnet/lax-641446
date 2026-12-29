@@ -806,6 +806,80 @@ of types and orders and the common context length therefore preserves
 all marking thresholds.
 % lax end
 
+% lax begin Lax641446Proofs.ScoreIntegrals.condition
+For each seed take the image of the conditional measure under the
+two score functions. Integrating a bounded measurable test against
+the uniform mixture amounts to averaging its integrals against these
+finite image measures.
+% lax end
+% lax begin Lax641446Proofs.ScoreIntegrals.scale
+Multiply each conditional measure by the nonnegative comparison
+weight. The scalar passes through the finite average.
+% lax end
+% lax begin Lax641446Proofs.ScoreIntegrals.sum
+At a fixed seed add the measures over the finitely many components.
+Interchanging the two finite sums gives their total cost.
+% lax end
+% lax begin Lax641446Proofs.ScoreIntegrals.restrict
+Corresponding measurable events have identical inverse images on
+the common probability space. Restrict that space to this inverse
+image and keep both maps to couple the restrictions.
+% lax end
+% lax begin Lax641446Proofs.HistoryPrices.cell_measurable
+For each assignment the cell comparison adds a noise coordinate
+selected by a measurable label. The derivative coordinate has its
+prescribed sign at each of the two endpoints.
+% lax end
+% lax begin Lax641446Proofs.HistoryPrices.projection_measurable
+The coarse endpoint adds the parent noise. The fine endpoint lifts
+the same noise to the children and adds child noise. The parent and
+child indices are finite measurable functions of the trial lists.
+% lax end
+% lax begin Lax641446Proofs.SplitPrices.variation
+At each cell restrict to its active histories, adjoin the independent
+derivative and smoothing noises and apply the averaging identity.
+Sum over the cells, taking the whole event at the final level.
+% lax end
+% lax begin Lax641446Proofs.SplitPrices.projected
+For each parent coordinate adjoin the derivative variable and both
+smoothing vectors independently of the array. Consequently the
+average recovers the projected comparison, with or without erasure.
+% lax end
+% lax begin Lax641446Proofs.SplitPrices.costs
+Use the same array for the cumulative comparisons, final variation,
+all marked and projected comparisons and every request to force a
+trial. Each individual cost has the prescribed average. Multiplying
+by the funded weights and summing proves the identity for their sum.
+% lax end
+% lax begin Lax641446Proofs.MatchedPrices.transfer
+For arrays with equal patterns, the coupled histories give equal
+integrals on corresponding tests. The restrictions to active cells
+correspond, the projection noises are common, and the relabelling
+of modes bijects the entire set of forced requests. Sum these
+identities after reindexing the requests.
+% lax end
+% lax begin Lax641446Proofs.MatchedPrices.invariant
+The common arities ensure that corresponding modes have equal
+marking thresholds. Every assignment has a partner. Hence the
+transfer applies to the actual family of formula presentations.
+% lax end
+% lax begin Lax641446Proofs.MatchedPrices.numerical
+The representative measure of each pattern now gives the complete
+conditional history cost. Its average is the sum of all weighted
+comparison integrals except for the independent refresh comparison.
+% lax end
+% lax begin Lax641446Proofs.CompiledInstances.analytic_experiments
+Use the public program array to read the history table and append
+the refresh sampler. The refresh integral is independent of padding.
+The exact integral formulas for the stage comparisons show that
+the combined sampler and the original verified family agree on
+every bounded measurable test of the two scores. The comparison
+transfer therefore gives the same completeness, soundness and
+uniform mass bound on the enlarged grid. Applying the rational
+table and graph writers gives the required polynomial-time
+reduction at the requested integer gap.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

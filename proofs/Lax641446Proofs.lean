@@ -3,6 +3,7 @@ import Lax641446Proofs.AdaptiveSlot
 import Lax641446Proofs.AddressReaders
 import Lax641446Proofs.AdjacentNoise
 import Lax641446Proofs.AmplitudeVariation
+import Lax641446Proofs.AnalyticExperiments
 import Lax641446Proofs.AnalyticSoundness
 import Lax641446Proofs.ArrayWriters
 import Lax641446Proofs.BankAffinity
@@ -106,6 +107,7 @@ import Lax641446Proofs.HistoryKernel
 import Lax641446Proofs.HistoryMarks
 import Lax641446Proofs.HistoryNoise
 import Lax641446Proofs.HistoryPath
+import Lax641446Proofs.HistoryPrices
 import Lax641446Proofs.HistoryProjection
 import Lax641446Proofs.HistorySplit
 import Lax641446Proofs.HistoryVariation
@@ -129,6 +131,7 @@ import Lax641446Proofs.MaskedParity
 import Lax641446Proofs.MaskedWalk
 import Lax641446Proofs.MatchedBudget
 import Lax641446Proofs.MatchedGradients
+import Lax641446Proofs.MatchedPrices
 import Lax641446Proofs.MatrixBankMaps
 import Lax641446Proofs.MatrixDecoding
 import Lax641446Proofs.MatrixEncoding
@@ -200,6 +203,7 @@ import Lax641446Proofs.ScoreErasureProduct
 import Lax641446Proofs.ScoreFreezing
 import Lax641446Proofs.ScoreFunding
 import Lax641446Proofs.ScoreHistory
+import Lax641446Proofs.ScoreIntegrals
 import Lax641446Proofs.ScoreKeys
 import Lax641446Proofs.ScoreMarginals
 import Lax641446Proofs.ScoreMarking
@@ -227,6 +231,7 @@ import Lax641446Proofs.SignedLookups
 import Lax641446Proofs.SignedRectangles
 import Lax641446Proofs.SpanIndex
 import Lax641446Proofs.SpanWriters
+import Lax641446Proofs.SplitPrices
 import Lax641446Proofs.StageComparisons
 import Lax641446Proofs.StageFirstMoment
 import Lax641446Proofs.SumRectangles

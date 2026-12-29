@@ -13,6 +13,35 @@ variable {q : ℕ} {hq : 0 < q} {A : Calibration q} {mix : ℝ}
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 
+theorem verified_raw (H : Plan (A.funding hq) A.common.queries) (E : Tests A mix) :
+    ∃ V : Verified H E, ∀ F, ∃ G : Grid (E F).bits A.common.queries (scales H),
+      Lax641446.HistoryPrices.Accounts (V.scheme F) (fun g =>
+        (Lax641446.ResamplingLaw.formula hq A H (E F) G).raw g +
+        Lax641446.HistoryPrices.total H (Lax641446.HistoryPrices.original H (E F).sampler) g) := by
+  obtain ⟨a,R,m,W,all⟩ := Lax641446Proofs.FormulaComparisons.family_raw hq A H
+  have each (F : Formula) : ∃ U : Scheme (E F).bits a,
+      (∃ G : Grid (E F).bits A.common.queries (scales H),
+        G.coding.arity=a ∧ G.coding.radius=R ∧ G.coding.mesh=m) ∧
+      (∃ G : Grid (E F).bits A.common.queries (scales H),
+        Lax641446.HistoryPrices.Accounts U (fun g =>
+          (Lax641446.ResamplingLaw.formula hq A H (E F) G).raw g +
+          Lax641446.HistoryPrices.total H (Lax641446.HistoryPrices.original H (E F).sampler) g)) ∧
+      U.bounded R ∧ 2*(1/(2*(m:ℝ)))*U.raw (fun _ _ => 1)≤1 ∧ U.raw (fun _ _ => 1)≤W ∧
+      (∀ w, Lax641446.PrimitiveFamily.Perfect (E F).D w → U.raw (fun X Y => |X w-Y w|)<4) ∧
+      ∀ (G : Grid (E F).bits A.common.queries (scales H)) (h : Score (E F).bits → Bool), Measurable h →
+      U.raw (fun X Y => disagree (h X) (h Y))≤T q*Lax641446.FormulaHistory.variance (E F) G h →
+      Lax641446.FormulaComparisons.Estimates H (E F) h (Lax641446.FormulaHistory.variance (E F) G h) := by
+    obtain ⟨G,U,D,fine,rep,ar,rad,mesh,mass,truth,_,low⟩ := all (E F)
+    subst a R m
+    refine ⟨U,⟨G,rfl,rfl,rfl⟩,⟨G,rep⟩,?_,fine,mass,truth,fun _ => low⟩
+    intro s
+    filter_upwards [D.pair_local s] with v pair
+    rintro (_|_) w
+    · exact pair.1.2 w
+    · exact pair.2.2 w
+  choose U grid rp bound fine mass truth estimates using each
+  exact ⟨⟨a,R,m,W,U,grid,bound,fine,mass,truth,estimates⟩,rp⟩
+
 /--
 ---
 conclusion: Lax641446.ScoreWriters.verified
@@ -25,25 +54,8 @@ of these grids.
 -/
 theorem verified (H : Plan (A.funding hq) A.common.queries) (E : Tests A mix) :
     Nonempty (Verified H E) := by
-  obtain ⟨a,R,m,W,all⟩ := Lax641446Proofs.FormulaComparisons.family hq A H
-  have each (F : Formula) : ∃ U : Scheme (E F).bits a,
-      (∃ G : Grid (E F).bits A.common.queries (scales H),
-        G.coding.arity=a ∧ G.coding.radius=R ∧ G.coding.mesh=m) ∧
-      U.bounded R ∧ 2*(1/(2*(m:ℝ)))*U.raw (fun _ _ => 1)≤1 ∧ U.raw (fun _ _ => 1)≤W ∧
-      (∀ w, Lax641446.PrimitiveFamily.Perfect (E F).D w → U.raw (fun X Y => |X w-Y w|)<4) ∧
-      ∀ (G : Grid (E F).bits A.common.queries (scales H)) (h : Score (E F).bits → Bool), Measurable h →
-      U.raw (fun X Y => disagree (h X) (h Y))≤T q*Lax641446.FormulaHistory.variance (E F) G h →
-      Lax641446.FormulaComparisons.Estimates H (E F) h (Lax641446.FormulaHistory.variance (E F) G h) := by
-    obtain ⟨G,U,D,fine,ar,rad,mesh,mass,truth,_,low⟩ := all (E F)
-    subst a R m
-    refine ⟨U,⟨G,rfl,rfl,rfl⟩,?_,fine,mass,truth,fun _ => low⟩
-    intro s
-    filter_upwards [D.pair_local s] with v pair
-    rintro (_|_) w
-    · exact pair.1.2 w
-    · exact pair.2.2 w
-  choose U grid bound fine mass truth estimates using each
-  exact ⟨⟨a,R,m,W,U,grid,bound,fine,mass,truth,estimates⟩⟩
+  obtain ⟨V,_⟩ := verified_raw H E
+  exact ⟨V⟩
 
 variable {H : Plan (A.funding hq) A.common.queries} {E : Tests A mix}
 

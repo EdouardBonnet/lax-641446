@@ -196,23 +196,14 @@ private theorem previous_bound (P : Sampler M k) (pre : List Stage) (s : Stage) 
   rw [←integral_map pres.measurable.aemeasurable md.aestronglyMeasurable,pres.map_eq]
   exact up.2.2
 
-/--
----
-conclusion: Lax641446.HistoryProjection.compare
----
-Both scores read the two terminal query lists. The refined label also
-recovers every deleted trial contribution. Draw the distinguished
-parent coordinate from its absolute derivative measure and use the
-same preceding noises on both sides. At a witness these common terms
-cancel. The remaining displacement is bounded by the fresh batch
-estimate or by the number of removed slots times their scale.
--/
-theorem compare (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage)
+theorem compare_raw (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage)
     (eq : H.history=pre++s::post) (erased : Option (Finset (Fin s.count))) (a R : ℕ)
     (fit : endSize k 0 H.history+endSize k 0 H.history≤a) (room : limit H pre.length s≤R) :
     let j := pre.length
     let Λ := (2^(endSize k 0 pre):ℕ)*(15/(8*H.radius j))
-    ∃ V : Scheme b a, V.bounded R ∧ V.raw (fun _ _ => 1)=Λ ∧
+    ∃ V : Scheme b a, Lax641446.HistoryPrices.Accounts V
+      (Lax641446.HistoryPrices.projection H pre s post eq erased (law H P)) ∧
+      V.bounded R ∧ V.raw (fun _ _ => 1)=Λ ∧
       (∀ w, V.raw (fun X Y => |X w-Y w|)≤Λ*(displacement U.p U.stages s erased+H.radius (j+1))) ∧
       ∀ h : Score b → Bool, Measurable h →
         (∫ z, defect H.history pre s post eq erased (H.radius j) (H.radius (j+1)) h z ∂law H P)≤V.raw (fun X Y => disagree (h X) (h Y)) := by
@@ -244,10 +235,10 @@ theorem compare (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) 
       | some d =>
         have cnt : (d.card:ℝ)≤s.count := by exact_mod_cast (Fintype.card_fin s.count ▸ Finset.card_le_univ d)
         exact (abs_sub ..).trans (add_le_add (hb w (j+1)) ((hd d w).trans (mul_le_mul_of_nonneg_right cnt (abs_nonneg _))))
-  obtain ⟨V,bound,mass,truth,low⟩ := Lax641446Proofs.ProjectionComparisons.realized X (H.radius j) (H.radius (j+1)) (pos j) (pos _) R good
+  obtain ⟨V,rep,bound,mass,truth,low⟩ := Lax641446Proofs.ProjectionComparisons.realized_raw X (H.radius j) (H.radius (j+1)) (pos j) (pos _) R good
   have count : 2^l-1+1=2^l := by have q : 0<2^l := Nat.pow_pos (by decide); omega
   rw [count] at mass truth
-  refine ⟨V,bound,mass,?_,low⟩
+  refine ⟨V,rep,bound,mass,?_,low⟩
   intro w
   apply (truth w).trans
   apply mul_le_mul_of_nonneg_left _ (mul_nonneg (Nat.cast_nonneg _) (div_nonneg (by norm_num) (mul_nonneg (by norm_num) (pos j).le)))
@@ -268,6 +259,29 @@ theorem compare (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) 
       rw [sub_sub_cancel]; exact hz d w
     have it := Integrable.of_bound meas.aestronglyMeasurable _ (cap.mono fun z hz => by simpa only [Δ,Real.norm_eq_abs,abs_abs] using hz)
     exact (integral_mono_ae it (integrable_const _) cap).trans_eq (by simp [Lax641446.HistoryProjection.displacement])
+
+/--
+---
+conclusion: Lax641446.HistoryProjection.compare
+---
+Both scores read the two terminal query lists. The refined label also
+recovers every deleted trial contribution. Draw the distinguished
+parent coordinate from its absolute derivative measure and use the
+same preceding noises on both sides. At a witness these common terms
+cancel. The remaining displacement is bounded by the fresh batch
+estimate or by the number of removed slots times their scale.
+-/
+theorem compare (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List Stage)
+    (eq : H.history=pre++s::post) (erased : Option (Finset (Fin s.count))) (a R : ℕ)
+    (fit : endSize k 0 H.history+endSize k 0 H.history≤a) (room : limit H pre.length s≤R) :
+    let j := pre.length
+    let Λ := (2^(endSize k 0 pre):ℕ)*(15/(8*H.radius j))
+    ∃ V : Scheme b a, V.bounded R ∧ V.raw (fun _ _ => 1)=Λ ∧
+      (∀ w, V.raw (fun X Y => |X w-Y w|)≤Λ*(displacement U.p U.stages s erased+H.radius (j+1))) ∧
+      ∀ h : Score b → Bool, Measurable h →
+        (∫ z, defect H.history pre s post eq erased (H.radius j) (H.radius (j+1)) h z ∂law H P)≤V.raw (fun X Y => disagree (h X) (h Y)) := by
+  obtain ⟨V,_,rest⟩ := compare_raw H P pre s post eq erased a R fit room
+  exact ⟨V,rest⟩
 
 end
 end Lax641446Proofs.HistoryProjection

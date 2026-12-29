@@ -1,3 +1,5 @@
+import Lax641446.HistoryPrices
+import Lax641446Proofs.ScoreIntegrals
 import Lax641446.ProjectionComparisons
 import Lax641446Proofs.NamedComparison
 import Lax641446Proofs.ProjectedGradients
@@ -174,19 +176,11 @@ private theorem pointwise (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq :
   rw [integral_prod _ inner]
   rfl
 
-/--
----
-conclusion: Lax641446.ProjectionComparisons.realized
----
-For each parent cell, record the two scores on their common local rows.
-Draw the distinguished coordinate from the full absolute derivative
-measure and all other noises independently. The common parent shift
-cancels at a witness. Conditioning on the history and integrating the
-parent gradient comparison bounds the expected sum of the errors.
--/
-theorem realized (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq : 0<ξ) (R : ℕ)
+theorem realized_raw (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq : 0<ξ) (R : ℕ)
     (room : ∀ᵐ x ∂X.law, ∀ w, max |X.fine x w| |X.coarse x w|+η+ξ≤R) :
-    ∃ S : Scheme b a, S.bounded R ∧ S.raw (fun _ _ => 1)=(n+1:ℕ)*(15/(8*η)) ∧
+    ∃ S : Scheme b a, Lax641446.HistoryPrices.Accounts S (fun g =>
+      ∑ i, ∫ z, g (X.ends i false z) (X.ends i true z) ∂X.law.prod (noise n m η ξ)) ∧
+      S.bounded R ∧ S.raw (fun _ _ => 1)=(n+1:ℕ)*(15/(8*η)) ∧
       (∀ w, S.raw (fun A B => |A w-B w|)≤(n+1:ℕ)*(15/(8*η))*((∫ x, |X.fine x w-X.coarse x w| ∂X.law)+ξ)) ∧
       ∀ h : Score b → Bool, Measurable h → (∫ x, X.error η ξ h x ∂X.law)≤S.raw (fun A B => disagree (h A) (h B)) := by
   let N := noise n m η ξ
@@ -201,7 +195,9 @@ theorem realized (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq : 0<ξ) (R
       U.raw g=∑ i, ∫ z, g (X.ends i false z) (X.ends i true z) ∂X.law.prod N := by
     rw [Lax641446Proofs.ComparisonTemplates.sum _ _ _ mg]
     exact Finset.sum_congr rfl fun i _ => by simpa only [V,sample,NNReal.coe_one,one_mul] using Lax641446Proofs.NamedComparison.raw (sample X η ξ hp hq i) 1 g mg (ig i)
-  refine ⟨U,Lax641446Proofs.ComparisonTemplates.bounded_sum _ V R (fun i => (sup i).1),?_,?_,?_⟩
+  have integral (g : Score b → Score b → ℝ) (mg : Lax641446.FiniteLaws.Test g) :=
+    rep g mg.1 (fun i => ScoreIntegrals.integrable _ mg (ends_m X i false) (ends_m X i true))
+  refine ⟨U,integral,Lax641446Proofs.ComparisonTemplates.bounded_sum _ V R (fun i => (sup i).1),?_,?_,?_⟩
   · rw [rep _ measurable_const (fun _ => integrable_const _)]
     have mass : (X.law.prod N).real univ=15/(8*η) := by
       rw [←univ_prod_univ,measureReal_prod_prod,probReal_univ (μ:=X.law),one_mul,hn.2]
@@ -222,6 +218,24 @@ theorem realized (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq : 0<ξ) (R
     · exact integral_mono ii (integrable_finsetSum Finset.univ fun i _ => (it i).integral_prod_left) (pointwise X η ξ hp hq h mh)
     · rw [integral_undef ii]
       exact integral_nonneg fun x => Finset.sum_nonneg fun i _ => integral_nonneg fun z => by unfold cut disagree; split <;> norm_num
+
+/--
+---
+conclusion: Lax641446.ProjectionComparisons.realized
+---
+For each parent cell, record the two scores on their common local rows.
+Draw the distinguished coordinate from the full absolute derivative
+measure and all other noises independently. The common parent shift
+cancels at a witness. Conditioning on the history and integrating the
+parent gradient comparison bounds the expected sum of the errors.
+-/
+theorem realized (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq : 0<ξ) (R : ℕ)
+    (room : ∀ᵐ x ∂X.law, ∀ w, max |X.fine x w| |X.coarse x w|+η+ξ≤R) :
+    ∃ S : Scheme b a, S.bounded R ∧ S.raw (fun _ _ => 1)=(n+1:ℕ)*(15/(8*η)) ∧
+      (∀ w, S.raw (fun A B => |A w-B w|)≤(n+1:ℕ)*(15/(8*η))*((∫ x, |X.fine x w-X.coarse x w| ∂X.law)+ξ)) ∧
+      ∀ h : Score b → Bool, Measurable h → (∫ x, X.error η ξ h x ∂X.law)≤S.raw (fun A B => disagree (h A) (h B)) := by
+  obtain ⟨V,_,rest⟩ := realized_raw X η ξ hp hq R room
+  exact ⟨V,rest⟩
 
 end
 end Lax641446Proofs.ProjectionComparisons
