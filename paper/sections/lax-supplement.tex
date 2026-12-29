@@ -132,3 +132,28 @@ replication multiplier $(4\kappa+1)K+d^sD+1$. The two tables then give
 polynomial-time writers for the graph and threshold. Both score
 estimates apply to these same tables.
 % lax end
+
+\subsection*{The primary program sampler}
+
+% lax begin Lax641446Proofs.PrimaryWriters.mixed
+Suppose the $t$ primitive types have readers for $d_1,\ldots,d_t$
+uniform draws respectively. Use a seed of size $t\prod_i d_i$ to
+choose a type and a tuple of draws, one from each type.
+% lax end
+% lax begin Lax641446Proofs.PrimaryWriters.mixture_law
+Given type $i$, each draw has $\prod_{j\ne i}d_j$ preimages.
+The program of the chosen type therefore has the required mixture law.
+% lax end
+% lax begin Lax641446Proofs.PrimaryWriters.repeated
+For $n$ independent factors concatenate the query lists and take the
+conjunction of the local tests.
+% lax end
+% lax begin Lax641446Proofs.PrimaryWriters.repeated_law
+Reading the seed as $n$ digits gives the product law before taking
+the conjunction.
+% lax end
+% lax begin Lax641446Proofs.PrimaryWriters.primary
+This gives a primary program sampler with $(t\prod_i d_i)^n$ draws.
+It can replace the original primary sampler in the test presentation
+without changing the fresh endpoint laws.
+% lax end

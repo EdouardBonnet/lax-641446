@@ -117,6 +117,7 @@ import Lax641446Proofs.PrimaryHistories
 import Lax641446Proofs.PrimaryPresentations
 import Lax641446Proofs.PrimaryScoreCoordinates
 import Lax641446Proofs.PrimaryScoreLaw
+import Lax641446Proofs.PrimaryWriters
 import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.PrimitivePrograms
 import Lax641446Proofs.ProductMixing

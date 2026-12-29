@@ -35,7 +35,7 @@ private theorem fetch_eq (n : Fin t → ℕ) (f : Fin t → ℕ → ℕ) (u : (i
   rw [eq]
   simp only [g,Fin.val_inj,Equiv.apply_eq_iff_eq,Finset.sum_ite_eq',Finset.mem_univ,if_true]
 
-private theorem finite_prod (I : Finset (Fin t)) (f : Fin t → BitString → ℕ)
+theorem finite_prod (I : Finset (Fin t)) (f : Fin t → BitString → ℕ)
     (run : ∀ i, UnaryFn (f i)) : UnaryFn (fun z => ∏ i ∈ I, f i z) := by
   induction I using Finset.induction_on with
   | empty => simpa only [Finset.prod_empty] using UnaryFn.const 1
