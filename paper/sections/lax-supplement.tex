@@ -276,6 +276,34 @@ equal exactly when their sets of occupied bits agree. This search
 therefore computes the public Boolean table used in interpolation.
 % lax end
 
+% lax begin Lax641446Proofs.ClauseSubsetSums.twice
+In characteristic $2$ put $Tf(S)=\sum_{U\subseteq S}f(U)$. Then
+$T^2f=f$. Indeed split at any fixed element of $S$. Terms omitting
+it cancel in pairs and induction treats the terms containing it.
+% lax end
+% lax begin Lax641446Proofs.ClauseSubsetSums.determinant
+Expand the product of column sums over a row subset $S$. Grouping
+the maps from columns to rows according to their images identifies
+this product as the transform of the exact-image sums. Summing over
+$S$ recovers the term with full image. These maps are permutations
+and their signs are $1$ in the field, so the result is the determinant.
+% lax end
+% lax begin Lax641446Proofs.ClauseSubsetSums.formula
+The principal minors on a Boolean diagonal test containment.
+Thus the coefficient of a principal minor indexed by $S$ is
+the sum of the public values over the subsets of $S$.
+% lax end
+% lax begin Lax641446Proofs.ClauseNumbering.indices
+Encode a subset of the three address blocks by three numbers below
+$2^d$. There are at most $(2(3\lvert F\rvert+1))^3$ such triples.
+% lax end
+% lax begin Lax641446Proofs.ClauseNumbering.compute
+Use these triples to enumerate the outer sum, the coefficient sums
+and the row subsets in the determinants. Each coefficient sum calls
+the Boolean table lookup on its submasks. This evaluates the public
+polynomial at the specified matrix.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
