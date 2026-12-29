@@ -35,7 +35,10 @@ import Lax641446Proofs.CompiledInstances
 import Lax641446Proofs.CompleteRelations
 import Lax641446Proofs.ComputedTests
 import Lax641446Proofs.ConditionalComparisons
+import Lax641446Proofs.ConditionalHistory
+import Lax641446Proofs.ConditionalSlot
 import Lax641446Proofs.ConditionalTypes
+import Lax641446Proofs.ConditionalWorld
 import Lax641446Proofs.ConjunctionWriters
 import Lax641446Proofs.CumulativeComparison
 import Lax641446Proofs.DeletedBackgrounds
@@ -308,6 +311,7 @@ import Lax641446Proofs.TripleCalibration
 import Lax641446Proofs.TruthSlots
 import Lax641446Proofs.UniformComparison
 import Lax641446Proofs.UniformHardness
+import Lax641446Proofs.UniformMixtures
 import Lax641446Proofs.UniformPrograms
 import Lax641446Proofs.VariationMeasure
 import Lax641446Proofs.VerticalBudget

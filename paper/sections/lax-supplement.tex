@@ -676,6 +676,46 @@ transfer then gives the replicated graph and threshold machines
 with both cut bounds.
 % lax end
 
+% lax begin Lax641446Proofs.UniformMixtures.prod
+For independent uniform choices from two finite sets, expand each
+mixture as a finite sum of scaled measures. Distribute the product
+over both sums and use $|I\times J|=|I||J|$.
+% lax end
+% lax begin Lax641446Proofs.UniformMixtures.pi
+On a measurable rectangle the product of the mixtures is a product
+of finite sums. Expanding gives one term per choice function. The
+normalizing factors multiply to the reciprocal of the number of
+choice functions. The rectangle identity determines the finite measures.
+% lax end
+% lax begin Lax641446Proofs.ConditionalSlot.sample
+Draw the primary program and an independent pair for every mode in
+advance. Fix the tag and integrate out every unused draw. The primary
+tag retains just the primary law and each other tag retains the joint
+law of its pair. The sign and descriptor keep their original laws.
+Averaging over the tags gives the trial law.
+% lax end
+% lax begin Lax641446Proofs.ConditionalWorld.average
+Assign a separate row of program draws to every trial of each stage.
+The product formula for mixtures handles a batch. Split off the first
+batch and apply induction to the remaining stages, starting with the
+unique empty array.
+% lax end
+% lax begin Lax641446Proofs.ConditionalWorld.frozen
+Use disjoint sets of rows for the frozen history and the active history.
+Their joint law is the product of their two averages, hence the average
+over the combined array.
+% lax end
+% lax begin Lax641446Proofs.ConditionalHistory.original
+Adjoin the independent noise and one unused reserve row. Averaging
+over that row leaves the cumulative comparison law unchanged.
+% lax end
+% lax begin Lax641446Proofs.ConditionalHistory.rebuilt
+To force a replacement, take the requested pair from the reserve row
+and keep the slot and descriptor choices independent. Average over
+the reserve row and the two history arrays. Pushing this mixture
+through the replacement map recovers the forced history law.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
