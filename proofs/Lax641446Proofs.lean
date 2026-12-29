@@ -121,6 +121,7 @@ import Lax641446Proofs.PrimaryScoreLaw
 import Lax641446Proofs.PrimaryWriters
 import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.PrimitivePrograms
+import Lax641446Proofs.PrimitiveWriters
 import Lax641446Proofs.ProductMixing
 import Lax641446Proofs.ProjectedGradients
 import Lax641446Proofs.ProjectionBudget
