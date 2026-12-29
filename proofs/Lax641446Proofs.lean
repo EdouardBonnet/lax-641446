@@ -147,6 +147,8 @@ import Lax641446Proofs.ResamplingTemplate
 import Lax641446Proofs.ResamplingWriters
 import Lax641446Proofs.ReweightedInstances
 import Lax641446Proofs.RoundedScores
+import Lax641446Proofs.RowElimination
+import Lax641446Proofs.RowNormalization
 import Lax641446Proofs.SamplerSums
 import Lax641446Proofs.ScoreAmplitudeBounds
 import Lax641446Proofs.ScoreCapture
@@ -196,10 +198,12 @@ import Lax641446Proofs.TowerBranchData
 import Lax641446Proofs.TowerCodimension
 import Lax641446Proofs.TowerCompanion
 import Lax641446Proofs.TowerCompanionPowers
+import Lax641446Proofs.TowerComputedPencil
 import Lax641446Proofs.TowerConjugation
 import Lax641446Proofs.TowerCoordinateBounds
 import Lax641446Proofs.TowerDescent
 import Lax641446Proofs.TowerDiscriminant
+import Lax641446Proofs.TowerEquationList
 import Lax641446Proofs.TowerEvaluationCode
 import Lax641446Proofs.TowerEvaluations
 import Lax641446Proofs.TowerExtension

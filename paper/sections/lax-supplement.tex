@@ -175,6 +175,41 @@ at least $N$. The norm bound on the span of products holds with
 this numbering of the points.
 % lax end
 
+% lax begin Lax641446Proofs.RowElimination.step
+Start with a list spanning the current solution space. For a new
+equation $f(x)=0$, divide the first vector where $f$ is nonzero
+by its value under $f$ to obtain $v$. If there is no such vector
+put $v=0$. The map $x\mapsto x-f(x)v$ takes the span onto its
+intersection with the kernel of $f$.
+% lax end
+% lax begin Lax641446Proofs.RowElimination.kernel
+Starting from the coordinate vectors and repeating this operation
+gives a list of unchanged length spanning the simultaneous kernel.
+% lax end
+% lax begin Lax641446Proofs.TowerEquationList.system
+List the equations first at infinity and then at the exceptional
+finite points in field order. At each point, enumerate the monomials
+in base $r$ and list the negative coefficients in order. The kernel
+of this list is precisely the one specified by the local tests.
+% lax end
+% lax begin Lax641446Proofs.TowerEquationList.span_bound
+Evaluate the resulting generators at the ordered rational tuples.
+Their span is the evaluation code, so it has dimension at least $N$
+and satisfies the same bound on zeros of quadratic products.
+% lax end
+% lax begin Lax641446Proofs.RowNormalization.systematic
+Choose the first coordinate on which some generator is nonzero.
+Normalize the pivot as above and recurse in the subspace with
+that coordinate zero. Its dimension has dropped by at most $1$.
+On return clear the later pivot positions from the first row.
+The selected columns now form the identity.
+% lax end
+% lax begin Lax641446Proofs.TowerComputedPencil.correct
+At the least level with $N\ge d$ this procedure succeeds for $d$
+rows. Transpose those rows to obtain the pencil. Its length is
+$(q-r)N<(q-r)rd$, and every standard basis vector occurs.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
