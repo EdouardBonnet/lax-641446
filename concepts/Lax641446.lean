@@ -29,6 +29,7 @@ import Lax641446.CommonWidthLoss
 import Lax641446.CompanionMatrices
 import Lax641446.CompanionStages
 import Lax641446.ComparisonTemplates
+import Lax641446.ComparisonTransfer
 import Lax641446.ComparisonWriters
 import Lax641446.CompiledInstances
 import Lax641446.CompleteRelations
@@ -95,6 +96,7 @@ import Lax641446.GradientChain
 import Lax641446.GradientEnvelope
 import Lax641446.HistoryAmplitudes
 import Lax641446.HistoryGradients
+import Lax641446.HistoryKernel
 import Lax641446.HistoryMarks
 import Lax641446.HistoryNoise
 import Lax641446.HistoryPath
