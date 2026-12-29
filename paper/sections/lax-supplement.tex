@@ -716,6 +716,86 @@ the reserve row and the two history arrays. Pushing this mixture
 through the replacement map recovers the forced history law.
 % lax end
 
+% lax begin Lax641446Proofs.FiniteLaws.partners
+For two arrays with identical patterns, the simultaneous answer
+rows of any assignment on one side satisfy the compatibility
+conditions on the other. Thus every assignment has a partner in
+either direction. Unused bits need not correspond.
+% lax end
+% lax begin Lax641446Proofs.FiniteLaws.numerical
+Suppose the conditional integrals agree on tests that agree on
+corresponding scores. For each realized pattern choose one realizing
+array. Push its finite comparison measure forward to the vector of
+both scores on all local rows, using one assignment per attainable
+row and arbitrary entries elsewhere. Reading the vector at an actual
+assignment evaluates a partner on the chosen array. The integral
+identity therefore holds simultaneously for every formula. Use the
+zero measure on unrealized patterns.
+% lax end
+% lax begin Lax641446Proofs.FiniteLaws.represents
+Increase the arity to accommodate every position in the public
+array. The preceding identity, averaged over the uniform array,
+now gives the required representation of the original comparisons.
+% lax end
+% lax begin Lax641446Proofs.CommonDraws.pair
+Represent a coupling by two measure-preserving maps from a common
+space. For independent draws take the product of the common spaces
+and the products of the maps.
+% lax end
+% lax begin Lax641446Proofs.CommonDraws.array
+For a finite array do the same with one space per coordinate.
+The product maps preserve the independent batch laws.
+% lax end
+% lax begin Lax641446Proofs.CommonDraws.expectation
+Pulling both integrals back to the common space proves equality
+whenever the integrands agree on every coupled pair.
+% lax end
+% lax begin Lax641446Proofs.TrialCoupling.trials
+Choose corresponding modes by bijections on the vertical and
+ordered indices. Keep the path orientation, descriptor and sign
+unchanged. The tag weights agree because the cardinalities agree.
+Use the same amplitudes and time and insert the prescribed programs
+in each trial. This gives both conditional laws.
+% lax end
+% lax begin Lax641446Proofs.WorldCoupling.normal
+Form independent products over the slots, the stages and the
+frozen and live parts of the history. Add common smoothing noise.
+% lax end
+% lax begin Lax641446Proofs.WorldCoupling.replacement
+For a forced trial, couple the reserve pair in the corresponding
+mode and select identical slot and descriptor indices. At the
+selected address both histories keep their primary draw and apply
+the same forced endpoint. All other trials retain their coupling.
+% lax end
+% lax begin Lax641446Proofs.LinkedScores.scores
+Induct on the stages. At corresponding assignments every primary
+predicate agrees, as do both fresh predicates. Equal parent cells
+give the same descriptor sign and hence the same path value.
+Summing over a batch preserves equality. At each level the common
+noise is read at the same cell.
+% lax end
+% lax begin Lax641446Proofs.LinkedScores.labels
+The refinement appends the same three answer blocks at each slot,
+including zero padding for unused blocks. Thus equal parent labels
+give equal labels at the next level, starting with the empty list.
+% lax end
+% lax begin Lax641446Proofs.LinkedScores.projection
+Split the histories at the tested batch. Both the parent and the
+refined labels agree. Removing a prescribed subbatch subtracts
+the same summands from the two scores.
+% lax end
+% lax begin Lax641446Proofs.LinkedMarks.hits
+For each mode and descriptor the tag matches agree trial by trial.
+So do the fresh vertical hits and shared primary hits. With equal
+targets these counts give the same marking decisions.
+% lax end
+% lax begin Lax641446Proofs.LinkedMarks.active_iff
+An assignment witnessing activity of a cell has a partner in the
+same numbered cell. The preceding count identities transfer the
+witness. Applying the argument in both directions proves that the
+sets of active cells are equal.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
