@@ -20,6 +20,7 @@ import Lax641446.Clusters
 import Lax641446.CoarseBackground
 import Lax641446.CommonWidthLoss
 import Lax641446.ComparisonTemplates
+import Lax641446.ComparisonWriters
 import Lax641446.CompiledInstances
 import Lax641446.CompleteRelations
 import Lax641446.ConditionalComparisons
@@ -135,6 +136,7 @@ import Lax641446.RepresentativeGap
 import Lax641446.ResamplingLaw
 import Lax641446.ResamplingSignal
 import Lax641446.ResamplingTemplate
+import Lax641446.ResamplingWriters
 import Lax641446.ReweightedInstances
 import Lax641446.RoundedScores
 import Lax641446.ScoreAmplitudeBounds
@@ -160,6 +162,7 @@ import Lax641446.ScoreSmoothing
 import Lax641446.ScoreStageOrientation
 import Lax641446.ScoreTables
 import Lax641446.ScoreTestParameters
+import Lax641446.ScoreWriters
 import Lax641446.SeedTables
 import Lax641446.SelectedStage
 import Lax641446.SharedConditioning

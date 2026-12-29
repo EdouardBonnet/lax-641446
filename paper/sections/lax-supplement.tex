@@ -88,3 +88,39 @@ For a constant field of size $q$, choose $M=N(H_0+B)$ and
 $Q=q^{1+\lfloor\log_q(M+1)\rfloor}$. Then $M<Q\leq q(M+1)$,
 and $x\mapsto x^Q$ is linear over that field by iterated Frobenius.
 % lax end
+
+\subsection*{Compiling the discrete samplers in Section 7}
+
+% lax begin Lax641446Proofs.ScoreWriters.verified
+Fix the test presentations and the funded schedule. The construction
+gives one arity, radius, mesh and total mass bound for all formulas.
+Changing the numbering of the grid functions leaves both the unrounded
+scores and their variance unchanged.
+% lax end
+
+% lax begin Lax641446Proofs.ResamplingWriters.sampler
+Given a polynomial-time reader for the $d$ primary program draws, the
+resampling form uses one base-$hd^2$ digit per slot, where $h$ is the
+reciprocal of the refresh probability. The quotient by $d^2$ is the
+flag. The remainder specifies two draws. When the flag is 0 the
+second endpoint uses the second draw, and otherwise it reuses the first.
+The flags and Boolean tables determine the numerical law.
+% lax end
+
+% lax begin Lax641446Proofs.ComparisonWriters.compile
+More generally, suppose each comparison seed gives the two lists of bit
+names and an index into a fixed table of conditional masses. For each
+joint outcome, look up both functions in the common list of keys.
+If their indices are $i,j$ and there are $K$ keys, their ordered index
+is $Ki+j$. Round the conditional mass up before multiplying by the
+rational seed weight.
+% lax end
+
+% lax begin Lax641446Proofs.ScoreWriters.assemble
+Suppose the program and comparison readers run in polynomial time with
+unary outputs, including the common denominator of the seed weights.
+For $s$ primary slots and demand rounding denominator $D$, use the
+replication multiplier $(4\kappa+1)K+d^sD+1$. The two tables then give
+polynomial-time writers for the graph and threshold. Both score
+estimates apply to these same tables.
+% lax end

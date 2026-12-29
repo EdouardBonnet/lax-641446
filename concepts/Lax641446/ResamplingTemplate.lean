@@ -22,6 +22,13 @@ abbrev Atom (h d : ℕ) := Fin h × Fin d × Fin d
 abbrev Draw (h d n : ℕ) := Fin n → Atom h d
 abbrev Pattern (k n : ℕ) := (Fin n → Bool) × (Bool → Lax641446.DemandTemplate.Pattern k n)
 
+/-- One digit per slot, split into a flag and two public draws. -/
+def decode (h d n : ℕ) : Fin (Fintype.card (Draw h d n)) ≃ Draw h d n :=
+  let atom : Fin (h*(d*d)) ≃ Atom h d :=
+    finProdFinEquiv.symm.trans (Equiv.prodCongr (Equiv.refl _) finProdFinEquiv.symm)
+  (finCongr (by simp [Draw,Atom] : Fintype.card (Draw h d n) = (h*(d*d))^n)).trans
+    (finFunctionFinEquiv.symm.trans (Equiv.arrowCongr (Equiv.refl _) atom))
+
 def keep {h d n : ℕ} (s : Draw h d n) (i : Fin n) : Bool := decide ((s i).1.val ≠ 0)
 def chosen {h d n : ℕ} (s : Draw h d n) (side : Bool) (i : Fin n) : Fin d :=
   if side && !keep s i then (s i).2.2 else (s i).2.1
@@ -46,9 +53,9 @@ def scheme {b k h d q : ℕ} (C : Coding b q) (ss : List ℝ) (hh : 0<h) (hd : 0
     have dn : (d:ℚ)≠0 := by positivity
     simp [Draw,Atom,hn,dn]
   pattern i :=
-    let s := (Fintype.equivFin (Draw h d ss.length)).symm i
+    let s := (decode h d ss.length) i
     Fintype.equivFin (Pattern k ss.length) (keep s,fun side j => (draw (chosen s side j)).test)
-  names i side := Lax641446.DemandTemplate.names draw (chosen ((Fintype.equivFin (Draw h d ss.length)).symm i) side)
+  names i side := Lax641446.DemandTemplate.names draw (chosen ((decode h d ss.length) i) side)
   law _ := (W:ℝ≥0∞) • (amplitudeLaw ss.length).map pack
   finite _ := by
     have : IsProbabilityMeasure amplitude := ⟨amplitudeMass⟩

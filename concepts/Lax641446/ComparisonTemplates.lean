@@ -78,6 +78,11 @@ theorem fits {b a m : ℕ} (U : Fin m → Scheme b a) (i : Fin m) : (U i).dimens
 abbrev Seeds {b a m : ℕ} (U : Fin m → Scheme b a) := (i : Fin m) × Fin (U i).seeds
 abbrev Patterns {b a m : ℕ} (U : Fin m → Scheme b a) := (i : Fin m) × Fin (U i).patterns
 
+/-- Number the components consecutively, retaining the inner seed order. -/
+def splitSeed {b a m : ℕ} (U : Fin m → Scheme b a) : Fin (Fintype.card (Seeds U)) ≃ Seeds U :=
+  (finCongr (by simp [Seeds] : Fintype.card (Seeds U) = ∑ i, (U i).seeds)).trans
+    (finSigmaFinEquiv (n:=fun i => (U i).seeds)).symm
+
 def componentLaw {b a m : ℕ} (U : Fin m → Scheme b a) (t : Patterns U) : Measure (Fin (dimension U) → ℝ) :=
   (m:ℝ≥0∞) • ((U t.1).law t.2).map (embed (d := dimension U))
 
@@ -89,17 +94,17 @@ def combine {b a m : ℕ} (hm : 0<m) (U : Fin m → Scheme b a) : Scheme b a whe
   seeds := Fintype.card (Seeds U)
   patterns := Fintype.card (Patterns U)
   dimension := dimension U
-  weight i := let s := (Fintype.equivFin (Seeds U)).symm i
+  weight i := let s := (splitSeed U) i
               (U s.1).weight s.2/m
   positive i := div_nonneg ((U _).positive _) (Nat.cast_nonneg m)
   normalized := by
-    rw [((Fintype.equivFin (Seeds U)).symm).sum_comp (fun s => (U s.1).weight s.2/m),Fintype.sum_sigma]
+    rw [((splitSeed U)).sum_comp (fun s => (U s.1).weight s.2/m),Fintype.sum_sigma]
     simp only [←Finset.sum_div,Scheme.normalized]
     have ne : (m:ℚ)≠0 := by positivity
     simp [ne]
-  pattern i := let s := (Fintype.equivFin (Seeds U)).symm i
+  pattern i := let s := (splitSeed U) i
                Fintype.equivFin (Patterns U) ⟨s.1,(U s.1).pattern s.2⟩
-  names i := let s := (Fintype.equivFin (Seeds U)).symm i
+  names i := let s := (splitSeed U) i
              (U s.1).names s.2
   law i := componentLaw U ((Fintype.equivFin (Patterns U)).symm i)
   finite i := by

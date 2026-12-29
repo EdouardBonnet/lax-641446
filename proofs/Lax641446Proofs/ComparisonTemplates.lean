@@ -57,7 +57,7 @@ theorem support {b k : ℕ} (C : Coding b k) (U : Scheme b C.arity) (bound : U.b
     rw [Real.norm_eq_abs,abs_abs]
     exact (abs_sub _ _).trans (by linarith [hv false w,hv true w])
 
-private theorem embed_m {n d : ℕ} : Measurable (embed (n:=n) (d:=d)) := by
+theorem embed_m {n d : ℕ} : Measurable (embed (n:=n) (d:=d)) := by
   apply measurable_pi_lambda
   intro i
   by_cases h : i.val<n
@@ -66,15 +66,15 @@ private theorem embed_m {n d : ℕ} : Measurable (embed (n:=n) (d:=d)) := by
   · simp only [embed,dif_neg h]
     exact measurable_const
 
-private theorem restrict_embed {n d : ℕ} (h : n≤d) (x : Fin n → ℝ) : restrict h (embed x)=x := by
+theorem restrict_embed {n d : ℕ} (h : n≤d) (x : Fin n → ℝ) : restrict h (embed x)=x := by
   funext i
   simp [restrict,embed,i.isLt]
 
 private theorem combined_score {b a m : ℕ} (hm : 0<m) (U : Fin m → Scheme b a) (side : Bool)
     (i : Fin (Fintype.card (Seeds U))) (v : Fin (dimension U) → ℝ) :
-    let s := (Fintype.equivFin (Seeds U)).symm i
+    let s := (splitSeed U) i
     (combine hm U).score side i v = (U s.1).score side s.2 (restrict (fits U s.1) v) := by
-  let s := (Fintype.equivFin (Seeds U)).symm i
+  let s := (splitSeed U) i
   let t : Patterns U := ⟨s.1,(U s.1).pattern s.2⟩
   funext w
   change componentEntry U ((Fintype.equivFin (Patterns U)).symm (Fintype.equivFin _ t)) side v _ = _
@@ -83,9 +83,9 @@ private theorem combined_score {b a m : ℕ} (hm : 0<m) (U : Fin m → Scheme b 
 
 private theorem combined_law {b a m : ℕ} (hm : 0<m) (U : Fin m → Scheme b a)
     (i : Fin (Fintype.card (Seeds U))) :
-    let s := (Fintype.equivFin (Seeds U)).symm i
+    let s := (splitSeed U) i
     (combine hm U).law ((combine hm U).pattern i) = componentLaw U ⟨s.1,(U s.1).pattern s.2⟩ := by
-  let s := (Fintype.equivFin (Seeds U)).symm i
+  let s := (splitSeed U) i
   let t : Patterns U := ⟨s.1,(U s.1).pattern s.2⟩
   exact congrArg (componentLaw U) ((Fintype.equivFin (Patterns U)).symm_apply_apply t)
 
@@ -110,7 +110,7 @@ Multiplying the measure by the component count cancels the outer probability.
 theorem sum {b a m : ℕ} (hm : 0<m) (U : Fin m → Scheme b a) (G : Score b → Score b → ℝ)
     (mg : Measurable (Function.uncurry G)) :
     (combine hm U).raw G = ∑ j, (U j).raw G := by
-  let e := (Fintype.equivFin (Seeds U)).symm
+  let e := (splitSeed U)
   let I (s : Seeds U) := ∫ x, G ((U s.1).score false s.2 x) ((U s.1).score true s.2 x) ∂(U s.1).law ((U s.1).pattern s.2)
   have atSeed (i : Fin (Fintype.card (Seeds U))) :
       ∫ v, G ((combine hm U).score false i v) ((combine hm U).score true i v) ∂(combine hm U).law ((combine hm U).pattern i) = m*I (e i) := by
@@ -138,7 +138,7 @@ Both score bounds therefore hold on every component of the combined comparison.
 theorem bounded_sum {b a m : ℕ} (hm : 0<m) (U : Fin m → Scheme b a) (R : ℕ) (bounds : ∀ i, (U i).bounded R) :
     (combine hm U).bounded R := by
   intro i
-  let s := (Fintype.equivFin (Seeds U)).symm i
+  let s := (splitSeed U) i
   change Fin (Fintype.card (Seeds U)) at i
   rw [combined_law hm U i]
   have eq (side) : (combine hm U).score side i = fun v => (U s.1).score side s.2 (restrict (fits U s.1) v) := funext (combined_score hm U side i)

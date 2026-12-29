@@ -21,8 +21,8 @@ private theorem unpack {b k h d q : ℕ} (C : Coding b q) (ss : List ℝ) (hh : 
     (draw : Fin d → Program b k) (fit : ss.length*k≤C.arity) (W : ℕ)
     (i : Fin (Fintype.card (Draw h d ss.length))) (side : Bool) (v : Fin ss.length → ℝ × ℝ) :
     (scheme C ss hh hd draw fit W).score side i (pack v) =
-      endpoint ss draw ((Fintype.equivFin (Draw h d ss.length)).symm i) side v := by
-  let s := (Fintype.equivFin (Draw h d ss.length)).symm i
+      endpoint ss draw ((decode h d ss.length) i) side v := by
+  let s := (decode h d ss.length) i
   let p : Lax641446.ResamplingTemplate.Pattern k ss.length := (keep s,fun side j => (draw (chosen s side j)).test)
   let read (p : Lax641446.ResamplingTemplate.Pattern k ss.length) (w : Assignment b) :=
     numerical ss fit (p.2 side) (amplitudes p.1 side (pack v)) (restrictBits (names draw (chosen s side)) w)
@@ -46,7 +46,7 @@ theorem realized {b k h d q : ℕ} (C : Coding b q) (ss : List ℝ) (hh : 0<h) (
       W*∑ s : Draw h d ss.length, (1/(Fintype.card (Draw h d ss.length):ℝ))*
         ∫ v, G (endpoint ss draw s false v) (endpoint ss draw s true v) ∂amplitudeLaw ss.length := by
   let U := scheme C ss hh hd draw fit W
-  let e := (Fintype.equivFin (Draw h d ss.length)).symm
+  let e := (decode h d ss.length)
   let avg (s : Draw h d ss.length) := 1/(Fintype.card (Draw h d ss.length):ℝ)*
     ∫ v, G (endpoint ss draw s false v) (endpoint ss draw s true v) ∂amplitudeLaw ss.length
   change U.raw G = W*∑ s, avg s
