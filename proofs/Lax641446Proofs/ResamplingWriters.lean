@@ -18,11 +18,9 @@ private def selected (h d s j : ℕ) (side : Bool) :=
   let ab := blockAt h d s j % (d*d)
   if side = true ∧ flag h d s j = 0 then ab % d else ab/d
 
-private theorem flag_eq (s : Fin (Fintype.card (Draw h d n))) (i : Fin n) :
-    flag h d s i = (decode h d n s i).1.val := rfl
-
 private theorem selected_eq (s : Fin (Fintype.card (Draw h d n))) (i : Fin n) (side : Bool) :
     selected h d s i side = (chosen (decode h d n s) side i).val := by
+  have flag_eq : flag h d s i = (decode h d n s i).1.val := rfl
   simp only [selected,chosen,keep,flag_eq,Bool.and_eq_true,Bool.not_eq_true',decide_eq_false_iff_not,not_not]
   split <;> rfl
 
@@ -51,7 +49,7 @@ private theorem mark_eq (D : Draws k) (x : BitString) (draw : Fin d → Program 
       (∀ side i, code (r.2 side i) = code (p.2 side i))) ↔ r=p := by
     simp only [mask,code,Fin.val_inj,Equiv.apply_eq_iff_eq,Prod.ext_iff,funext_iff]
   unfold mark
-  simp only [read.count,flag_eq,selected_eq,read.test]
+  simp only [read.count,selected_eq,read.test]
   change (∑ p : Pattern k n, if (∀ i : Fin n, ((v i).1.val = 0 ↔ p.1 i = false)) ∧
       (∀ side i, code (r.2 side i) = code (p.2 side i)) then (Fintype.equivFin _ p).val else 0) = _
   simp only [eq,Finset.sum_ite_eq,Finset.mem_univ,if_true]

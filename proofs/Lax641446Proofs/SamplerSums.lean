@@ -139,7 +139,7 @@ count in the denominator cancels the scaling of the conditional masses.
 Restriction after zero padding recovers the two original tables, so the
 same outcome index can be used in each component.
 -/
-theorem combine_readers (ht : 0<t) (S : Fin t → Samples a R m) :
+theorem combine_readers {a R m t : ℕ} (ht : 0<t) (S : Fin t → Samples a R m) :
     ∃ P : Samples a R m, ∀ {b : ℕ} (U : Fin t → Scheme b a) (x : BitString),
       (∀ i, Reads (S i) x (U i)) → Reads P x (combine ht U) := by
   refine ⟨combined S,?_⟩

@@ -249,3 +249,16 @@ mask. Read the positions for the chosen times after multiplying
 the common mask by the corresponding interpolation weights. This
 selection table depends only on the fixed field.
 % lax end
+
+% lax begin Lax641446Proofs.ProgramReduction.samplers
+For one fixed field layout, a reader for each ordinary binary test
+therefore suffices to read every primary program and every fresh
+pair of programs, with their specified public seed laws.
+% lax end
+% lax begin Lax641446Proofs.ProgramReduction.reduction
+If these ordinary readers are available and the history comparisons
+admit weighted readers for the same public programs, the construction
+gives the graph and threshold in polynomial time. The comparison
+mass bound and the positive and negative estimates then hold at the
+requested gap.
+% lax end
