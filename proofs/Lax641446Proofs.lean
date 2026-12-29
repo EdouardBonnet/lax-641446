@@ -194,6 +194,8 @@ import Lax641446Proofs.TowerAlgorithmBounds
 import Lax641446Proofs.TowerAmbient
 import Lax641446Proofs.TowerBranchData
 import Lax641446Proofs.TowerCodimension
+import Lax641446Proofs.TowerCompanion
+import Lax641446Proofs.TowerCompanionPowers
 import Lax641446Proofs.TowerConjugation
 import Lax641446Proofs.TowerCoordinateBounds
 import Lax641446Proofs.TowerDescent
@@ -218,10 +220,12 @@ import Lax641446Proofs.TowerJets
 import Lax641446Proofs.TowerLattice
 import Lax641446Proofs.TowerLocalBasis
 import Lax641446Proofs.TowerMonomialBounds
+import Lax641446Proofs.TowerNegativeRows
 import Lax641446Proofs.TowerNorm
 import Lax641446Proofs.TowerNormControl
 import Lax641446Proofs.TowerNormPolynomial
 import Lax641446Proofs.TowerOrderGrowth
+import Lax641446Proofs.TowerPackedColumns
 import Lax641446Proofs.TowerParameter
 import Lax641446Proofs.TowerPencil
 import Lax641446Proofs.TowerPlaces
@@ -229,6 +233,8 @@ import Lax641446Proofs.TowerPoints
 import Lax641446Proofs.TowerPole
 import Lax641446Proofs.TowerPoleBounds
 import Lax641446Proofs.TowerPoleFiber
+import Lax641446Proofs.TowerPolynomialData
+import Lax641446Proofs.TowerPowerColumns
 import Lax641446Proofs.TowerPowerTest
 import Lax641446Proofs.TowerProduct
 import Lax641446Proofs.TowerRamification

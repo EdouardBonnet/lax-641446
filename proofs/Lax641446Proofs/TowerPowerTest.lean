@@ -17,7 +17,7 @@ private theorem poly_order (p : Polynomial K) (nz : p≠0) :
   simp only [Polynomial.coeff_coe]
   exact ⟨p.coeff_natTrailingDegree_ne_zero.mpr nz,fun _ hi => coeff_eq_zero_of_lt_natTrailingDegree hi⟩
 
-private theorem ratio (p q : Polynomial K) (nz : q≠0) (h : ℕ) :
+theorem ratio (p q : Polynomial K) (nz : q≠0) (h : ℕ) :
     (incl K PowerSeries.X)^h*(incl K (p : PowerSeries K)/incl K (q : PowerSeries K))∈Set.range (incl K) ↔
       p=0 ∨ q.natTrailingDegree≤h+p.natTrailingDegree := by
   by_cases P : p=0

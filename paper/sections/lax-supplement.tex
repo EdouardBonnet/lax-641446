@@ -89,6 +89,61 @@ $Q=q^{1+\lfloor\log_q(M+1)\rfloor}$. Then $M<Q\leq q(M+1)$,
 and $x\mapsto x^Q$ is linear over that field by iterated Frobenius.
 % lax end
 
+% lax begin Lax641446Proofs.TowerCompanion.matrices
+To compute multiplication in the monomial basis, maintain the
+matrices for the previous right side $b$ and its inverse. The new
+generator $y$ satisfies $y^r+y=b$. Its multiplication matrix shifts
+the powers of $y$ and replaces $y^r$ by $b-y$. The identity
+$y^{-1}=(y^{r-1}+1)b^{-1}$ supplies the next inverse.
+% lax end
+% lax begin Lax641446Proofs.TowerCompanionPowers.coordinates
+Multiply the matrices for the factors of a monomial and take the
+$Q$th power. The column for the unit monomial gives all coordinates
+of its $Q$th power.
+% lax end
+% lax begin Lax641446Proofs.TowerPolynomialData.evaluate
+Evaluate the resulting expressions on pairs of polynomial lists
+over the ground field, carrying a nonzero denominator at each step.
+% lax end
+% lax begin Lax641446Proofs.TowerPolynomialData.height
+If the input lists have length at most $m\geq1$, an expression of
+size $s'$ produces lists of length at most $s'm$.
+% lax end
+% lax begin Lax641446Proofs.TowerPowerColumns.local_column
+Use $x=a+t$ over a finite exceptional point $a$ and $x=t^{-1}$
+at infinity. A column for numerator degree $e$ has the additional
+factor $(x^e/(x^r-x)^H)^Q$.
+% lax end
+% lax begin Lax641446Proofs.TowerPackedColumns.packing_eq
+Indeed $X^r-X$ is the product of the distinct linear factors at the
+exceptional finite points. Ordering the monomials by their base-$r$
+digits and then the numerators by degree permutes the original
+coefficient vector.
+% lax end
+% lax begin Lax641446Proofs.TowerPackedColumns.image
+The $Q$th power fixes each ground coefficient. Thus each resulting
+coordinate is the linear combination of the corresponding columns
+with precisely those coefficients.
+% lax end
+% lax begin Lax641446Proofs.TowerPolynomialData.coefficient
+List entry $i$ is the coefficient of $t^i$, with missing entries
+read as $0$.
+% lax end
+% lax begin Lax641446Proofs.TowerPolynomialData.first_degree
+For a nonzero denominator its first nonzero entry gives its order.
+% lax end
+% lax begin Lax641446Proofs.TowerNegativeRows.equations
+Clear all denominators in a coordinate by their product $D$.
+For pole allowance $h$, take a row for each $0\leq i<v(D)-h$.
+Each row contains coefficient $i$ of the cleared columns. Their
+simultaneous vanishing on the input vector is equivalent to the
+local order condition, including when the numerator vanishes.
+% lax end
+% lax begin Lax641446Proofs.TowerNegativeRows.row_bound
+For $m$ columns with denominator lengths at most $\ell$ this requires
+at most $1+m\ell$ rows.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

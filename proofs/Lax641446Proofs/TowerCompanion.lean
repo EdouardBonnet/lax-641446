@@ -189,7 +189,7 @@ theorem basis_coordinates {K : Type} [Field K] [Algebra K E]
   rw [←col]
   exact congrFun (b.equivFun.apply_symm_apply c) i
 
-private theorem first_ne {K : Type} [Field K] (r : ℕ) (large : 1<r) :
+theorem first_ne {K : Type} [Field K] (r : ℕ) (large : 1<r) :
     rhs r (RatFunc.X : RatFunc K)⁻¹≠0 := by
   let p : Polynomial K := Polynomial.X^r+Polynomial.X
   have np : p≠0 := by
