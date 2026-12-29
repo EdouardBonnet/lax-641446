@@ -449,6 +449,54 @@ to compute the required right fold. The same update rule handles
 variable active lengths within the rectangular bound.
 % lax end
 
+% lax begin Lax641446Proofs.CompanionMatrices.powers
+Pack the monomial indices by base-$r$ digits. For a matrix product,
+sum the products of entries in the specified order, using the two
+coefficient rows of each fraction. Iteration from the identity gives
+all requested matrix powers at the same coefficient precision.
+% lax end
+
+% lax begin Lax641446Proofs.CompanionStages.stages
+The lowest digits of two indices specify the block of the companion
+matrix. Dropping them gives the indices for the preceding stage.
+Lift the old generators and apply the companion formula and matrix
+powers to compute the new generator, right side and reciprocal.
+At level $t$ the array holds $(t+2)r^{2t}$ fractions, so the final
+dimensions suffice throughout this iteration.
+% lax end
+
+% lax begin Lax641446Proofs.ColumnWriters.columns_fp
+Read the monomial digits and multiply the corresponding generator
+powers from right to left. Repeated $q$-th powers implement the
+specified Frobenius action. Take the column of the unit monomial
+and multiply by the power of the scale factor in the given chart.
+% lax end
+
+% lax begin Lax641446Proofs.LocalBlockWriters.block
+Form the product of all denominators and search for the first nonzero
+coefficient. Subtract the pole allowance, truncating at zero, to obtain
+the number of rows. For a requested column, multiply its numerator
+by the product with just its own denominator replaced by $1$.
+Read the coefficient specified by the row number.
+% lax end
+
+% lax begin Lax641446Proofs.SystemWriters.equations
+For $m$ columns of height at most $H'$ use precision $2+mH'$.
+All denominators are nonzero and their product has first nonzero
+coefficient at index at most $1+mH'$. Sum the preceding block
+lengths to find each offset. The first block whose end exceeds
+the requested row contains that row, even if earlier blocks are
+empty. Concatenating over the fixed list of places gives the entire
+ordered system on the encoded formula.
+% lax end
+
+% lax begin Lax641446Proofs.SystemWriters.pencil
+The ordered system now has polynomial-time readers for its dimensions
+and entries. Solve it, apply the tuple evaluation matrix and normalize.
+Reading the transposed answer yields any requested pencil entry in
+polynomial time in the input length at the prescribed address width.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

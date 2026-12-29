@@ -22,7 +22,10 @@ import Lax641446Proofs.CleanSets
 import Lax641446Proofs.ClippedMoments
 import Lax641446Proofs.Clusters
 import Lax641446Proofs.CoarseBackground
+import Lax641446Proofs.ColumnWriters
 import Lax641446Proofs.CommonWidthLoss
+import Lax641446Proofs.CompanionMatrices
+import Lax641446Proofs.CompanionStages
 import Lax641446Proofs.ComparisonTemplates
 import Lax641446Proofs.ComparisonWriters
 import Lax641446Proofs.CompiledInstances
@@ -101,6 +104,7 @@ import Lax641446Proofs.KeyGraphs
 import Lax641446Proofs.LevelNoise
 import Lax641446Proofs.LineSupport
 import Lax641446Proofs.LineWriters
+import Lax641446Proofs.LocalBlockWriters
 import Lax641446Proofs.MarkedTrials
 import Lax641446Proofs.MaskMixing
 import Lax641446Proofs.MaskSpectrum
@@ -201,6 +205,7 @@ import Lax641446Proofs.SpanWriters
 import Lax641446Proofs.StageComparisons
 import Lax641446Proofs.StageFirstMoment
 import Lax641446Proofs.SumRectangles
+import Lax641446Proofs.SystemWriters
 import Lax641446Proofs.TableWriters
 import Lax641446Proofs.TagDichotomy
 import Lax641446Proofs.TagFields

@@ -22,7 +22,10 @@ import Lax641446.CleanSets
 import Lax641446.ClippedMoments
 import Lax641446.Clusters
 import Lax641446.CoarseBackground
+import Lax641446.ColumnWriters
 import Lax641446.CommonWidthLoss
+import Lax641446.CompanionMatrices
+import Lax641446.CompanionStages
 import Lax641446.ComparisonTemplates
 import Lax641446.ComparisonWriters
 import Lax641446.CompiledInstances
@@ -101,6 +104,7 @@ import Lax641446.KeyGraphs
 import Lax641446.LevelNoise
 import Lax641446.LineSupport
 import Lax641446.LineWriters
+import Lax641446.LocalBlockWriters
 import Lax641446.MarkedTrials
 import Lax641446.MaskMixing
 import Lax641446.MaskSpectrum
@@ -201,6 +205,7 @@ import Lax641446.SpanWriters
 import Lax641446.StageComparisons
 import Lax641446.StageFirstMoment
 import Lax641446.SumRectangles
+import Lax641446.SystemWriters
 import Lax641446.TableWriters
 import Lax641446.TagDichotomy
 import Lax641446.TagFields

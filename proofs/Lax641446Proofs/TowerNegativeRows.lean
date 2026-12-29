@@ -17,7 +17,7 @@ private theorem poly_product (ps : List (Dense F)) :
     change Dense.poly (Dense.mul a (product ps))=_
     rw [poly_mul,ih]; rfl
 
-private theorem den_poly (a : Fin m → Fraction F) :
+theorem den_poly (a : Fin m → Fraction F) :
     Dense.poly (denominator a)=∏ j,Dense.poly (a j).den := by
   rw [denominator,poly_product,List.map_ofFn,Fin.prod_ofFn]; rfl
 
