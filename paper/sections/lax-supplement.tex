@@ -210,6 +210,39 @@ rows. Transpose those rows to obtain the pencil. Its length is
 $(q-r)N<(q-r)rd$, and every standard basis vector occurs.
 % lax end
 
+% lax begin Lax641446Proofs.TowerExpressionSize.tree
+For the size estimate count all repeated subexpressions. Each matrix
+product multiplies the larger entry size by at most $r^{n+3}$.
+The companion steps cost at most $n(2r+5)$ such factors, the
+monomial matrices at most $r+n$ more, and $k$ successive $q$th
+powers at most $qk$ more.
+% lax end
+% lax begin Lax641446Proofs.TowerExpressionSize.expanded
+The chosen $k$ is at most $4n+4$. Since $(n+3)^2\le16\cdot2^n$,
+the number of nodes in each tree is at most $2^{cN}$ with
+$c=16r(3r+6+4q)$.
+% lax end
+% lax begin Lax641446Proofs.TowerMatrixSize.height
+Bound the length of each numerator and denominator before cancellation.
+The variable substitutions have length at most $2$. The first right
+side and its reciprocal have length at most $2r+3$. Add this charge
+per node to the length bound for the powered scaling factor.
+% lax end
+% lax begin Lax641446Proofs.TowerMatrixSize.count
+In a block with $m$ columns of height at most $h$ there are at most
+$1+mh$ rows. There are at most $(q+1)N$ blocks.
+% lax end
+% lax begin Lax641446Proofs.TowerFormulaSize.polynomial
+Each of these estimates is at most $2^{CN}$ for a fixed field and
+a suitable constant $C$. At the first level reaching the address
+width $d$, use $N<rd$ and $2^d\le2(3\lvert F\rvert+1)$.
+% lax end
+% lax begin Lax641446Proofs.TowerFormulaSize.matrices
+Thus a single polynomial in the encoded formula length bounds the
+dimensions of the matrix, the coefficient heights, the number of
+generators and the number of evaluation points.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

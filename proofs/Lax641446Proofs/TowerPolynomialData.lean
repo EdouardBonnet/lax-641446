@@ -146,14 +146,14 @@ theorem length_mul (a b : Dense F) : (Dense.mul a b).length≤a.length+b.length 
   | nil => simp [Dense.mul]
   | cons c a ih => simp only [Dense.mul,length_add,List.length_map,List.length_cons]; omega
 
-private theorem height_add (a b : Fraction F) : (a.add b).height≤a.height+b.height := by
+theorem height_add (a b : Fraction F) : (a.add b).height≤a.height+b.height := by
   simp only [Fraction.height,Fraction.add,length_add]
   have := length_mul a.num b.den
   have := length_mul b.num a.den
   have := length_mul a.den b.den
   omega
 
-private theorem height_mul (a b : Fraction F) : (a.mul b).height≤a.height+b.height := by
+theorem height_mul (a b : Fraction F) : (a.mul b).height≤a.height+b.height := by
   simp only [Fraction.height,Fraction.mul]
   have := length_mul a.num b.num
   have := length_mul a.den b.den

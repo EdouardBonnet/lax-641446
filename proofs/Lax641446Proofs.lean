@@ -206,10 +206,12 @@ import Lax641446Proofs.TowerDiscriminant
 import Lax641446Proofs.TowerEquationList
 import Lax641446Proofs.TowerEvaluationCode
 import Lax641446Proofs.TowerEvaluations
+import Lax641446Proofs.TowerExpressionSize
 import Lax641446Proofs.TowerExtension
 import Lax641446Proofs.TowerFiber
 import Lax641446Proofs.TowerField
 import Lax641446Proofs.TowerFiniteWindow
+import Lax641446Proofs.TowerFormulaSize
 import Lax641446Proofs.TowerGlobalNorm
 import Lax641446Proofs.TowerGlobalSpace
 import Lax641446Proofs.TowerGoodFiber
@@ -225,6 +227,7 @@ import Lax641446Proofs.TowerJets
 import Lax641446Proofs.TowerLattice
 import Lax641446Proofs.TowerLocalBasis
 import Lax641446Proofs.TowerMatrixCode
+import Lax641446Proofs.TowerMatrixSize
 import Lax641446Proofs.TowerMatrixValues
 import Lax641446Proofs.TowerMonomialBounds
 import Lax641446Proofs.TowerNegativeRows
