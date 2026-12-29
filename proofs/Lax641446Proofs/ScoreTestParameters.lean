@@ -258,20 +258,21 @@ private theorem actualModes {b : ℕ} (D : BitSystem b) (M : Tests b) (hs : M.sy
   simp only [Lax641446.ScorePathMenu.modes,Vertical,Ordered,Fintype.card_option,Fintype.card_fun,Fintype.card_fin,Fintype.card_prod,
     types,orders,menuSize,Nat.add_sub_cancel]
 
-/--
----
-conclusion: Lax641446.ScoreTestParameters.presentations
----
-All formulas use the same primitive arities, so their indexed type targets
-and prescribed vertical probabilities are the same finite list. Take the
-smallest positive entry together with one. Count all menu modes and use the
-maximum primitive arity to realize each primary and endpoint predicate by
-a program of the same fixed length across the entire formula family.
--/
-theorem presentations (mix lower upper bound : ℝ) (hm : 0<mix) (hl : 0<lower) (hu : 0≤upper) :
-    ∃ C : Common, ∀ F, Nonempty (Presentation C mix lower upper bound F) := by
-  obtain ⟨μ,B,k,power,_,hmix,all⟩ := Lax641446.TowerTestFamily.sampled_family mix hm
-  obtain ⟨_,D₀,_,_,_,hB₀,hk₀,ord₀,_,_⟩ := all []
+open Lax641446.GapReduction Lax641446.QuadraticLines in
+theorem preserving (mix lower upper bound : ℝ) (hl : 0<lower) (hu : 0≤upper)
+    {μ B : ℝ} {k power : ℕ} (hmix : μ≤mix) (P : Formula → {b : ℕ} → BitSystem b → Prop)
+    (all : ∀ F : Formula, ∃ (b : ℕ) (D : BitSystem b), P F D ∧ Lax641446.FiniteSeedLaws.Input D ∧
+      b≤(2*(3*formulaSize F+1))^power ∧ D.mixing=μ ∧ D.B=B ∧ D.extras=k ∧
+      (∀ j, (D.ordinary j).arity=22) ∧
+      (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
+        (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
+        ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
+      (¬Satisfiable F → FieldGap D Lax641446.FormulaTests.tolerance)) :
+    ∃ C : Common, ∀ F, ∃ E : Presentation C mix lower upper bound F,
+      P F E.D ∧
+      let m := Fintype.card E.D.questions.Kˣ
+      C.queries=C.length*max 8 (max ((m+1)*m) (22*m)) := by
+  obtain ⟨_,D₀,_,_,_,_,hB₀,hk₀,ord₀,_,_⟩ := all []
   let T := sizes D₀
   let m := Fintype.card D₀.questions.Kˣ
   let arity := max 8 (max ((m+1)*m) (22*m))
@@ -284,7 +285,7 @@ theorem presentations (mix lower upper bound : ℝ) (hm : 0<mix) (hl : 0<lower) 
   let C : Common := ⟨power,t*arity,t,menuSize T t,honest T^t,leastChance T t,ζ,ε,ht,by unfold menuSize; omega,
     pow_pos hp _,pow_le_one₀ hp.le hp1,RingHom.mem_fieldRange.mp (rationals.pow_mem (honestRat T) t),lp,l1,RingHom.mem_fieldRange.mp (leastRat T t),hζ,small,hε⟩
   refine ⟨C,fun F => ?_⟩
-  obtain ⟨b,D,raw,count,hμ,hB,hk,ord,yes,no⟩ := all F
+  obtain ⟨b,D,prop,raw,count,hμ,hB,hk,ord,yes,no⟩ := all F
   have sameM : Fintype.card D.questions.Kˣ=m := by exact_mod_cast hB.trans hB₀.symm
   have ex := hk.trans hk₀.symm
   have shape : sizes D=T := (fixed_sizes D ord).trans (by rw [ex,sameM]; exact (fixed_sizes D₀ ord₀).symm)
@@ -300,7 +301,7 @@ theorem presentations (mix lower upper bound : ℝ) (hm : 0<mix) (hl : 0<lower) 
   rw [ctx] at sampler
   obtain ⟨P,⟨seeds⟩⟩ := sampler
   obtain ⟨R⟩ := Lax641446.PrimitiveFamily.build D
-  refine ⟨⟨b,D,M,P,seeds,raw,count,hμ.le.trans hmix,hs,ctx,?_,?_,?_,?_,lo,up,bd,tol,err,param,slack,yes,no⟩⟩
+  refine ⟨⟨b,D,M,P,seeds,raw,count,hμ.le.trans hmix,hs,ctx,?_,?_,?_,?_,lo,up,bd,tol,err,param,slack,yes,no⟩,prop,?_⟩
   · change Lax641446.ScorePathMenu.modes M=menuSize T t
     rw [actualModes D M hs,shape,ctx]
   · change M.system.honest^(M.context+1)=honest T^t
@@ -309,6 +310,27 @@ theorem presentations (mix lower upper bound : ℝ) (hm : 0<mix) (hl : 0<lower) 
     apply use_least _ _ pos
     simpa only [←shape,←ctx] using actualChance D R M hs v
   · exact fun v => RingHom.mem_fieldRange.mp (chanceRat _ _ _ (actualChance D R M hs v))
+  · change C.queries=C.length*max 8 (max ((Fintype.card D.questions.Kˣ+1)*_) (22*_))
+    rw [sameM]
+
+/--
+---
+conclusion: Lax641446.ScoreTestParameters.presentations
+---
+All formulas use the same primitive arities, so their indexed type targets
+and prescribed vertical probabilities are the same finite list. Take the
+smallest positive entry together with one. Count all menu modes and use the
+maximum primitive arity to realize each primary and endpoint predicate by
+a program of the same fixed length across the entire formula family.
+-/
+theorem presentations (mix lower upper bound : ℝ) (hm : 0<mix) (hl : 0<lower) (hu : 0≤upper) :
+    ∃ C : Common, ∀ F, Nonempty (Presentation C mix lower upper bound F) := by
+  obtain ⟨μ,B,k,power,_,hmix,all⟩ := Lax641446.TowerTestFamily.sampled_family mix hm
+  obtain ⟨C,h⟩ := preserving mix lower upper bound hl hu (B:=B) (k:=k) (power:=power) hmix
+    (fun _ {_} _ => True) (fun F => by
+      obtain ⟨b,D,h⟩ := all F
+      exact ⟨b,D,trivial,h⟩)
+  exact ⟨C,fun F => ⟨(h F).choose⟩⟩
 
 end
 end Lax641446Proofs.ScoreTestParameters

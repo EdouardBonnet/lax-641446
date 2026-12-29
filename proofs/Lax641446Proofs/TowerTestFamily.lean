@@ -42,33 +42,20 @@ private theorem field_parameters (μ : ℝ) (pos : 0<μ) :
   have lift : (a:ℝ)≤(2:ℝ)^s := by exact_mod_cast v.trans high.le
   exact (by simpa [mul_comm] using ha'.le : (8:ℝ)≤μ*a).trans (mul_le_mul_of_nonneg_left lift pos.le)
 
-/--
----
-conclusion: Lax641446.TowerTestFamily.sampled_family
----
-Fix a power of two r large enough for the requested mixing, and use
-the field of order r squared for every formula. A nonzero linear
-functional to its binary prime field supplies the mask bit. Use the
-least tower level reaching the formula address width and apply the
-formula tests to its pencil. The address-width bound turns the count
-of masked matrix positions into a common polynomial size bound.
--/
-theorem sampled_family (mix : ℝ) (positive : 0<mix) :
-    ∃ (μ B : ℝ) (extras power : ℕ), 0<μ ∧ μ≤mix ∧ ∀ F : Formula,
-      ∃ (b : ℕ) (D : BitSystem b), Lax641446.FiniteSeedLaws.Input D ∧ b≤(2*(3*formulaSize F+1))^power ∧
-        D.mixing=μ ∧ D.B=B ∧ D.extras=extras ∧ (∀ j, (D.ordinary j).arity=22) ∧
-        (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
-          (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
-          ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
-        (¬Satisfiable F → FieldGap D Lax641446.FormulaTests.tolerance) := by
-  let μ := min mix (1/10^6)
-  have pos : 0<μ := lt_min positive (by norm_num)
+theorem inputs (μ : ℝ) (pos : 0<μ) :
+    ∃ s : ℕ, 0<s ∧
+      let K := Ground s
+      let : Fintype K := Fintype.ofFinite K
+      let r := 2^s
+      let q := Fintype.card K
+      ∃ rate : ℝ, q=r^2 ∧ r+1<q-r ∧ 2*((r:ℕ)+1:ℕ)≤rate*(q-r:ℕ) ∧
+        rate+1/(q:ℝ)≤μ ∧ 2/((Fintype.card Kˣ:ℝ)-2)≤μ ∧ 128≤Fintype.card Kˣ ∧
+        Nonempty (Times K) ∧ ∃ bit : K →+ ZMod 2, ∃ a, bit a≠0 := by
   obtain ⟨s,hs,big,large⟩ := field_parameters μ pos
   let K := Ground s
   let : Fintype K := Fintype.ofFinite K
   let r := 2^s
   let q := Fintype.card K
-  let c := (q-r)*r
   let rate : ℝ := 4/r
   have size : q=r^2 := by
     rw [show q=Nat.card (GaloisField 2 (2*s)) from Nat.card_eq_fintype_card.symm,
@@ -100,12 +87,42 @@ theorem sampled_family (mix : ℝ) (positive : 0<mix) :
     exact (div_le_iff₀ (rp.trans_le cmp)).mpr (by nlinarith [mul_le_mul_of_nonneg_left cmp pos.le])
   have times : Nonempty (Times K) := Function.Embedding.nonempty_of_card_le (by rw [Fintype.card_fin]; exact (show 4≤q by omega))
   obtain ⟨bit,nb⟩ := Module.Projective.exists_dual_ne_zero (ZMod 2) (one_ne_zero (α:=K))
+  exact ⟨s,hs,rate,size,room,budget,spatial,mask,by rw [units]; omega,times,bit.toAddMonoidHom,1,nb⟩
+
+/--
+---
+conclusion: Lax641446.TowerTestFamily.sampled_family
+---
+Fix a power of two r large enough for the requested mixing, and use
+the field of order r squared for every formula. A nonzero linear
+functional to its binary prime field supplies the mask bit. Use the
+least tower level reaching the formula address width and apply the
+formula tests to its pencil. The address-width bound turns the count
+of masked matrix positions into a common polynomial size bound.
+-/
+theorem sampled_family (mix : ℝ) (positive : 0<mix) :
+    ∃ (μ B : ℝ) (extras power : ℕ), 0<μ ∧ μ≤mix ∧ ∀ F : Formula,
+      ∃ (b : ℕ) (D : BitSystem b), Lax641446.FiniteSeedLaws.Input D ∧ b≤(2*(3*formulaSize F+1))^power ∧
+        D.mixing=μ ∧ D.B=B ∧ D.extras=extras ∧ (∀ j, (D.ordinary j).arity=22) ∧
+        (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
+          (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
+          ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
+        (¬Satisfiable F → FieldGap D Lax641446.FormulaTests.tolerance) := by
+  let μ := min mix (1/10^6)
+  have pos : 0<μ := lt_min positive (by norm_num)
+  obtain ⟨s,hs,h⟩ := inputs μ pos
+  let K := Ground s
+  let : Fintype K := Fintype.ofFinite K
+  let r := 2^s
+  let q := Fintype.card K
+  let c := (q-r)*r
+  obtain ⟨rate,size,room,budget,spatial,mask,large,times,bit,nb⟩ := h
+  change q=r^2 at size
   let power := 2*s*(101^2*c+1)
   refine ⟨μ,(Fintype.card Kˣ:ℝ),Fintype.card (Kind K),power,pos,min_le_left _ _,fun F => ?_⟩
   have ⟨hd,small⟩ := Lax641446.FormulaAddresses.size F
   obtain ⟨C,_,_,short,_⟩ := Lax641446.TowerPencil.construct K s hs size rate μ room budget spatial mask (width F) hd
-  obtain ⟨D,seeded,props⟩ := Lax641446.FormulaTests.with_seeds F μ (min_le_right _ _) (by rw [units]; omega) times
-    bit.toAddMonoidHom ⟨1,nb⟩ C
+  obtain ⟨D,seeded,props⟩ := Lax641446.FormulaTests.with_seeds F μ (min_le_right _ _) large times bit nb C
   refine ⟨bits C,D,seeded,?_,props⟩
   have qpow : q=2^(2*s) := by rw [size,Nat.mul_comm,pow_mul]
   calc

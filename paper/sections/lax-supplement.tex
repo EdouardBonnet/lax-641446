@@ -585,6 +585,16 @@ mask check and fixed decoded field answers. Evaluate the expression
 on those answers, test for zero and number the resulting truth table.
 % lax end
 
+% lax begin Lax641446Proofs.OrdinaryFamily.build
+Choose a single field at the required mixing precision. Use the
+computed systematic pencil and the numbered positions for every
+formula. Append the matrix tests to the line test. With $m$ masks,
+the arity bound is $\max\{8,(m+1)m,22m\}$. The repetition argument
+depends only on the fixed arities, so it retains the selected test
+programs. The resulting total query count is the repetition length
+times this arity bound.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

@@ -135,6 +135,7 @@ import Lax641446Proofs.NumberedTests
 import Lax641446Proofs.NumericalExperiments
 import Lax641446Proofs.OraclePacking
 import Lax641446Proofs.OrdinaryDecoding
+import Lax641446Proofs.OrdinaryFamily
 import Lax641446Proofs.ParamIndex
 import Lax641446Proofs.ParityWriters
 import Lax641446Proofs.PencilPresentation
