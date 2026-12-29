@@ -153,11 +153,15 @@ import Lax641446Proofs.PrimaryWriters
 import Lax641446Proofs.PrimitiveFamily
 import Lax641446Proofs.PrimitivePrograms
 import Lax641446Proofs.PrimitiveWriters
+import Lax641446Proofs.ProductIndex
 import Lax641446Proofs.ProductMixing
+import Lax641446Proofs.ProgramBank
+import Lax641446Proofs.ProgramPatterns
 import Lax641446Proofs.ProgramReduction
 import Lax641446Proofs.ProjectedGradients
 import Lax641446Proofs.ProjectionBudget
 import Lax641446Proofs.ProjectionComparisons
+import Lax641446Proofs.PublicMenu
 import Lax641446Proofs.QuadraticCorrection
 import Lax641446Proofs.QuadraticLines
 import Lax641446Proofs.QueryLists
@@ -300,6 +304,7 @@ import Lax641446Proofs.TowerZeroCount
 import Lax641446Proofs.TowerZeroFiber
 import Lax641446Proofs.TripleCalibration
 import Lax641446Proofs.TruthSlots
+import Lax641446Proofs.UniformComparison
 import Lax641446Proofs.UniformHardness
 import Lax641446Proofs.UniformPrograms
 import Lax641446Proofs.VariationMeasure
