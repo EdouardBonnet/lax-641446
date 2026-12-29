@@ -44,33 +44,20 @@ private theorem certificate {m : ℕ} (base word : Fin m → F) (rate : ℝ)
     exact upper
   · rw [←Polynomial.count_roots,show p.roots=vals from roots_multiset_prod_X_sub_C _]
 
-/--
----
-conclusion: Lax641446.TowerEvaluationCode.build
----
-Take the finite-field residues of each section in the allowed coefficient
-space. A section in the kernel would vanish at every position, exceeding
-its pole allowance times the tower degree. In the product span, lift each
-generator to a product of sections and extend through sums and ground
-scalar multiples. Count the zeros of this lift and multiply the linear
-base factors of all its zero positions to obtain the polynomial certificate.
--/
-theorem build [CharP k 2] [IsAlgClosed k] (s : ℕ) (positive : 0<s) (size : Fintype.card F=(2^s)^2)
+theorem numbered [CharP k 2] [IsAlgClosed k] (s : ℕ) (positive : 0<s) (size : Fintype.card F=(2^s)^2)
     (n : ℕ) (L : Level k (2^s) n) (liftable : AllowsEvaluation L) (D : Atlas F s n L) (H : ℕ)
     (W : Submodule F (Fin (length ((2^s)^n) (fixed k (2^s)) H) → F))
     (domain : ∀ x, x∈W ↔ allowed L (2^s+1) (groundValue F L (fixed k (2^s)) H x))
-    (room : 2^s+1<Fintype.card F-2^s) (rate : ℝ) (budget : 2*((2^s:ℕ)+1:ℕ)≤rate*(Fintype.card F-2^s:ℕ)) :
-    let I := Positions F s n
-    ∃ C : Submodule F (Fin (Fintype.card I) → F), Module.finrank F C=Module.finrank F W ∧
-      NormControl C rate ∧ ∀ f, f∈C ↔ ∃ x∈W, ∀ j : I,
-        algebraMap F k (f (Fintype.equivFin I j))=residue D (groundValue F L (fixed k (2^s)) H x) j := by
+    (room : 2^s+1<Fintype.card F-2^s) (rate : ℝ) (budget : 2*((2^s:ℕ)+1:ℕ)≤rate*(Fintype.card F-2^s:ℕ))
+    {m : ℕ} (num : Positions F s n ≃ Fin m) :
+    ∃ C : Submodule F (Fin m → F), Module.finrank F C=Module.finrank F W ∧
+      NormControl C rate ∧ ∀ f, f∈C ↔ ∃ x∈W, ∀ j : Positions F s n,
+        algebraMap F k (f (num j))=residue D (groundValue F L (fixed k (2^s)) H x) j := by
   let r := 2^s
   let N := r^n
   let d := r+1
   let A := fixed k r
   let I := Positions F s n
-  let m := Fintype.card I
-  let num := Fintype.equivFin I
   let ι := algebraMap F k
   let := (constants F L).toAlgebra
   obtain ⟨φ,faithful,formula⟩ := Lax641446.TowerSectionMap.linear F L A H
@@ -94,6 +81,7 @@ theorem build [CharP k 2] [IsAlgClosed k] (s : ℕ) (positive : 0<s) (size : Fin
       rw [map_mul ι,hv,hv,map_smul,Algebra.smul_def]
       exact (residue_mul D 0 d _ _ (cst a) (fb x) _).trans (congrArg (·*residue D (f x) _) (residue_constant D a _)) }
   have count : m=(Fintype.card F-r)*N := by
+    rw [show m=Fintype.card I from (Fintype.card_fin m).symm.trans (Fintype.card_congr num.symm)]
     change Fintype.card (Lax641446.TowerRationalFiber.Bases F s × (Fin n → Fin r))=_
     rw [Fintype.card_prod,Fintype.card_coe,Fintype.card_fun,Fintype.card_fin,Fintype.card_fin,
       (Lax641446.TowerPoints.split F s positive size).1]
@@ -111,7 +99,7 @@ theorem build [CharP k 2] [IsAlgClosed k] (s : ℕ) (positive : 0<s) (size : Fin
     have every : (Finset.univ.filter (fun j => residue D (f w) j=0))=Finset.univ :=
       Finset.filter_true_of_mem fun j _ => all j
     rw [every,Finset.card_univ] at z
-    exact cap.not_ge z
+    exact cap.not_ge ((show m=Fintype.card I from (Fintype.card_fin m).symm.trans (Fintype.card_congr num.symm)).le.trans z)
   let C := LinearMap.range E
   refine ⟨C,(LinearEquiv.ofInjective E injective).finrank_eq.symm,?_,?_⟩
   · let base (i : Fin m) : F := (num.symm i).1
@@ -164,6 +152,28 @@ theorem build [CharP k 2] [IsAlgClosed k] (s : ℕ) (positive : 0<s) (size : Fin
       refine ⟨w,?_⟩; funext i; apply ι.injective
       change ι (val w i)=ι (g i)
       rw [hv,show f w=groundValue F L A H x from formula x,←e,num.apply_symm_apply]
+
+/--
+---
+conclusion: Lax641446.TowerEvaluationCode.build
+---
+Take the finite-field residues of each section in the allowed coefficient
+space. A section in the kernel would vanish at every position, exceeding
+its pole allowance times the tower degree. In the product span, lift each
+generator to a product of sections and extend through sums and ground
+scalar multiples. Count the zeros of this lift and multiply the linear
+base factors of all its zero positions to obtain the polynomial certificate.
+-/
+theorem build [CharP k 2] [IsAlgClosed k] (s : ℕ) (positive : 0<s) (size : Fintype.card F=(2^s)^2)
+    (n : ℕ) (L : Level k (2^s) n) (liftable : AllowsEvaluation L) (D : Atlas F s n L) (H : ℕ)
+    (W : Submodule F (Fin (length ((2^s)^n) (fixed k (2^s)) H) → F))
+    (domain : ∀ x, x∈W ↔ allowed L (2^s+1) (groundValue F L (fixed k (2^s)) H x))
+    (room : 2^s+1<Fintype.card F-2^s) (rate : ℝ) (budget : 2*((2^s:ℕ)+1:ℕ)≤rate*(Fintype.card F-2^s:ℕ)) :
+    let I := Positions F s n
+    ∃ C : Submodule F (Fin (Fintype.card I) → F), Module.finrank F C=Module.finrank F W ∧
+      NormControl C rate ∧ ∀ f, f∈C ↔ ∃ x∈W, ∀ j : I,
+        algebraMap F k (f (Fintype.equivFin I j))=residue D (groundValue F L (fixed k (2^s)) H x) j := by
+  exact numbered s positive size n L liftable D H W domain room rate budget (Fintype.equivFin _)
 
 end
 end Lax641446Proofs.TowerEvaluationCode

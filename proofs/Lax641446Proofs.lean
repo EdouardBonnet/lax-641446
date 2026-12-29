@@ -210,6 +210,7 @@ import Lax641446Proofs.TowerGlobalNorm
 import Lax641446Proofs.TowerGlobalSpace
 import Lax641446Proofs.TowerGoodFiber
 import Lax641446Proofs.TowerGoodLattice
+import Lax641446Proofs.TowerGroundMatrix
 import Lax641446Proofs.TowerGroundResidue
 import Lax641446Proofs.TowerGroundSpace
 import Lax641446Proofs.TowerIndex
@@ -219,6 +220,8 @@ import Lax641446Proofs.TowerIntegralCriterion
 import Lax641446Proofs.TowerJets
 import Lax641446Proofs.TowerLattice
 import Lax641446Proofs.TowerLocalBasis
+import Lax641446Proofs.TowerMatrixCode
+import Lax641446Proofs.TowerMatrixValues
 import Lax641446Proofs.TowerMonomialBounds
 import Lax641446Proofs.TowerNegativeRows
 import Lax641446Proofs.TowerNorm
@@ -248,6 +251,7 @@ import Lax641446Proofs.TowerSplit
 import Lax641446Proofs.TowerStability
 import Lax641446Proofs.TowerTestFamily
 import Lax641446Proofs.TowerTrace
+import Lax641446Proofs.TowerTupleList
 import Lax641446Proofs.TowerZeroBranches
 import Lax641446Proofs.TowerZeroCount
 import Lax641446Proofs.TowerZeroFiber

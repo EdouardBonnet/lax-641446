@@ -144,6 +144,37 @@ For $m$ columns with denominator lengths at most $\ell$ this requires
 at most $1+m\ell$ rows.
 % lax end
 
+% lax begin Lax641446Proofs.TowerGroundMatrix.local_test
+Use one block for every monomial coordinate at each exceptional
+place, with $h=H_0+dQ$. Their kernel tests regularity with the
+prescribed pole allowance at that place.
+% lax end
+% lax begin Lax641446Proofs.TowerGroundMatrix.global_test
+All $r$ roots of $X^r-X$ belong to the ground field of cardinality
+$r^2$. Test them with $d=0$ and infinity with $d=r+1$. At all other
+points the numerator vectors already give regular sections.
+These finite equations characterize the global space.
+% lax end
+% lax begin Lax641446Proofs.TowerTupleList.listing
+Enumerate the allowed base values in a fixed field order. At each
+step prepend every allowed successor in that order. The tail gives
+the unique parent of each new tuple.
+% lax end
+% lax begin Lax641446Proofs.TowerTupleList.positions
+This list thus numbers the rational positions bijectively.
+% lax end
+% lax begin Lax641446Proofs.TowerMatrixValues.formula
+At a listed tuple the denominator has nonzero constant term.
+Substituting the entries of the tuple in the scaled monomials
+computes the constant terms of all the columns over the ground field.
+% lax end
+% lax begin Lax641446Proofs.TowerMatrixCode.code
+Take $H$ to be the explicit window of Section~2. Evaluating the
+simultaneous kernel at the listed points gives a code of dimension
+at least $N$. The norm bound on the span of products holds with
+this numbering of the points.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

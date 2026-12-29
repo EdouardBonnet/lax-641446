@@ -210,6 +210,7 @@ import Lax641446.TowerGlobalNorm
 import Lax641446.TowerGlobalSpace
 import Lax641446.TowerGoodFiber
 import Lax641446.TowerGoodLattice
+import Lax641446.TowerGroundMatrix
 import Lax641446.TowerGroundResidue
 import Lax641446.TowerGroundSpace
 import Lax641446.TowerIndex
@@ -219,6 +220,8 @@ import Lax641446.TowerIntegralCriterion
 import Lax641446.TowerJets
 import Lax641446.TowerLattice
 import Lax641446.TowerLocalBasis
+import Lax641446.TowerMatrixCode
+import Lax641446.TowerMatrixValues
 import Lax641446.TowerMonomialBounds
 import Lax641446.TowerNegativeRows
 import Lax641446.TowerNorm
@@ -248,6 +251,7 @@ import Lax641446.TowerSplit
 import Lax641446.TowerStability
 import Lax641446.TowerTestFamily
 import Lax641446.TowerTrace
+import Lax641446.TowerTupleList
 import Lax641446.TowerZeroBranches
 import Lax641446.TowerZeroCount
 import Lax641446.TowerZeroFiber
