@@ -24,7 +24,8 @@ oracle arguments directly to this concrete family of questions.
 -/
 theorem correct (mixing : μ≤1/10^6) (large : 128≤Fintype.card Kˣ)
     (bit : K →+ ZMod 2) (nb : ∃ a, bit a≠0) :
-    let D := system F C times label mixing bit nb
+    ∃ h : Marginals F C times label,
+    let D := system F C times label mixing bit nb h
     Lax641446.FiniteSeedLaws.Input D ∧
       (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
         (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
@@ -34,7 +35,10 @@ theorem correct (mixing : μ≤1/10^6) (large : 128≤Fintype.card Kˣ)
   let k : Fin (width F) := ⟨0,Nat.zero_lt_succ _⟩
   let ix := Fintype.equivFin (Kind K)
   let tests := questions p C.u C.standard k (Equiv.refl _) F (address F)
-  let D := Lax641446.NumberedTests.system F C times label mixing bit nb
+  have marg : Marginals F C times label :=
+    fun t => Lax641446.MatrixQuestions.uniform p C.u C.standard k (Equiv.refl _) F (address F) t
+  refine ⟨marg,?_⟩
+  let D := Lax641446.NumberedTests.system F C times label mixing bit nb marg
   have raw : Lax641446.FiniteSeedLaws.Input D := by
     refine ⟨?_,fun _ => ?_⟩
     · exact Lax641446Proofs.FiniteSeedLaws.rational_map (Lax641446Proofs.FiniteSeedLaws.rational_joint

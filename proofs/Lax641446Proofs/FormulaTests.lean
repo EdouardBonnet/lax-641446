@@ -30,9 +30,9 @@ theorem with_seeds {K : Type} [Field K] [Fintype K] [CharP K 2] (F : Formula) (�
         ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
       (¬Satisfiable F → FieldGap D tolerance) := by
   let label := (position C times).label
-  let D := Lax641446.NumberedTests.system F C times label mixing bit nb
-  obtain ⟨raw,sat,unsat⟩ := NumberedTests.correct F C times label mixing large bit nb
-  exact ⟨D,raw,rfl,rfl,rfl,fun _ => rfl,sat,unsat⟩
+  obtain ⟨marg,raw,sat,unsat⟩ := NumberedTests.correct F C times label mixing large bit nb
+  exact ⟨Lax641446.NumberedTests.system F C times label mixing bit nb marg,
+    raw,rfl,rfl,rfl,fun _ => rfl,sat,unsat⟩
 
 /--
 ---

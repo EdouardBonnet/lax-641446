@@ -22,7 +22,14 @@ variable (F : Formula) (C : Pencil K (width F) μ) (times : Nonempty (Times K))
 
 abbrev positions : Presentation (bits C) := {position C times with label := label}
 
-def system (mixing : μ≤1/10^6) (bit : K →+ ZMod 2) (nb : ∃ a, bit a≠0) :
+def Marginals :=
+  let p := positions F C times label
+  let k : Fin (width F) := ⟨0,Nat.zero_lt_succ _⟩
+  ∀ t : Kind K, Lax641446.FieldQuestions.Uniform p
+    (questions p C.u C.standard k (Equiv.refl _) F (address F) t)
+
+def system (mixing : μ≤1/10^6) (bit : K →+ ZMod 2) (nb : ∃ a, bit a≠0)
+    (marginals : Marginals F C times label) :
     BitSystem (bits C) :=
   let p := positions F C times label
   let k : Fin (width F) := ⟨0,Nat.zero_lt_succ _⟩
@@ -34,12 +41,12 @@ def system (mixing : μ≤1/10^6) (bit : K →+ ZMod 2) (nb : ∃ a, bit a≠0) 
     walk := {walk C times bit nb with directions := rfl}
     extras := Fintype.card (Kind K)
     ordinary := fun j => questions p C.u C.standard k (Equiv.refl _) F (address F) (ix.symm j)
-    uniform := fun j => Lax641446.MatrixQuestions.uniform p C.u C.standard k
-      (Equiv.refl _) F (address F) (ix.symm j) }
+    uniform := fun j => marginals (ix.symm j) }
 
 axiom correct (mixing : μ≤1/10^6) (large : 128≤Fintype.card Kˣ)
     (bit : K →+ ZMod 2) (nb : ∃ a, bit a≠0) :
-    let D := system F C times label mixing bit nb
+    ∃ h : Marginals F C times label,
+    let D := system F C times label mixing bit nb h
     Lax641446.FiniteSeedLaws.Input D ∧
       (Satisfiable F → ∃ f : D.questions.space → D.questions.K,
         (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
