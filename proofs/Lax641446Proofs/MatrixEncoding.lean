@@ -55,7 +55,7 @@ theorem machine_of_unary {f : BitString → ℕ} (hf : UnaryFn f) : Polytime id 
 theorem block_fp {f : BitString → BitString} (hf : f∈FP) : (fun z => block (f z))∈FP :=
   Cobham.appendFn_mem_FP (UnaryFn.length hf).mem_FP (Cobham.appendFn_mem_FP (constFn_mem_FP [false]) hf)
 
-private theorem encodeNat_bits (n : ℕ) : Computability.encodeNat n = n.bits := by
+theorem encodeNat_bits (n : ℕ) : Computability.encodeNat n = n.bits := by
   have pos (p : PosNum) : Computability.encodePosNum p = (p : ℕ).bits := by
     induction p with
     | one => rfl

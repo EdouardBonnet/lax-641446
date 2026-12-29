@@ -237,6 +237,7 @@ import Lax641446.TowerNormPolynomial
 import Lax641446.TowerOrderGrowth
 import Lax641446.TowerPackedColumns
 import Lax641446.TowerParameter
+import Lax641446.TowerParameterWriters
 import Lax641446.TowerPencil
 import Lax641446.TowerPlaces
 import Lax641446.TowerPoints

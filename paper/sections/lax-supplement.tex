@@ -243,6 +243,20 @@ dimensions of the matrix, the coefficient heights, the number of
 generators and the number of evaluation points.
 % lax end
 
+% lax begin Lax641446Proofs.TowerParameterWriters.header
+Read the initial length prefix and its binary payload, bounding the
+decoded number by the full input length. Each clause takes at least
+one bit, so this returns the exact number of clauses. The address
+width follows by an integer logarithm.
+% lax end
+% lax begin Lax641446Proofs.TowerParameterWriters.parameters
+The finite-alphabet machines compute the level by a ceiling
+logarithm, then the degree, the window and the dimensions. To write
+the variable powers in unary, use exponentiation truncated at the
+polynomial size bounds just proved. On formula encodings these
+truncations leave the results unchanged.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
