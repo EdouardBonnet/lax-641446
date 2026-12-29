@@ -64,6 +64,7 @@ import Lax641446Proofs.FormulaScores
 import Lax641446Proofs.FormulaSoundness
 import Lax641446Proofs.FormulaTests
 import Lax641446Proofs.FourCalibration
+import Lax641446Proofs.FreshWriters
 import Lax641446Proofs.FrozenCapture
 import Lax641446Proofs.FrozenScoreExperiment
 import Lax641446Proofs.FundedHistory
