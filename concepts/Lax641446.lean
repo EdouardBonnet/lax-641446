@@ -44,6 +44,7 @@ import Lax641446.ExteriorHistories
 import Lax641446.ExteriorIntegration
 import Lax641446.ExteriorPaths
 import Lax641446.ExteriorSelection
+import Lax641446.FieldLoops
 import Lax641446.FieldQuestions
 import Lax641446.FineAmplitude
 import Lax641446.FiniteCuts

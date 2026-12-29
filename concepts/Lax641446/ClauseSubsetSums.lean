@@ -20,13 +20,12 @@ def transform (f : Finset I → K) (s : Finset I) := ∑ t ∈ s.powerset, f t
 def sumDet [Fintype I] (A : Mat I K) :=
   ∑ s : Finset I, ∏ j, ∑ i ∈ s, A i j
 
-variable [CharP K 2]
 
-axiom twice (f : Finset I → K) (s : Finset I) : transform (transform f) s=f s
+axiom twice {I K : Type} [DecidableEq I] [Field K] [CharP K 2] (f : Finset I → K) (s : Finset I) : transform (transform f) s=f s
 
-axiom determinant [Fintype I] (A : Mat I K) : sumDet A = Matrix.det A
+axiom determinant [CharP K 2] [Fintype I] (A : Mat I K) : sumDet A = Matrix.det A
 
-axiom formula [Fintype I] (F : Formula) (address : ℕ → Finset I) (a : Pattern)
+axiom formula [CharP K 2] [Fintype I] (F : Formula) (address : ℕ → Finset I) (a : Pattern)
     (A : Mat (Triple I) K) :
     publicTable F address a A =
     ∑ s : Finset (Triple I),
