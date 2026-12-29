@@ -3,6 +3,7 @@ import Lax641446Proofs.AdaptiveSlot
 import Lax641446Proofs.AdjacentNoise
 import Lax641446Proofs.AmplitudeVariation
 import Lax641446Proofs.AnalyticSoundness
+import Lax641446Proofs.ArrayWriters
 import Lax641446Proofs.BankAffinity
 import Lax641446Proofs.BankShifts
 import Lax641446Proofs.BlockDirections
@@ -35,6 +36,7 @@ import Lax641446Proofs.DeletedOrientation
 import Lax641446Proofs.DemandSlots
 import Lax641446Proofs.DemandTemplate
 import Lax641446Proofs.DemandWriters
+import Lax641446Proofs.DenseWriters
 import Lax641446Proofs.EliminationWriters
 import Lax641446Proofs.EmpiricalGradients
 import Lax641446Proofs.EndpointCosts
@@ -71,6 +73,7 @@ import Lax641446Proofs.FormulaScores
 import Lax641446Proofs.FormulaSoundness
 import Lax641446Proofs.FormulaTests
 import Lax641446Proofs.FourCalibration
+import Lax641446Proofs.FractionArrays
 import Lax641446Proofs.FreshWriters
 import Lax641446Proofs.FrozenCapture
 import Lax641446Proofs.FrozenScoreExperiment

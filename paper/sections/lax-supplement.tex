@@ -418,6 +418,37 @@ Consequently normalization always supplies $d$ rows and reading
 their transpose gives exactly the computed pencil.
 % lax end
 
+% lax begin Lax641446Proofs.ArrayWriters.iterate
+Encode the original input, counter and current rectangular array
+together. For each valid input the next reader need only be correct
+on the corresponding snapshots. Equality on all valid entries
+implies equality of the packed arrays, so induction identifies
+the last snapshot. Even on malformed inputs the shape of each
+newly packed array gives a polynomial bound on the tape length.
+% lax end
+
+% lax begin Lax641446Proofs.DenseWriters.arithmetic
+Represent a fraction by the first $L$ coefficients of its numerator
+and denominator. The coefficient of degree $j<L$ in a product
+requires only pairs of degrees $i,j-i$ for $0\le i\le j$.
+This bounded sum over the field gives multiplication at precision
+$L$. Use cross multiplication for addition, negate the numerator
+for negation and exchange the two rows for inversion.
+% lax end
+
+% lax begin Lax641446Proofs.DenseWriters.power
+Start with the pair representing $1$ and repeat multiplication
+by the input as many times as the unary exponent specifies.
+The two stored rows retain precision $L$ throughout.
+% lax end
+
+% lax begin Lax641446Proofs.FractionArrays.multiply
+Store each fraction in two consecutive rows and fill the unused
+rows with zero. Iterate the product from the end of the list
+to compute the required right fold. The same update rule handles
+variable active lengths within the rectangular bound.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified
