@@ -324,6 +324,40 @@ times their coefficients. The numbered subset identity identifies
 the output on every encoded formula.
 % lax end
 
+% lax begin Lax641446Proofs.ImageNumbering.number
+To number the image of an enumeration, keep the least preimage
+of each value. The number of earlier retained indices increases
+strictly on these representatives and gives consecutive labels.
+% lax end
+% lax begin Lax641446Proofs.ImageNumbering.machines
+Retain an index if no earlier entry is equal. Count all retained
+indices for the image size. For the label of a given target, count
+the retained indices through which the target has not yet appeared.
+These are bounded tests and counts.
+% lax end
+% lax begin Lax641446Proofs.SpanWriters.numbering
+For the matrix span enumerate all $q^m$ coefficient vectors as base
+$q$ numerals and form the corresponding sums of the $m$ outer
+products. Every matrix in the span occurs. Keeping the first
+occurrence of each matrix removes the ambiguity of its coefficients.
+% lax end
+% lax begin Lax641446Proofs.SpanWriters.machines
+Given entry readers, compute each sum entry by a bounded field loop
+and test equality over all pairs of coordinates. Apply the preceding
+counting procedure to compute the number of distinct matrices and
+the label of a target.
+% lax end
+% lax begin Lax641446Proofs.TowerSpanWriters.parameters
+The bound $m\le(q-r)rd$ gives
+$q^m\le (2^d)^{q(q-r)r}$. The address bound therefore permits
+writing even the full enumeration length in unary.
+% lax end
+% lax begin Lax641446Proofs.TowerSpanWriters.labels
+On every tape from which the same formula is extracted use the
+same pencil order. Given an entry reader for the computed pencil,
+the resulting numbering of the span agrees on all such tapes.
+% lax end
+
 \subsection*{Compiling the discrete samplers in Section 7}
 
 % lax begin Lax641446Proofs.ScoreWriters.verified

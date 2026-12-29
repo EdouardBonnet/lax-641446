@@ -88,6 +88,7 @@ import Lax641446.HistoryPath
 import Lax641446.HistoryProjection
 import Lax641446.HistorySplit
 import Lax641446.HistoryVariation
+import Lax641446.ImageNumbering
 import Lax641446.IntegerReplication
 import Lax641446.KeyEnumeration
 import Lax641446.KeyWriters
@@ -189,6 +190,7 @@ import Lax641446.SharedStages
 import Lax641446.SignedBackground
 import Lax641446.SignedLookups
 import Lax641446.SignedRectangles
+import Lax641446.SpanWriters
 import Lax641446.StageComparisons
 import Lax641446.StageFirstMoment
 import Lax641446.SumRectangles
@@ -261,6 +263,7 @@ import Lax641446.TowerRationalFiber
 import Lax641446.TowerScaledBasis
 import Lax641446.TowerSectionMap
 import Lax641446.TowerSeries
+import Lax641446.TowerSpanWriters
 import Lax641446.TowerSplit
 import Lax641446.TowerStability
 import Lax641446.TowerTestFamily
