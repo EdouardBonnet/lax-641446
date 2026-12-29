@@ -26,6 +26,7 @@ import Lax641446.Clusters
 import Lax641446.CoarseBackground
 import Lax641446.ColumnWriters
 import Lax641446.CommonDraws
+import Lax641446.CommonMenu
 import Lax641446.CommonWidthLoss
 import Lax641446.CompanionMatrices
 import Lax641446.CompanionStages

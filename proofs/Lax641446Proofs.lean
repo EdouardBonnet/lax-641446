@@ -26,6 +26,7 @@ import Lax641446Proofs.Clusters
 import Lax641446Proofs.CoarseBackground
 import Lax641446Proofs.ColumnWriters
 import Lax641446Proofs.CommonDraws
+import Lax641446Proofs.CommonMenu
 import Lax641446Proofs.CommonWidthLoss
 import Lax641446Proofs.CompanionMatrices
 import Lax641446Proofs.CompanionStages

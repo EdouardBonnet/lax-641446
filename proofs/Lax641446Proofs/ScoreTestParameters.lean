@@ -65,6 +65,22 @@ private theorem target_eq {b : ℕ} (D : BitSystem b) (u : Node D.count (fun j =
     | triple sg i => rfl
     | ordinary q => obtain ⟨j,i⟩ := q; rfl
 
+theorem equal_targets {b b' n : ℕ} (D : BitSystem b) (D' : BitSystem b') (ar : Fin n → ℕ)
+    (h : ∃ e : D.count=n, ∀ i, (D.test i).arity=ar (i.cast e))
+    (h' : ∃ e : D'.count=n, ∀ i, (D'.test i).arity=ar (i.cast e)) :
+    HEq (system D).target (system D').target := by
+  have same {c : ℕ} (E : BitSystem c) (hs : ∃ e : E.count=n, ∀ i, (E.test i).arity=ar (i.cast e)) :
+      sizes E=⟨n,ar⟩ := by
+    obtain ⟨eq,p⟩ := hs
+    subst n
+    exact congrArg (fun f => (⟨E.count,f⟩ : Sizes)) (funext p)
+  let T (s : Sizes) := fun i : Fin (nodes s) => target s (address.symm i)
+  have rep {c : ℕ} (E : BitSystem c) : (system E).target=T (sizes E) :=
+    funext fun i => target_eq E (address.symm i)
+  rw [rep D,rep D']
+  exact (show ∀ x y : Sizes, x=y → HEq (T x) (T y) from by rintro x _ rfl; rfl)
+    _ _ ((same D h).trans (same D' h').symm)
+
 private theorem honest_eq {b : ℕ} (D : BitSystem b) (R : Realization D) :
     (system D).honest=honest (sizes D) := by
   apply Finset.sum_congr rfl

@@ -13,6 +13,26 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 variable {q : ℕ} {A : Calibration q} {mix : ℝ} {E : Tests A mix}
 
+theorem matching (O : Ordinary E) :
+    ∃ (P : Draws A.common.queries) (R : Modes O → Draws A.common.queries × Draws A.common.queries)
+      (E' : Tests A mix), ∀ F, Public P R (E' F) ∧ (E' F).bits=(E F).bits ∧
+        ∃ e : (E' F).D.count=O.n+1, ∀ i, ((E' F).D.test i).arity=O.ar (i.cast e) := by
+  let line : Draws O.L.slots := O.first ▸ O.T 0
+  obtain ⟨D,hD⟩ := LineWriters.project O.L line
+  have all (F : Formula) : Inputs D O.T (E F).D (encodeFormula F) := by
+    refine ⟨?_,O.tests F⟩
+    apply hD _ (E F).D.walk.bit _ (O.field F)
+    obtain ⟨e,h⟩ := O.tests F
+    have zero : Sampled (O.T 0) (encodeFormula F) ((E F).D.test 0) := h 0
+    have changeArity {k l b : ℕ} (u : Draws k) (x : BitString)
+        (T : Lax641446.OrdinaryDecoding.Test b) (eq : k=l) (read : Sampled u x T) :
+        Sampled (eq ▸ u : Draws l) x T := by subst l; exact read
+    exact changeArity _ _ _ O.first zero
+  obtain ⟨P,R,E',h⟩ := FreshWriters.retaining D O.T O.room O.pos O.fit O.length E all
+  refine ⟨P,R,E',fun F => ⟨(h F).1,(h F).2.1,?_⟩⟩
+  obtain ⟨e,samplers⟩ := (h F).2.2.tests
+  exact ⟨e,fun i => (samplers i).choose⟩
+
 /--
 ---
 conclusion: Lax641446.ProgramReduction.samplers
@@ -25,18 +45,8 @@ every formula with the same list of algorithms.
 theorem samplers (O : Ordinary E) :
     ∃ (P : Draws A.common.queries) (R : Modes O → Draws A.common.queries × Draws A.common.queries)
       (E' : Tests A mix), ∀ F, Public P R (E' F) ∧ (E' F).bits=(E F).bits := by
-  let line : Draws O.L.slots := O.first ▸ O.T 0
-  obtain ⟨D,hD⟩ := LineWriters.project O.L line
-  have all (F : Formula) : Inputs D O.T (E F).D (encodeFormula F) := by
-    refine ⟨?_,O.tests F⟩
-    apply hD _ (E F).D.walk.bit _ (O.field F)
-    obtain ⟨e,h⟩ := O.tests F
-    have zero : Sampled (O.T 0) (encodeFormula F) ((E F).D.test 0) := h 0
-    have changeArity {k l b : ℕ} (u : Draws k) (x : BitString)
-        (T : Lax641446.OrdinaryDecoding.Test b) (eq : k=l) (read : Sampled u x T) :
-        Sampled (eq ▸ u : Draws l) x T := by subst l; exact read
-    exact changeArity _ _ _ O.first zero
-  exact FreshWriters.programs D O.T O.room O.pos O.fit O.length E all
+  obtain ⟨P,R,E',h⟩ := matching O
+  exact ⟨P,R,E',fun F => ⟨(h F).1,(h F).2.1⟩⟩
 
 /--
 ---

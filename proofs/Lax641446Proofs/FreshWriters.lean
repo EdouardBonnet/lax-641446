@@ -65,8 +65,9 @@ variable {C : Common} {mix lo up bd : ℝ}
 
 private theorem install {F : Formula} (E : Presentation C mix lo up bd F)
     (P : Draws C.queries) (R : Key t o c → Draws C.queries × Draws C.queries)
+    {D : Draws 4} {T : ∀ i, Draws (ar i)} (input : Inputs D T E.D (encodeFormula F))
     (ready : Ready P R E.M (encodeFormula F)) :
-    ∃ E' : Presentation C mix lo up bd F, Public P R E' ∧ E'.bits=E.bits := by
+    ∃ E' : Presentation C mix lo up bd F, Public P R E' ∧ E'.bits=E.bits ∧ Inputs D T E'.D (encodeFormula F) := by
   obtain ⟨et,eo,ec,⟨d,hd,u,read,law⟩,fresh⟩ := ready
   unfold Joint at fresh
   choose sizes pos v w l r pair using fresh
@@ -81,7 +82,37 @@ private theorem install {F : Formula} (E : Presentation C mix lo up bd F)
       rw [← pair m]
       exact law_eq _ _ (fun g => by simp only [mean_map,pairLaw,pairEval]) }
   let S : UniformSeeds A := ⟨d,hd,u,rfl,sizes,pos,fun m j => (v m j,w m j),fun _ => rfl⟩
-  exact ⟨{ E with sampler := A, publicSeeds := S },⟨et,eo,ec,read,fun m => ⟨l m,r m⟩⟩,rfl⟩
+  exact ⟨{ E with sampler := A, publicSeeds := S },⟨et,eo,ec,read,fun m => ⟨l m,r m⟩⟩,rfl,input⟩
+
+theorem retaining (D : Draws 4) (T : ∀ i, Draws (ar i))
+    (room : 8≤k) (pos : ∀ i, 0<ar i) (fit : ∀ i, ar i≤k) (len : C.queries=C.length*k)
+    (E : ∀ F, Presentation C mix lo up bd F) (h : ∀ F, Inputs D T (E F).D (encodeFormula F)) :
+    ∃ (P : Draws C.queries)
+      (R : Key (Fintype.card (Node n ar)) (Fintype.card (Arrow n ar)) (C.length-1) →
+        Draws C.queries × Draws C.queries)
+      (E' : ∀ F, Presentation C mix lo up bd F),
+      ∀ F, Public P R (E' F) ∧ (E' F).bits=(E F).bits ∧ Inputs D T (E' F).D (encodeFormula F) := by
+  obtain ⟨V,U,good⟩ := PrimitiveWriters.primitive D T room pos fit
+  have ht : 0<Fintype.card (Node n ar) := Fintype.card_pos_iff.mpr ⟨.inl .one⟩
+  have run := menu D ht V U (C.length-1)
+  have eq : C.length-1+1=C.length := by have := C.length_ge; omega
+  have dim : (C.length-1+1)*k=C.queries := by rw [eq,← len]
+  rw [dim] at run
+  obtain ⟨P,R,hR⟩ := run
+  have each (F : Formula) : ∃ E' : Presentation C mix lo up bd F, Public P R E' ∧ E'.bits=(E F).bits ∧ Inputs D T E'.D (encodeFormula F) := by
+    have hc : (E F).M.context=C.length-1 := by rw [← (E F).length_eq]; omega
+    have hb : D.bits (encodeFormula F)=(E F).bits := by
+      obtain ⟨_,_,_,_,r⟩ := (h F).tuple
+      exact r.bits
+    obtain ⟨v,u⟩ := good _ _ (h F)
+    rw [← (E F).source] at v u
+    have unif : ∀ h : Nonempty (Fin (E F).M.system.types), (E F).M.system.mix = uniform _ h := by
+      rw [(E F).source]
+      intro h
+      rfl
+    exact install (E F) P R (h F) (hR _ _ hc hb unif v u)
+  choose E' hE using each
+  exact ⟨P,R,E',hE⟩
 
 /--
 ---
@@ -100,27 +131,8 @@ theorem programs (D : Draws 4) (T : ∀ i, Draws (ar i))
         Draws C.queries × Draws C.queries)
       (E' : ∀ F, Presentation C mix lo up bd F),
       ∀ F, Public P R (E' F) ∧ (E' F).bits=(E F).bits := by
-  obtain ⟨V,U,good⟩ := PrimitiveWriters.primitive D T room pos fit
-  have ht : 0<Fintype.card (Node n ar) := Fintype.card_pos_iff.mpr ⟨.inl .one⟩
-  have run := menu D ht V U (C.length-1)
-  have eq : C.length-1+1=C.length := by have := C.length_ge; omega
-  have dim : (C.length-1+1)*k=C.queries := by rw [eq,← len]
-  rw [dim] at run
-  obtain ⟨P,R,hR⟩ := run
-  have each (F : Formula) : ∃ E' : Presentation C mix lo up bd F, Public P R E' ∧ E'.bits=(E F).bits := by
-    have hc : (E F).M.context=C.length-1 := by rw [← (E F).length_eq]; omega
-    have hb : D.bits (encodeFormula F)=(E F).bits := by
-      obtain ⟨_,_,_,_,r⟩ := (h F).tuple
-      exact r.bits
-    obtain ⟨v,u⟩ := good _ _ (h F)
-    rw [← (E F).source] at v u
-    have unif : ∀ h : Nonempty (Fin (E F).M.system.types), (E F).M.system.mix = uniform _ h := by
-      rw [(E F).source]
-      intro h
-      rfl
-    exact install (E F) P R (hR _ _ hc hb unif v u)
-  choose E' hE using each
-  exact ⟨P,R,E',hE⟩
+  obtain ⟨P,R,E',hE⟩ := retaining D T room pos fit len E h
+  exact ⟨P,R,E',fun F => ⟨(hE F).1,(hE F).2.1⟩⟩
 
 end
 end Lax641446Proofs.FreshWriters
