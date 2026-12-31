@@ -91,12 +91,12 @@ theorem exceptional [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s)
   change (∀ i, regular (K:=K) ((incl K PowerSeries.X)^B • b i)) → _
   intro clear
   obtain ⟨c,δ,lattice,_,_,order⟩ :=
-    Lax641446Proofs.TowerLocalBasis.exceptional s positive n L liftable a bad
+    Lax641446.TowerLocalBasis.exceptional s positive n L liftable a bad
   have reg : (b.toMatrix c).det∈Set.range (incl K) := by
-    apply (Lax641446Proofs.TowerIntegralCriterion.nonnegative _).mpr
+    apply (Lax641446.TowerIntegralCriterion.nonnegative _).mpr
     rw [show (b.toMatrix c).det.order=δ from order]
     exact Int.natCast_nonneg _
-  exact sandwich b c lattice reg B clear
+  exact Lax641446.TowerCoordinateBounds.sandwich b c lattice reg B clear
 
 end
 end Lax641446Proofs.TowerCoordinateBounds

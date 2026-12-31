@@ -66,7 +66,7 @@ theorem match_probability (M : Tests b) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1
     (m : Mode M) (τ : Fin J → Bool) :
     (trial M J α h0 h1).real ({some (m,τ,true)} ×ˢ (Set.univ : Set (Data b))) =
       α/(2*modes M*2^J) := by
-  rw [measureReal_def,(distribution M J α h0 h1).2 _ _ MeasurableSet.univ,measure_univ,mul_one,
+  rw [measureReal_def,(Lax641446.ScorePathMenu.distribution M J α h0 h1).2 _ _ MeasurableSet.univ,measure_univ,mul_one,
     ENNReal.toReal_ofReal ((labels M J α h0 h1).nonnegative _)]
   change α/(Fintype.card (Tag M J):ℝ) = _
   congr 1

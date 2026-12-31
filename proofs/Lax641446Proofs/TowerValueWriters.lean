@@ -74,10 +74,10 @@ theorem entries {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q 
     ∃ V : Table K, Lax641446.SpanWriters.Reads e V ∧ ∀ F (t : Fin (sizeOfList e s (width F)))
       (a : Fin (dimension (2^s) (level s (width F)))),
       V (encodeFormula F) t a=matrix e s (level s (width F)) t a := by
-  obtain ⟨V,hV,ok⟩ := TowerTupleWriters.coordinates e s pos size
+  obtain ⟨V,hV,ok⟩ := Lax641446.TowerTupleWriters.coordinates e s pos size
   obtain ⟨n,hn,eq⟩ := machineLevel (2^s)
   have hr : 2≤2^s := Nat.one_lt_pow pos.ne' (by decide)
-  obtain ⟨H,hH,he⟩ := machine (TowerParameterWriters.parameters (2^s) q hr).2.2.1
+  obtain ⟨H,hH,he⟩ := machine (Lax641446.TowerParameterWriters.parameters (2^s) q hr).2.2.1
   refine ⟨_,MatrixTape.toReads e (read_fp (2^s) hn hH (access hV)),fun F t a => ?_⟩
   rw [eq,he]
   exact correct e s _ t a _ (ok F t)

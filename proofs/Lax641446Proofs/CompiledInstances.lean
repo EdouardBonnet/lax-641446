@@ -21,7 +21,7 @@ theorem score_experiments (q : ℕ) (hq : 0 < q) :
     Writers (fun F => (T F).core κ) ∧
     (∀ F, Lax641446.FiniteWeights.total (T F).comparison.law ≤ (W : ℝ)) ∧
     (∀ F, Satisfiable F → (T F).Yes) ∧ (∀ F, ¬ Satisfiable F → (T F).No κ) := by
-  obtain ⟨κ,W,X,large,writes,budget,yes,no⟩ := Lax641446Proofs.CompiledInstances.analytic_experiments q hq
+  obtain ⟨κ,W,X,large,writes,budget,yes,no⟩ := Lax641446.CompiledInstances.analytic_experiments q hq
   refine ⟨κ,W,fun F => (X F).tables,large,writes,fun F => ?_,fun F h => ?_,
     fun F h => (X F).negative_transfer κ (Lax641446.AnalyticSoundness.rejects (X F) κ (no F h))⟩
   · have mass := (X F).comparison.integrate (fun _ => 1)

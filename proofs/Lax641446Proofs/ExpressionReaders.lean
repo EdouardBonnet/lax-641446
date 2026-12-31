@@ -122,7 +122,7 @@ theorem main [CharP K 2] (D : Data e s μ) (src : Polytime c encodeFormula F) (b
         funext fun x => False.elim (Nat.not_lt_zero _ (hi x))
       rw [eq]
       exact ha
-    · exact readItem (AddressReaders.machine c F src A ha a)
+    · exact readItem (Lax641446.AddressReaders.machine c F src A ha a)
   cases b with
   | boolean => exact ((assign 0).join (assign 0) (·*·)).join (assign 0) (·-·)
   | first a =>

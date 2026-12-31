@@ -29,7 +29,7 @@ theorem rates (D : BitSystem b) (same : M.system=system D) (w : Assignment b) (g
   cases v with
   | none => simpa only [vertical,target,Tests.p,same,Lax641446.TruthSlots.repeated] using Lax641446Proofs.TruthSlots.truth_rate D (M.context+1) w good
   | some v =>
-    have R := Classical.choice (Lax641446Proofs.PrimitiveFamily.build D)
+    have R := Classical.choice (Lax641446.PrimitiveFamily.build D)
     have calibrated : ∀ i, mean (M.system.law i) (fun r => indicator (r w)) = M.system.target i := by
       rw [same]
       exact R.evaluates w good
@@ -192,7 +192,7 @@ theorem witness (P : Sampler M k) (D : BitSystem b) (same : M.system=system D) (
   let μ := Measure.pi (fun _ : Fin (n+r) => ρ)
   let ν := Measure.pi (fun _ : Fin n => ρ)
   let β := beta M J α
-  have pr : IsProbabilityMeasure ρ := (Lax641446Proofs.PresentedTrials.distribution P J α h0.le h1).1
+  have pr : IsProbabilityMeasure ρ := (Lax641446.PresentedTrials.distribution P J α h0.le h1).1
   have pμ : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure (Measure.pi (fun _ : Fin (n+r) => ρ)))
   have pν : IsProbabilityMeasure ν := inferInstanceAs (IsProbabilityMeasure (Measure.pi (fun _ : Fin n => ρ)))
   have ppos : 0 < M.p := pow_pos M.honest_pos _
@@ -200,8 +200,8 @@ theorem witness (P : Sampler M k) (D : BitSystem b) (same : M.system=system D) (
   have bpos : 0 < β := by dsimp [β,beta]; positivity
   have hnr : 0 < n+r := by omega
   have m := measurable_hits M k J w
-  have honest := rates D same w good
-  have avg := means P J α h0.le h1 w honest
+  have honest := Lax641446.MarkedTrials.rates D same w good
+  have avg := Lax641446.MarkedTrials.means P J α h0.le h1 w honest
   have ff := front_law ρ n r
   let A (a : Family M J) := front n r ⁻¹' event (tagMatch (k := k) a.1 a.2) β
   let B (a : Family M J) : Set (Fin (n+r) → Sample M k J) := match a.1 with
@@ -209,7 +209,7 @@ theorem witness (P : Sampler M k) (D : BitSystem b) (same : M.system=system D) (
     | .inr _ => ∅
   have plain (a : Family M J) : μ.real (A a) ≤ 1/(n*β) := by
     rw [show μ.real (A a) = ν.real (event (tagMatch a.1 a.2) β) from ff.measureReal_preimage (event_m _ (m.1 _ _) _).nullMeasurableSet]
-    exact Lax641446Proofs.ScoreMarking.tail _ _ (fun _ => m.1 _ _) hn β bpos (fun _ => (avg.1 _ _).le)
+    exact Lax641446.ScoreMarking.tail _ _ (fun _ => m.1 _ _) hn β bpos (fun _ => (avg.1 _ _).le)
   have hits (a : Family M J) : μ.real (B a) ≤ 1/(n*β*least) := by
     obtain ⟨mode,d⟩ := a
     cases mode with
@@ -219,23 +219,23 @@ theorem witness (P : Sampler M k) (D : BitSystem b) (same : M.system=system D) (
       rw [ff.measureReal_preimage (event_m _ (m.2.1 v d) _).nullMeasurableSet]
       have tnon : 0 ≤ target M v := (honest v) ▸ mean_nonneg _ (fun q => by cases q w <;> simp [indicator])
       by_cases pos : 0 < target M v
-      · apply (Lax641446Proofs.ScoreMarking.tail (fun _ : Fin n => ρ) _ (fun _ => m.2.1 v d) hn (β*target M v) (mul_pos bpos pos) (fun _ => (avg.2.1 v d).le)).trans
+      · apply (Lax641446.ScoreMarking.tail (fun _ : Fin n => ρ) _ (fun _ => m.2.1 v d) hn (β*target M v) (mul_pos bpos pos) (fun _ => (avg.2.1 v d).le)).trans
         apply one_div_le_one_div_of_le (by positivity)
         rw [←mul_assoc]
         exact mul_le_mul_of_nonneg_left (floor v pos) (by positivity)
       · have zero : target M v=0 := le_antisymm (le_of_not_gt pos) tnon
-        have no := Lax641446Proofs.ScoreMarking.zero (fun _ : Fin n => ρ) (fun _ => verticalHit v d w) (fun _ => m.2.1 v d)
+        have no := Lax641446.ScoreMarking.zero (fun _ : Fin n => ρ) (fun _ => verticalHit v d w) (fun _ => m.2.1 v d)
           (fun _ => by simpa [zero] using avg.2.1 v d)
         simp only [zero,mul_zero,event,measureReal_def,no,ENNReal.toReal_zero]; positivity
   have sh : μ.real (event (sharedHit w) M.p) ≤ 1/((n+r:ℕ)*M.p) :=
-    Lax641446Proofs.ScoreMarking.tail (fun _ : Fin (n+r) => ρ) _ (fun _ => m.2.2) hnr M.p ppos (fun _ =>
+    Lax641446.ScoreMarking.tail (fun _ : Fin (n+r) => ρ) _ (fun _ => m.2.2) hnr M.p ppos (fun _ =>
       (avg.2.2).le.trans (mul_le_of_le_one_left ppos.le (by linarith)))
   let K := Fintype.card (Family M J)
   let e : Fin K ≃ Family M J := (Fintype.equivFin _).symm
   have samefrac : 2/((2*(n+r):ℕ)*M.p) = 1/((n+r:ℕ)*M.p) := by
     rw [Nat.cast_mul,Nat.cast_ofNat,mul_assoc]
     field_simp
-  have sum := Lax641446Proofs.ScoreMarking.marked μ K n (2*(n+r)) β M.p least (A ∘ e) (B ∘ e) (event (sharedHit w) M.p)
+  have sum := Lax641446.ScoreMarking.marked μ K n (2*(n+r)) β M.p least (A ∘ e) (B ∘ e) (event (sharedHit w) M.p)
     bpos hl hu (fun i => plain (e i)) (fun i => hits (e i)) (sh.trans_eq samefrac.symm)
   have card : K = modes M*2^J := by simp [K,Mode,modes]; omega
   have unionA : (⋃ i, (A ∘ e) i) = ⋃ a, A a := e.surjective.iUnion_comp A
@@ -263,7 +263,7 @@ theorem cell_event {l : ℕ} (M : Tests b) (k n r : ℕ) (α : ℝ) (old : Names
     (x : Fin (n+r) → Sample M k (2^l)) (w : Assignment b) :
     cell (refine old (fun i => questions (x i))) w ∈ marks M k n r α old x ↔ x ∈ marked M k (2^l) n r α w := by
   let z := cell (refine old (fun i => questions (x i))) w
-  have read := (Lax641446Proofs.ScoreCells.refinement old (fun i => questions (x i)) w).2
+  have read := (Lax641446.ScoreCells.refinement old (fun i => questions (x i)) w).2
   have primary (i : Fin (n+r)) : (x i).1.1.test (answers z i 0) = (x i).1.1.eval w := by
     rw [show answers z i 0 = _ from read i 0]
     rfl
@@ -317,9 +317,9 @@ theorem funded {l : ℕ} (P : Sampler M k) (D : BitSystem b) (same : M.system=sy
     dsimp [r]; omega
   have h0 : (0:ℝ) < S.replacement := by exact_mod_cast paid.rate_pos
   have h1 : (S.replacement:ℝ) ≤ 1 := paid.rate_half.trans (by norm_num)
-  have est := witness P D same w good (2^l) S.batch r paid.batch_pos S.replacement U.least h0 h1 U.least_pos hu floor
+  have est := Lax641446.MarkedTrials.witness P D same w good (2^l) S.batch r paid.batch_pos S.replacement U.least h0 h1 U.least_pos hu floor
   have mass : {x | cell (refine old (fun i => questions (x i))) w ∈ marks M k S.batch r S.replacement old x} =
-      Lax641446.MarkedTrials.marked M k (2^l) S.batch r S.replacement w := Set.ext fun x => cell_event M k S.batch r _ old x w
+      Lax641446.MarkedTrials.marked M k (2^l) S.batch r S.replacement w := Set.ext fun x => Lax641446.MarkedTrials.cell_event M k S.batch r _ old x w
   have bm : 0 < beta M (2^l) S.replacement := by
     have pm : 0 < modes M := by unfold modes; omega
     unfold beta; positivity
@@ -352,13 +352,13 @@ theorem raw_bound {n : ℕ} (ξ : ℝ) (pos : 0 < ξ) (A : Finset (Fin n)) (u : 
     ∑ i ∈ A, |gradient ξ F u i| ≤ markedRaw ξ A u F := by
   cases n with
   | zero => simp [markedRaw,Finset.eq_empty_of_isEmpty A]
-  | succ n => exact Finset.sum_le_sum fun i _ => (Lax641446Proofs.CellSmoothing.coordinate ξ pos F mf C cap u i).2
+  | succ n => exact Finset.sum_le_sum fun i _ => (Lax641446.CellSmoothing.coordinate ξ pos F mf C cap u i).2
 
 private theorem raw_linear {n : ℕ} (ξ : ℝ) (pos : 0 < ξ) (A : Finset (Fin n)) (u : Vec n) (j : Fin n) (c : ℝ) :
     markedRaw ξ A u (fun v => c+v j) = if j ∈ A then 1 else 0 := by
   cases n with
   | zero => exact Fin.elim0 j
-  | succ n => simp [markedRaw,Lax641446Proofs.CellSmoothing.truth ξ pos,Finset.sum_ite_eq']
+  | succ n => simp [markedRaw,Lax641446.CellSmoothing.truth ξ pos,Finset.sum_ite_eq']
 
 theorem marked_m (M : Tests b) (k J n r : ℕ) (α : ℝ) (w : Assignment b) :
     MeasurableSet (Lax641446.MarkedTrials.marked M k J n r α w) := by
@@ -389,7 +389,7 @@ theorem raw_witness {l : ℕ} (M : Tests b) (k n r : ℕ) (α ξ : ℝ) (pos : 0
     (∫ x, markedRaw ξ (marks M k n r α old x) (shift x)
       (fun v => base x+v (cell (refine old (fun i => questions (x i))) w)) ∂μ) =
         μ.real (Lax641446.MarkedTrials.marked M k (2^l) n r α w) := by
-  simp only [raw_linear ξ pos,cell_event]
+  simp only [raw_linear ξ pos,Lax641446.MarkedTrials.cell_event]
   change (∫ x, (Lax641446.MarkedTrials.marked M k (2^l) n r α w).indicator (fun _ => (1:ℝ)) x ∂μ) = _
   simp [integral_indicator (marked_m M k (2^l) n r α w)]
 

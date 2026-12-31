@@ -142,7 +142,7 @@ theorem kernel {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q :
       agree (m z) (m z) (transition m A z t B) (transition m A z t C) := by
     apply same_rows.mp
     rw [transition,step_eq,step_eq,same_rows.mpr h]
-  have run := MatrixIteration.run e m m n start (transition m A) hm hm hn beginRead localStep
+  have run := Lax641446.MatrixIteration.run e m m n start (transition m A) hm hm hn beginRead localStep
   have machine (u : BitString → BitString) (i : BitString → ℕ) (B : Table K)
       (hu : Polytime id id u) (hi : Polytime id unary i) (hB : Reads e B) :
       Reads e (fun z => transition m A (u z) (i z) (B z)) := by

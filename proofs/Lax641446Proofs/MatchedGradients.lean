@@ -34,7 +34,7 @@ private theorem sum_paid (D : Test H M) (eq : n+r=D.count) (h : Score b → Bool
     change (if x∈E ∨ ¬∃ w, Lax641446.HistoryPath.address H.history t x w=u then |vector (M:=M) H h t x u| else 0)=0
     by_cases yes : ∃ w, Lax641446.HistoryPath.address H.history t x w=u
     · exact if_neg (not_or.mpr ⟨bad,not_not.mpr yes⟩)
-    · rw [if_pos (Or.inr yes),Lax641446Proofs.TimedSlot.empty H t valid x h mh u (fun w eq => yes ⟨w,eq⟩),abs_zero]
+    · rw [if_pos (Or.inr yes),Lax641446.TimedSlot.empty H t valid x h mh u (fun w eq => yes ⟨w,eq⟩),abs_zero]
 
 theorem range (D : Test H M) (eq : n+r=D.count) (hn : 0<n) (x : History H M)
     (a : Sample M k (2^(endSize k 0 D.pre)) → Bool) : 0≤frequency D eq x a ∧ frequency D eq x a≤1 := by
@@ -90,7 +90,7 @@ theorem defect (D : Test H M) (eq : n+r=D.count) (hn : 0<n) (h : Score b → Boo
   have bound := range D eq hn x (tagMatch m d)
   have off (u) (good : u∉paid D eq x) : frequency D eq x (tagMatch m d)≤2*β :=
     freq_le D eq hn x β _ (fun hit => small D eq x u good (Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨(m,d),hit⟩))))
-  have dec := Lax641446Proofs.ScorePathForcing.defect (paid D eq x) K sgn hs β _ pos bound.1 bound.2 off
+  have dec := Lax641446.ScorePathForcing.defect (paid D eq x) K sgn hs β _ pos bound.1 bound.2 off
   rw [show (∑ u ∈ paid D eq x, |K u|)=markedMass D eq h x from sum_paid D eq h mh x] at dec
   exact dec
 
@@ -116,7 +116,7 @@ theorem hit (D : Test H M) (eq : n+r=D.count) (hn : 0<n) (h : Score b → Bool) 
   have off (u) (good : u∉paid D eq x) : frac u≤2*β*target M v := by
     apply le_trans (freq_le D eq hn x (β*target M v) _ ?_) (by ring_nf; rfl)
     exact fun hit => small D eq x u good (Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨(.inl v,d),hit⟩)))
-  have bd := Lax641446Proofs.ScorePathForcing.hit (paid D eq x) K frac β (target M v) pos
+  have bd := Lax641446.ScorePathForcing.hit (paid D eq x) K frac β (target M v) pos
     (Lax641446Proofs.WidthThreshold.target_nonneg M v) (fun u => (range D eq hn x _).2) off
   rw [show (∑ u ∈ paid D eq x, |K u|)=markedMass D eq h x from sum_paid D eq h mh x] at bd
   exact bd

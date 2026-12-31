@@ -103,7 +103,7 @@ private theorem ev {b q : ℕ} (D : Four q) (L : Fin q → Bool → Program b 2)
     (sg : Bool) (x : Fin D.seeds × EvenTargets) : (eventP D L sg x).eval = event D R sg x := by
   funext w
   unfold eventP
-  rw [combine]
+  rw [Lax641446.PrimitivePrograms.combine]
   cases sg <;> simp [event,matchEvent,conjunction,h]
 
 private def tripleP {b : ℕ} (i : Fin 3) (x : Sample b) (sg : Bool) : Program b 2 :=
@@ -118,11 +118,11 @@ private theorem te {b : ℕ} (sg : Bool) (x : Sample b) :
     (tripleEvent sg x).eval = hit Lax641446.OrdinaryDecoding.literal Lax641446.OrdinaryDecoding.sumLiteral sg x := by
   funext w
   unfold tripleEvent
-  rw [combine]
+  rw [Lax641446.PrimitivePrograms.combine]
   cases sg <;> simp [hit,conjunction,tr]
 
 private theorem pad_eq {b k n : ℕ} (P : Program b k) (le : k ≤ n) : (pad P le).eval=P.eval :=
-  funext (operations P le)
+  funext (Lax641446.PrimitivePrograms.operations P le)
 
 private theorem types {b k : ℕ} (D : BitSystem b) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k)
     (n : Name D.count) : sampledFrom (Input D) (Program.eval (b := b) (k := k)) (typeOf D n).law := by
@@ -140,16 +140,16 @@ private theorem types {b k : ℕ} (D : BitSystem b) (room : 8 ≤ k) (fits : ∀
     cases p
     · exact seed _ _ _ (fun x => pad (eventP D.four literal sg x) room)
         (fun x => (pad_eq ..).trans (ev _ _ _ lit _ x))
-        (fun h => rational_joint (Lax641446Proofs.FiniteSeedLaws.bit_laws D h).1 (rational_uniform _ _))
+        (fun h => rational_joint (Lax641446.FiniteSeedLaws.bit_laws D h).1 (rational_uniform _ _))
     · let L : Fin (b*b) → Bool → Program b 2 := fun i a => pairLiteral (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2 a
       exact seed _ _ _ (fun x => pad (eventP (Lax641446.SumRectangles.cross D.four) L sg x) room)
         (fun x => (pad_eq ..).trans (ev _ _ _ (fun i a => pair ..) _ x))
-        (fun h => rational_joint (rational_cross _ (Lax641446Proofs.FiniteSeedLaws.bit_laws D h).1) (rational_uniform _ _))
+        (fun h => rational_joint (rational_cross _ (Lax641446.FiniteSeedLaws.bit_laws D h).1) (rational_uniform _ _))
   | triple sg =>
     exact seed _ _ _ (fun x => pad (tripleEvent sg x) (by omega)) (fun x => (pad_eq ..).trans (te sg x)) (fun _ => rational_triple _ _)
   | ordinary j =>
     exact seed _ _ _ (fun x => pad (ordinary (D.test j) x.1 x.2) (fits j))
-      (fun x => (pad_eq ..).trans (ord _ x.1 x.2)) (fun h => rational_joint ((Lax641446Proofs.FiniteSeedLaws.bit_laws D h).2 j) (rational_uniform _ _))
+      (fun x => (pad_eq ..).trans (ord _ x.1 x.2)) (fun h => rational_joint ((Lax641446.FiniteSeedLaws.bit_laws D h).2 j) (rational_uniform _ _))
 
 private def orderedPair {α : Type} (sg : Bool) (a b : α) := if sg then (a,b) else (b,a)
 
@@ -173,10 +173,10 @@ private theorem orders {b k : ℕ} (D : BitSystem b) (room : 8 ≤ k) (fits : �
   cases o with
   | tuple paired sg i =>
     cases paired
-    · exact four_pair D.four literal _ lit room sg i (fun h => (Lax641446Proofs.FiniteSeedLaws.bit_laws D h).1)
+    · exact four_pair D.four literal _ lit room sg i (fun h => (Lax641446.FiniteSeedLaws.bit_laws D h).1)
     · let L : Fin (b*b) → Bool → Program b 2 := fun i a => pairLiteral (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2 a
       exact four_pair (Lax641446.SumRectangles.cross D.four) L _ (fun i a => pair ..) room sg i
-        (fun h => rational_cross _ (Lax641446Proofs.FiniteSeedLaws.bit_laws D h).1)
+        (fun h => rational_cross _ (Lax641446.FiniteSeedLaws.bit_laws D h).1)
   | triple sg i =>
     refine seed _ _ _ (fun x => orderedPair sg (pad (tripleEvent sg x) (by omega))
       (pad (tripleP i x sg) (by omega))) ?_ (fun _ => rational_triple _ _)
@@ -187,7 +187,7 @@ private theorem orders {b k : ℕ} (D : BitSystem b) (room : 8 ≤ k) (fits : �
     obtain ⟨j,i⟩ := v
     let T := D.test j
     exact seed _ _ _ (fun x => (pad (ordinary T x.1 x.2) (fits j),pad (literal (T.query x.1 i) (x.2 i)) (by omega)))
-      (fun x => by simp [pairEval,pad_eq,ord,lit,T]) (fun h => rational_joint ((Lax641446Proofs.FiniteSeedLaws.bit_laws D h).2 j) (rational_uniform _ _))
+      (fun x => by simp [pairEval,pad_eq,ord,lit,T]) (fun h => rational_joint ((Lax641446.FiniteSeedLaws.bit_laws D h).2 j) (rational_uniform _ _))
 
 /--
 ---
@@ -272,7 +272,7 @@ private def conjP {b k n : ℕ} (x : Fin n → Program b k) :=
 
 private theorem conj_read {b k n : ℕ} (x : Fin n → Program b k) :
     (conjP x).eval = conjunction (fun i => (x i).eval) := by
-  funext w; unfold conjP; rw [combine]; rfl
+  funext w; unfold conjP; rw [Lax641446.PrimitivePrograms.combine]; rfl
 
 private theorem conjunctions {b k n : ℕ} {req : Prop} (P : Fin n → Law (Predicate b))
     (h : ∀ i, sampledFrom req (Program.eval (b := b) (k := k)) (P i)) :
@@ -311,7 +311,7 @@ theorem menu_seeds {b k : ℕ} (M : Tests b) (D : BitSystem b) (same : M.system 
     let t := M.context+1
     (∀ v, sampledFrom (Input D) (Program.eval (b := b) (k := t*k)) (Lax641446.WidthThreshold.vertical M v)) ∧
     (∀ m, sampledFrom (Input D) (pairEval (b := b) (k := t*k)) (Lax641446.ScorePathMenu.draw M m)) := by
-  obtain ⟨hP,hO⟩ := primitive_seeds D room fits
+  obtain ⟨hP,hO⟩ := Lax641446.PrimitivePrograms.primitive_seeds D room fits
   have types : ∀ i, sampledFrom (Input D) (Program.eval (b := b) (k := k)) (M.system.law i) := by rw [same]; exact hP
   have orders : ∀ i, sampledFrom (Input D) (pairEval (b := b) (k := k)) (M.system.pair i) := by rw [same]; exact hO
   have vertical (v : Lax641446.WidthThreshold.Vertical M) :
@@ -342,7 +342,7 @@ joint endpoint laws for every bit system.
 theorem primitive {b k : ℕ} (D : BitSystem b) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
     (∀ i, bounded (Program.eval (b := b) (k := k)) ((system D).law i)) ∧
     (∀ j, bounded (pairEval (b := b) (k := k)) ((system D).pair j)) := by
-  obtain ⟨p,q⟩ := primitive_seeds D room fits
+  obtain ⟨p,q⟩ := Lax641446.PrimitivePrograms.primitive_seeds D room fits
   exact ⟨fun i => forget (p i),fun j => forget (q j)⟩
 
 /--
@@ -357,7 +357,7 @@ theorem menu {b k : ℕ} (M : Tests b) (D : BitSystem b) (same : M.system=system
     let t := M.context+1
     (∀ v, bounded (Program.eval (b := b) (k := t*k)) (Lax641446.WidthThreshold.vertical M v)) ∧
     (∀ m, bounded (pairEval (b := b) (k := t*k)) (Lax641446.ScorePathMenu.draw M m)) := by
-  obtain ⟨p,q⟩ := menu_seeds M D same room fits
+  obtain ⟨p,q⟩ := Lax641446.PrimitivePrograms.menu_seeds M D same room fits
   exact ⟨fun v => forget (p v),fun m => forget (q m)⟩
 
 end

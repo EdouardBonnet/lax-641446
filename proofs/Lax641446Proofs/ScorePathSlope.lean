@@ -71,7 +71,7 @@ theorem expected {Z : Type} [MeasurableSpace Z] (P : Measure Z)
   have id : Integrable (fun x => 2*d x) P := cost.const_mul 2
   calc
     _ ≤ ∫ x, (ℓ x+h x)+2*d x ∂P := integral_mono ab (isum.add id) (fun x =>
-      decrease (f x) _ _ _ _ _ (sign x) (speed x) (path x) (di x) (ld x))
+      Lax641446.ScorePathSlope.decrease (f x) _ _ _ _ _ (sign x) (speed x) (path x) (di x) (ld x))
     _ = ((∫ x, ℓ x ∂P)+(∫ x, h x ∂P))+2*(∫ x, d x ∂P) := by
       rw [integral_add isum id,integral_add (show Integrable ℓ P from li) (show Integrable h P from ri),
         integral_const_mul]

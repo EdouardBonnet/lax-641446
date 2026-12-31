@@ -35,15 +35,15 @@ theorem speed (D : Test H M) (v : Vertical M) (σ : History H M → Descriptor D
   let w := representative D yu c
   let o := previous Fin.elim0 D.pre D.stage D.post (D.split ▸ y.2)
   have at_u (w') : addr yu w'=addr y w' := by
-    rw [show yu=Lax641446.TimedSlot.curve D i y u from (Lax641446Proofs.ForcedVelocity.curve D (.inl v) σ x u).symm]
-    exact (Lax641446Proofs.TimedSlot.change D i y u u).2.2 w'
+    rw [show yu=Lax641446.TimedSlot.curve D i y u from (Lax641446.ForcedVelocity.curve D (.inl v) σ x u).symm]
+    exact (Lax641446.TimedSlot.change D i y u u).2.2 w'
   change |velocity D i y c|≤2*indicator (hit D i yu c)
   by_cases occupied : ∃ a, addr yu a=c
   · have at_w : addr yu w=c := by
       dsimp only [addr] at occupied
       simpa only [addr,w,representative,dif_pos occupied] using occupied.choose_spec
     have old : addr y w=c := (at_u w).symm.trans at_w
-    have cell_speed : velocity D i y c=slope D i y w := old ▸ Lax641446Proofs.TimedSlot.cells D i y w
+    have cell_speed : velocity D i y c=slope D i y w := old ▸ Lax641446.TimedSlot.cells D i y w
     have tagged : (Lax641446.SharedSlotPath.sample D i y).2=(some (.inl v,σ x.1.1,true),x.2) := Lax641446Proofs.SharedConditioning.sample_redraw D i _
     have retagged : (Lax641446.SharedSlotPath.sample D i yu).2=(some (.inl v,σ x.1.1,true),(retime D x u).2) :=
       Lax641446Proofs.SharedConditioning.sample_redraw D i _
@@ -88,15 +88,15 @@ theorem change (D : Test H M) (P : Sampler M k) (v : Vertical M) (σ : History H
   have rg : Regular g := (Lax641446Proofs.ScoreMarginals.reg_sum Finset.univ _ (fun c _ => (rk c).scale (V c))).scale s
   have rm : Regular mass := (Lax641446Proofs.VerticalMatch.mass_regular D P x.1.2 h mh).comp my
   have pt (u) : |g u|≤2*s*mass u := by
-    have bd (c) := mul_le_mul_of_nonneg_right (speed D v σ x u c) (abs_nonneg (K u c))
+    have bd (c) := mul_le_mul_of_nonneg_right (Lax641446.VerticalPath.speed D v σ x u c) (abs_nonneg (K u c))
     change |s*∑ c, V c*K u c|≤2*s*∑ c, |K u c| *indicator (hit D x.1.2 (y u) c)
     rw [abs_mul,abs_of_nonneg sc,mul_comm 2 s,mul_assoc,Finset.mul_sum]
     apply mul_le_mul_of_nonneg_left ((Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum fun c _ => ?_)) sc
     rw [abs_mul]
     exact (bd c).trans_eq (by ring)
   have deriv (u : ℝ) : HasDerivAt F (g u) u := by
-    have path := Lax641446Proofs.TimedSlot.derivative D x.1.2 y₀ h mh u
-    have eq (a) : Lax641446.TimedSlot.curve D x.1.2 y₀ a=y a := Lax641446Proofs.ForcedVelocity.curve D (.inl v) σ x a
+    have path := Lax641446.TimedSlot.derivative D x.1.2 y₀ h mh u
+    have eq (a) : Lax641446.TimedSlot.curve D x.1.2 y₀ a=y a := Lax641446.ForcedVelocity.curve D (.inl v) σ x a
     simp only [eq] at path
     exact path
   have gi : IntervalIntegrable g volume 0 1 := (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).mpr (rg.integrable time)

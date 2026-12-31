@@ -27,7 +27,7 @@ theorem build {K : Type} [Field K] [Fintype K] [CharP K 2] {q : ℕ}
   have card : q=Fintype.card K := (Fintype.card_fin _).symm.trans (Fintype.card_congr e)
   have sq := card.trans size
   have free : 2^s+1<q-2^s := card.symm ▸ room
-  obtain ⟨B⟩ := BlockIndex.build e s pos sq free
+  obtain ⟨B⟩ := Lax641446.BlockIndex.build e s pos sq free
   have aux (F : Formula) :
       ∃ V : Submodule K (Fin (sizeOfList e s (width F)) → K),
         Nonempty (Fin (sizeOfList e s (width F))) ∧
@@ -35,7 +35,7 @@ theorem build {K : Type} [Field K] [Fintype K] [CharP K 2] {q : ℕ}
         (∀ i, ∃ j, compute e s (width F) j=Pi.single i 1) ∧
         Lax641446.EvaluationPencil.NormControl V rate := by
     obtain ⟨⟨m,hm,u,r,V,rows,std,norm,_,_⟩,hr,_,_,_,he,h⟩ :=
-      TowerComputedPencil.correct e s pos size rate μ room budget spatial mask
+      Lax641446.TowerComputedPencil.correct e s pos size rate μ room budget spatial mask
         (width F) (Nat.succ_pos _)
     dsimp only at hr he h
     subst r m
@@ -56,7 +56,7 @@ theorem size (D : Data e s μ) : Polytime encodeFormula unary (fun F => bits (pe
 
 theorem count [CharP K 2] (D : Data e s μ) :
     Polytime encodeFormula unary (fun F => sizeOfList e s (width F)) := by
-  obtain ⟨_,m,_,hm,_,spec⟩ := TowerSpanWriters.parameters q s D.pos
+  obtain ⟨_,m,_,hm,_,spec⟩ := Lax641446.TowerSpanWriters.parameters q s D.pos
   apply Small.machine
   exact ⟨m,MatrixEncoding.unary_of_machine hm,fun F =>
     (spec F).2.1.trans (TowerTupleWriters.cardinal e s D.pos D.size _).symm⟩

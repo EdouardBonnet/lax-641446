@@ -35,7 +35,7 @@ theorem build (I : Type) [Finite I] : Products I := by
     exact ⟨fun _ i => PEmpty.elim i,fun _ => (Small.const 0).machine⟩
   · intro A _ ih X D
     obtain ⟨C,read⟩ := ih (fun i => X (some i)) (fun i => D (some i))
-    obtain ⟨h,split⟩ := FiniteIndex.two (D none) C
+    obtain ⟨h,split⟩ := Lax641446.FiniteIndex.two (D none) C
     let B := pair (D none) C h
     refine ⟨⟨B.count,B.time,fun F => Equiv.piOptionEquivProd.trans (B.num F)⟩,?_⟩
     intro α c F src v

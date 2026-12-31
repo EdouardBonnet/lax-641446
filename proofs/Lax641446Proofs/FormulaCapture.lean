@@ -58,7 +58,7 @@ private theorem room {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.fundi
   have member : H.history.get j ∈ H.choices.reverse.map live := List.get_mem _ _
   obtain ⟨S,hs,eq⟩ := List.mem_map.mp member
   obtain ⟨before,later,parts⟩ := List.append_of_mem hs
-  have paid := Lax641446Proofs.FundedHistory.at_stage H before S later parts
+  have paid := Lax641446.FundedHistory.at_stage H before S later parts
   have large : 4*degree q≤S.slots := paid.large
   rw [halves,←eq]
   change 2*degree q≤S.slots/2
@@ -84,7 +84,7 @@ theorem captured {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding h
       (∀ s, (scales H).get (e s) = (H.history.get s.1).scale) ∧
       capture q*ν ≤ Lax641446.ScoreCapture.captured (entry (predicateLaw E.publicSeeds.positive E.publicSeeds.primary))
         (fun v => indicator (h (Lax641446.PrimaryScoreCoordinates.score (scales H) e v))) := by
-  obtain ⟨e,sc⟩ := layout H.history
+  obtain ⟨e,sc⟩ := Lax641446.FormulaCapture.layout H.history
   let ss := scales H
   let P := predicateLaw E.publicSeeds.positive E.publicSeeds.primary
   let m := ∫ Y, indicator (h Y) ∂Lax641446.PrimaryScoreLaw.demand P ss
@@ -93,7 +93,7 @@ theorem captured {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding h
   have pos : 0<degree q := by unfold degree; positivity
   have h0 : 0≤ρ := by dsimp [ρ]; positivity
   have h1 : ρ≤1 := (div_le_one (by positivity)).mpr (by exact_mod_cast pos)
-  have average := Lax641446Proofs.DemandTemplate.law G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit
+  have average := Lax641446.DemandTemplate.law G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit
     (fun Y => indicator (h Y)) ((measurable_of_finite indicator).comp mh) 1 (fun Y => by cases h Y <;> simp [indicator])
   dsimp only
   change (Lax641446.ResamplingLaw.formula hq A H E G).raw _ ≤ T q*_ → _
@@ -101,7 +101,7 @@ theorem captured {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding h
   intro low
   refine ⟨e,sc,?_⟩
   let f := fun v => indicator (h (Lax641446.PrimaryScoreCoordinates.score ss e v))
-  have eq := Lax641446Proofs.ResamplingSignal.lookup G.coding ss pos E.publicSeeds.positive E.publicSeeds.primary G.fit (16*(100*q)) e h mh
+  have eq := Lax641446.ResamplingSignal.lookup G.coding ss pos E.publicSeeds.positive E.publicSeeds.primary G.fit (16*(100*q)) e h mh
   change ((scheme G.coding ss pos E.publicSeeds.positive E.publicSeeds.primary G.fit (16*(100*q))).raw _) = _ at eq
   change ((scheme G.coding ss pos E.publicSeeds.positive E.publicSeeds.primary G.fit (16*(100*q))).raw _) ≤ T q*ν at low
   rw [eq] at low
@@ -113,7 +113,7 @@ theorem captured {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding h
     apply (mul_le_mul_iff_right₀ tw).mp
     linarith only [low]
   have enough : 1≤(degree q:ℝ)*ρ := by dsimp [ρ]; rw [mul_one_div_cancel (by positivity)]
-  exact Lax641446Proofs.PrimaryScoreCoordinates.amplitude_signal P ss e h mh (degree q) (room hq A H) ρ h0 h1 enough small
+  exact Lax641446.PrimaryScoreCoordinates.amplitude_signal P ss e h mh (degree q) (room hq A H) ρ h0 h1 enough small
 
 end
 end Lax641446Proofs.FormulaCapture

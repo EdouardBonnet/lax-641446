@@ -46,8 +46,8 @@ variable [Fintype K] [CharP K 2]
 theorem cardinal (e : Fin q ≃ K) (s : ℕ) (pos : 0<s) (size : q=(2^s)^2) (n : ℕ) :
     (enumerate e s n).length=(q-2^s)*(2^s)^n := by
   have card : Fintype.card K=q := (Fintype.card_congr e.symm).trans (Fintype.card_fin _)
-  obtain ⟨nd,h⟩ := TowerTupleList.listing e s n
-  rw [←List.toFinset_card_of_nodup nd,h,TowerPoints.count K s pos (card.trans size),card]
+  obtain ⟨nd,h⟩ := Lax641446.TowerTupleList.listing e s n
+  rw [←List.toFinset_card_of_nodup nd,h,Lax641446.TowerPoints.count K s pos (card.trans size),card]
 
 theorem rootset (e : Fin q ≃ K) (s : ℕ) (x : K) :
     (roots e s x).toFinset=successors K s x := by
@@ -59,7 +59,7 @@ theorem branching (e : Fin q ≃ K) (s : ℕ) (pos : 0<s) (size : q=(2^s)^2)
     (n : ℕ) (xs : List K) (hx : xs ∈ enumerate e s n) :
     (roots e s (xs.headD 0)).length=2^s := by
   have card : Fintype.card K=q := (Fintype.card_congr e.symm).trans (Fintype.card_fin _)
-  have split := (TowerPoints.split K s pos (card.trans size)).2
+  have split := (Lax641446.TowerPoints.split K s pos (card.trans size)).2
   have goodHead : xs.headD 0 ∈ good K s := by
     induction n generalizing xs with
     | zero =>
@@ -149,7 +149,7 @@ theorem coordinates {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2]
     ∃ V : Table K, Reads e V ∧ ∀ F (t : Fin (sizeOfList e s (width F)))
       (i : Fin (level s (width F)+1)),
       V (encodeFormula F) t i=tuple e s (level s (width F)) t i := by
-  obtain ⟨_,m,_,hm,_,spec⟩ := TowerSpanWriters.parameters q s pos
+  obtain ⟨_,m,_,hm,_,spec⟩ := Lax641446.TowerSpanWriters.parameters q s pos
   obtain ⟨n,hn,eq⟩ := TowerParameterWriters.machineLevel (2^s)
   have init : Reads e (start e s) := by
     apply MatrixTape.toReads
@@ -172,7 +172,7 @@ theorem coordinates {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2]
       (fun _ => Nat.mod_lt _ (by positivity)) (fun b x => child e s x b)
     exact Fast.ite (FPPred.eq hi (UnaryFn.const 0)) (Fast.bin (fun f x => f x) y x)
       (access hb hv ha (hi.sub (UnaryFn.const 1)))
-  obtain ⟨B,hB,correct⟩ := MatrixIteration.run e m (fun z => n z+1) n (start e s) (update e s)
+  obtain ⟨B,hB,correct⟩ := Lax641446.MatrixIteration.run e m (fun z => n z+1) n (start e s) (update e s)
     hm (machine_of_unary (hn.add (UnaryFn.const 1))) (machine_of_unary hn) init localStep next
   refine ⟨B,hB,fun F t i => ?_⟩
   have h := correct (encodeFormula F)

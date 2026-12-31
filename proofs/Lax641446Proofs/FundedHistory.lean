@@ -16,7 +16,7 @@ The empty cell count is one and each subsequent count is a power of two.
 Apply the sequential rational schedule to these positive counts.
 -/
 theorem exists_plan (U : Parameters) (k : ℕ) : Nonempty (Plan U k) := by
-  obtain ⟨ξ,ss,hξ,cap,len,paid,ad⟩ := Lax641446Proofs.ScoreFunding.schedule U (cells k) (fun ss => pow_pos (by decide) _)
+  obtain ⟨ξ,ss,hξ,cap,len,paid,ad⟩ := Lax641446.ScoreFunding.Parameters.schedule U (cells k) (fun ss => pow_pos (by decide) _)
   exact ⟨⟨ξ,ss,hξ,cap,len,paid,ad⟩⟩
 
 private theorem width (k : ℕ) (ss : List StageChoice) (l : ℕ) :
@@ -124,7 +124,7 @@ theorem demand {U : Parameters} {k b : ℕ} (A : Plan U k) {M : Tests b} (P : Sa
     (∫ x, g (Lax641446.FrozenScoreExperiment.score old A.history 0 x w) ∂Lax641446.FrozenScoreExperiment.law P 0 A.history) =
       Lax641446.TruthSlots.stack (Lax641446.WidthThreshold.vertical M none)
         (Lax641446.DemandSlots.scales (Lax641446.FrozenScoreExperiment.stages A.history)) (fun B => g (B w)) 0 :=
-  Lax641446Proofs.FrozenScoreExperiment.evaluated P old A.history w g mg bounded
+  Lax641446.FrozenScoreExperiment.evaluated P old A.history w g mg bounded
 
 private theorem radii (ss : List Lax641446.ScoreHistory.Stage) (ξ : ℕ → ℝ) (t : ℕ) (d : ℝ) (h : ∀ i, ξ i≤d) (hd : 0≤d) :
     Lax641446.HistoryNoise.budget ss ξ t ≤ (t+1:ℕ)*d := by
@@ -157,8 +157,8 @@ theorem cumulative {U : Parameters} {k b : ℕ} (A : Plan U k) {M : Tests b} (P 
       Lax641446.FrozenScoreExperiment.score old A.history (j+1) z.1 w +
         Lax641446.HistoryNoise.shift old A.history j z.1.2 z.2 w - Lax641446.FrozenScoreExperiment.score old A.history 0 z.1 w
     U.T*U.stages/U.e*(∫ z, |d z| ∂law) ≤ U.budget/2 := by
-  obtain ⟨length,_,active,radius⟩ := stages A
-  have h := Lax641446Proofs.HistoryNoise.cumulative P U.p U.stages U.p_pos U.stages_pos old A.history
+  obtain ⟨length,_,active,radius⟩ := Lax641446.FundedHistory.stages A
+  have h := Lax641446.HistoryNoise.cumulative P U.p U.stages U.p_pos U.stages_pos old A.history
     (fun S mem => (active S mem).1) A.radius (fun i => (radius i).1) (j+1) j w
   have cap : 0≤U.cap := (radius 0).1.le.trans (radius 0).2
   have cost := List.sum_le_card_nsmul ((A.history.take (j+1)).map (Lax641446.ScoreHistory.allocation U.p U.stages))
@@ -171,6 +171,6 @@ theorem cumulative {U : Parameters} {k b : ℕ} (A : Plan U k) {M : Tests b} (P 
   have twice : (j+1:ℕ)*U.cap + (j+1:ℕ)*U.cap ≤ 2*U.stages*U.cap := by
     nlinarith only [mul_le_mul_of_nonneg_right nle cap]
   exact (mul_le_mul_of_nonneg_left (bound.trans twice) (div_nonneg (mul_nonneg U.T_pos.le (Nat.cast_nonneg _)) U.e_pos.le)).trans_eq
-    (Lax641446Proofs.ScoreFunding.total U).1
+    (Lax641446.ScoreFunding.Parameters.total U).1
 end
 end Lax641446Proofs.FundedHistory

@@ -86,7 +86,7 @@ theorem telescope {M : ℕ} {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
     have hd : Integrable d μ := (integrable_norm i.succ).sub (integrable_norm i.castSucc)
     have adj : Integrable (fun x => d x + diff (K i.castSucc) x) μ := hd.add h0
     have ip : Integrable (fun x => (d x + diff (K i.castSucc) x) + 2*diff (deleted i) x) μ := adj.add (h1.const_mul 2)
-    have le := integral_mono (integrable_defect i) ip (fun x => (orientation (parent i) (K i.succ x) (K i.castSucc x) (deleted i x)).2)
+    have le := integral_mono (integrable_defect i) ip (fun x => (Lax641446.ScoreStageOrientation.orientation (parent i) (K i.succ x) (K i.castSucc x) (deleted i x)).2)
     rw [integral_add adj (h1.const_mul 2),integral_add hd h0,integral_const_mul] at le
     have dval : (∫ x, d x ∂μ) = a i.succ-a i.castSucc := integral_sub (integrable_norm _) (integrable_norm _)
     rw [dval] at le

@@ -93,7 +93,7 @@ multiply this bound over all prescriptions.
 -/
 theorem lower {h : ℕ} (on off : Finset (Fin (2*h))) (separate : Disjoint on off)
     (small : 2*(on.card+off.card) ≤ h) : (1/4:ℝ)^(on.card+off.card) ≤ chance on off := by
-  rw [count on off separate (by omega),div_pow,one_pow]
+  rw [Lax641446.ScoreFreezing.count on off separate (by omega),div_pow,one_pow]
   have pos : 0 < ((2*h).choose h:ℝ) := by exact_mod_cast Nat.choose_pos (show h ≤ 2*h by omega)
   apply (div_le_div_iff₀ (by positivity) pos).mpr
   simp only [one_mul]
@@ -123,7 +123,7 @@ theorem capture {M : ℕ} (h : Fin M → ℕ) (on off : (j : Fin M) → Finset (
       exact (Finset.prod_eq_zero (Finset.mem_univ i) (by simp [g,miss])).symm
   simp only [mean,freezeLaw,point,←Finset.prod_mul_distrib]
   rw [← Fintype.prod_sum (fun j a => (half (h j)).weight a*g j a),←Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun i _ => by positivity) (fun i _ => lower (on i) (off i) (separate i) (small i))
+  exact Finset.prod_le_prod (fun i _ => by positivity) (fun i _ => Lax641446.ScoreFreezing.lower (on i) (off i) (separate i) (small i))
 
 end
 end Lax641446Proofs.ScoreFreezing

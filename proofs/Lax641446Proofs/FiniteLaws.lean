@@ -26,15 +26,15 @@ theorem partners (v : L → Program d k) (u : L → Program e k) (same : pattern
   constructor
   · intro w
     let a := fun i => restrictBits (v i).names w
-    have ok := (ProgramPatterns.attainable v a).2 ⟨w,fun _ => rfl⟩
+    have ok := (Lax641446.ProgramPatterns.attainable v a).2 ⟨w,fun _ => rfl⟩
     rw [same] at ok
-    obtain ⟨x,h⟩ := (ProgramPatterns.attainable u a).1 ok
+    obtain ⟨x,h⟩ := (Lax641446.ProgramPatterns.attainable u a).1 ok
     exact ⟨x,fun i => (h i).symm⟩
   · intro x
     let a := fun i => restrictBits (u i).names x
-    have ok := (ProgramPatterns.attainable u a).2 ⟨x,fun _ => rfl⟩
+    have ok := (Lax641446.ProgramPatterns.attainable u a).2 ⟨x,fun _ => rfl⟩
     rw [←same] at ok
-    exact (ProgramPatterns.attainable v a).1 ok
+    exact (Lax641446.ProgramPatterns.attainable v a).1 ok
 
 variable [Fintype L]
 
@@ -46,19 +46,19 @@ theorem flatten (v : L → Program d k) (u : L → Program e k)
   · let j : Fin (Fintype.card (L × Fin k)) := ⟨i.val,hi⟩
     obtain ⟨⟨l,t⟩,eq⟩ := (Fintype.equivFin (L × Fin k)).surjective j
     have e : (Fintype.equivFin (L × Fin k) (l,t)).castLE fit=i := by rw [eq]; rfl
-    rw [←e,ProgramBank.rows,ProgramBank.rows,h l]
+    rw [←e,Lax641446.ProgramBank.rows,Lax641446.ProgramBank.rows,h l]
   · simp only [restrictBits,names,dif_neg hi]; rfl
 
 theorem transfer (v : L → Program d k) (u : L → Program e k)
     (same : pattern v=pattern u) (fit : Fintype.card (L × Fin k)≤a) (w : Cube d) :
     Match v u w (assignment (names u fit) (restrictBits (names v fit) w)) := by
-  obtain ⟨x,hx⟩ := (partners v u same).1 w
+  obtain ⟨x,hx⟩ := (Lax641446.FiniteLaws.partners v u same).1 w
   have ex : ∃ x, restrictBits (names u fit) x=restrictBits (names v fit) w :=
     ⟨x,(flatten _ _ fit w x hx).symm⟩
   rw [assignment,dif_pos ex]
   intro i
   funext l
-  rw [←ProgramBank.rows v fit,←ProgramBank.rows u fit,ex.choose_spec]
+  rw [←Lax641446.ProgramBank.rows v fit,←Lax641446.ProgramBank.rows u fit,ex.choose_spec]
 
 abbrev Vec (a : ℕ) := Fin (Fintype.card (Rows a)) → ℝ
 
@@ -156,7 +156,7 @@ theorem represents [Fintype I] {q : ℕ} {hq : 0<q} {A : Calibration q} {mix : �
     (eq : ∀ F g, Test g → (V.scheme F).raw g=mean M J K F g) : Represents V M := by
   let a := V.a+Fintype.card (Slots J I × Fin A.common.queries)
   have fit : Fintype.card (Slots J I × Fin A.common.queries)≤a := Nat.le_add_left _ _
-  obtain ⟨N,hN⟩ := numerical M J K ok fit
+  obtain ⟨N,hN⟩ := Lax641446.FiniteLaws.numerical M J K ok fit
   exact ⟨J,_,a,Nat.le_add_right _ _,fit,N,fun F g mg bg =>
     (eq F g ⟨mg,bg⟩).trans (hN F g ⟨mg,bg⟩)⟩
 

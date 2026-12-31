@@ -11,7 +11,7 @@ private theorem lift_m {n m : ℕ} (π : Fin m → Fin n) : Measurable (liftCell
 
 private theorem earlier_m {n m : ℕ} (π : Fin m → Fin n) (η : ℝ) (hη : 0 < η)
     (F : Vec m → ℝ) (mf : Measurable F) : Measurable (earlier π η F) := by
-  have prob := (Lax641446Proofs.CellSmoothing.product n η hη).1
+  have prob := (Lax641446.CellSmoothing.product n η hη).1
   have h : Measurable (fun z : Vec m × Vec n => F (z.1+liftCells π z.2)) :=
     mf.comp (measurable_fst.add ((lift_m π).comp measurable_snd))
   exact h.stronglyMeasurable.integral_prod_right'.measurable
@@ -20,8 +20,8 @@ private theorem commute {n m : ℕ} (π : Fin m → Fin n) (η ξ : ℝ) (hη : 
     (F : Vec m → ℝ) (mf : Measurable F) (C : ℝ) (cap : ∀ v, |F v| ≤ C) (u : Vec n) :
     smoothed η (fun r => smoothed ξ F (liftCells π r)) u =
       smoothed ξ (earlier π η F) (liftCells π u) := by
-  have prob := (Lax641446Proofs.CellSmoothing.product n η hη).1
-  have prob' := (Lax641446Proofs.CellSmoothing.product m ξ hξ).1
+  have prob := (Lax641446.CellSmoothing.product n η hη).1
+  have prob' := (Lax641446.CellSmoothing.product m ξ hξ).1
   let f (z : Vec n × Vec m) := F (liftCells π (u+z.1)+z.2)
   have mf' : Measurable f :=
     mf.comp (((lift_m π).comp (measurable_const.add measurable_fst)).add measurable_snd)
@@ -51,9 +51,9 @@ theorem projection {n m : ℕ} (π : Fin m → Fin n) (η ξ : ℝ) (hη : 0 < �
     (u : Vec n) (i : Fin n) :
     gradient η (fun r => smoothed ξ F (liftCells π r)) u i =
       ∑ j, if π j = i then gradient ξ (earlier π η F) (liftCells π u) j else 0 := by
-  have p := (Lax641446Proofs.CellSmoothing.product n η hη).1
-  have q := (Lax641446Proofs.CellSmoothing.product m ξ hξ).1
-  have cf := (Lax641446Proofs.CellSmoothing.regular ξ hξ F mf C cap).continuous.measurable.comp (lift_m π)
+  have p := (Lax641446.CellSmoothing.product n η hη).1
+  have q := (Lax641446.CellSmoothing.product m ξ hξ).1
+  have cf := (Lax641446.CellSmoothing.regular ξ hξ F mf C cap).continuous.measurable.comp (lift_m π)
   have cb (r : Vec n) : |smoothed ξ F (liftCells π r)| ≤ C := by
     simpa [smoothed] using (norm_integral_le_of_norm_le_const (μ := law m ξ) (f := fun v => F (liftCells π r+v))
       (C := C) (Eventually.of_forall fun _ => cap _))
@@ -61,8 +61,8 @@ theorem projection {n m : ℕ} (π : Fin m → Fin n) (η ξ : ℝ) (hη : 0 < �
     simpa [earlier] using (norm_integral_le_of_norm_le_const (μ := law n η) (f := fun r => F (v+liftCells π r))
       (C := C) (Eventually.of_forall fun _ => cap _))
   let d : Vec n := Pi.single i 1
-  have coarse := Lax641446Proofs.CellSmoothing.path η hη _ cf C cb u d 0
-  have fine := Lax641446Proofs.CellSmoothing.path ξ hξ _ (earlier_m π η hη F mf) C eb (liftCells π u) (liftCells π d) 0
+  have coarse := Lax641446.CellSmoothing.path η hη _ cf C cb u d 0
+  have fine := Lax641446.CellSmoothing.path ξ hξ _ (earlier_m π η hη F mf) C eb (liftCells π u) (liftCells π d) 0
   have eq (t : ℝ) := commute π η ξ hη hξ F mf C cap (u+t • d)
   change HasDerivAt (fun t : ℝ => smoothed ξ (earlier π η F) (liftCells π (u+t • d))) _ 0 at fine
   rw [←funext eq] at fine
@@ -92,21 +92,21 @@ private theorem folded (f : ℝ → ℝ) (η : ℝ) (p : 0 < η) (hi : IntervalI
 
 private theorem slice_m {n : ℕ} (η : ℝ) (pos : 0 < η) (i : Fin (n+1)) (u : Vec (n+1))
     (F : Vec (n+1) → ℝ) (mf : Measurable F) : Measurable (slice η i u F) := by
-  have p := (Lax641446Proofs.CellSmoothing.product n η pos).1
+  have p := (Lax641446.CellSmoothing.product n η pos).1
   have h := mf.comp (measurable_const (a := u) |>.add (insert_m i))
   exact h.stronglyMeasurable.integral_prod_right'.measurable
 
 private theorem slice_bd {n : ℕ} (η : ℝ) (pos : 0 < η) (i : Fin (n+1)) (u : Vec (n+1))
     (F : Vec (n+1) → ℝ) (C : ℝ) (cap : ∀ v, |F v| ≤ C) (a : ℝ) :
     |slice η i u F a| ≤ C := by
-  have p := (Lax641446Proofs.CellSmoothing.product n η pos).1
+  have p := (Lax641446.CellSmoothing.product n η pos).1
   simpa [slice] using (norm_integral_le_of_norm_le_const (μ := law n η)
     (f := fun y => F (u+i.insertNth a y)) (C := C) (Eventually.of_forall fun _ => cap _))
 
 private theorem signed {n : ℕ} (η : ℝ) (pos : 0 < η) (i : Fin (n+1)) (u : Vec (n+1))
     (F : Vec (n+1) → ℝ) (mf : Measurable F) (C : ℝ) (cap : ∀ v, |F v| ≤ C) :
     gradient η F u i = ∫ b in (-η)..η, -densitySlope η b * slice η i u F b := by
-  have h := (Lax641446Proofs.CellSmoothing.coordinate η pos F mf C cap u i).1
+  have h := (Lax641446.CellSmoothing.coordinate η pos F mf C cap u i).1
   have c : Continuous (fun b => -densitySlope η b) := by unfold densitySlope; fun_prop
   have ii := (bdInterval (-η) η C (slice_m η pos i u F mf) (slice_bd η pos i u F C cap)).continuousOn_mul c.continuousOn
   rw [h,folded _ _ pos ii]
@@ -140,7 +140,7 @@ theorem comparison {n : ℕ} {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) 
     (mg : Measurable (Function.uncurry G)) (C : ℝ) (cf : ∀ v ω, |F v ω| ≤ C)
     (cg : ∀ v ω, |G v ω| ≤ C) (u : Vec (n+1)) (i : Fin (n+1)) :
     |gradient η (averaged μ F) u i-gradient η (averaged μ G) u i| ≤ cost μ η F G u i := by
-  have p := (Lax641446Proofs.CellSmoothing.product n η hη).1
+  have p := (Lax641446.CellSmoothing.product n η hη).1
   let V (a : ℝ) (y : Vec n) := u+i.insertNth a y
   let D (v : Vec (n+1)) (ω : Ω) := |F v ω-G v ω|
   have mD : Measurable (Function.uncurry D) := continuous_abs.measurable.comp (mf.sub mg)
@@ -197,7 +197,7 @@ theorem funded {n m : ℕ} {Ω : Type} [MeasurableSpace Ω] (π : Fin m → Fin 
     (cf : ∀ v ω, |F v ω| ≤ C) (cg : ∀ v ω, |G v ω| ≤ C) (u : Vec (n+1)) :
     (∑ i, |(∑ j, if π j = i then gradient ξ (earlier π η (averaged μ F)) (liftCells π u) j else 0)
        - gradient η (averaged μ G) u i|) ≤ projectedCost π μ η ξ F G u := by
-  have p := (Lax641446Proofs.CellSmoothing.product m ξ hξ).1
+  have p := (Lax641446.CellSmoothing.product m ξ hξ).1
   let ν := (law m ξ).prod μ
   have mw : Measurable (Function.uncurry (withFine π F)) :=
     mf.comp ((((lift_m π).comp measurable_fst).add (measurable_fst.comp measurable_snd)).prodMk (measurable_snd.comp measurable_snd))
@@ -215,8 +215,8 @@ theorem funded {n m : ℕ} {Ω : Type} [MeasurableSpace Ω] (π : Fin m → Fin 
   unfold projectedCost
   apply Finset.sum_le_sum
   intro i _
-  rw [←projection π η ξ hη hξ _ (avg_m μ F mf) C (avg_bd μ F C cf) u i,←we,←oe]
-  exact comparison ν η hη _ _ mw mo C (fun _ _ => cf _ _) (fun _ _ => cg _ _) u i
+  rw [←Lax641446.ProjectedGradients.projection π η ξ hη hξ _ (avg_m μ F mf) C (avg_bd μ F C cf) u i,←we,←oe]
+  exact Lax641446.ProjectedGradients.comparison ν η hη _ _ mw mo C (fun _ _ => cf _ _) (fun _ _ => cg _ _) u i
 
 /--
 ---
@@ -232,8 +232,8 @@ theorem truth {n m : ℕ} {Ω : Type} [MeasurableSpace Ω] (π : Fin m → Fin (
     (int : Integrable (fun ω => |A ω-B ω|) μ) (u : Vec (n+1)) :
     projectedCost π μ η ξ (fun v ω => A ω+v j) (fun r ω => B ω+r (π j)) u ≤
       ((n+1:ℕ):ℝ)*(15/(8*η))*((∫ ω, |A ω-B ω| ∂μ)+ξ) := by
-  have p := (Lax641446Proofs.CellSmoothing.product n η hη).1
-  have q := (Lax641446Proofs.CellSmoothing.product m ξ hξ).1
+  have p := (Lax641446.CellSmoothing.product n η hη).1
+  have q := (Lax641446.CellSmoothing.product m ξ hξ).1
   let ν := (law m ξ).prod μ
   let f (z : Vec m × Ω) := |(A z.2-B z.2)+z.1 j|
   let g (z : Vec m × Ω) := |A z.2-B z.2|+ξ
@@ -242,7 +242,7 @@ theorem truth {n m : ℕ} {Ω : Type} [MeasurableSpace Ω] (π : Fin m → Fin (
     ((measurable_pi_apply j).comp measurable_fst))
   have bounded : ∀ᵐ z ∂ν, f z ≤ g z := by
     have ae : ∀ᵐ z ∂ν, ∀ k, |z.1 k| ≤ ξ := measurePreserving_fst.quasiMeasurePreserving.ae
-      (Lax641446Proofs.CellSmoothing.product m ξ hξ).2.2
+      (Lax641446.CellSmoothing.product m ξ hξ).2.2
     filter_upwards [ae] with z hz
     exact (abs_add_le ..).trans (add_le_add le_rfl (hz j))
   have fi : Integrable f ν := mg.mono' mf.aestronglyMeasurable (bounded.mono fun z hz => by simpa [f] using hz)
@@ -256,7 +256,7 @@ theorem truth {n m : ℕ} {Ω : Type} [MeasurableSpace Ω] (π : Fin m → Fin (
   have z0 : 0 ≤ Z := integral_nonneg fun _ => abs_nonneg _
   have leη : -η ≤ η := by linarith
   have weight : (∫ b in (-η)..η, |densitySlope η b|) ≤ 15/(8*η) := by
-    obtain ⟨cd,compact,der,_,mass,_⟩ := Lax641446Proofs.ScoreSmoothing.kernel η hη
+    obtain ⟨cd,compact,der,_,mass,_⟩ := Lax641446.ScoreSmoothing.kernel η hη
     have cont : Continuous (densitySlope η) := by unfold densitySlope; fun_prop
     have supp : HasCompactSupport (densitySlope η) := by
       rw [←show deriv (density η)=densitySlope η from funext fun b => (der b).deriv]

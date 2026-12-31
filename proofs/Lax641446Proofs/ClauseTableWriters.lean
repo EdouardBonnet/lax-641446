@@ -260,7 +260,7 @@ theorem machine {K : Type} [Field K] [Fintype K] [CharP K 2] {q : ℕ}
     ∃ v : BitString → K, Polytime id (code e) v ∧
       ∀ z F, src z = encodeFormula F →
       v z = publicTable F (address F) a (matrix M z (width F)) := by
-  obtain ⟨f,hf,eval⟩ := ClauseNumbering.compute a
+  obtain ⟨f,hf,eval⟩ := Lax641446.ClauseNumbering.compute a
   obtain ⟨g,hg,eq⟩ := extend source
   have s : src ∈ FP := mem_FP_of_eq hg eq
   refine ⟨evaluateAt src M f,(evaluate_fp s (access_fp e M access) hf).write e,?_⟩

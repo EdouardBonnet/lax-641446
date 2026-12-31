@@ -85,13 +85,13 @@ theorem Plain.add (ha : Plain c L a) (hb : Plain c L b) :
   intro β d f g i hi le
   apply replaceItem (Item.bin (·+·) (ha g hi le) (hb g hi le))
   intro x
-  simp only [←TowerPolynomialData.coefficient,TowerPolynomialData.poly_add,Polynomial.coeff_add]
+  simp only [←Lax641446.TowerPolynomialData.coefficient,TowerPolynomialData.poly_add,Polynomial.coeff_add]
 
 theorem Plain.neg (ha : Plain c L a) : Plain c L (fun x => Dense.neg (a x)) := by
   intro β d f g i hi le
   apply replaceItem (Item.bin (fun x _ : K => -x) (ha g hi le) (Item.const 0))
   intro x
-  simp only [←TowerPolynomialData.coefficient,TowerPolynomialData.poly_neg,Polynomial.coeff_neg]
+  simp only [←Lax641446.TowerPolynomialData.coefficient,TowerPolynomialData.poly_neg,Polynomial.coeff_neg]
 
 theorem Ratio.neg (ha : Ratio c L u) : Ratio c L (fun x => (u x).neg) := ⟨ha.1.neg,ha.2⟩
 
@@ -124,7 +124,7 @@ theorem Plain.mul (ha : Plain c L a) (hb : Plain c L b) :
       (hb (g.trans s) ((hi.pull s).sub j) (fun p => Nat.lt_of_le_of_lt (Nat.sub_le _ _) (le p.1)))
   apply replaceItem (sumItems (hi.add (Small.const 1)) body term)
   intro x
-  simp only [body,←TowerPolynomialData.coefficient,TowerPolynomialData.poly_mul,
+  simp only [body,←Lax641446.TowerPolynomialData.coefficient,TowerPolynomialData.poly_mul,
     Polynomial.coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,Finset.sum_range]
 
 theorem Ratio.mul (ha : Ratio c L u) (hb : Ratio c L v) :
@@ -148,7 +148,7 @@ theorem Ratio.loop (e : Fin q ≃ K) (hL : Small c L) (hk : Small c k)
   have prev : Ratio (snapshot e c (fun _ => 2) L k M) (fun p => L p.1)
       (fun p => A p.1 p.2) := fromRead (e:=e) (cells e current)
   have next := step src time (fun p => p.2.isLt) prev
-  exact fromRead (ArrayWriters.iterate e c (fun _ => 2) L k M (Small.const 2).machine
+  exact fromRead (Lax641446.ArrayWriters.iterate e c (fun _ => 2) L k M (Small.const 2).machine
     hL.machine hk.machine (init.read e) (next.read e))
 
 theorem Ratio.pow (e : Fin q ≃ K) (hL : Small c L) (hu : Ratio c L u) (hk : Small c k) :

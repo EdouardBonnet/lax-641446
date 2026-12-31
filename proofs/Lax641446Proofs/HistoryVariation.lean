@@ -34,7 +34,7 @@ variable {b k : ℕ} {M : Tests b} {U : Parameters}
 
 private theorem observed (H : Plan U k) (j : ℕ) (w : Assignment b) (x : WorldPair M k H.history) :
     label H j x w = index H j (project k 0 H.history (j+1) (cell (ending Fin.elim0 H.history x.1.2) w)) :=
-  congrArg (index H j) (ancestor Fin.elim0 H.history _ x.1.2 w).symm
+  congrArg (index H j) (Lax641446.HistoryVariation.ancestor Fin.elim0 H.history _ x.1.2 w).symm
 
 theorem cell_m (H : Plan U k) (j : ℕ) (w : Assignment b) : Measurable (fun x : WorldPair M k H.history => label H j x w) := by
   let whole (l : Names b (endSize k 0 H.history)) := index H j (project k 0 H.history (j+1) (cell l w))
@@ -63,10 +63,10 @@ theorem stage_raw (H : Plan U k) (P : Sampler M k) (j : ℕ) (mark : Fin (cells 
   let X : Lax641446.CellComparisons.State b a (cells H j-1) (WorldPair M k H.history) :=
     ⟨law H P,pr,names,mn,second H.history j,Lax641446Proofs.CumulativeComparison.measurable_pair H P j true,
       label H j,cell_m H j,mark,mm,uniq⟩
-  have pos := ((Lax641446Proofs.FundedHistory.stages H).2.2.2 (j+1)).1
+  have pos := ((Lax641446.FundedHistory.stages H).2.2.2 (j+1)).1
   have bound : ∀ᵐ z ∂X.law, ∀ w, |X.base z w|+H.radius (j+1)≤R :=
     sup.mono fun z hz w => (add_le_add (hz true w) le_rfl).trans room
-  obtain ⟨S,hs,mass,rep,truth,grad⟩ := Lax641446Proofs.CellComparisons.realized X (H.radius (j+1)) pos R bound
+  obtain ⟨S,hs,mass,rep,truth,grad⟩ := Lax641446.CellComparisons.realized X (H.radius (j+1)) pos R bound
   have fixSize : cells H j-1+1=cells H j := by have pos : 0<cells H j := Nat.pow_pos (by decide); omega
   have integral : Lax641446.HistoryPrices.Accounts S
       (Lax641446.HistoryPrices.variationCost H j mark (law H P)) := by

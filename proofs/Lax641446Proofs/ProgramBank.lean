@@ -30,8 +30,8 @@ reader to these same programs supplies the numerical index.
 theorem build [Fintype I] (V : Menu I b k) (J : Type) [Fintype J]
     (fit : Fintype.card (Slots J I × Fin k)≤a) :
     ∃ C, Read (experiment V J fit C) := by
-  obtain ⟨B,block⟩ := ProductIndex.build I (fun i F => Fin (V.n i F)) (code V)
-  obtain ⟨h,all⟩ := FiniteIndex.many J B
+  obtain ⟨B,block⟩ := Lax641446.ProductIndex.build I (fun i F => Fin (V.n i F)) (code V)
+  obtain ⟨h,all⟩ := Lax641446.FiniteIndex.many J B
   refine ⟨Lax641446.FiniteIndex.tuple (I:=J) B h,?_⟩
   intro α c F src z hz
   have copy := (all c F src z).mp hz
@@ -43,7 +43,7 @@ theorem build [Fintype I] (V : Menu I b k) (J : Type) [Fintype J]
     exact ProgramPatterns.call (V.reader i side)
       (fun x t => V.draw i (F x) t side) (fun x => V.read i side (F x))
       input (fun x => z x j i) (small num)
-  refine ⟨ProgramPatterns.machine c _ (fun x => programs V J (F x) (z x)) read,?_⟩
+  refine ⟨Lax641446.ProgramPatterns.machine c _ (fun x => programs V J (F x) (z x)) read,?_⟩
   intro side i
   change Polytime c unary (fun x => name (names (programs V J (F x) (z x)) fit i))
   by_cases lt : i.val<Fintype.card (Slots J I × Fin k)

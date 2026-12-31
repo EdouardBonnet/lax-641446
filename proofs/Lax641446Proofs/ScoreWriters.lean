@@ -95,16 +95,16 @@ theorem assemble (V : Verified H E) (P : Algorithms V) :
       (∀ F, (X F).comparison.average (fun _ _ => 1) ≤ (V.W:ℝ)) ∧
       (∀ F, Satisfiable F → Lax641446.TruthSlots.Positive (X F)) ∧
       (∀ F, ¬ Satisfiable F → Lax641446.AnalyticSoundness.Negative (X F) q) := by
-  obtain ⟨B⟩ := Lax641446Proofs.KeyWriters.numbering V.a (2*V.R*V.m+1) (Nat.succ_pos _)
+  obtain ⟨B⟩ := Lax641446.KeyWriters.numbering V.a (2*V.R*V.m+1) (Nat.succ_pos _)
   obtain ⟨hm,fit,room,fine,size⟩ := grid_data V B
   let G (F : Formula) : Grid (E F).bits A.common.queries (scales H) :=
     ⟨B.size (E F).bits,(size F).1,coding B hm (E F).bits,fit,room,fine,(size F).2⟩
   let Z : Lax641446.FormulaComparisons.Construction q hq mix :=
-    ⟨A,H,E,G,V.scheme,fun F => Lax641446Proofs.FormulaScores.certify (E F) (G F) (V.scheme F) (V.bounded F),V.fine⟩
+    ⟨A,H,E,G,V.scheme,fun F => Lax641446.FormulaScores.certify (E F) (G F) (V.scheme F) (V.bounded F),V.fine⟩
   refine ⟨Z.source,?_,V.mass,?_,?_⟩
   · let D := P.demand
-    obtain ⟨M,S,run,slots,primary⟩ := Lax641446Proofs.DemandWriters.compile D (scales H) B hm fit
-    obtain ⟨N,U,run',pairs⟩ := Lax641446Proofs.ComparisonWriters.compile P.comparison B hm D.bits D.bits_time
+    obtain ⟨M,S,run,slots,primary⟩ := Lax641446.DemandWriters.compile D (scales H) B hm fit
+    obtain ⟨N,U,run',pairs⟩ := Lax641446.ComparisonWriters.compile P.comparison B hm D.bits D.bits_time
     let keys (z : BitString) := B.size (D.bits z)
     let mult (z : BitString) := (4*q+1)*keys z + D.count z^(scales H).length*(10^6*(M.slots+1))+1
     have keysTime := B.count_time _ D.bits_time
@@ -112,7 +112,7 @@ theorem assemble (V : Verified H E) (P : Algorithms V) :
     have multTime : Polytime id Lax641446.MatrixEncoding.unary mult := machine_of_unary
       ((((UnaryFn.const (4*q+1)).mul (unary_of_machine keysTime)).add
         (powTime.mul (UnaryFn.const (10^6*(M.slots+1))))).add (UnaryFn.const 1))
-    apply Lax641446Proofs.SeedTables.writers (fun F => (Z.source F).tables) q M N S U keys mult
+    apply Lax641446.SeedTables.writers (fun F => (Z.source F).tables) q M N S U keys mult
       run run' keysTime multTime
     · intro F
       have hb : D.bits (encodeFormula F) = (E F).bits := (P.primary F).bits
@@ -125,10 +125,10 @@ theorem assemble (V : Verified H E) (P : Algorithms V) :
     · intro F
       exact pairs (V.scheme F) _ (P.primary F).bits (P.pairs F)
   · intro F sat
-    exact Lax641446Proofs.FormulaScores.positive hq A H (E F) (G F) (V.scheme F) (Z.checked F)
+    exact Lax641446.FormulaScores.positive hq A H (E F) (G F) (V.scheme F) (Z.checked F)
       (Z.fine F) sat (fun w hw => (V.truth F w hw).le)
   · intro F no
-    exact Lax641446Proofs.FormulaSoundness.negative Z F no (V.estimates F (G F))
+    exact Lax641446.FormulaSoundness.negative Z F no (V.estimates F (G F))
 
 end
 end Lax641446Proofs.ScoreWriters

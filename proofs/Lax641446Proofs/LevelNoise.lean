@@ -12,9 +12,9 @@ variable {b k : ℕ} {M : Tests b}
 private theorem probability (k l : ℕ) (js : List Stage) (ξ : ℕ → ℝ) (pos : ∀ i, 0<ξ i) :
     IsProbabilityMeasure (noiseLaw k l js ξ) := by
   induction js generalizing l ξ with
-  | nil => exact (Lax641446Proofs.CellSmoothing.product _ _ (pos 0)).1
+  | nil => exact (Lax641446.CellSmoothing.product _ _ (pos 0)).1
   | cons t js ih =>
-    have a := (Lax641446Proofs.CellSmoothing.product (2^l) _ (pos 0)).1
+    have a := (Lax641446.CellSmoothing.product (2^l) _ (pos 0)).1
     have b := ih (nextSize k l t) (fun j => ξ (j+1)) (fun j => pos (j+1))
     change IsProbabilityMeasure ((Lax641446.CellSmoothing.law (2^l) (ξ 0)).prod _)
     infer_instance
@@ -36,7 +36,7 @@ theorem law (k l : ℕ) (pre post : List Stage) (ξ : ℕ → ℝ) (pos : ∀ j,
   induction pre generalizing l ξ with
   | nil =>
     let ρ := Lax641446.CellSmoothing.law (2^l) (ξ 0)
-    have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.CellSmoothing.product _ _ (pos 0)).1
+    have pρ : IsProbabilityMeasure ρ := (Lax641446.CellSmoothing.product _ _ (pos 0)).1
     cases post with
     | nil => exact measurePreserving_snd (μ:=ρ) (ν:=ρ)
     | cons a post =>
@@ -47,9 +47,9 @@ theorem law (k l : ℕ) (pre post : List Stage) (ξ : ℕ → ℝ) (pos : ∀ j,
     let ρ := Lax641446.CellSmoothing.law (2^l) (ξ 0)
     let τ := noiseLaw k (nextSize k l s) (pre++post) (fun j => ξ (j+1))
     let η := Lax641446.CellSmoothing.law (2^(endSize k (nextSize k l s) pre)) (ξ (pre.length+1))
-    have p := (Lax641446Proofs.CellSmoothing.product (2^l) _ (pos 0)).1
+    have p := (Lax641446.CellSmoothing.product (2^l) _ (pos 0)).1
     have pτ : IsProbabilityMeasure τ := probability _ _ _ _ (fun j => pos (j+1))
-    have pη : IsProbabilityMeasure η := (Lax641446Proofs.CellSmoothing.product _ _ (pos (pre.length+1))).1
+    have pη : IsProbabilityMeasure η := (Lax641446.CellSmoothing.product _ _ (pos (pre.length+1))).1
     exact ((MeasurePreserving.id ρ).prod (ih _ (fun j => ξ (j+1)) (fun j => pos (j+1)))).comp (measurePreserving_prodAssoc ρ τ η)
 
 private theorem prior_cons {l : ℕ} (old : Names b l) (s : Stage) (js : List Stage) (t : ℕ)
@@ -108,12 +108,12 @@ theorem integrated {l : ℕ} (old : Names b l) (pre post : List Stage) (x : Worl
       ∫ r, ∫ v, f (prior old (pre++post) x r pre.length+fun w => v (cell (ending old pre q.1) w)) ∂ρ ∂η := by
   let η := noiseLaw k l (pre++post) ξ
   let ρ := Lax641446.CellSmoothing.law (2^(endSize k l pre)) (ξ pre.length)
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) _ _ _ ξ pos).1
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.CellSmoothing.product _ _ (pos pre.length)).1
+  have pη : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) _ _ _ ξ pos).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.CellSmoothing.product _ _ (pos pre.length)).1
   let draw := fun z : Noise k l (pre++post) × Vec (2^(endSize k l pre)) => redraw k l pre post z.2 z.1
   let g := fun r => f (shift old (pre++post) pre.length x r)
-  have m : Measurable g := mf.comp (measurable_pi_lambda _ (fun w => (Lax641446Proofs.HistoryNoise.measurable old (pre++post) pre.length w).comp (measurable_const.prodMk measurable_id)))
-  have mp := law k l pre post ξ pos
+  have m : Measurable g := mf.comp (measurable_pi_lambda _ (fun w => (Lax641446.HistoryNoise.measurable old (pre++post) pre.length w).comp (measurable_const.prodMk measurable_id)))
+  have mp := Lax641446.LevelNoise.law k l pre post ξ pos
   have push := Lax641446Proofs.PrimaryPresentations.pushed mp g m
   have it : Integrable (fun z => g (draw z)) (η.prod ρ) := .of_bound (m.comp mp.measurable).aestronglyMeasurable C (Filter.Eventually.of_forall (fun _ => bd _))
   dsimp only
@@ -123,7 +123,7 @@ theorem integrated {l : ℕ} (old : Names b l) (pre post : List Stage) (x : Worl
   filter_upwards with r
   apply integral_congr_ae
   filter_upwards with v
-  exact congrArg f (displacement old pre post x r v).2
+  exact congrArg f (Lax641446.LevelNoise.displacement old pre post x r v).2
 
 end
 end Lax641446Proofs.LevelNoise

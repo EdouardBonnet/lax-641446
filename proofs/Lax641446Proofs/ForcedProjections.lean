@@ -15,7 +15,7 @@ private instance primaryPr (P : Sampler M k) (js : List Stage) (c : Coord (halve
   rcases c with ⟨i,d⟩; cases d <;> dsimp only [raw,field] <;> infer_instance
 
 private instance historyPr (P : Sampler M k) (js : List Stage) : IsProbabilityMeasure (Lax641446.FrozenScoreExperiment.law P 0 js) :=
-  (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 js).1
+  (Lax641446.FrozenScoreExperiment.bounds P 0 js).1
 
 private instance indexPr (D : Test H M) : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
 private instance extraPr (D : Test H M) (P : Sampler M k) : IsProbabilityMeasure (D.extraLaw P) := by unfold Test.extraLaw freshLaw; infer_instance
@@ -37,16 +37,16 @@ theorem coupling (D : Test H M) (P : Sampler M k) :
   have pη : IsProbabilityMeasure η := inferInstanceAs (IsProbabilityMeasure (Measure.pi (raw (h:=halves H.history) P.primary)))
   have pρ : IsProbabilityMeasure ρ := historyPr P H.history
   have reshuffle := Lax641446Proofs.PrimaryHistories.cross η D.indexLaw ρ (D.extraLaw P)
-  have ordinary := (Lax641446Proofs.PrimaryHistories.coupling P H.history).prod (MeasurePreserving.id (D.indexLaw.prod (D.extraLaw P)))
-  have force := (Lax641446Proofs.ForcedHistory.distribution H P D.pre D.stage D.post D.split D.pos D.slot D.req).1
+  have ordinary := (Lax641446.PrimaryHistories.coupling P H.history).prod (MeasurePreserving.id (D.indexLaw.prod (D.extraLaw P)))
+  have force := (Lax641446.ForcedHistory.distribution H P D.pre D.stage D.post D.split D.pos D.slot D.req).1
   exact force.comp ((measurePreserving_prodAssoc ρ D.indexLaw (D.extraLaw P)).symm.comp (ordinary.comp reshuffle))
 
 theorem noise_range (P : Sampler M k) (j t : ℕ) (g : Score b → Bool) (mg : Measurable g) :
     let f := Lax641446.AdjacentNoise.average (M:=M) H j t g
     Measurable f ∧ ∀ x, 0≤f x ∧ f x≤1 := by
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius
-  have pi : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius
-    (fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1)).1
+  have pi : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius
+    (fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1)).1
   let v := fun z => indicator (g (Lax641446.AdjacentNoise.score (M:=M) (k:=k) H.history j t z))
   have r : Regular v := Lax641446Proofs.PrimaryHistories.boolean_regular _ (mg.comp (Lax641446Proofs.AdjacentNoise.score_m H P j t))
   have bound z : 0≤v z ∧ v z≤1 := by cases e : g (Lax641446.AdjacentNoise.score (M:=M) (k:=k) H.history j t z) <;> norm_num [v,e,indicator]
@@ -90,7 +90,7 @@ theorem distance (D : Test H M) (P : Sampler M k) (g : Score b → Bool) (mg : M
   have ma (t : ℕ) := noise_range (H:=H) P j t g mg
   have ra (t : ℕ) : Regular (a t) := ⟨(ma t).1,1,fun x => (abs_of_nonneg ((ma t).2 x).1).le.trans ((ma t).2 x).2⟩
   let f := fun t => (a t) ∘ D.draw
-  have mp := coupling D P
+  have mp := Lax641446.ForcedProjections.coupling D P
   have rf (t : ℕ) : Regular (f t) := (ra t).comp mp.measurable
   let av := fun t z => ∫ y, f t (z,y) ∂ρ
   have rav (t : ℕ) : Regular (av t) := Lax641446Proofs.PrimaryHistories.regular_average ρ (rf t)
@@ -119,7 +119,7 @@ theorem distance (D : Test H M) (P : Sampler M k) (g : Score b → Bool) (mg : M
     exact (Lax641446Proofs.PrimaryHistories.square_average ρ ((rm j).sub (rm (j+1)))).trans
       (integral_mono (((rm j).sub (rm (j+1))).sq.integrable ρ) ((absd.comp (measurable_const.prodMk measurable_id)).integrable ρ) (fun y => sq (z,y)))
   have re (t) (i : Fin D.count) : Regular (D.value P g t i) := (rav t).comp (measurable_id.prodMk measurable_const)
-  have part (i : Fin D.count) := Lax641446Proofs.ScoreAmplitudeBounds.perturbation μ U' {label i} (D.value P g j i) (D.value P g (j+1) i)
+  have part (i : Fin D.count) := Lax641446.ScoreAmplitudeBounds.perturbation μ U' {label i} (D.value P g j i) (D.value P g (j+1) i)
     (re j i).1 (re (j+1) i).1 (re j i).2.choose (re (j+1) i).2.choose (re j i).2.choose_spec (re (j+1) i).2.choose_spec
   dsimp only
   calc
@@ -168,7 +168,7 @@ theorem shared_stage {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix
   let s := live S
   have split : H.choices.reverse=b++S::afterStage H j := by
     simp only [b,S,before,afterStage,choice,List.getElem_cons_drop,List.take_append_drop]
-  have funded := Lax641446Proofs.FundedHistory.at_stage H b S (afterStage H j) split
+  have funded := Lax641446.FundedHistory.at_stage H b S (afterStage H j) split
   have chosen := low.stage j (some (.inr none))
   obtain ⟨eq,pos,size,cap⟩ := chosen
   refine ⟨eq,pos,?_⟩
@@ -187,7 +187,7 @@ theorem shared_stage {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix
   have bound := (mul_le_mul_of_nonneg_left half hu).trans funded.scale_upper
   have scale : u*s.count≤2 := by linarith only [show u*(2*s.count)≤4 from bound]
   have stages : (0:ℝ)<par.stages := by exact_mod_cast par.stages_pos
-  exact (distance D P g mg U' label).trans ((mul_le_mul_of_nonneg_left hcost (Nat.cast_nonneg D.count)).trans (show
+  exact (Lax641446.ForcedProjections.distance D P g mg U' label).trans ((mul_le_mul_of_nonneg_left hcost (Nat.cast_nonneg D.count)).trans (show
       (s.count:ℝ)*(par.e*par.p*(S.scale:ℝ)^2*ν)≤2*par.e*ν/par.stages from by
     rw [le_div_iff₀ stages]
     calc

@@ -192,7 +192,7 @@ theorem normalize {K : Type} [Field K] [DecidableEq K] [Fintype K] {q : ℕ}
   let f : Step K := fun z => step (n z) (m z)
   have N := unary_of_machine hn
   have total := machine_of_unary (N.add (unary_of_machine hd))
-  have run := MatrixIteration.run e (fun z => n z + d z) m d A f total hm hd ha
+  have run := Lax641446.MatrixIteration.run e (fun z => n z + d z) m d A f total hm hd ha
     (fun z t => localStep (n z) (m z) (d z) t)
   have machine (u : BitString → BitString) (i : BitString → ℕ) (B : Table K)
       (hu : Polytime id id u) (hi : Polytime id unary i) (hB : Reads e B) :

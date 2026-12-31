@@ -93,9 +93,9 @@ theorem equations [DecidableEq F] (φ : F →+* k) (a : Fin m → Fraction F)
   rw [sum,map_div₀,base,base,
     Lax641446Proofs.TowerPowerTest.ratio (P.map φ) (D.map φ) ((Polynomial.map_eq_zero_iff φ.injective).not.mpr Dnz),
     Polynomial.map_eq_zero_iff φ.injective,tr_map,tr_map,low]
-  have rows : count a h=D.natTrailingDegree-h := congrArg (·-h) (Lax641446Proofs.TowerPolynomialData.first_degree (denominator a) Dnz)
+  have rows : count a h=D.natTrailingDegree-h := congrArg (·-h) (Lax641446.TowerPolynomialData.first_degree (denominator a) Dnz)
   rw [rows]
-  simp only [P,finsetSum_coeff,coeff_C_mul,Lax641446Proofs.TowerPolynomialData.coefficient,entry]
+  simp only [P,finsetSum_coeff,coeff_C_mul,Lax641446.TowerPolynomialData.coefficient,entry]
 
 private theorem length_product (ps : List (Dense F)) :
     (product ps).length≤1+(ps.map List.length).sum := by

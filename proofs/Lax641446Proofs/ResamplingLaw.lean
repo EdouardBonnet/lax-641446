@@ -205,10 +205,10 @@ theorem comparison {b k h d q : ℕ} (C : Lax641446.ScoreKeys.Coding b q) (ss : 
   let data (z : Draw h d ss.length × (Fin ss.length → ℝ × ℝ)) (i : Fin ss.length) := slot draw (z.1 i,z.2 i)
   have : IsProbabilityMeasure (uniform A) := inferInstanceAs (IsProbabilityMeasure (pmf _).toMeasure)
   have : IsProbabilityMeasure (amplitudeLaw ss.length) := inferInstanceAs (IsProbabilityMeasure (Measure.pi (fun _ : Fin ss.length => amplitude.prod amplitude)))
-  have first := product (ι:=Fin n) (fun _ => uniform A) (fun _ => amplitude.prod amplitude)
-  have pr : IsProbabilityMeasure (refresh μ (1/h)) := (Lax641446Proofs.ScoreResampling.marginals μ _ (by positivity) ((div_le_one (by positivity)).mpr (by exact_mod_cast hh))).1
+  have first := Lax641446.ResamplingLaw.product (ι:=Fin n) (fun _ => uniform A) (fun _ => amplitude.prod amplitude)
+  have pr : IsProbabilityMeasure (refresh μ (1/h)) := (Lax641446.ScoreResampling.marginals μ _ (by positivity) ((div_le_one (by positivity)).mpr (by exact_mod_cast hh))).1
   have second := measurePreserving_pi (fun _ : Fin n => (uniform A).prod (amplitude.prod amplitude)) (fun _ => refresh μ (1/h))
-    (fun _ => refresh_slot hh hd draw)
+    (fun _ => Lax641446.ResamplingLaw.refresh_slot hh hd draw)
   have joint : MeasurePreserving data ((uniform (Draw h d n)).prod (amplitudeLaw n)) ν := by
     rw [uniform_pi]; exact second.comp first
   have mc : Measurable cost := mg.comp ((pairScore_m ss false).prodMk (pairScore_m ss true))
@@ -218,7 +218,7 @@ theorem comparison {b k h d q : ℕ} (C : Lax641446.ScoreKeys.Coding b q) (ss : 
     joint.integrable_comp_of_integrable integ
   have eq := (integral_map (μ:=((uniform (Draw h d n)).prod (amplitudeLaw n))) joint.measurable.aemeasurable mc.aestronglyMeasurable)
   rw [joint.map_eq] at eq
-  rw [Lax641446Proofs.ResamplingTemplate.realized C ss hh hd draw fit W G mg]
+  rw [Lax641446.ResamplingTemplate.realized C ss hh hd draw fit W G mg]
   apply congrArg ((W:ℝ) * ·)
   change _ = ∫ z, cost z ∂ν
   rw [eq,integral_prod _ it]
@@ -255,10 +255,10 @@ theorem witness {b k d q : ℕ} (C : Lax641446.ScoreKeys.Coding b q) (T : ℕ) (
   have hp : 0<2048*T^2 := by positivity
   have rh : 1/(2048*(T:ℝ)^2)≤1 := (div_le_one (by positivity)).mpr (by nlinarith [sq_nonneg ((T:ℝ)-1)])
   have it := Lax641446Proofs.ScoreResampling.truth_integrable (predicateLaw hd draw) w ss _ (by positivity : 0≤1/(2048*(T:ℝ)^2)) rh
-  have cost := Lax641446Proofs.ScoreResampling.truth (predicateLaw hd draw) w stages ok (T:ℝ) ht
+  have cost := Lax641446.ScoreResampling.truth (predicateLaw hd draw) w stages ok (T:ℝ) ht
   have mg : Measurable (Function.uncurry (fun X Y : Lax641446.RoundedScores.Score b => |X w-Y w|)) :=
     continuous_abs.measurable.comp (((measurable_pi_apply w).comp measurable_fst).sub ((measurable_pi_apply w).comp measurable_snd))
-  have compiled := comparison C ss hp hd draw fit (16*T) _ mg
+  have compiled := Lax641446.ResamplingLaw.comparison C ss hp hd draw fit (16*T) _ mg
   simp only [Nat.cast_mul,Nat.cast_ofNat,Nat.cast_pow,diff] at compiled
   exact (compiled it).trans_lt (by simpa only [Nat.cast_mul,Nat.cast_ofNat] using cost)
 
@@ -279,15 +279,15 @@ theorem calibrated {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding
     U.bounded G.coding.radius ∧ U.raw (fun _ _ => 1)=16*Lax641446.FormulaSchedule.T q ∧
       ∀ w, Lax641446.PrimitiveFamily.Perfect E.D w → U.raw (fun X Y => |X w-Y w|)<1 := by
   have pos : 0<2048*(100*q)^2 := by positivity
-  have mass := Lax641446Proofs.ResamplingTemplate.support G.coding (scales H) pos E.publicSeeds.positive E.publicSeeds.primary G.fit G.room (16*(100*q))
+  have mass := Lax641446.ResamplingTemplate.support G.coding (scales H) pos E.publicSeeds.positive E.publicSeeds.primary G.fit G.room (16*(100*q))
   refine ⟨mass.1,by simpa only [formula,Nat.cast_mul,Nat.cast_ofNat,Lax641446.FormulaSchedule.T] using mass.2,?_⟩
   intro w honest
   have hit : mean (predicateLaw E.publicSeeds.positive E.publicSeeds.primary) (fun r => Lax641446.FiniteWeights.indicator (r w))=A.common.hit := by
     rw [Lax641446Proofs.FormulaDemand.predicate E,Lax641446Proofs.TruthSlots.truth_rate _ _ _ honest]
     rw [←E.hit_eq,Lax641446.ExteriorSelection.Tests.p,E.source,E.length_eq]
-  apply witness G.coding (100*q) (by positivity) E.publicSeeds.positive E.publicSeeds.primary w (Lax641446.FrozenScoreExperiment.stages H.history) _ G.fit
+  apply Lax641446.ResamplingLaw.witness G.coding (100*q) (by positivity) E.publicSeeds.positive E.publicSeeds.primary w (Lax641446.FrozenScoreExperiment.stages H.history) _ G.fit
   rw [hit]
-  exact (Lax641446Proofs.FundedHistory.stages H).2.1
+  exact (Lax641446.FundedHistory.stages H).2.1
 
 end
 end Lax641446Proofs.ResamplingLaw

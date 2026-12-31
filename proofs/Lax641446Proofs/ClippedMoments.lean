@@ -180,7 +180,7 @@ theorem signal {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
   let μ := Measure.pi η
   let A := Lax641446.GradientEnvelope.kept H P h B
   let ss := Lax641446.FormulaDemand.scales H
-  obtain ⟨D,e,_,cap,init,capture,_,coarse,fine⟩ := Lax641446Proofs.SharedStages.transfer Z F h mh low
+  obtain ⟨D,e,_,cap,init,capture,_,coarse,fine⟩ := Lax641446.SharedStages.transfer Z F h mh low
   let f := fun x : Labels (Z.tests F).bits Z.calibration.common.queries H.history => indicator (h (Lax641446.PrimaryScoreCoordinates.score ss e (applyEach (read Lax641446.ScoreCells.Program.eval) x)))
   let u := D.captured P f
   let b₀ := D.response P h false
@@ -197,11 +197,11 @@ theorem signal {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
   change en (sub b₀ u)≤16*E*ν at coarse
   change en (sub b₀ v)≤2*E*ν at fine
   have nn : 0≤ν := (Finset.sum_nonneg (fun i _ => integral_nonneg (fun x => sq_nonneg (u i x)))).trans init
-  have params := Lax641446Proofs.FormulaSchedule.controls q hq
+  have params := Lax641446.FormulaSchedule.controls q hq
   have hB₁ : 1≤B := params.2.2.2.2.2.1
   have hB : 0<B := zero_lt_one.trans_le hB₁
   have Bcap : 3200*(T+1)≤B*C := params.2.2.2.2.2.2.1
-  obtain ⟨mA,excluded,stable⟩ := Lax641446Proofs.GradientEnvelope.cutoff Z F h mh ν low B hB
+  obtain ⟨mA,excluded,stable⟩ := Lax641446.GradientEnvelope.cutoff Z F h mh ν low B hB
   have rf : Regular f := Lax641446Proofs.SharedStages.raw_regular P H.history ss e h mh
   have ru i : Regular (u i) := Lax641446Proofs.SharedStages.basic_regular P H.history f rf (D.slot i)
   have rb := Lax641446Proofs.SharedStages.response_regular D P h mh false
@@ -248,10 +248,10 @@ theorem signal {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
   let p := Z.calibration.common.hit
   have mp : 0≤m*p := mul_nonneg (Nat.cast_nonneg _) Z.calibration.common.hit_pos.le
   refine ⟨D,?_,?_⟩
-  · apply le_trans _ (scaling D P V).1
+  · apply le_trans _ (Lax641446.ClippedMoments.scaling D P V).1
     change m*c*p*ν≤m*p/2*en V
     nlinarith only [mul_le_mul_of_nonneg_left good mp]
-  · apply (scaling D P (sub V G)).2.trans
+  · apply (Lax641446.ClippedMoments.scaling D P (sub V G)).2.trans
     change 2*m*p*en (sub V G)≤m*c*p*ν/10
     nlinarith only [mul_le_mul_of_nonneg_left close mp]
 

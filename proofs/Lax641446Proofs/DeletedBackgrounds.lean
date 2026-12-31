@@ -78,7 +78,7 @@ theorem subbatch {X Y D : Type} [MeasurableSpace X] [MeasurableSpace Y] [Measura
   have ma : Measurable A := score_m B V mB mV
   have mt : Measurable (Function.uncurry T) := mV.comp ((measurable_fst.comp measurable_fst).prodMk measurable_snd)
   have mk : Measurable K := (mC.comp measurable_fst).prodMk (ms.comp (measurable_fst.prodMk ma))
-  refine ⟨independent n _ ρ A T K ma mt mk i,?_⟩
+  refine ⟨Lax641446.DeletedBackgrounds.independent n _ ρ A T K ma mt mk i,?_⟩
   have mo := obs_m (n := n) A T K ma mt mk
   let forget (z : Score b × D × E) := (z.1,z.2.1)
   have mf : Measurable forget := measurable_fst.prodMk (measurable_fst.comp measurable_snd)
@@ -119,7 +119,7 @@ theorem response {X Y D : Type} [MeasurableSpace X] [MeasurableSpace Y] [Measura
       ∂μ.prod (draws (n+1) ρ)) = ∫ z, centered amps φ s r a z ∂kernel n μ ρ B V C ∧
     (∀ z, centered amps φ s (fun _ => false) a z = 0) := by
   have prob : IsProbabilityMeasure (kernel n μ ρ B V C) := Measure.isProbabilityMeasure_map (obs_m B V C mB mV mC).aemeasurable
-  have factor := independent n μ ρ B V C mB mV mC i
+  have factor := Lax641446.DeletedBackgrounds.independent n μ ρ B V C mB mV mC i
   have bd := (measurePreserving_fst (μ := kernel n μ ρ B V C) (ν := ρ)).comp factor
   have mt : Measurable (fun v : (Score b × D) × ℝ => translate s v.2 r v.1.1) := by
     apply measurable_pi_lambda

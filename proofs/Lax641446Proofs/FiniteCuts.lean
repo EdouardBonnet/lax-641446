@@ -39,7 +39,7 @@ theorem Graph.exists_minimizing_cut (G : Graph) :
   exact ⟨S, mem_cuts.mp hS, hv⟩
 
 theorem Graph.phi_nonneg (G : Graph) : 0 ≤ G.phi := by
-  obtain ⟨S, _, hS⟩ := Graph.exists_minimizing_cut G
+  obtain ⟨S, _, hS⟩ := Lax641446.FiniteCuts.attained G
   rw [← hS]
   exact Graph.cutRatio_nonneg G S
 
@@ -54,7 +54,7 @@ theorem Graph.lt_phi_iff (G : Graph) (r : ℚ) :
   · intro hr S hS
     exact hr.trans_le (Graph.phi_le_cutRatio G hS)
   · intro h
-    obtain ⟨S, hS, heq⟩ := Graph.exists_minimizing_cut G
+    obtain ⟨S, hS, heq⟩ := Lax641446.FiniteCuts.attained G
     simpa [heq] using h S hS
 
 /--

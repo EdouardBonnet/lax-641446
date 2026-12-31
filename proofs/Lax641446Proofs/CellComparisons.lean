@@ -31,8 +31,8 @@ private theorem bounded (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (n
   let D := Lax641446.VariationMeasure.half ξ
   let N := Lax641446.CellSmoothing.law n ξ
   have p := X.prob
-  have hd := Lax641446Proofs.VariationMeasure.half_law ξ pos
-  have hn := Lax641446Proofs.CellSmoothing.product n ξ pos
+  have hd := Lax641446.VariationMeasure.half_law ξ pos
+  have hn := Lax641446.CellSmoothing.product n ξ pos
   have d : IsFiniteMeasure D := hd.1
   have v : IsProbabilityMeasure N := hn.1
   have both : ∀ᵐ z ∂D.prod N, (0≤z.1 ∧ z.1≤ξ) ∧ ∀ t, |z.2 t|≤ξ :=
@@ -52,8 +52,8 @@ def sample (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (n+1)) :
   law := X.measure ξ i
   finite := by
     have := X.prob
-    have := (Lax641446Proofs.VariationMeasure.half_law ξ pos).1
-    have := (Lax641446Proofs.CellSmoothing.product n ξ pos).1
+    have := (Lax641446.VariationMeasure.half_law ξ pos).1
+    have := (Lax641446.CellSmoothing.product n ξ pos).1
     unfold State.measure; infer_instance
   names z _ := X.names z.1
   score := X.ends i
@@ -66,9 +66,9 @@ def sample (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (n+1)) :
 private theorem mass (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (n+1)) :
     (X.measure ξ i).real univ ≤ 15/(8*ξ) := by
   have p := X.prob
-  have hd := Lax641446Proofs.VariationMeasure.half_law ξ pos
+  have hd := Lax641446.VariationMeasure.half_law ξ pos
   have d := hd.1
-  have v := (Lax641446Proofs.CellSmoothing.product n ξ pos).1
+  have v := (Lax641446.CellSmoothing.product n ξ pos).1
   have m : X.law.real (X.active i)≤1 := (measureReal_mono (subset_univ _) : _ ≤ X.law.real univ).trans_eq probReal_univ
   calc
     (X.measure ξ i).real univ = X.law.real (X.active i)*(Lax641446.VariationMeasure.half ξ).real univ := by
@@ -84,9 +84,9 @@ private theorem truth (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (n+1
   let D := Lax641446.VariationMeasure.half ξ
   let N := Lax641446.CellSmoothing.law n ξ
   have := X.prob
-  have hd := Lax641446Proofs.VariationMeasure.half_law ξ pos
+  have hd := Lax641446.VariationMeasure.half_law ξ pos
   have d : IsFiniteMeasure D := hd.1
-  have npr : IsProbabilityMeasure N := (Lax641446Proofs.CellSmoothing.product n ξ pos).1
+  have npr : IsProbabilityMeasure N := (Lax641446.CellSmoothing.product n ξ pos).1
   have posA : ∀ᵐ z ∂D.prod N, 0≤z.1 ∧ z.1≤ξ := (Measure.quasiMeasurePreserving_fst (μ:=D) (ν:=N)).ae hd.2.1
   have rule (x : Ω) (t : ℝ) (v : Vec n) (ht : 0≤t) :
       |X.ends i false (x,t,v) w-X.ends i true (x,t,v) w|=if X.cell x w=i then 2*t else 0 := by
@@ -130,8 +130,8 @@ private theorem gradient (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (
   let μ := X.law.restrict (X.active i)
   let N := (Lax641446.VariationMeasure.half ξ).prod (Lax641446.CellSmoothing.law n ξ)
   have := X.prob
-  have := (Lax641446Proofs.VariationMeasure.half_law ξ pos).1
-  have := (Lax641446Proofs.CellSmoothing.product n ξ pos).1
+  have := (Lax641446.VariationMeasure.half_law ξ pos).1
+  have := (Lax641446.CellSmoothing.product n ξ pos).1
   let u := fun s => fun z => indicator (h (X.ends i s z))
   let g := fun z => u false z-u true z
   have mu s : Measurable (u s) := (measurable_of_finite indicator).comp (mh.comp (ends_m X i s))
@@ -143,7 +143,7 @@ private theorem gradient (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (i : Fin (
     rw [color]; unfold disagree; split <;> norm_num
   have obs : (fun z => disagree (h (X.ends i false z)) (h (X.ends i true z))) = fun z => |g z| := funext fun z => (color _ _).symm
   have eq (x : Ω) : Lax641446.CellSmoothing.gradient ξ (fun v => indicator (h (X.adjust x v))) 0 i = ∫ z, g (x,z) ∂N :=
-    Lax641446Proofs.VariationMeasure.signed_slice ξ pos i _ ((measurable_of_finite indicator).comp
+    Lax641446.VariationMeasure.signed_slice ξ pos i _ ((measurable_of_finite indicator).comp
       (mh.comp ((adjust_m X).comp (measurable_const.prodMk measurable_id)))) 1
         (fun v => by cases h (X.adjust x v) <;> norm_num [Lax641446.FiniteWeights.indicator])
   dsimp only
@@ -173,18 +173,18 @@ theorem realized (X : State b a n Ω) (ξ : ℝ) (pos : 0<ξ) (R : ℕ) (room : 
     (∀ w, S.raw (fun A B => |A w-B w|)=X.law.real {x | x∈X.active (X.cell x w)}) ∧
     ∀ h : Score b → Bool, Measurable h → X.variation ξ h ≤ S.raw (fun A B => disagree (h A) (h B)) := by
   let V i := Lax641446.NamedComparison.scheme (sample X ξ pos i) 1
-  have data i := Lax641446Proofs.NamedComparison.support (sample X ξ pos i) 1 R (bounded X ξ pos i R room)
+  have data i := Lax641446.NamedComparison.support (sample X ξ pos i) 1 R (bounded X ξ pos i R room)
   let U := combine (Nat.succ_pos n) V
   have rep (g : Score b → Score b → ℝ) (mg : Measurable (Function.uncurry g))
       (integ : ∀ i, Integrable (fun z => g (X.ends i false z) (X.ends i true z)) (X.measure ξ i)) :
       U.raw g = ∑ i, ∫ z, g (X.ends i false z) (X.ends i true z) ∂X.measure ξ i := by
-    rw [Lax641446Proofs.ComparisonTemplates.sum _ _ g mg]
+    rw [Lax641446.ComparisonTemplates.sum _ _ g mg]
     apply Finset.sum_congr rfl
     intro i _
-    simpa only [V,sample,NNReal.coe_one,one_mul] using Lax641446Proofs.NamedComparison.raw (sample X ξ pos i) 1 g mg (integ i)
+    simpa only [V,sample,NNReal.coe_one,one_mul] using Lax641446.NamedComparison.raw (sample X ξ pos i) 1 g mg (integ i)
   have := X.prob
-  refine ⟨U,Lax641446Proofs.ComparisonTemplates.bounded_sum _ V R (fun i => (data i).1),?_,rep,?_,?_⟩
-  · rw [Lax641446Proofs.ComparisonTemplates.sum _ _ _ measurable_const]
+  refine ⟨U,Lax641446.ComparisonTemplates.bounded_sum _ V R (fun i => (data i).1),?_,rep,?_,?_⟩
+  · rw [Lax641446.ComparisonTemplates.sum _ _ _ measurable_const]
     have le (i) : (V i).raw (fun _ _ => 1)≤15/(8*ξ) := (data i).2.1.trans_le (by simpa only [sample,NNReal.coe_one,one_mul] using mass X ξ pos i)
     simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using Finset.sum_le_sum (s:=Finset.univ) (fun i _ => le i)
   · intro w

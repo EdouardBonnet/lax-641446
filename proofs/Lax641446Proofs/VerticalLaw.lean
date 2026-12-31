@@ -50,7 +50,7 @@ theorem width_bound (D : Test H M) (P : Sampler M k) (v : Vertical M) (σ : Hist
   let f := Lax641446.ForcedDecrease.lookup D m σ h D.pre.length
   let V := smoothed D σ h
   let A := fun z : (History H M × Fin D.count) × Predicate b => |V (high z.2) z.1-V (low z.2) z.1|
-  have px := (Lax641446Proofs.ExteriorHistories.history H P x).1
+  have px := (Lax641446.ExteriorHistories.history H P x).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
   have pρ : IsProbabilityMeasure ρ := inferInstanceAs (IsProbabilityMeasure ((Lax641446.ExteriorHistories.law H P x).prod D.indexLaw))
   have pμ : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure (Lax641446.PrimaryScoreLaw.pmf _).toMeasure)
@@ -79,8 +79,8 @@ theorem width_bound (D : Test H M) (P : Sampler M k) (v : Vertical M) (σ : Hist
   rw [←Lax641446Proofs.PrimaryScoreLaw.pmf_average,←integral_prod_symm A (rA.integrable (ρ.prod μ))]
   have eq := Lax641446Proofs.PrimaryPresentations.pushed ((MeasurePreserving.id ρ).prod push) A rA.1
   refine eq.symm.trans (integral_congr_ae (Filter.Eventually.of_forall fun z => ?_))
-  have left := Lax641446Proofs.SignedLookups.endpoint D m σ h z false
-  have right := Lax641446Proofs.SignedLookups.endpoint D m σ h z true
+  have left := Lax641446.SignedLookups.endpoint D m σ h z false
+  have right := Lax641446.SignedLookups.endpoint D m σ h z true
   exact congrArg abs (congrArg₂ (·-·) right.symm left.symm)
 
 /--
@@ -107,18 +107,18 @@ theorem hit_law (d : Frame H j) (hp : 0<(choice H j).batch) (P : Sampler M k) (h
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let γ := freshLaw P m
   let f := hits D v σ h
-  have ms := (Lax641446Proofs.DeletedOrientation.stable d P h mh).1
+  have ms := (Lax641446.DeletedOrientation.stable d P h mh).1
   have rf : Regular f := hits_regular D P v σ ms h mh
-  have pρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
   have pγ : IsProbabilityMeasure γ := by unfold γ freshLaw; infer_instance
-  have ext := (Lax641446Proofs.ExteriorPaths.average D P m f rf.1 rf.2.choose rf.2.choose_spec).1 x
+  have ext := (Lax641446.ExteriorPaths.average D P m f rf.1 rf.2.choose rf.2.choose_spec).1 x
   apply ext.trans
   apply congrArg (fun F => reveal (raw P.primary) (fixed H.history) F x)
   funext z
   let restore := rebuild (M:=M) H.history z
   let G := fun a : Fin D.count × History H M × Fresh b k => f ((restore a.2.1,a.1),a.2.2)
-  have mr : Measurable restore := (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable.comp
+  have mr : Measurable restore := (Lax641446.PrimaryHistories.coupling P H.history).measurable.comp
     (measurable_const.prodMk measurable_id)
   have rg : Regular G := rf.comp (((mr.comp (measurable_fst.comp measurable_snd)).prodMk measurable_fst).prodMk
     (measurable_snd.comp measurable_snd))

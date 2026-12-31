@@ -113,7 +113,7 @@ private theorem forecast (s q : Finset ι) (f : ((i : ι) → X i) → ℝ) (hf 
   have ms : Measurable (splice s x) := (measurable_splice s).comp (measurable_const.prodMk measurable_id)
   have rg t := (regular_component μ hf t).comp ms
   obtain ⟨C,cap⟩ := hf.2
-  rw [← commute μ s q f hf.1 C cap]
+  rw [← Lax641446.ScoreMarginals.commute μ s q f hf.1 C cap]
   change (∫ y, component μ f q (splice s x y) ∂Measure.pi μ) = _
   simp_rw [parts μ f q]
   rw [integral_sub (((regular_reveal μ q hf).comp ms).integrable _)
@@ -164,7 +164,7 @@ theorem expectation (s : Finset ι) {g : ((i : ι) → X i) → ℝ} (hg : Regul
 theorem fixed (s : Finset ι) {f : ((i : ι) → X i) → ℝ} (hf : Regular f) (x y : (i : ι) → X i) :
     component μ f s (splice s x y) = component μ f s x := by
   obtain ⟨mf,C,cap⟩ := hf
-  have retain z := projection μ s s f mf C cap z
+  have retain z := Lax641446.ScoreMarginals.projection μ s s f mf C cap z
   simp only [Finset.Subset.refl,if_true] at retain
   rw [←retain (splice s x y),←retain x]
   unfold reveal
@@ -201,7 +201,7 @@ theorem orthogonal (s t : Finset ι) (different : s ≠ t) (f : ((i : ι) → X 
       simp_rw [fixed μ a hf]
       rw [integral_const_mul]
       change component μ f a x*reveal μ a (component μ f b) x = 0
-      rw [projection μ a b f mf C cap x,if_neg h,mul_zero]
+      rw [Lax641446.ScoreMarginals.projection μ a b f mf C cap x,if_neg h,mul_zero]
     simp only [each,integral_zero]
   by_cases ht : t ⊆ s
   · simp_rw [mul_comm (component μ f s _) (component μ f t _)]
@@ -238,7 +238,7 @@ theorem energy (s : Finset ι) (f : ((i : ι) → X i) → ℝ) (mf : Measurable
     _ = _ := by
       apply Finset.sum_congr rfl
       intro t h
-      rw [Finset.sum_eq_single_of_mem t h (fun u _ hu => orthogonal μ t u hu.symm f mf C cap)]
+      rw [Finset.sum_eq_single_of_mem t h (fun u _ hu => Lax641446.ScoreMarginals.orthogonal μ t u hu.symm f mf C cap)]
       simp only [pow_two]
 
 private theorem square_difference {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
@@ -313,7 +313,7 @@ theorem increment (s t : Finset ι) (subset : s ⊆ t) (f : ((i : ι) → X i) �
       (∫ x, (reveal μ t f x)^2 ∂Measure.pi μ)-(∫ x, (reveal μ s f x)^2 ∂Measure.pi μ) := by
   have h : Regular f := ⟨mf,C,cap⟩
   rw [square_difference _ _ _ (regular_reveal μ t h) (regular_reveal μ s h),
-    product_reveal μ s (regular_reveal μ t h) h,commute μ s t f mf C cap,Finset.inter_eq_left.mpr subset]
+    product_reveal μ s (regular_reveal μ t h) h,Lax641446.ScoreMarginals.commute μ s t f mf C cap,Finset.inter_eq_left.mpr subset]
   simp only [pow_two]
   ring
 

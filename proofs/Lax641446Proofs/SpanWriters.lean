@@ -69,7 +69,7 @@ theorem numbering (e : Fin q ≃ K) (d m : ℕ) (p : ℕ → ℕ → K) :
   have cmp (x y : Fin (q^m)) :
       same e d m p x y ↔ combination e d m p x=combination e d m p y :=
     test_iff e d m p x _ (cell e m p y) (fun _ _ => rfl)
-  obtain ⟨num,ok⟩ := ImageNumbering.number _ (onto e d m p) _ cmp
+  obtain ⟨num,ok⟩ := Lax641446.ImageNumbering.number _ (onto e d m p) _ cmp
   exact ⟨num,fun A M h => ok A _ (fun x => test_iff e d m p x A M h)⟩
 
 def Access (p : Table K) :=

@@ -127,7 +127,7 @@ theorem source {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F :
       (∀ i, (Lax641446.FormulaDemand.scales Z.plan).get (e i)=(js.get i.1).scale) ∧
       ∀ u, Lax641446.FormulaSchedule.capture q*ν≤fixed P (fun x => indicator (g (score (Lax641446.FormulaDemand.scales Z.plan) e x))) u := by
   obtain ⟨e,same,bound⟩ := low.primary.signal
-  exact ⟨e,same,fun u => bound.trans_eq (invariant _ _ e (fun j => (Z.plan.history.get j).scale) same (fun x => indicator (g x)) u)⟩
+  exact ⟨e,same,fun u => bound.trans_eq (Lax641446.FrozenCapture.invariant _ _ e (fun j => (Z.plan.history.get j).scale) same (fun x => indicator (g x)) u)⟩
 
 /--
 ---
@@ -173,7 +173,7 @@ theorem labelled {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F
     change Lax641446.PrefixLaws.productLaw (Lax641446.PrefixLaws.mixture (Lax641446.PrimitiveFamily.system E.D)) _=Lax641446.PrefixLaws.productLaw (Lax641446.PrefixLaws.mixture E.M.system) _
     rw [E.source,E.length_eq]
   let ν := Lax641446.FormulaHistory.variance E (Z.grid F) g
-  obtain ⟨e,se,cap⟩ := source Z F g ν low
+  obtain ⟨e,se,cap⟩ := Lax641446.FrozenCapture.source Z F g ν low
   refine ⟨e,se,?_⟩
   intro u
   let U := frozen u
@@ -192,18 +192,18 @@ theorem labelled {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F
   let value := fun x => indicator (g x)
   have mv : Measurable value := (measurable_of_finite indicator).comp mg
   have bc x : |value x|≤1 := by cases eq : g x <;> simp [value,eq,indicator]
-  have left := Lax641446Proofs.DemandTemplate.law G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit value mv 1 bc
+  have left := Lax641446.DemandTemplate.law G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit value mv 1 bc
   change mean=∫ x, value x ∂Lax641446.PrimaryScoreLaw.demand pg ss at left
   rw [sameLaw] at left
   have center : (∫ x, pulled x ∂Measure.pi μ)=mean :=
-    (Lax641446Proofs.PrimaryPresentations.pushed mp f mf).trans ((Lax641446Proofs.PrimaryScoreCoordinates.demand_law P ss e value mv 1 bc).trans left.symm)
+    (Lax641446Proofs.PrimaryPresentations.pushed mp f mf).trans ((Lax641446.PrimaryScoreCoordinates.demand_law P ss e value mv 1 bc).trans left.symm)
   have upper := Lax641446Proofs.ScoreAmplitudeBounds.fixed_mean μ U (fun x => J (read x)) (mJ.comp mp.measurable)
   change (∫ x, Lax641446.ScoreAmplitudeBounds.localEnergy μ U pulled x ∂Measure.pi μ)≤(∫ x, pulled x ∂Measure.pi μ)*(1-∫ x, pulled x ∂Measure.pi μ) at upper
   rw [center] at upper
-  refine ⟨Lax641446Proofs.ScoreAmplitudeBounds.conditional μ U _ (mJ.comp mp.measurable),upper,?_⟩
+  refine ⟨Lax641446.ScoreAmplitudeBounds.conditional μ U _ (mJ.comp mp.measurable),upper,?_⟩
   have per (i : Slot a) : (∫ x, (reveal μ (both U i) (Lax641446.ScoreAmplitudeBounds.basic μ U i pulled) x)^2 ∂Measure.pi μ) =
       ∫ y, (reveal η (both U i) f y-reveal η (present U i) f y)^2 ∂Measure.pi η := by
-    simp only [Lax641446Proofs.ScoreAmplitudeBounds.tower μ U i pulled (mf.comp mp.measurable) 1 (fun y => bound (read y)),pulled,read,Lax641446Proofs.PrimaryPresentations.reveal_map μ η key (Lax641446Proofs.PrimaryPresentations.laws Q r) _ f mf]
+    simp only [Lax641446.ScoreAmplitudeBounds.tower μ U i pulled (mf.comp mp.measurable) 1 (fun y => bound (read y)),pulled,read,Lax641446.PrimaryPresentations.reveal_map μ η key (Lax641446Proofs.PrimaryPresentations.laws Q r) _ f mf]
     have m := Lax641446Proofs.ScoreMarginals.regular_reveal η
     exact Lax641446Proofs.PrimaryPresentations.pushed mp _ (((m _ reg).sub (m _ reg)).sq.1)
   change Lax641446.FormulaSchedule.capture q*ν≤∑ i, ∫ x, (reveal μ (both U i) (Lax641446.ScoreAmplitudeBounds.basic μ U i pulled) x)^2 ∂Measure.pi μ

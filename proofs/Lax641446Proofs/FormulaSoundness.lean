@@ -88,7 +88,7 @@ private theorem assemble {b k : ℕ} {U : Lax641446.ScoreFunding.Parameters}
             order_mean := fun o => (cost.2.2.2 o).2 }⟩
   intro z r
   exact Measurable.of_uncurry_left (f:=fun x a => Lax641446.SharedLookupKernel.response D P h x r a) (x:=z)
-    (Lax641446Proofs.PredicateSignal.measurable D P h mh r)
+    (Lax641446.PredicateSignal.measurable D P h mh r)
 
 /--
 ---
@@ -109,20 +109,20 @@ theorem widths (Z : Construction q hq mix) (F : Formula) (h : Score (Z.tests F).
   let P := (Z.tests F).sampler
   let M := (Z.tests F).M
   let ν := variance (Z.tests F) (Z.grid F) h
-  obtain ⟨A,j,d,good,hInt,hs⟩ := Lax641446Proofs.PredicateSignal.good_stage Z F h mh positive low
+  obtain ⟨A,j,d,good,hInt,hs⟩ := Lax641446.PredicateSignal.good_stage Z F h mh positive low
   have seq : H.choices.reverse=before H j++choice H j::afterStage H j := by
     simp only [before,choice,afterStage,List.getElem_cons_drop,List.take_append_drop]
-  have hp := (Lax641446Proofs.FundedHistory.at_stage H _ _ _ seq).batch_pos
-  have γpos : 0<gamma q := (Lax641446Proofs.FormulaSchedule.controls q hq).2.2.2.2.2.2.2.1
+  have hp := (Lax641446.FundedHistory.at_stage H _ _ _ seq).batch_pos
+  have γpos : 0<gamma q := (Lax641446.FormulaSchedule.controls q hq).2.2.2.2.2.2.2.1
   apply assemble (tested M d hp) P (descriptor (M:=M) d h) h mh (gamma q) (Z.calibration.delta:ℝ)
     (intensity q) (T q) ν γpos (by exact_mod_cast Z.calibration.delta_pos.le)
-    (Lax641446Proofs.FormulaSchedule.width_bounds Z.calibration (Z.tests F))
-  · have v := (Lax641446Proofs.GradientEnvelope.means Z F h mh ν low).2.2.2
+    (Lax641446.FormulaSchedule.width_bounds Z.calibration (Z.tests F))
+  · have v := (Lax641446.GradientEnvelope.means Z F h mh ν low).2.2.2
     exact ⟨v.1,fun x => (v.2.1 x).2,v.2.2.1.le.trans v.2.2.2⟩
   · rw [←same_mass Z F A j d hp h]
     exact ⟨hInt,hs⟩
-  · exact Lax641446Proofs.WidthPayments.bounds Z F h mh ν positive.le low d good hp
-  · exact Lax641446Proofs.VerticalPayments.bound Z F h mh ν positive.le low d good hp
+  · exact Lax641446.WidthPayments.bounds Z F h mh ν positive.le low d good hp
+  · exact Lax641446.VerticalPayments.bound Z F h mh ν positive.le low d good hp
 
 /--
 ---
@@ -148,7 +148,7 @@ theorem negative (Z : Construction q hq mix) (F : Formula) (no : ¬Satisfiable F
   · intro h mh
     dsimp only
     intro pos low
-    exact ⟨Labels E.bits Z.calibration.common.queries Z.plan.history,inferInstance,widths Z F h mh pos (estimates h mh low)⟩
+    exact ⟨Labels E.bits Z.calibration.common.queries Z.plan.history,inferInstance,Lax641446.FormulaSoundness.widths Z F h mh pos (estimates h mh low)⟩
 
 /--
 ---
@@ -165,7 +165,7 @@ theorem experiments (q : ℕ) (hq : 0<q) (mix : ℝ) (hm : 0<mix) :
       (∀ F, (Z.source F).comparison.average (fun _ _ => 1)≤(W:ℝ)) ∧
       (∀ F, Satisfiable F → Lax641446.TruthSlots.Positive (Z.source F)) ∧
       (∀ F, ¬Satisfiable F → Lax641446.AnalyticSoundness.Negative (Z.source F) q) := by
-  obtain ⟨Z,W,a,R,m,grid,mass,yes,low⟩ := Lax641446Proofs.FormulaComparisons.instances q hq mix hm
-  exact ⟨Z,W,a,R,m,grid,mass,yes,fun F no => negative Z F no (low F)⟩
+  obtain ⟨Z,W,a,R,m,grid,mass,yes,low⟩ := Lax641446.FormulaComparisons.instances q hq mix hm
+  exact ⟨Z,W,a,R,m,grid,mass,yes,fun F no => Lax641446.FormulaSoundness.negative Z F no (low F)⟩
 end
 end Lax641446Proofs.FormulaSoundness

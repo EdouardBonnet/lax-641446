@@ -35,7 +35,7 @@ theorem stage_raw (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (
   have len : pre.length=j := by simp [pre,j]
   let J := 2^(endSize k 0 pre)
   have eq : H.history=pre++live S::later.map live := by simp [Plan.history,pre,split]
-  have paid := Lax641446Proofs.FundedHistory.at_stage H before S later split
+  have paid := Lax641446.FundedHistory.at_stage H before S later split
   have small : S.batch≤(live S).count := by change S.batch≤S.slots/2; have f := paid.fits; omega
   let erased := if dropBatch then some (subbatch S small) else none
   obtain ⟨V,rep,bd,ms,tr,lo⟩ := Lax641446Proofs.HistoryProjection.compare_raw H P pre (live S) (later.map live) eq erased a R fit (len ▸ room)
@@ -45,13 +45,13 @@ theorem stage_raw (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (
   have curr : H.radius (j+1)=(S.noise:ℝ) := by simp [j,Plan.radius,split]
   have par := preceding H before S later split
   have Λ : (J:ℝ)*(15/(8*H.radius j)) = 15*(J:ℝ)/(8*((before.getLast?.map StageChoice.noise).getD H.initial:ℚ)) := by rw [show H.radius j=_ from par]; ring
-  refine ⟨eq,small,Q,?_,Lax641446Proofs.WeightedComparison.bounded V W R bd,?_,?_,?_⟩
+  refine ⟨eq,small,Q,?_,Lax641446.WeightedComparison.bounded V W R bd,?_,?_,?_⟩
   · intro g mg
-    rw [Lax641446Proofs.WeightedComparison.raw,rep g mg]
+    rw [Lax641446.WeightedComparison.raw,rep g mg]
     rfl
-  · rw [Lax641446Proofs.WeightedComparison.raw,ms]; rfl
+  · rw [Lax641446.WeightedComparison.raw,ms]; rfl
   · intro w
-    rw [Lax641446Proofs.WeightedComparison.raw]
+    rw [Lax641446.WeightedComparison.raw]
     apply (mul_le_mul_of_nonneg_left (tr w) W.coe_nonneg).trans
     change U.T*U.stages*((J:ℝ)*(15/(8*H.radius j))*(displacement U.p U.stages (live S) erased+H.radius (j+1)))≤U.budget
     rw [Λ,curr,←mul_assoc]
@@ -64,7 +64,7 @@ theorem stage_raw (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (
       have pos : 0≤(S.scale:ℝ) := by exact_mod_cast paid.scale_pos.le
       simpa only [erased,if_true,Lax641446.HistoryProjection.displacement,subbatch,Finset.card_map,Finset.card_univ,Fintype.card_fin,live,abs_of_nonneg pos] using paid.deletion_cost
   · intro h mh ν low
-    rw [Lax641446Proofs.WeightedComparison.raw] at low
+    rw [Lax641446.WeightedComparison.raw] at low
     have y := (mul_le_mul_of_nonneg_left (lo h mh) W.coe_nonneg).trans low
     rw [le_div_iff₀ (by exact_mod_cast U.stages_pos)]
     apply (mul_le_mul_iff_right₀ U.T_pos).mp

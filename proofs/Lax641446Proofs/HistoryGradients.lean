@@ -30,7 +30,7 @@ private def withParent {Ω : Type} {m n : ℕ} (π : Fin m → Fin n) (η : ℝ)
 private theorem parent_regular {Ω : Type} [MeasurableSpace Ω] {m n : ℕ} (π : Fin m → Fin n) (η : ℝ)
     (pos : 0<η) (F : Ω × Vec m → ℝ) (mf : Measurable F) (bound : ∀ z, |F z|≤1) :
     Measurable (withParent π η F) ∧ ∀ z, |withParent π η F z|≤1 := by
-  have p := (Lax641446Proofs.CellSmoothing.product n η pos).1
+  have p := (Lax641446.CellSmoothing.product n η pos).1
   have lift : Measurable (liftCells π) := measurable_pi_lambda _ fun j => measurable_pi_apply (π j)
   have a : Measurable (fun z : (Ω × Vec m) × Vec n => F (z.1.1,z.1.2+liftCells π z.2)) :=
     mf.comp ((measurable_fst.comp measurable_fst).prodMk ((measurable_snd.comp measurable_fst).add (lift.comp measurable_snd)))
@@ -67,7 +67,7 @@ theorem parent_noise (js pre : List Stage) (s : Stage) (post : List Stage) (eq :
   let js := pre++s::post
   let j := pre.length
   let η := noiseLaw k 0 js ξ
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 js ξ pos).1
+  have pη : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 js ξ pos).1
   let J := 2^(endSize k 0 pre)
   let m := 2^(nextSize k (endSize k 0 pre) s)
   let π := parentIndex k pre s
@@ -86,7 +86,7 @@ theorem parent_noise (js pre : List Stage) (s : Stage) (post : List Stage) (eq :
       apply measurable_pi_lambda
       intro w
       change Measurable (fun r : Noise k 0 js => shift Fin.elim0 js t x.2 r w)
-      exact (Lax641446Proofs.HistoryNoise.measurable (M:=M) (k:=k) Fin.elim0 js t w).comp ((measurable_const (a:=x.2)).prodMk measurable_id)
+      exact (Lax641446.HistoryNoise.measurable (M:=M) (k:=k) Fin.elim0 js t w).comp ((measurable_const (a:=x.2)).prodMk measurable_id)
   have mf (t : ℕ) : Measurable (F t) := lookup_m _ _ _ (old_m t) (fun _ => measurable_const) mh
   have bf (t : ℕ) (z) : |F t z|≤1 := indicator_bound _
   have earlier_reg := parent_regular π (ξ j) (pos j) (F j) (mf j) (bf j)
@@ -94,7 +94,7 @@ theorem parent_noise (js pre : List Stage) (s : Stage) (post : List Stage) (eq :
   have same (v : Vec m) : (∫ r, F (j+1) (r,v) ∂η) = ∫ r, withParent π (ξ j) (F j) (r,v) ∂η := by
     let obs (y : Score b) := indicator (h (fun w => B w+y w+v (c w)))
     have mo : Measurable obs := (measurable_of_finite indicator).comp (mh.comp (measurable_pi_lambda _ fun w => (measurable_const.add (measurable_pi_apply w)).add measurable_const))
-    have sep := Lax641446Proofs.LevelNoise.integrated Fin.elim0 pre (s::post) x.2 ξ pos obs mo 1 (fun _ => indicator_bound _)
+    have sep := Lax641446.LevelNoise.integrated Fin.elim0 pre (s::post) x.2 ξ pos obs mo 1 (fun _ => indicator_bound _)
     apply sep.trans
     apply integral_congr_ae
     filter_upwards with r
@@ -105,21 +105,21 @@ theorem parent_noise (js pre : List Stage) (s : Stage) (post : List Stage) (eq :
     funext w
     change B w+(Lax641446.LevelNoise.prior Fin.elim0 js x.2 r j w+u ((cell o w).cast eJ))+v (c w)=
       (B w+prefixShift js j (x,r) w)+(v (c w)+u (π (c w)))
-    have par := (Lax641446Proofs.ScoreCells.refinement o (fun i => questions (q.2.1 i)) w).1
+    have par := (Lax641446.ScoreCells.refinement o (fun i => questions (q.2.1 i)) w).1
     have pa : π (c w)=(cell o w).cast eJ := congrArg (fun z : Fin J => z.cast eJ) par
     rw [pa,prefix_prior]
     ring
   change (∫ r, Lax641446.GradientAverages.atZero (ξ (j+1)) i (F (j+1)) r ∂η) =
     ∫ r, Lax641446.GradientAverages.atZero (ξ (j+1)) i (withParent π (ξ j) (F j)) r ∂η
-  rw [←Lax641446Proofs.GradientAverages.exchange η _ (pos _) i _ (mf _) 1 (bf _),
-    ←Lax641446Proofs.GradientAverages.exchange η _ (pos _) i _ earlier_reg.1 1 earlier_reg.2,funext same]
+  rw [←Lax641446.GradientAverages.exchange η _ (pos _) i _ (mf _) 1 (bf _),
+    ←Lax641446.GradientAverages.exchange η _ (pos _) i _ earlier_reg.1 1 earlier_reg.2,funext same]
 
 open Lax641446Proofs.ScoreErasureProduct
 
 theorem derivative_regular {Ω : Type} [MeasurableSpace Ω] (ξ : ℝ) (pos : 0<ξ) (i : Fin n)
     (F : Ω × Vec n → ℝ) (mf : Measurable F) (bound : ∀ z, |F z|≤1) :
     Regular (Lax641446.GradientAverages.atZero ξ i F) := by
-  obtain ⟨m,bd⟩ := Lax641446Proofs.GradientAverages.bounded ξ pos i F mf 1 zero_le_one bound
+  obtain ⟨m,bd⟩ := Lax641446.GradientAverages.bounded ξ pos i F mf 1 zero_le_one bound
   exact ⟨m,_,bd⟩
 
 theorem average_regular {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y] (η : Measure Y)
@@ -185,9 +185,9 @@ theorem comparison (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stag
   let π := parentIndex k pre s
   let μ := Lax641446.FrozenScoreExperiment.law P 0 js
   let η := noiseLaw k 0 js H.radius
-  have pos (i) := ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1
-  have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 js).1
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 js H.radius pos).1
+  have pos (i) := ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have pμ : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P 0 js).1
+  have pη : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 js H.radius pos).1
   have mc := Lax641446Proofs.HistoryProjection.facts H P pre s post eq erased (le_refl _)
   let F := Lax641446.HistoryGradients.lookup (base (M:=M) (k:=k) js j (j+1)) c h
   let G := Lax641446.HistoryGradients.lookup (coarse (M:=M) (k:=k) js pre s post eq erased) (fun z w => π (c z w)) h
@@ -200,7 +200,7 @@ theorem comparison (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stag
     (fun i => derivative_regular _ (pos _) i _ mg (fun _ => indicator_bound _))
   have same (x : Lax641446.FrozenScoreExperiment.Sample M k 0 js) (u) :
       average H.radius (j+1) (base js (j+1) (j+1)) c h x u=∫ r, DF u (x,r) ∂η :=
-    parent_noise js pre s post eq H.radius pos h mh x u
+    Lax641446.HistoryGradients.parent_noise js pre s post eq H.radius pos h mh x u
   have allFine : average H.radius (j+1) (base js (j+1) (j+1)) c h = fun x u => ∫ r, DF u (x,r) ∂η := funext fun x => funext (same x)
   dsimp only
   rw [allFine]

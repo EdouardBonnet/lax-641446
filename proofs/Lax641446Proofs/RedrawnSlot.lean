@@ -44,9 +44,9 @@ private theorem refreshed (P : Sampler M k) (l : ℕ) (pre : List Stage) (s : St
     let η := worldLaw P (nextSize k l s) post
     have pρ : IsProbabilityMeasure ρ := inferInstanceAs (IsProbabilityMeasure ((Lax641446.PrimaryScoreLaw.pmf P.primary).toMeasure.prod Lax641446.PrimaryScoreLaw.amplitude))
     have pτ : IsProbabilityMeasure τ := Lax641446Proofs.PresentedForcing.trialPr P (2^l) s.rate s.lower s.upper
-    have ps := (Lax641446Proofs.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).1
+    have ps := (Lax641446.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).1
     have pμ : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : Fin s.count => sampleLaw P (2^l) s.rate s.lower s.upper))
-    have pη : IsProbabilityMeasure η := Lax641446Proofs.ScoreHistory.probability P _ _
+    have pη : IsProbabilityMeasure η := Lax641446.ScoreHistory.probability P _ _
     have slot := (measurePreserving_fst (μ:=ρ) (ν:=τ)).prod (MeasurePreserving.id τ)
     have batch := one (sampleLaw P (2^l) s.rate s.lower s.upper) τ (fun z => (z.1.1,z.2)) slot s.count i
     exact (batch.prod (MeasurePreserving.id η)).comp (switch μ η τ)
@@ -54,9 +54,9 @@ private theorem refreshed (P : Sampler M k) (l : ℕ) (pre : List Stage) (s : St
     let μ := batchLaw P l t
     let η := worldLaw P (nextSize k l t) (pre++s::post)
     let τ := Lax641446.PresentedTrials.trialLaw P (2^(endSize k (nextSize k l t) pre)) s.rate s.lower s.upper
-    have ps := (Lax641446Proofs.PresentedTrials.distribution P (2^l) t.rate t.lower t.upper).1
+    have ps := (Lax641446.PresentedTrials.distribution P (2^l) t.rate t.lower t.upper).1
     have pμ : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : Fin t.count => sampleLaw P (2^l) t.rate t.lower t.upper))
-    have pη : IsProbabilityMeasure η := Lax641446Proofs.ScoreHistory.probability P _ _
+    have pη : IsProbabilityMeasure η := Lax641446.ScoreHistory.probability P _ _
     have pτ : IsProbabilityMeasure τ := Lax641446Proofs.PresentedForcing.trialPr P _ _ _ _
     exact ((MeasurePreserving.id μ).prod (ih (nextSize k l t))).comp (measurePreserving_prodAssoc μ η τ)
 
@@ -67,7 +67,7 @@ private theorem paired {js : List Stage} (P : Sampler M k) (pre : List Stage) (s
   subst js
   let ρ := worldLaw P 0 (pre++s::post)
   let τ := Lax641446.PresentedTrials.trialLaw P (2^(endSize k 0 pre)) s.rate s.lower s.upper
-  have p : IsProbabilityMeasure ρ := Lax641446Proofs.ScoreHistory.probability P 0 _
+  have p : IsProbabilityMeasure ρ := Lax641446.ScoreHistory.probability P 0 _
   have pt : IsProbabilityMeasure τ := Lax641446Proofs.PresentedForcing.trialPr P _ _ _ _
   exact ((MeasurePreserving.id ρ).prod (refreshed P 0 pre s post i)).comp (measurePreserving_prodAssoc ρ ρ τ)
 
@@ -121,12 +121,12 @@ theorem conditional (D : Test H M) (P : Sampler M k) (i : Fin D.count) (x : Labe
     let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
     (∫ z, f (redraw D i (Lax641446.PrimaryHistories.rebuild H.history x z.1,z.2)) ∂ρ.prod (payloadLaw D P)) =
       ∫ y, f (Lax641446.PrimaryHistories.rebuild H.history x y) ∂ρ := by
-  have m := (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const (a:=x) |>.prodMk measurable_id)
+  have m := (Lax641446.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const (a:=x) |>.prodMk measurable_id)
   have eq z : redraw D i (Lax641446.PrimaryHistories.rebuild H.history x z.1,z.2)=Lax641446.PrimaryHistories.rebuild H.history x (redraw D i z) :=
     joint D.pre D.stage D.post D.split (D.slot i) x z.1 z.2
   dsimp only
   simp only [eq]
-  exact Lax641446Proofs.PrimaryPresentations.pushed (law D P i) _ (mf.comp m)
+  exact Lax641446Proofs.PrimaryPresentations.pushed (Lax641446.RedrawnSlot.law D P i) _ (mf.comp m)
 
 private theorem slot_ext {js : List Stage} {u v : HalfSlot js} (j : u.1.val=v.1.val) (i : u.2.val=v.2.val) : u=v := by
   rcases u with ⟨j₁,i₁⟩
@@ -269,7 +269,7 @@ private theorem sensitivity (D : Test H M) (P : Sampler M k) (sh : D.req=none) (
   let J := 2^(endSize k 0 D.pre)
   let R := freshLaw P (chosen (J:=J) none)
   let T := (Lax641446.PrimaryScoreLaw.pmf (Lax641446.FourCalibration.uniform (Fin J → Bool) inferInstance)).toMeasure
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pη : IsProbabilityMeasure η := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pτ : IsProbabilityMeasure τ := Lax641446Proofs.PresentedForcing.trialPr P _ _ _ _
   have pR : IsProbabilityMeasure R := by unfold R freshLaw; infer_instance
   have pT : IsProbabilityMeasure T := inferInstanceAs (IsProbabilityMeasure (Lax641446.PrimaryScoreLaw.pmf _).toMeasure)
@@ -279,8 +279,8 @@ private theorem sensitivity (D : Test H M) (P : Sampler M k) (sh : D.req=none) (
   let applyTrial := fun (a : Labels b k H.history) (z : History H M × Payload D) => redraw D i (Lax641446.PrimaryHistories.rebuild H.history a z.1,z.2)
   let f := fun a z => A (applyTrial a z)
   have rf (a) : Regular (f a) := by
-    have m := (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const (a:=a) |>.prodMk measurable_id)
-    exact rA.comp ((law D P i).measurable.comp ((m.comp measurable_fst).prodMk measurable_snd))
+    have m := (Lax641446.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const (a:=a) |>.prodMk measurable_id)
+    exact rA.comp ((Lax641446.RedrawnSlot.law D P i).measurable.comp ((m.comp measurable_fst).prodMk measurable_snd))
   let insertPayload := fun z : History H M × Fresh b k => (z.1,((none,z.2) : Payload D))
   have mk : Measurable insertPayload := measurable_fst.prodMk (measurable_const.prodMk measurable_snd)
   let d := fun z => f x z-f x' z
@@ -291,7 +291,7 @@ private theorem sensitivity (D : Test H M) (P : Sampler M k) (sh : D.req=none) (
     change |A (applyTrial x z)-A (applyTrial x' z)|≤1
     change 0≤A _ ∧ A _≤1 at l r
     exact abs_le.mpr ⟨by linarith,by linarith⟩
-  have ordinary_eq (a) : ordinary D P g level a=∫ z, f a z ∂η.prod τ := (conditional D P i a A rA.1).symm
+  have ordinary_eq (a) : ordinary D P g level a=∫ z, f a z ∂η.prod τ := (Lax641446.RedrawnSlot.conditional D P i a A rA.1).symm
   have shared_eq (a) : D.value P g level i a=∫ z, f a (insertPayload z) ∂η.prod R := by
     let discard := fun z : History H M × D.Extra => (z.1,z.2.2)
     have mp : MeasurePreserving discard (η.prod (D.extraLaw P)) (η.prod R) := by
@@ -308,7 +308,7 @@ private theorem sensitivity (D : Test H M) (P : Sampler M k) (sh : D.req=none) (
     apply sub_eq_zero.mpr
     apply integral_congr_ae
     filter_upwards with r
-    exact congrArg (fun v => indicator (g v)) (replaced D i y x x' same tag fresh r level)
+    exact congrArg (fun v => indicator (g v)) (Lax641446.RedrawnSlot.replaced D i y x x' same tag fresh r level)
   have fiber (y : History H M) : (∫ t, d (y,t) ∂τ)=(1-D.stage.rate)*∫ v, d (insertPayload (y,v)) ∂R := by
     have eq (t : Payload D) : d (y,t)=if t.1=none then d (insertPayload (y,t.2)) else 0 := by
       rcases t with ⟨td,v⟩
@@ -341,7 +341,7 @@ theorem projection (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D
   let μ := Lax641446.PrimaryPresentations.raw (h:=halves H.history) P.primary
   let η := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let ρ := η.prod (D.extraLaw P)
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pη : IsProbabilityMeasure η := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pR : IsProbabilityMeasure (D.extraLaw P) := by unfold Test.extraLaw freshLaw; infer_instance
   have pρ : IsProbabilityMeasure ρ := inferInstanceAs (IsProbabilityMeasure (η.prod (D.extraLaw P)))
   have pμ (c : Coord (halves H.history)) : IsProbabilityMeasure (μ c) := by
@@ -351,8 +351,8 @@ theorem projection (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D
   have reg : Regular A := ⟨r.1,1,fun y => (abs_of_nonneg (r.2 y).1).le.trans (r.2 y).2⟩
   let o := ordinary D P g level
   let s := D.value P g level i
-  have ro : Regular o := Lax641446Proofs.PrimaryHistories.regular_average η (reg.comp (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable)
-  have full := Lax641446Proofs.PrimaryHistories.regular_average ρ (reg.comp (Lax641446Proofs.ForcedProjections.coupling D P).measurable)
+  have ro : Regular o := Lax641446Proofs.PrimaryHistories.regular_average η (reg.comp (Lax641446.PrimaryHistories.coupling P H.history).measurable)
+  have full := Lax641446Proofs.PrimaryHistories.regular_average ρ (reg.comp (Lax641446.ForcedProjections.coupling D P).measurable)
   have rs : Regular s := full.comp (measurable_id.prodMk measurable_const)
   let B := Lax641446.ScoreAmplitudeBounds.background F
   let S := insert (label D i,true) B

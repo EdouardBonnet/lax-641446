@@ -52,7 +52,7 @@ theorem pairLabels (P : Sampler M k) (js : List Stage) :
   have p (c : Coord (halves js)) : IsProbabilityMeasure (η c) := by rcases c with ⟨i,d⟩; cases d <;> dsimp only [η,raw,field] <;> infer_instance
   have part := (measurePreserving_piCongrLeft η (flag I)).symm
   have halves := measurePreserving_sumPiEquivProdPi (fun i : I ⊕ I => η (flag I i))
-  exact (Lax641446Proofs.ResamplingLaw.product (fun _ : I => (Lax641446.PrimaryScoreLaw.pmf P.primary).toMeasure) (fun _ => Lax641446.PrimaryScoreLaw.amplitude)).comp (halves.comp part)
+  exact (Lax641446.ResamplingLaw.product (fun _ : I => (Lax641446.PrimaryScoreLaw.pmf P.primary).toMeasure) (fun _ => Lax641446.PrimaryScoreLaw.amplitude)).comp (halves.comp part)
 
 private theorem replace (P : Sampler M k) (l : ℕ) (js : List Stage) :
     let μ := (Lax641446.PrimaryScoreLaw.pmf P.primary).toMeasure.prod Lax641446.PrimaryScoreLaw.amplitude
@@ -62,7 +62,7 @@ private theorem replace (P : Sampler M k) (l : ℕ) (js : List Stage) :
   have pm : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure ((Lax641446.PrimaryScoreLaw.pmf P.primary).toMeasure.prod Lax641446.PrimaryScoreLaw.amplitude))
   induction js generalizing l with
   | nil =>
-    have := Lax641446Proofs.ScoreHistory.probability P l []
+    have := Lax641446.ScoreHistory.probability P l []
     exact measurePreserving_snd (μ:=Measure.pi fun _ : HalfSlot [] => μ) (ν:=worldLaw P l [])
   | cons s js ih =>
     let l' := nextSize k l s
@@ -71,14 +71,14 @@ private theorem replace (P : Sampler M k) (l : ℕ) (js : List Stage) :
     let T := worldLaw P l' js
     let head := Measure.pi (fun _ : Fin s.count => μ)
     let tail := Measure.pi (fun _ : HalfSlot js => μ)
-    have pt : IsProbabilityMeasure T := Lax641446Proofs.ScoreHistory.probability P l' js
-    have ps := (Lax641446Proofs.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).1
+    have pt : IsProbabilityMeasure T := Lax641446.ScoreHistory.probability P l' js
+    have ps := (Lax641446.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).1
     have pb : IsProbabilityMeasure B := inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : Fin s.count => sampleLaw P (2^l) s.rate s.lower s.upper))
     have ph : IsProbabilityMeasure head := inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : Fin s.count => μ))
     have pl : IsProbabilityMeasure tail := inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : HalfSlot js => μ))
     have pt' : IsProbabilityMeasure τ := Lax641446Proofs.PresentedForcing.trialPr P (2^l) s.rate s.lower s.upper
     have one := (MeasurePreserving.id μ).prod (measurePreserving_snd (μ:=μ) (ν:=τ))
-    have pair := Lax641446Proofs.ResamplingLaw.product (fun _ : Fin s.count => μ) (fun _ => sampleLaw P (2^l) s.rate s.lower s.upper)
+    have pair := Lax641446.ResamplingLaw.product (fun _ : Fin s.count => μ) (fun _ => sampleLaw P (2^l) s.rate s.lower s.upper)
     have stage := (measurePreserving_pi _ _ (fun _ : Fin s.count => one)).comp pair
     have regroup := (groups μ (headTail s js)).prod (MeasurePreserving.id (B.prod T))
     exact (stage.prod (ih l')).comp ((cross head tail B T).comp regroup)
@@ -101,7 +101,7 @@ theorem coupling (P : Sampler M k) (js : List Stage) :
   let ρ := worldLaw P 0 js
   have pm : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure ((Lax641446.PrimaryScoreLaw.pmf P.primary).toMeasure.prod Lax641446.PrimaryScoreLaw.amplitude))
   have pn : IsProbabilityMeasure ν := inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : HalfSlot js => μ))
-  have pr : IsProbabilityMeasure ρ := Lax641446Proofs.ScoreHistory.probability P 0 js
+  have pr : IsProbabilityMeasure ρ := Lax641446.ScoreHistory.probability P 0 js
   have pp (c : Coord (halves js)) : IsProbabilityMeasure (raw P.primary c) := by rcases c with ⟨i,d⟩; cases d <;> dsimp only [raw,field] <;> infer_instance
   have both := ((groups μ (halvesEquiv (halves js))).comp (pairLabels P js)).prod (MeasurePreserving.id (ρ.prod ρ))
   exact ((replace P 0 js).prod (replace P 0 js)).comp ((cross ν ν ρ ρ).comp both)
@@ -164,8 +164,8 @@ theorem boolean_regular {X : Type} [MeasurableSpace X] (f : X → Bool) (mf : Me
 private theorem smoothed_regular {U : Lax641446.ScoreFunding.Parameters} (H : Lax641446.FundedHistory.Plan U k)
     (P : Sampler M k) (j : ℕ) (g : Score b → Bool) (mg : Measurable g) : Regular (Lax641446.CumulativeComparison.smoothed H j (M:=M) g) := by
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius
-  have n : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius
-    (fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1)).1
+  have n : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius
+    (fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1)).1
   exact regular_average η (boolean_regular _ (mg.comp (Lax641446Proofs.CumulativeComparison.measurable_pair H P j true)))
 
 private theorem labelled_regular (P : Sampler M k) (js : List Stage) (ss : List ℝ)
@@ -210,15 +210,15 @@ theorem approximation {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mi
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 js
   have p (c : Coord (halves js)) : IsProbabilityMeasure (μ c) := by rcases c with ⟨i,d⟩; cases d <;> dsimp only [μ,raw,field] <;> infer_instance
   have pη : IsProbabilityMeasure η := inferInstanceAs (IsProbabilityMeasure (Measure.pi μ))
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 js).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 js).1
   let ss := Lax641446.FormulaDemand.scales H
   let f := fun x : Labels E.bits Z.calibration.common.queries js => indicator (g (score ss e (applyEach (read Program.eval) x)))
   let a := fun x => indicator (g (Lax641446.FrozenScoreExperiment.score (M:=E.M) (k:=Z.calibration.common.queries) Fin.elim0 js 0 x))
   let sm := Lax641446.CumulativeComparison.smoothed (M:=E.M) H j g
   let op := Function.uncurry (rebuild (M:=E.M) (k:=Z.calibration.common.queries) js)
-  have mp := coupling P js
+  have mp := Lax641446.PrimaryHistories.coupling P js
   have rf : Regular f := labelled_regular P js ss e g mg
-  have ra : Regular a := boolean_regular _ (mg.comp (Lax641446Proofs.FrozenScoreExperiment.demand P Fin.elim0 js).measurable)
+  have ra : Regular a := boolean_regular _ (mg.comp (Lax641446.FrozenScoreExperiment.demand P Fin.elim0 js).measurable)
   have rsm : Regular sm := smoothed_regular H P j g mg
   have rav : Regular (averaged H P j g) := regular_average ρ (rsm.comp mp.measurable)
   let d := fun z => f z.1 - sm (op z)
@@ -231,7 +231,7 @@ theorem approximation {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mi
     rw [integral_sub (integrable_const (f x)) it,integral_const,probReal_univ,one_smul]
     rfl
   have match_initial (z) : a (op z)=f z.1 :=
-    congrArg (fun v => indicator (g v)) (initial js ss e same z.1 z.2)
+    congrArg (fun v => indicator (g v)) (Lax641446.PrimaryHistories.initial js ss e same z.1 z.2)
   change (∫ x, (f x-averaged H P j g x)^2 ∂η)≤_
   calc
     _ ≤ ∫ z, (d z)^2 ∂η.prod ρ := by
@@ -273,7 +273,7 @@ theorem projection_error {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq
   let μ := raw (h:=halves H.history) P.primary
   have p (c : Coord (halves H.history)) : IsProbabilityMeasure (μ c) := by rcases c with ⟨i,d⟩; cases d <;> dsimp only [μ,raw,field] <;> infer_instance
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
-  have pr : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pr : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   dsimp only
   apply le_trans (Finset.sum_le_sum (g:=fun _ => Lax641446.FormulaSchedule.error q*ν/Z.calibration.stages) (fun j _ => ?_))
   · simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
@@ -281,8 +281,8 @@ theorem projection_error {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq
     field_simp
     rfl
   · obtain ⟨mf,C,cap⟩ := labelled_regular P H.history _ e g mg
-    obtain ⟨ma,D,bd⟩ := regular_average ρ ((smoothed_regular H P j g mg).comp (coupling P H.history).measurable)
-    exact (Lax641446Proofs.ScoreAmplitudeBounds.perturbation μ U (S j) _ _ mf ma C D cap bd).trans (approximation Z F g mg ν low e same j)
+    obtain ⟨ma,D,bd⟩ := regular_average ρ ((smoothed_regular H P j g mg).comp (Lax641446.PrimaryHistories.coupling P H.history).measurable)
+    exact (Lax641446.ScoreAmplitudeBounds.perturbation μ U (S j) _ _ mf ma C D cap bd).trans (Lax641446.PrimaryHistories.approximation Z F g mg ν low e same j)
 
 end
 end Lax641446Proofs.PrimaryHistories

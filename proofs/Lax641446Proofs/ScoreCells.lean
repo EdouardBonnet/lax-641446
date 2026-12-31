@@ -46,7 +46,7 @@ theorem slot {b l k s : ℕ} (M : Tests b) (old : Names b l) (x : Fin s → Reco
     Lax641446.ScorePathMenu.path M mode (τ (cell old w)) (samples (x i) a t) w =
       Lax641446.ScorePathMenu.path M mode (τ (parent l s k z)) (cellSamples x i z a t) (fun _ => false) := by
   dsimp only
-  obtain ⟨hp,ha⟩ := refinement old x w
+  obtain ⟨hp,ha⟩ := Lax641446.ScoreCells.refinement old x w
   have eq (j : Fin 3) := ha i j
   constructor
   · rw [eq]
@@ -83,9 +83,9 @@ private theorem shifted_gradient {b k : ℕ} (ξ : ℝ) (pos : 0 < ξ) (names : 
     (H : Score b → Bool) (mh : Measurable H) (u : Vec (2^k)) (i : Fin (2^k)) :
     component ξ names (liftShift names B u) H i = gradient ξ (lookup names B H) u i := by
   let d : Vec (2^k) := Pi.single i 1
-  have l := Lax641446Proofs.CellSmoothing.path ξ pos _ (lm names (liftShift names B u) H mh) 1
+  have l := Lax641446.CellSmoothing.path ξ pos _ (lm names (liftShift names B u) H mh) 1
     (cap names (liftShift names B u) H) 0 d 0
-  have r := Lax641446Proofs.CellSmoothing.path ξ pos _ (lm names B H mh) 1 (cap names B H) u d 0
+  have r := Lax641446.CellSmoothing.path ξ pos _ (lm names B H mh) 1 (cap names B H) u d 0
   have eq (t : ℝ) := translate ξ names B H u (t • d)
   simp only [zero_add,funext eq] at l
   simpa [component,d,Pi.single_apply,ite_mul,Finset.sum_ite_eq'] using l.unique r
@@ -105,7 +105,7 @@ theorem derivative {b k : ℕ} (ξ : ℝ) (pos : 0 < ξ) (names : Names b k) (B 
   have eq (r : ℝ) : value ξ names (liftShift names B (r • v)) H = smoothed ξ (lookup names B H) (r • v) := by
     simpa [value] using translate ξ names B H (r • v) 0
   simp only [funext eq,shifted_gradient ξ pos names B H mh]
-  simpa using Lax641446Proofs.CellSmoothing.path ξ pos _ (lm names B H mh) 1 (cap names B H) 0 v t
+  simpa using Lax641446.CellSmoothing.path ξ pos _ (lm names B H mh) 1 (cap names B H) 0 v t
 
 /--
 ---
@@ -122,7 +122,7 @@ theorem empty {b k : ℕ} (ξ : ℝ) (pos : 0 < ξ) (names : Names b k) (B : Sco
   have eq (r : ℝ) : liftShift names B (r • v) = B := by
     funext w
     simp [liftShift,v,vacant]
-  have h := derivative ξ pos names B H mh v 0
+  have h := Lax641446.ScoreCells.derivative ξ pos names B H mh v 0
   simp only [eq] at h
   simpa [v,Pi.single_apply,ite_mul,Finset.sum_ite_eq'] using h.unique (hasDerivAt_const (0:ℝ) (value ξ names B H))
 

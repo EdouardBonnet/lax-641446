@@ -20,7 +20,7 @@ private theorem constant (φ : F →+* K) (u : Option F) (a : F) :
   have base (p : Polynomial F) : atParameter φ (algebraMap (Polynomial F) (RatFunc F) p) =
       incl K (p.map φ : PowerSeries K) := IsFractionRing.lift_algebraMap _ _
   have c : place K (u.map φ) (RatFunc.C (φ a))=incl K (PowerSeries.C (φ a)) :=
-    TowerLocalBasis.constants (u.map φ) (φ a)
+    Lax641446.TowerLocalBasis.constants (u.map φ) (φ a)
   rw [c,←RatFunc.algebraMap_C,base,Polynomial.map_C,Polynomial.coe_C]
 
 variable [Fintype F] [DecidableEq F]
@@ -36,10 +36,10 @@ private theorem expression (large : 1<r) (L : Level K r n)
   let q := Fintype.card F
   let p := columns (by omega : 0<r) q H w u j
   let φ := algebraMap F K
-  have col (a : Fin (r^n*w)) := TowerPowerColumns.local_column φ r large n L q (steps r n q)
+  have col (a : Fin (r^n*w)) := Lax641446.TowerPowerColumns.local_column φ r large n L q (steps r n q)
     H (decode r n w a).2.val u j (decode r n w a).1
   refine ⟨fun a => (col a).1,?_⟩
-  rw [TowerPackedColumns.image L H (steps r n q) x j,map_sum,map_sum]
+  rw [Lax641446.TowerPackedColumns.image L H (steps r n q) x j,map_sum,map_sum]
   apply Finset.sum_congr rfl
   intro a _
   rw [map_mul,constant,map_mul (place K (u.map φ))]
@@ -64,17 +64,17 @@ theorem local_test [CharP K 2] [IsAlgClosed K]
   let Q := q^(steps r n q)
   let φ := algebraMap F K
   have large : 1<r := one_lt_pow₀ (by decide) positive.ne'
-  have big : limit r n<Q := (TowerPowerTest.linear_power F F (limit r n)).1
+  have big : limit r n<Q := (Lax641446.TowerPowerTest.linear_power F F (limit r n)).1
   have b : ∀ a, u.map φ=some a → a^r=a := by
     intro a ha
     obtain ⟨v,hv,rfl⟩ := Option.map_eq_some_iff.mp ha
     rw [←map_pow,bad v hv]
-  rw [TowerPowerTest.rational_coordinates s positive n L liftable (u.map φ) b d Q _ big]
+  rw [Lax641446.TowerPowerTest.rational_coordinates s positive n L liftable (u.map φ) b d Q _ big]
   apply forall_congr'
   intro j
   obtain ⟨valid,eq⟩ := expression large L H u x j
   rw [←eq]
-  exact (TowerNegativeRows.equations φ _ valid x (allowance r n+d*Q)).symm
+  exact (Lax641446.TowerNegativeRows.equations φ _ valid x (allowance r n+d*Q)).symm
 
 theorem test_spec (pos : 0<r) (n H : ℕ) (x : Fin (r^n*width r H) → F) :
     test pos n H x=true ↔ constraints pos n H x := by
@@ -97,25 +97,25 @@ theorem global_test [CharP K 2] [IsAlgClosed K]
     test (by positivity : 0<2^s) n H x=true ↔ allowed L (2^s+1) (sectionAt L H x) := by
   rw [test_spec]
   let φ := algebraMap F K
-  have point := (TowerGlobalSpace.fixed_points (K:=K) s positive).2
+  have point := (Lax641446.TowerGlobalSpace.fixed_points (K:=K) s positive).2
   constructor
   · intro rows
     have reg (u : Option F) (bad : ∀ a, u=some a → a^(2^s)=a) :=
-      (local_test s positive n H L liftable u bad (pole (2^s) u) x).mp (rows u bad)
+      (Lax641446.TowerGroundMatrix.local_test s positive n H L liftable u bad (pole (2^s) u) x).mp (rows u bad)
     refine ⟨?_,reg none (by simp)⟩
     intro a
     by_cases ha : a^(2^s)=a
     · have hq : a^(Fintype.card F)=a := by rw [size,pow_two,pow_mul,ha,ha]
-      obtain ⟨v,hv⟩ := TowerDescent.fixed_scalar (F:=F) hq
+      obtain ⟨v,hv⟩ := Lax641446.TowerDescent.fixed_scalar (F:=F) hq
       have vv : v^(2^s)=v := by apply φ.injective; rw [map_pow]; unfold φ; rw [hv,ha]
       rw [←hv]
       exact reg (some v) (by simpa using vv)
-    · obtain ⟨σ,pack⟩ := TowerPackedColumns.packing_eq s positive n H L F
+    · obtain ⟨σ,pack⟩ := Lax641446.TowerPackedColumns.packing_eq s positive n H L F
       rw [pack x]
       have outside : a^(2^s)+a≠0 := fun h => ha ((add_eq_zero_iff_eq_neg.mp h).trans (CharTwo.neg_eq a))
-      exact TowerJets.ordinary s positive n L liftable _ H _ a outside ((point a).not.mpr ha)
+      exact Lax641446.TowerJets.ordinary s positive n L liftable _ H _ a outside ((point a).not.mpr ha)
   · intro hx u bad
-    apply (local_test s positive n H L liftable u bad (pole (2^s) u) x).mpr
+    apply (Lax641446.TowerGroundMatrix.local_test s positive n H L liftable u bad (pole (2^s) u) x).mpr
     cases u with
     | none => exact hx.2
     | some a => exact hx.1 (φ a)

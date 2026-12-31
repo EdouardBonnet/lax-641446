@@ -31,7 +31,7 @@ theorem enough (B : List (Row F m)) (j : Fin m)
     d ≤ Module.finrank F (space (eliminate B (· j))) := by
   let f : Row F m →ₗ[F] F := LinearMap.proj j
   change d ≤ Module.finrank F (space (eliminate B f))
-  rw [RowElimination.step]
+  rw [Lax641446.RowElimination.step]
   have h := (space B).finrank_sup_add_finrank_inf_eq (LinearMap.ker f)
   have k := f.finrank_range_add_finrank_ker
   have u := (space B ⊔ LinearMap.ker f).finrank_le
@@ -60,7 +60,7 @@ theorem systematic (B : List (Row F m)) (d : ℕ) (large : d ≤ Module.finrank 
     obtain ⟨R,t,hs,mem,ident⟩ := ih _ (enough B j large)
     have prop (i : Fin d) : R i ∈ space B ∧ R i j = 0 := by
       have h : R i ∈ space (eliminate B f) := mem i
-      rw [RowElimination.step,Submodule.mem_inf,LinearMap.mem_ker] at h
+      rw [Lax641446.RowElimination.step,Submodule.mem_inf,LinearMap.mem_ker] at h
       exact h
     let u := v - ∑ i, v (t i) • R i
     have head : u ∈ space B := (space B).sub_mem (pivot_mem B _)

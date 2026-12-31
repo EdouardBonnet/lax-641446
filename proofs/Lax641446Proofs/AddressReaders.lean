@@ -33,7 +33,7 @@ theorem machine [CharP K 2] {α : Type} (c : α → BitString) (F : α → Formu
   choose p hp eq using fun i j => h (addr i) (addr j)
   let M : Entries K := fun z i j => p i j z
   obtain ⟨u,hu,ue⟩ := extend src
-  obtain ⟨v,hv,ve⟩ := ClauseTableWriters.machine e.symm u
+  obtain ⟨v,hv,ve⟩ := Lax641446.ClauseTableWriters.machine e.symm u
     (realize _ _ _ _ hu (fun _ => rfl)) M hp a
   obtain ⟨g,hg,ge⟩ := extend hv
   apply realize _ _ _ _ hg

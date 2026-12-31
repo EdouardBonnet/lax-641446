@@ -13,7 +13,7 @@ open scoped Classical
 variable {b k : ℕ} {M : Tests b} {U : Parameters} {H : Plan U k}
 
 private instance historyPr (P : Sampler M k) : IsProbabilityMeasure (Lax641446.FrozenScoreExperiment.law P 0 H.history) :=
-  (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
 
 private instance extraPr (D : Test H M) (P : Sampler M k) : IsProbabilityMeasure (D.extraLaw P) := by
   unfold Test.extraLaw Lax641446.PresentedTrials.freshLaw; infer_instance
@@ -37,7 +37,7 @@ theorem weighted_nonneg (D : Test H M) (i : Fin D.count) (h : Score b → Bool) 
 
 theorem ordinary_regular (D : Test H M) (P : Sampler M k) (i : Fin D.count) (h : Score b → Bool) (mh : Measurable h) :
     Regular (ordinaryMass D P i h) :=
-  Lax641446Proofs.PrimaryHistories.regular_average _ ((weighted_regular D P i h mh).comp (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable)
+  Lax641446Proofs.PrimaryHistories.regular_average _ ((weighted_regular D P i h mh).comp (Lax641446.PrimaryHistories.coupling P H.history).measurable)
 
 /--
 ---
@@ -68,15 +68,15 @@ theorem endpoints (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D.
   have rg : Regular G := Lax641446Proofs.AmplitudeVariation.mass_regular D P i h mh
   have mx : Measurable (Function.uncurry X) := by
     have mp : Measurable (put D i x) := measurable_update x (a:=(Lax641446.RedrawnSlot.label D i,true))
-    exact (Lax641446Proofs.ForcedProjections.coupling D P).measurable.comp (((mp.comp measurable_snd).prodMk measurable_const).prodMk measurable_fst)
+    exact (Lax641446.ForcedProjections.coupling D P).measurable.comp (((mp.comp measurable_snd).prodMk measurable_const).prodMk measurable_fst)
   have mv u : Measurable (fun z => X z u) := mx.comp (measurable_id.prodMk measurable_const)
   let d := fun z => A (X z a)-A (X z b')
   have rd : Regular d := (ra.comp (mv a)).sub (ra.comp (mv b'))
   let Y := fun z : (History H M × D.Extra) × ℝ => G (X z.1 z.2)
   have ry : Regular Y := rg.comp mx
   have each (z) : |d z|≤c*∫ u, Y (z,u) ∂ampLaw := by
-    have draw u : X z u=curve D i (D.draw ((x,i),z)) u := Lax641446Proofs.SharedConditioning.amplitude D i x z u
-    simpa only [d,Y,draw] using (Lax641446Proofs.AmplitudeVariation.oscillation D P i (D.draw ((x,i),z))
+    have draw u : X z u=curve D i (D.draw ((x,i),z)) u := Lax641446.SharedConditioning.amplitude D i x z u
+    simpa only [d,Y,draw] using (Lax641446.AmplitudeVariation.oscillation D P i (D.draw ((x,i),z))
       (Lax641446Proofs.SharedConditioning.sample_draw D sh i x z) h mh a b' ha hb)
   have scaled := (abs_integral_le_integral_abs (f:=d) (μ:=ρ)).trans (integral_mono (rd.integrable ρ).abs
     ((Lax641446Proofs.PrimaryHistories.regular_average ampLaw ry).scale c |>.integrable ρ) each)
@@ -84,7 +84,7 @@ theorem endpoints (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D.
   have bd := mul_le_mul_of_nonneg_left scaled hr
   obtain ⟨C,cap⟩ := rg.2
   have eq u : ordinaryMass D P i h (put D i x u)=r*∫ z, Y (z,u) ∂ρ :=
-    Lax641446Proofs.SharedConditioning.expectation D P sh i (put D i x u) G rg.1 C cap
+    Lax641446.SharedConditioning.expectation D P sh i (put D i x u) G rg.1 C cap
   dsimp only
   change r * |(∫ z, A (X z a) ∂ρ)-∫ z, A (X z b') ∂ρ| ≤ c*∫ u, ordinaryMass D P i h (put D i x u) ∂ampLaw
   rw [←integral_sub ((ra.comp (mv a)).integrable ρ) ((ra.comp (mv b')).integrable ρ)]
@@ -124,7 +124,7 @@ theorem component (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D.
     have nr := Lax641446Proofs.ForcedProjections.noise_range (H:=H) P D.pre.length (D.pre.length+1) h mh
     have a : Regular (Lax641446.AdjacentNoise.average (M:=M) H D.pre.length (D.pre.length+1) h) :=
       ⟨nr.1,1,fun y => (abs_of_nonneg (nr.2 y).1).le.trans (nr.2 y).2⟩
-    exact (Lax641446Proofs.PrimaryHistories.regular_average ρ (a.comp (Lax641446Proofs.ForcedProjections.coupling D P).measurable)).comp (measurable_id.prodMk measurable_const)
+    exact (Lax641446Proofs.PrimaryHistories.regular_average ρ (a.comp (Lax641446.ForcedProjections.coupling D P).measurable)).comp (measurable_id.prodMk measurable_const)
   have rg : Regular G := ordinary_regular D P i h mh
   let v := fun (T : Finset (Coord (halves H.history))) => splice (X:=fun i => Input (Program b k) i.2) T x
   have mv T : Measurable (v T) := (Lax641446Proofs.ScoreMarginals.measurable_splice T).comp (measurable_const.prodMk measurable_id)
@@ -161,7 +161,7 @@ theorem component (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D.
   have rd : Regular d := (rv.comp (mv _)).sub (rv.comp (mv _))
   have bound : ∀ᵐ y ∂η, r * |d y|≤q*W (v S y) := by
     filter_upwards [supported] with y hy
-    have e := endpoints D P sh i h mh (v S y) (x c) (y c) support hy
+    have e := Lax641446.FineAmplitude.endpoints D P sh i h mh (v S y) (x c) (y c) support hy
     change r * |V (put D i (v S y) (x c))-V (put D i (v S y) (y c))| ≤ q*∫ u, G (put D i (v S y) u) ∂Lax641446.PrimaryScoreLaw.amplitude at e
     rw [←assoc,←base,erase] at e
     exact e
@@ -171,7 +171,7 @@ theorem component (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D.
   have sub : reveal μ (insert c S) V x-reveal μ S V x=∫ y, d y ∂η :=
     (integral_sub ((rv.comp (mv _)).integrable η) ((rv.comp (mv _)).integrable η)).symm
   have inter : S∩R=S := Finset.inter_eq_left.mpr (fun t ht => Finset.mem_erase.mpr ⟨fun eq => fixed (eq ▸ ht),Finset.mem_univ _⟩)
-  have tower := congrFun (Lax641446Proofs.ScoreMarginals.commute μ S R G rg.1 rg.2.choose rg.2.choose_spec) x
+  have tower := congrFun (Lax641446.ScoreMarginals.commute μ S R G rg.1 rg.2.choose rg.2.choose_spec) x
   change reveal μ S W x=_ at tower
   rw [inter] at tower
   rw [sub,←tower]

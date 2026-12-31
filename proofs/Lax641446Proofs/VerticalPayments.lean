@@ -57,11 +57,11 @@ theorem bound {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
     simp only [before,choice,afterStage,List.getElem_cons_drop,List.take_append_drop]
   have sc : 0<s := by
     change (0:ℝ)<((choice H j).scale:ℝ)
-    exact_mod_cast (Lax641446Proofs.FundedHistory.at_stage H _ _ _ seq).scale_pos
-  have ms := (Lax641446Proofs.DeletedOrientation.stable d P h mh).1
+    exact_mod_cast (Lax641446.FundedHistory.at_stage H _ _ _ seq).scale_pos
+  have ms := (Lax641446.DeletedOrientation.stable d P h mh).1
   have pi : IsProbabilityMeasure η := inferInstanceAs (IsProbabilityMeasure (Measure.pi (raw (h:=halves H.history) P.primary)))
   have tm : D.pre.length=j.val := d.time
-  have rate := Lax641446Proofs.VerticalBudget.payment Z F h mh ν hn lowCut d hp
+  have rate := Lax641446.VerticalBudget.payment Z F h mh ν hn lowCut d hp
   have ei (v a) : Regular (e v a) := by
     have cn := Lax641446Proofs.ForcedProjections.noise_range (H:=H) P j j h mh
     have fn' := Lax641446Proofs.ForcedProjections.noise_range (H:=H) P j (j+1) h mh
@@ -70,8 +70,8 @@ theorem bound {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
       exact abs_sub_le_iff.mpr ⟨by linarith [(cn.2 y).2,(fn'.2 y).1],by linarith [(cn.2 y).1,(fn'.2 y).2]⟩⟩
     exact (df.comp (Lax641446Proofs.ForcedPathLaw.rebuild_m D P (.inl v) σ ms)).comp
       ((Lax641446Proofs.ForcedPathLaw.retime_m D).comp (measurable_id.prodMk measurable_const))
-  have pμ v x : IsProbabilityMeasure (μ v x) := (Lax641446Proofs.ExteriorPaths.retime D P (.inl v) x).1
-  have rr v a := Lax641446Proofs.ExteriorPaths.average D P (.inl v) (e v a) (ei v a).1 (ei v a).2.choose (ei v a).2.choose_spec
+  have pμ v x : IsProbabilityMeasure (μ v x) := (Lax641446.ExteriorPaths.retime D P (.inl v) x).1
+  have rr v a := Lax641446.ExteriorPaths.average D P (.inl v) (e v a) (ei v a).1 (ei v a).2.choose (ei v a).2.choose_spec
   have nonneg v a x : 0≤E v a x := integral_nonneg (fun z => abs_nonneg _)
   have Eint v a : Integrable (E v a) η := by
     let C := (ei v a).2.choose
@@ -79,7 +79,7 @@ theorem bound {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
     exact (abs_integral_le_integral_abs (f:=e v a) (μ:=μ v x)).trans
       ((integral_mono ((ei v a).integrable _).abs (integrable_const C) (ei v a).2.choose_spec).trans_eq (by simp [C]))
   have Ecost v a : (∫ x, E v a x ∂η)≤s*Δ*ν :=
-    (rr v a).2.2.le.trans ((Lax641446Proofs.ForcedPathLaw.costs Z F h mh ν hn lowCut d good hp (.inl v)).2 a)
+    (rr v a).2.2.le.trans ((Lax641446.ForcedPathLaw.costs Z F h mh ν hn lowCut d good hp (.inl v)).2 a)
   refine ⟨err,fun v => ?_⟩
   have isum : Integrable (fun x => E v false x+E v true x) η := (Eint v false).add (Eint v true)
   have iR : Integrable R η := rate.2.1
@@ -102,7 +102,7 @@ theorem bound {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
     have ra : Regular avg := Lax641446Proofs.PrimaryHistories.regular_average time joint
     have same : (∫ z, avg z ∂μ v x)=∫ z, B z ∂μ v x :=
       (integral_prod _ (joint.integrable ((μ v x).prod time))).symm.trans
-        (Lax641446Proofs.PrimaryPresentations.pushed (Lax641446Proofs.ExteriorPaths.retime D P (.inl v) x).2 B rB.1)
+        (Lax641446Proofs.PrimaryPresentations.pushed (Lax641446.ExteriorPaths.retime D P (.inl v) x).2 B rB.1)
     have coarse (u : ℝ) : Regular (fun z => c z u) := by
       have a := Lax641446Proofs.ForcedProjections.noise_range (H:=H) P D.pre.length D.pre.length h mh
       have r : Regular (Lax641446.AdjacentNoise.average (M:=M) H D.pre.length D.pre.length h) :=
@@ -114,7 +114,7 @@ theorem bound {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
     have i1 := (ei v true).integrable (μ v x)
     have ia := ra.integrable (μ v x)
     have point z : gap z≤e v false z+e v true z+2*s*avg z := by
-      have path := Lax641446Proofs.VerticalPath.change D P v σ ms h mh sc.le z
+      have path := Lax641446.VerticalPath.change D P v σ ms h mh sc.le z
       dsimp only at path
       rw [tm] at path
       change |Lax641446.ForcedDecrease.lookup D (.inl v) σ h D.pre.length z 1-
@@ -125,9 +125,9 @@ theorem bound {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
     have bd := integral_mono gi (i01.add (ia.const_mul (2*s))) point
     simp only [Pi.add_apply] at bd
     rw [integral_add i01 (ia.const_mul (2*s)),integral_add i0 i1,integral_const_mul,same] at bd
-    have hit := Lax641446Proofs.VerticalLaw.hit_law d hp P h mh v x
+    have hit := Lax641446.VerticalLaw.hit_law d hp P h mh v x
     have HB : (∫ z, B z ∂μ v x)≤2*target M v*V x+R x := hit.le.trans (rate.2.2.2.2 v x)
-    have w := Lax641446Proofs.VerticalLaw.width_bound D P v σ ms h mh sc x
+    have w := Lax641446.VerticalLaw.width_bound D P v σ ms h mh sc x
     apply w.trans
     calc
       _ ≤ ((E v false x+E v true x)+2*s*(∫ z, B z ∂μ v x))/s := div_le_div_of_nonneg_right bd sc.le

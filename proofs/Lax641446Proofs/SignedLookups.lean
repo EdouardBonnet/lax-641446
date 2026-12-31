@@ -50,8 +50,8 @@ theorem smoothed_range (D : Test H M) (P : Sampler M k) (σ : History H M → De
     Measurable (Function.uncurry (smoothed D σ h)) ∧ ∀ e z, 0≤smoothed D σ h e z ∧ smoothed D σ h e z≤1 := by
   let τ := noiseLaw k 0 H.history H.radius
   let G := fun z : (Setting b × (History H M × Fin D.count)) × Noise k 0 H.history => read D.stage.scale h z.1.1 (state D σ z.1.2.2 z.1.2.1 z.2)
-  have pr : IsProbabilityMeasure τ := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius
-    (fun t => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 t).1)).1
+  have pr : IsProbabilityMeasure τ := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius
+    (fun t => ((Lax641446.FundedHistory.stages H).2.2.2 t).1)).1
   have mg : Measurable G := (read_m D.stage.scale h mh).comp ((measurable_fst.comp measurable_fst).prodMk
     ((Lax641446Proofs.SignedBackground.state_m D P σ ms).comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd)))
   have pos (z) : 0≤G z := Lax641446Proofs.FiniteWeights.indicator_nonneg _
@@ -80,7 +80,7 @@ theorem measurable (D : Test H M) (P : Sampler M k) (σ : History H M → Descri
   have cap z : |F z|≤1 := abs_sub_le_iff.mpr ⟨by linarith [(bd (high z.1) z.2).2,(bd (low z.1) z.2).1],
     by linarith [(bd (high z.1) z.2).1,(bd (low z.1) z.2).2]⟩
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
-  exact ⟨sm,bd,(Lax641446Proofs.ExteriorIntegration.parameter H P D.indexLaw F mf 1 cap).1.div_const _⟩
+  exact ⟨sm,bd,(Lax641446.ExteriorIntegration.parameter H P D.indexLaw F mf 1 cap).1.div_const _⟩
 
 private theorem menu (s : ℝ) (h : Score b → Bool) (m : Mode M) (side : Bool) (v : State b) (e : Data b) :
     Lax641446.SignedBackground.value s h m side v e=read s h (choose m side e) v := by
@@ -104,7 +104,7 @@ theorem endpoint (D : Test H M) (m : Mode M) (σ : History H M → Descriptor D)
     (x : Lax641446.ForcedPathLaw.Sample D) (side : Bool) :
     Lax641446.ForcedDecrease.lookup D m σ h D.pre.length x (if side then 1 else 0)=
       smoothed D σ h (choose m side (Lax641446.PrimitivePrograms.pairEval x.2.1,x.2.2)) x.1 := by
-  rw [Lax641446Proofs.SignedBackground.endpoint]
+  rw [Lax641446.SignedBackground.endpoint]
   apply integral_congr_ae
   filter_upwards with r
   exact menu ..
@@ -128,14 +128,14 @@ theorem amplitude (D : Test H M) (P : Sampler M k) (σ : History H M → Descrip
   let s := D.stage.scale
   let f := fun y : Score b => indicator (h (Lax641446.DeletedBackgrounds.translate s a r y))
   let B := fun z : (History H M × Fin D.count) × Noise k 0 H.history => state D σ z.1.2 z.1.1 z.2
-  have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.ExteriorHistories.history H P x).1
+  have pμ : IsProbabilityMeasure μ := (Lax641446.ExteriorHistories.history H P x).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
-  have pτ : IsProbabilityMeasure τ := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius
-    (fun t => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 t).1)).1
+  have pτ : IsProbabilityMeasure τ := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius
+    (fun t => ((Lax641446.FundedHistory.stages H).2.2.2 t).1)).1
   have mt : Measurable (Lax641446.DeletedBackgrounds.translate s a r) := measurable_pi_lambda _ fun w => (measurable_pi_apply w).add measurable_const
   have mf : Measurable f := (measurable_of_finite indicator).comp (mh.comp mt)
   have mp : MeasurePreserving B ((μ.prod D.indexLaw).prod τ) κ := (Lax641446Proofs.SignedBackground.state_m D P σ ms).measurePreserving _
-  have pj := (Lax641446Proofs.SignedBackground.marginal D P σ ms x).2
+  have pj := (Lax641446.SignedBackground.marginal D P σ ms x).2
   let F := fun z => f (B z).1
   have rf : Regular F := (show Regular f from ⟨mf,1,fun y => (abs_of_nonneg (Lax641446Proofs.FiniteWeights.indicator_nonneg _)).le.trans (Lax641446Proofs.FiniteWeights.indicator_le_one _)⟩).comp (pj.comp mp).measurable
   change (∫ z, (∫ n, F (z,n) ∂τ) ∂μ.prod D.indexLaw)=_

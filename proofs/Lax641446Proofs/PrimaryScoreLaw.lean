@@ -105,7 +105,7 @@ theorem integrate {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) (F : Score b
   | nil => simp [demand,stack]
   | cons s ss ih =>
     let tail := demand P ss
-    have : IsProbabilityMeasure tail := (probability P ss).1
+    have : IsProbabilityMeasure tail := (Lax641446.PrimaryScoreLaw.probability P ss).1
     let μ := (pmf P).toMeasure.prod amplitude
     let f (x : (Predicate b × ℝ) × Score b) := F (B+update s x)
     let H (z : Predicate b × ℝ) := ∫ Y, f (z,Y) ∂tail
@@ -189,10 +189,10 @@ theorem expectation {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) (w : Assig
   calc
     _ = ∫ Y, G (Y w) ∂demand P ss := by
       apply integral_congr_ae
-      filter_upwards [(probability P ss).2] with Y hY
+      filter_upwards [(Lax641446.PrimaryScoreLaw.probability P ss).2] with Y hY
       simp [G,hY w]
     _ = stack P ss (fun B => G (B w)) 0 := by
-      simpa using integrate P ss (fun Y => G (Y w)) (mG.comp (measurable_pi_apply w)) C (fun Y => hG _) 0
+      simpa using Lax641446.PrimaryScoreLaw.integrate P ss (fun Y => G (Y w)) (mG.comp (measurable_pi_apply w)) C (fun Y => hG _) 0
     _ = _ := by
       rw [Lax641446Proofs.TruthSlots.evaluate_stack,Lax641446Proofs.TruthSlots.evaluate_stack]
       apply average_local

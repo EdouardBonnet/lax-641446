@@ -43,14 +43,14 @@ private theorem describe (T : Tables) (κ : ℕ) (d c : Menu) (S U : Seeds)
     (hd : Presents S d T.demand (10^6) false) (hc : Presents U c T.comparison 1 true) :
     Describes (weights d c S U T.keys (T.multiplier κ)) (input T κ) := by
   let R := weights d c S U T.keys (T.multiplier κ)
-  have dem (i : Fin T.keys) : T.demand.lower (10^6) i=(S.accumulate d i:ℚ)/S.divisor d (10^6) := rounded hd i
-  have comp (i : Fin (T.keys*T.keys)) : T.comparison.upper 1 i=(U.accumulate c i:ℚ)/U.divisor c 1 := rounded hc i
+  have dem (i : Fin T.keys) : T.demand.lower (10^6) i=(S.accumulate d i:ℚ)/S.divisor d (10^6) := Lax641446.SeedTables.rounded hd i
+  have comp (i : Fin (T.keys*T.keys)) : T.comparison.upper 1 i=(U.accumulate c i:ℚ)/U.divisor c 1 := Lax641446.SeedTables.rounded hc i
   have den : 0<S.divisor d (10^6) := Nat.mul_pos hd.positive (Nat.mul_pos (by decide) (Nat.succ_pos _))
   have total : (∑ i, T.demand.lower (10^6) i)=(R.mass:ℚ)/S.divisor d (10^6) := by
     simp only [dem,←Finset.sum_div,Table.mass,R,weights,Nat.cast_sum]
     rw [←Fin.sum_univ_eq_sum_range (fun i => (S.accumulate d i:ℚ))]
   have positive : 0<(∑ i, T.demand.lower (10^6) i) := by
-    have bound := (Lax641446Proofs.RationalTables.bounds T.demand (10^6) (by decide)).2.1
+    have bound := (Lax641446.RationalTables.bounds T.demand (10^6) (by decide)).2.1
     rw [T.norm] at bound
     unfold Lax641446.FiniteWeights.total at bound
     have pos : (0:ℝ)<∑ i : Fin T.keys,(T.demand.lower (10^6) i:ℝ) := by norm_num at bound ⊢; linarith
@@ -173,7 +173,7 @@ theorem writers (T : Formula → Tables) (κ : ℕ) (d c : Menu) (S U : BitStrin
     (demand : ∀ F, Presents (S (encodeFormula F)) d (T F).demand (10^6) false)
     (comparison : ∀ F, Presents (U (encodeFormula F)) c (T F).comparison 1 true) : Writers (fun F => (T F).core κ) := by
   let R (z : BitString) := weights d c (S z) (U z) (keys z) (mult z)
-  apply Lax641446Proofs.TableWriters.writers T κ R
+  apply Lax641446.TableWriters.writers T κ R
   · refine ⟨keysRun,multRun,machine_of_unary ((unary_of_machine cs.denominator).mul (UnaryFn.const (1*(c.slots+1)))),?_,?_⟩
     · exact indexed_one (fun hx hi => accumulate_fp d ds hx hi)
     · apply indexed_two

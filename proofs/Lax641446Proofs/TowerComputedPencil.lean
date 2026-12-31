@@ -40,14 +40,14 @@ theorem correct [Fintype F] [CharP F 2] (e : Fin q ≃ F) (s : ℕ) (positive : 
       have previous : h<Nat.clog r d := by change h<n; omega
       rw [pow_succ,Nat.mul_comm r d]
       exact Nat.mul_lt_mul_of_pos_right (Nat.pow_lt_of_lt_clog previous) (by omega)
-  obtain ⟨nd,listed⟩ := TowerTupleList.listing e s n
+  obtain ⟨nd,listed⟩ := Lax641446.TowerTupleList.listing e s n
   have count : sizeOfList e s d = (Fintype.card F-r)*r^n := by
     change (enumerate e s n).length = _
-    rw [←List.toFinset_card_of_nodup nd,listed,TowerPoints.count F s positive size n]
+    rw [←List.toFinset_card_of_nodup nd,listed,Lax641446.TowerPoints.count F s positive size n]
   have many : 0<Fintype.card F-r := by change r+1<_ at room; omega
   have pos : 0<sizeOfList e s d := by rw [count]; exact Nat.mul_pos many (hd.trans_le reaches)
-  obtain ⟨_,rank,norm⟩ := TowerEquationList.span_bound e s positive size n room rate budget
-  obtain ⟨R,t,hs,mem,ident⟩ := RowNormalization.systematic B d (reaches.trans rank)
+  obtain ⟨_,rank,norm⟩ := Lax641446.TowerEquationList.span_bound e s positive size n room rate budget
+  obtain ⟨R,t,hs,mem,ident⟩ := Lax641446.RowNormalization.systematic B d (reaches.trans rank)
   have eq (j : Fin (sizeOfList e s d)) (i : Fin d) : compute e s d j i = R i j := by
     unfold compute
     rw [show select (generators e s (level s d)) d = some (R,t) from hs]
@@ -58,7 +58,7 @@ theorem correct [Fintype F] [CharP F 2] (e : Fin q ≃ F) (s : ℕ) (positive : 
     refine ⟨t i,?_⟩
     funext k
     rw [eq,ident,Pi.single_apply]
-  have walk := RankWalk.evaluated (space B) (compute e s d) rows rate norm
+  have walk := Lax641446.RankWalk.evaluated (space B) (compute e s d) rows rate norm
   refine ⟨⟨_,⟨⟨0,pos⟩⟩,compute e s d,rate,space B,rows,standard,norm,spatial,by simpa only [Fintype.card_units] using mask⟩,
     rfl,count,?_,walk,rfl,fun _ => rfl⟩
   change sizeOfList e s d < (Fintype.card F-r)*r*d

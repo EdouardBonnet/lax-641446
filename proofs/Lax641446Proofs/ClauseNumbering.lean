@@ -38,7 +38,7 @@ theorem indices (F : Formula) :
       Fintype.card (Index (width F)) ≤ (2*(3*formulaSize F+1))^3 := by
   refine ⟨bijective _,?_⟩
   simpa only [Index,Fintype.card_fun,Fintype.card_fin] using
-    Nat.pow_le_pow_left (FormulaAddresses.size F).2 3
+    Nat.pow_le_pow_left (Lax641446.FormulaAddresses.size F).2 3
 
 theorem sum_over (f : Finset (Triple (Fin d)) → K) :
     ∑ x : Index d, f (subset x) = ∑ t, f t :=
@@ -99,7 +99,7 @@ theorem compute (a : Pattern) :
     ∃ f : BitString → Bool, Polytime id encodeBool f ∧
       ∀ (F : Formula) (K : Type) [Field K] [CharP K 2] (A : Mat (Triple (Fin (width F))) K),
         evaluate F f A=publicTable F (address F) a A := by
-  obtain ⟨f,hf,table⟩ := FormulaClauseWriters.lookup a
+  obtain ⟨f,hf,table⟩ := Lax641446.FormulaClauseWriters.lookup a
   refine ⟨f,hf,?_⟩
   intro F K _ _ A
   let t := fun s => publicValue (K:=K) F (address F) (slots s) a
@@ -112,7 +112,7 @@ theorem compute (a : Pattern) :
     unfold t
     rw [h]
     exact table F _ (fun i => (y i).isLt) K
-  rw [ClauseSubsetSums.formula,←sum_over]
+  rw [Lax641446.ClauseSubsetSums.formula,←sum_over]
   unfold evaluate
   apply Finset.sum_congr rfl
   intro x _

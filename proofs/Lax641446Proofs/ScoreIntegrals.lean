@@ -79,7 +79,7 @@ theorem sum {I J : Type} [Fintype I] [Fintype J] (K : J → Cost b) (D : J → I
 theorem add {I : Type} [Fintype I] {K K' : Cost b} {D D' : I → Cost b}
     (h : Splits K D) (h' : Splits K' D') :
     Splits (fun g => K g+K' g) (fun i g => D i g+D' i g) := by
-  have x := sum (fun i : Bool => if i then K else K') (fun i => if i then D else D')
+  have x := Lax641446.ScoreIntegrals.sum (fun i : Bool => if i then K else K') (fun i => if i then D else D')
     (by intro j; cases j <;> simp [h,h'])
   simpa only [Fintype.sum_bool,↓reduceIte,Bool.false_eq_true] using x
 

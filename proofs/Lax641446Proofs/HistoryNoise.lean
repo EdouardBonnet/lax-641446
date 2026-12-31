@@ -72,13 +72,13 @@ theorem support (k l : ℕ) (js : List Stage) (ξ : ℕ → ℝ) (pos : ∀ i, 0
       (t < js.length → |shift old js (t+1) x r w-shift old js t x r w| ≤ ξ (t+1)) := by
   induction js generalizing l ξ with
   | nil =>
-    have v := Lax641446Proofs.CellSmoothing.product (2^l) (ξ 0) (pos 0)
+    have v := Lax641446.CellSmoothing.product (2^l) (ξ 0) (pos 0)
     refine ⟨v.1,v.2.2.mono fun r hr old x w t => ⟨?_,by simp⟩⟩
     cases t <;> exact hr (cell old w)
   | cons j js ih =>
     let μ := law (2^l) (ξ 0)
     let ν := noiseLaw k (nextSize k l j) js (fun i => ξ (i+1))
-    have v := Lax641446Proofs.CellSmoothing.product (2^l) (ξ 0) (pos 0)
+    have v := Lax641446.CellSmoothing.product (2^l) (ξ 0) (pos 0)
     have tail := ih (nextSize k l j) (fun i => ξ (i+1)) (fun i => pos (i+1))
     have pr : IsProbabilityMeasure μ := v.1
     have pr' : IsProbabilityMeasure ν := tail.1
@@ -117,8 +117,8 @@ theorem key_local (P : Sampler M k) {q l : ℕ} (C : Coding b q) (old : Names b 
       C.Local (Lax641446.FrozenScoreExperiment.score old js t z.1 + shift old js u z.1.2 z.2) := by
   let μ := Lax641446.FrozenScoreExperiment.law P l js
   let ν := noiseLaw k l js ξ
-  have whole := Lax641446Proofs.FrozenScoreExperiment.bounds P l js
-  have ns := support (M := M) k l js ξ pos
+  have whole := Lax641446.FrozenScoreExperiment.bounds P l js
+  have ns := Lax641446.HistoryNoise.support (M := M) k l js ξ pos
   have pμ : IsProbabilityMeasure μ := whole.1
   have pν : IsProbabilityMeasure ν := ns.1
   filter_upwards [(Measure.quasiMeasurePreserving_fst (μ := μ) (ν := ν)).ae whole.2,
@@ -134,11 +134,11 @@ theorem key_local (P : Sampler M k) {q l : ℕ} (C : Coding b q) (old : Names b 
       Lax641446.ScoreHistory.table 0 js 0 z.1.1 left + Lax641446.ScoreHistory.table l js t z.1.2 right +
       Lax641446.HistoryNoise.table k l js u z.2 right,?_⟩
     funext w
-    have frozen := (Lax641446Proofs.ScoreHistory.locality origin js 0 z.1.1 w).1
+    have frozen := (Lax641446.ScoreHistory.locality origin js 0 z.1.1 w).1
     have init : after origin js 0 z.1.1 = start 0 js z.1.1 := by cases js <;> rfl
     rw [init] at frozen
-    have curr := (Lax641446Proofs.ScoreHistory.locality old js t z.1.2 w).1
-    simp only [Lax641446.FrozenScoreExperiment.score,Pi.add_apply,frozen,curr,localization]
+    have curr := (Lax641446.ScoreHistory.locality old js t z.1.2 w).1
+    simp only [Lax641446.FrozenScoreExperiment.score,Pi.add_apply,frozen,curr,Lax641446.HistoryNoise.localization]
     simp [cell,restrictBits,nf,na]
     rfl
   · intro w
@@ -158,10 +158,10 @@ theorem added {l : ℕ} (old : Names b l) (js : List Stage) (ξ : ℕ → ℝ) (
     let diff := fun z : World M k l js × Noise k l js => shift old js (t+1) z.1 z.2 w-shift old js t z.1 z.2 w
     Integrable diff (μ.prod (noiseLaw k l js ξ)) ∧ (∫ z, |diff z| ∂μ.prod (noiseLaw k l js ξ)) ≤ ξ (t+1) := by
   let ν := noiseLaw k l js ξ
-  have sup := support (M := M) k l js ξ pos
+  have sup := Lax641446.HistoryNoise.support (M := M) k l js ξ pos
   have pr : IsProbabilityMeasure ν := sup.1
   let f := fun z : World M k l js × Noise k l js => shift old js (t+1) z.1 z.2 w-shift old js t z.1 z.2 w
-  have m : Measurable f := (measurable old js (t+1) w).sub (measurable old js t w)
+  have m : Measurable f := (Lax641446.HistoryNoise.measurable old js (t+1) w).sub (Lax641446.HistoryNoise.measurable old js t w)
   have cap : ∀ᵐ z ∂μ.prod ν, |f z| ≤ ξ (t+1) := ((Measure.quasiMeasurePreserving_snd (μ := μ) (ν := ν)).ae sup.2).mono
     fun z h => (h old z.1 w t).2 valid
   have int : Integrable f (μ.prod ν) := .of_bound m.aestronglyMeasurable _ cap
@@ -186,17 +186,17 @@ theorem cumulative (P : Sampler M k) (p : ℝ) (m : ℕ) (hp : 0 < p) (hm : 0 < 
   let X := Lax641446.FrozenScoreExperiment.Sample M k l js
   let μ := Lax641446.FrozenScoreExperiment.law P l js
   let ν := noiseLaw k l js ξ
-  have sup := support (M := M) k l js ξ pos
+  have sup := Lax641446.HistoryNoise.support (M := M) k l js ξ pos
   have pr : IsProbabilityMeasure ν := sup.1
-  have px : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P l js).1
+  have px : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P l js).1
   let f (z : X) := Lax641446.FrozenScoreExperiment.score old js t z w-Lax641446.FrozenScoreExperiment.score old js 0 z w
   let g (z : X × Noise k l js) := shift old js u z.1.2 z.2 w
-  have mG : Measurable g := (measurable old js u w).comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
+  have mG : Measurable g := (Lax641446.HistoryNoise.measurable old js u w).comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
   have cap : ∀ᵐ z ∂μ.prod ν, |g z| ≤ budget js ξ u := ((Measure.quasiMeasurePreserving_snd (μ := μ) (ν := ν)).ae sup.2).mono
     (fun z h => (h old z.1.2 w u).1)
   have ig : Integrable g (μ.prod ν) := .of_bound mG.aestronglyMeasurable _ cap
   have bg : (∫ z, |g z| ∂μ.prod ν) ≤ budget js ξ u := (integral_mono_ae ig.abs (integrable_const _) cap).trans_eq (by simp)
-  have h := Lax641446Proofs.FrozenScoreExperiment.displacement P p m hp hm old js fits t w
+  have h := Lax641446.FrozenScoreExperiment.displacement P p m hp hm old js fits t w
   have iF : Integrable (fun z : X × Noise k l js => f z.1) (μ.prod ν) := h.1.comp_fst ν
   dsimp only
   simp_rw [add_sub_right_comm (_ : ℝ) (shift _ _ _ _ _ _) _]

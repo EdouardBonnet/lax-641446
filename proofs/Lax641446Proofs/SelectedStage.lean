@@ -144,7 +144,7 @@ private theorem projected_bounds {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construct
     · exact (congrArg (·/s) (Set.indicator_of_mem hx _)).trans (Set.indicator_of_mem hx (b i)).symm
     · rw [show clipped D P h B ⟨j,i⟩ (splice (S i) x y)=0 from Set.indicator_of_notMem hx _,zero_div]
       exact (Set.indicator_of_notMem hx _).symm
-  obtain ⟨cap,first⟩ := Lax641446Proofs.StageFirstMoment.response Z F h mh ν hn low D j
+  obtain ⟨cap,first⟩ := Lax641446.StageFirstMoment.response Z F h mh ν hn low D j
   have frozen (i) : fixed H.history⊆S i := Finset.Subset.trans (Finset.subset_insert ..) (Finset.subset_insert ..)
   have same (i x y) : outer H P h (splice (S i) x y)=outer H P h x :=
     Lax641446Proofs.GradientEnvelope.reveal_splice μ (frozen i) _ x y
@@ -218,13 +218,13 @@ theorem exists_stage {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix
   let P := (Z.tests F).sampler
   let ν := Lax641446.FormulaHistory.variance (Z.tests F) (Z.grid F) h
   let B := Lax641446.FormulaSchedule.clip q
-  have controls := Lax641446Proofs.FormulaSchedule.controls q hq
+  have controls := Lax641446.FormulaSchedule.controls q hq
   obtain ⟨_,_,_,_,_,one,_,gamma,threshold,_⟩ := controls
   have pos : 0<B := lt_of_lt_of_le zero_lt_one one
-  have mA := (Lax641446Proofs.GradientEnvelope.cutoff Z F h mh ν low B pos).1
-  have mv := (Lax641446Proofs.GradientEnvelope.means Z F h mh ν low).2.1
-  obtain ⟨D,signal,dist⟩ := Lax641446Proofs.ClippedMoments.signal Z F h mh low
-  obtain ⟨d,_,_,sum⟩ := Lax641446Proofs.GradientChain.orientation Z F h mh ν low
+  have mA := (Lax641446.GradientEnvelope.cutoff Z F h mh ν low B pos).1
+  have mv := (Lax641446.GradientEnvelope.means Z F h mh ν low).2.1
+  obtain ⟨D,signal,dist⟩ := Lax641446.ClippedMoments.signal Z F h mh low
+  obtain ⟨d,_,_,sum⟩ := Lax641446.GradientChain.orientation Z F h mh ν low
   let O := observation D P h mh B mA mv
   let cost := fun j => orientationCost H P h (d j)
   have regular := fun j => projected_bounds Z F h mh ν positive.le low B pos D j mA mv
@@ -232,11 +232,11 @@ theorem exists_stage {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix
   have enough : (Z.calibration.stages:ℝ)*Lax641446.FormulaSchedule.firstSignal q*Z.calibration.common.hit*ν≤∑ j, (O j).second :=
     signal.trans_eq (Finset.sum_congr rfl fun j _ => (m j).1.symm)
   have close := (Finset.sum_congr (s₁:=Finset.univ) rfl (fun j _ => (m j).2)).le.trans dist
-  have nn (j) : 0≤cost j := integral_nonneg fun x => (Lax641446Proofs.ScoreStageOrientation.orientation
+  have nn (j) : 0≤cost j := integral_nonneg fun x => (Lax641446.ScoreStageOrientation.orientation
     (d j).parent (vector (M:=(Z.tests F).M) H h (j.val+1) x) (vector (M:=(Z.tests F).M) H h j.val x) ((d j).deleted h x)).1
   have c : 0<Lax641446.FormulaSchedule.firstSignal q := by unfold Lax641446.FormulaSchedule.firstSignal Lax641446.FormulaSchedule.capture; positivity
   have κ : 0≤Lax641446.FormulaSchedule.moment q := by unfold Lax641446.FormulaSchedule.moment Lax641446.FormulaSchedule.T; positivity
-  obtain ⟨j,good,chance⟩ := Lax641446Proofs.GoodScoreStage.select Z.calibration.stages_pos O cost ν _ _ _ _ _ B _ positive Z.calibration.common.hit_pos c
+  obtain ⟨j,good,chance⟩ := Lax641446.GoodScoreStage.select Z.calibration.stages_pos O cost ν _ _ _ _ _ B _ positive Z.calibration.common.hit_pos c
     (show (0:ℝ)<Z.calibration.delta by exact_mod_cast Z.calibration.delta_pos) gamma.le pos κ Z.calibration.room threshold nn sum
     (fun j => (regular j).1) (fun j => (regular j).2.1) (fun j => (regular j).2.2) enough close
   exact ⟨D,j,d j,good,chance⟩

@@ -50,9 +50,9 @@ theorem family {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
   let pre := fun j : Fin Z.calibration.stages => (before H j).map live
   let s := fun j : Fin Z.calibration.stages => live (choice H j)
   let post := fun j : Fin Z.calibration.stages => (afterStage H j).map live
-  choose eq pos close using (fun j => Lax641446Proofs.ForcedProjections.shared_stage Z F g mg ν hn low j)
+  choose eq pos close using (fun j => Lax641446.ForcedProjections.shared_stage Z F g mg ν hn low j)
   let test := fun j : Fin Z.calibration.stages => (⟨pre j,s j,post j,eq j,(s j).count,pos j,id,none⟩ : Test H (Z.tests F).M)
-  have len : H.history.length=Z.calibration.stages := (Lax641446Proofs.FundedHistory.stages H).1
+  have len : H.history.length=Z.calibration.stages := (Lax641446.FundedHistory.stages H).1
   have level (j : Fin Z.calibration.stages) : (test j).pre.length=j.val := by
     change ((H.choices.reverse.take j.val).map live).length=j.val
     rw [List.length_map,List.length_take,List.length_reverse,H.length]
@@ -69,7 +69,7 @@ theorem family {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
     exact slot_ext (p.1.trans (level j)) p.2
   have split (j : Fin Z.calibration.stages) : H.choices.reverse=before H j++choice H j::afterStage H j := by
     simp only [before,afterStage,choice,List.getElem_cons_drop,List.take_append_drop]
-  let paid := fun j => Lax641446Proofs.FundedHistory.at_stage H (before H j) (choice H j) (afterStage H j) (split j)
+  let paid := fun j => Lax641446.FundedHistory.at_stage H (before H j) (choice H j) (afterStage H j) (split j)
   have rates (j : Fin Z.calibration.stages) : (test j).stage.rate≤1/2 ∧ (test j).stage.rate≤par.e := by
     have z : (0:ℝ)≤(choice H j).replacement := by exact_mod_cast (paid j).rate_pos.le
     simpa only [test,s,live,min_eq_right ((paid j).rate_half.trans (by norm_num : (1:ℝ)/2≤1)),max_eq_right z] using And.intro (paid j).rate_half (paid j).rate_error
@@ -132,12 +132,12 @@ theorem response_regular (D : Family H M) (P : Sampler M k) (g : Score b → Boo
   let t := D.test i.1
   let n := if fine then t.pre.length+1 else t.pre.length
   let ρ := (Lax641446.FrozenScoreExperiment.law P 0 H.history).prod (t.extraLaw P)
-  have p := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have p := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pr : IsProbabilityMeasure (t.extraLaw P) := by unfold Test.extraLaw freshLaw; infer_instance
   have pρ : IsProbabilityMeasure ρ := inferInstanceAs (IsProbabilityMeasure ((Lax641446.FrozenScoreExperiment.law P 0 H.history).prod (t.extraLaw P)))
   have r := Lax641446Proofs.ForcedProjections.noise_range (H:=H) P t.pre.length n g mg
   have reg : Regular (Lax641446.AdjacentNoise.average (M:=M) H t.pre.length n g) := ⟨r.1,1,fun x => (abs_of_nonneg (r.2 x).1).le.trans (r.2 x).2⟩
-  have full := Lax641446Proofs.PrimaryHistories.regular_average ρ (reg.comp (Lax641446Proofs.ForcedProjections.coupling t P).measurable)
+  have full := Lax641446Proofs.PrimaryHistories.regular_average ρ (reg.comp (Lax641446.ForcedProjections.coupling t P).measurable)
   exact basic_regular P H.history _ (full.comp (measurable_id.prodMk measurable_const)) _
 
 private theorem normalizing (r e c u : ℝ) (hr : 0≤r) (hh : r≤1/2) (he : r≤e) :
@@ -213,7 +213,7 @@ theorem transfer {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
   let η := Measure.pi μ
   let ss := Lax641446.FormulaDemand.scales H
   let fixed := exterior H.history
-  obtain ⟨e,stage,captured⟩ := Lax641446Proofs.FrozenCapture.labelled Z F g mg low
+  obtain ⟨e,stage,captured⟩ := Lax641446.FrozenCapture.labelled Z F g mg low
   let f := fun x : Labels (Z.tests F).bits Z.calibration.common.queries H.history => indicator (g (Lax641446.PrimaryScoreCoordinates.score ss e (applyEach (read Program.eval) x)))
   obtain ⟨cond,upper,signal⟩ := captured (fun j => first (halves H.history j))
   have rf : Regular f := raw_regular P H.history ss e g mg
@@ -229,7 +229,7 @@ theorem transfer {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
   change (∫ x, localEnergy μ fixed f x ∂η)≤ν at upper
   rw [expect] at upper
   have hn : 0≤ν := (Finset.sum_nonneg fun i _ => integral_nonneg (fun x => sq_nonneg (z i x))).trans upper
-  obtain ⟨D,fine⟩ := family Z F g mg ν hn low
+  obtain ⟨D,fine⟩ := Lax641446.SharedStages.family Z F g mg ν hn low
   let u := D.captured P f
   let c := D.response P g false
   have hu : D.energy P u≤ν := by
@@ -252,9 +252,9 @@ theorem transfer {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
       rw [D.level j]
       rfl
     rw [←time]
-    exact congrFun (Lax641446Proofs.RedrawnSlot.projection t P (D.shared j) i g mg t.pre.length fixed) x
+    exact congrFun (Lax641446.RedrawnSlot.projection t P (D.shared j) i g mg t.pre.length fixed) x
   have cost : D.energy P (fun i x => (1-(D.test i.1).stage.rate)*c i x-u i x)≤Lax641446.FormulaSchedule.error q*ν := by
-    have bound := Lax641446Proofs.PrimaryHistories.projection_error Z F g mg ν low e stage fixed (fun j => Finset.univ.map (embed j))
+    have bound := Lax641446.PrimaryHistories.projection_error Z F g mg ν low e stage fixed (fun j => Finset.univ.map (embed j))
     dsimp only at bound
     simp only [Finset.sum_map] at bound
     unfold Family.energy

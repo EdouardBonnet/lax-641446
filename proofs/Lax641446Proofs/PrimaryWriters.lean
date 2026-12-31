@@ -230,7 +230,7 @@ theorem repeated_law (n : ℕ) (hd : 0<d) (draw : Fin d → Program b k) :
     simp only [value,uniform,Fintype.card_fin]
     congr 2
     funext w
-    rw [repeatDraw,Lax641446Proofs.PrimitivePrograms.combine]
+    rw [repeatDraw,Lax641446.PrimitivePrograms.combine]
     rfl
   · unfold mean
     apply Finset.sum_congr rfl
@@ -245,15 +245,15 @@ theorem uniform_draw (ht : 0<t) (D : Fin t → Draws k) (n : ℕ) :
       (∀ h : Nonempty (Fin S.types), S.mix = uniform _ h) → Covers D S x →
       ∃ (d : ℕ) (hd : 0<d) (f : Fin d → Program b (n*k)), Reads P x f ∧
         predicateLaw hd f = productLaw (mixture S) n ∧ d = (t*∏ i, (D i).count x)^n := by
-  obtain ⟨M,hm⟩ := mixed ht D
-  obtain ⟨P,hp⟩ := repeated M n
+  obtain ⟨M,hm⟩ := Lax641446.PrimaryWriters.mixed ht D
+  obtain ⟨P,hp⟩ := Lax641446.PrimaryWriters.repeated M n
   refine ⟨P,?_⟩
   rintro b S x mix ⟨e,sizes,hd,draw,h⟩
   subst t
   have read (i) : Reads (D i) x (draw i) := (h i).1
   have pos := Nat.mul_pos ht (Finset.prod_pos (s:=Finset.univ) fun i _ => hd i)
   refine ⟨_,pow_pos pos n,repeatDraw n (pick draw),hp _ _ (hm _ _ read),?_,?_⟩
-  · rw [repeated_law n pos,mixture_law S ht (mix _) hd draw (fun i => (h i).2)]
+  · rw [Lax641446.PrimaryWriters.repeated_law n pos,Lax641446.PrimaryWriters.mixture_law S ht (mix _) hd draw (fun i => (h i).2)]
   · simp only [fun i => (read i).count]
 
 private theorem install {C : Common} {mix lo up bd : ℝ} {F : Formula}

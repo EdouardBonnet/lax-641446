@@ -123,19 +123,19 @@ theorem labelled (P : Law A) (r : A → Predicate b) (ss : List ℝ) (e : Slot h
   rw [noise_map μ η q (laws P r) _ _ _ _ f mf]
   intro raw_bound
   have center : (∫ y, f (applyEach q y) ∂Measure.pi μ) = m :=
-    (pushed law f mf).trans (Lax641446Proofs.PrimaryScoreCoordinates.demand_law (mapLaw P r) ss e _ ((measurable_of_finite indicator).comp mH)
+    (pushed law f mf).trans (Lax641446.PrimaryScoreCoordinates.demand_law (mapLaw P r) ss e _ ((measurable_of_finite indicator).comp mH)
       1 (fun y => by cases hy : H y <;> simp [hy,indicator]))
-  have upper := Lax641446Proofs.ScoreAmplitudeBounds.average μ (fun y => J (applyEach q y)) (mJ.comp law.measurable)
+  have upper := Lax641446.ScoreAmplitudeBounds.average μ (fun y => J (applyEach q y)) (mJ.comp law.measurable)
   dsimp only at upper
   rw [show (∫ y, indicator (J (applyEach q y)) ∂Measure.pi μ) = m from center] at upper
-  refine ⟨upper,fun F x => Lax641446Proofs.ScoreAmplitudeBounds.conditional μ F _ (mJ.comp law.measurable) x,?_⟩
-  have lower := Lax641446Proofs.PrimaryScoreCoordinates.amplitude_signal (mapLaw P r) ss e H mH k room ρ h0 h1 large raw_bound
+  refine ⟨upper,fun F x => Lax641446.ScoreAmplitudeBounds.conditional μ F _ (mJ.comp law.measurable) x,?_⟩
+  have lower := Lax641446.PrimaryScoreCoordinates.amplitude_signal (mapLaw P r) ss e H mH k room ρ h0 h1 large raw_bound
   let pulled := fun y => f (applyEach q y)
   have pr : Measurable pulled := mf.comp law.measurable
   have per (F : Finset (Slot h)) (i : Slot h) : (∫ x, (reveal μ (both F i) (basic μ F i pulled) x)^2 ∂Measure.pi μ) =
       ∫ y, (reveal η (both F i) f y-reveal η (present F i) f y)^2 ∂Measure.pi η := by
-    simp only [Lax641446Proofs.ScoreAmplitudeBounds.tower μ F i pulled pr 1 (fun y => cap (applyEach q y)),pulled,
-      reveal_map μ η q (laws P r) _ f mf]
+    simp only [Lax641446.ScoreAmplitudeBounds.tower μ F i pulled pr 1 (fun y => cap (applyEach q y)),pulled,
+      Lax641446.PrimaryPresentations.reveal_map μ η q (laws P r) _ f mf]
     exact pushed law _ ((regular_reveal η _ reg).sub (regular_reveal η _ reg)).sq.1
   change _ ≤ mean (freezeLaw h) (fun u => ∑ i : Slot h, ∫ x, (reveal μ (both (frozen u) i) (basic μ (frozen u) i pulled) x)^2 ∂Measure.pi μ)
   simp only [per]

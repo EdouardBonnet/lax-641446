@@ -23,15 +23,15 @@ positions, independently of the number of input bit names.
 theorem exists_sampler (M : Tests b) (D : Lax641446.PrimitiveFamily.BitSystem b)
     (same : M.system = Lax641446.PrimitiveFamily.system D) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
     Nonempty (Sampler M ((M.context+1)*k)) := by
-  obtain ⟨law,paths⟩ := Lax641446Proofs.PrimitivePrograms.menu M D same room fits
+  obtain ⟨law,paths⟩ := Lax641446.PrimitivePrograms.menu M D same room fits
   obtain ⟨P,hP⟩ := law none
   choose Q hQ using paths
   exact ⟨⟨P,Q,hP,hQ⟩⟩
 
 private theorem seed_for {Z : Type} [Fintype Z] (P : Law Z) (rat : Lax641446.FiniteSeedLaws.RationalLaw P) :
     ∃ (d : ℕ) (hd : 0<d) (f : Fin d → Z), mapLaw (Lax641446.FourCalibration.uniform (Fin d) ⟨⟨0,hd⟩⟩) f=P := by
-  obtain ⟨d,hd,n,total,weights⟩ := Lax641446Proofs.FiniteSeedLaws.multiplicities P rat
-  obtain ⟨f,eq⟩ := Lax641446Proofs.FiniteSeedLaws.uniform_seed P d hd n total weights
+  obtain ⟨d,hd,n,total,weights⟩ := Lax641446.FiniteSeedLaws.multiplicities P rat
+  obtain ⟨f,eq⟩ := Lax641446.FiniteSeedLaws.uniform_seed P d hd n total weights
   exact ⟨d,hd,f,eq⟩
 
 /--
@@ -46,7 +46,7 @@ public seed for each mode.
 theorem uniform_sampler (M : Tests b) (D : Lax641446.PrimitiveFamily.BitSystem b) (input : Lax641446.FiniteSeedLaws.Input D)
     (same : M.system = Lax641446.PrimitiveFamily.system D) (room : 8 ≤ k) (fits : ∀ j, (D.test j).arity ≤ k) :
     ∃ P : Sampler M ((M.context+1)*k), Nonempty (UniformSeeds P) := by
-  obtain ⟨yes,no⟩ := Lax641446Proofs.PrimitivePrograms.menu_seeds M D same room fits
+  obtain ⟨yes,no⟩ := Lax641446.PrimitivePrograms.menu_seeds M D same room fits
   obtain ⟨Q,hQ,qrat⟩ := yes none
   choose R hR rrat using no
   let P : Sampler M ((M.context+1)*k) := ⟨Q,R,hQ,hR⟩
@@ -95,7 +95,7 @@ theorem distribution {M : Tests b} (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 
     IsProbabilityMeasure (sampleLaw P J α h0 h1) ∧
     MeasurePreserving decode (sampleLaw P J α h0 h1) (Lax641446.ScoreReplacementCost.law M (vertical M none) J α h0 h1) := by
   have path := mappedTrial P J α h0 h1
-  have q := (Lax641446Proofs.ScorePathMenu.distribution M J α h0 h1).1
+  have q := (Lax641446.ScorePathMenu.distribution M J α h0 h1).1
   let f := fun z : Option (Tag M J) × Fresh b k => (z.1,readData z.2)
   have mapped : IsProbabilityMeasure ((trialLaw P J α h0 h1).map f) := by simpa only [f,path.map_eq] using q
   have p := Measure.isProbabilityMeasure_of_map (μ := trialLaw P J α h0 h1) f
@@ -118,7 +118,7 @@ theorem cells {M : Tests b} {l n : ℕ} (old : Names b l) (x : Fin n → Sample 
     trialScore old (x i) w = onCell x i (cell (refine old (fun j => questions (x j))) w) := by
   let R := fun j => questions (x j)
   let z := cell (refine old R) w
-  have hp := (Lax641446Proofs.ScoreCells.refinement old R w).2 i 0
+  have hp := (Lax641446.ScoreCells.refinement old R w).2 i 0
   cases eq : (x i).2.1 with
   | none =>
     simp only [trialScore,decode,Lax641446.ScorePathMenu.update,eq,onCell]
@@ -126,7 +126,7 @@ theorem cells {M : Tests b} {l n : ℕ} (old : Names b l) (x : Fin n → Sample 
     rw [hp]
     rfl
   | some c =>
-    have h := (Lax641446Proofs.ScoreCells.slot M old R i c.1 c.2.1 (x i).2.2.2.1 (x i).2.2.2.2 w).2.2
+    have h := (Lax641446.ScoreCells.slot M old R i c.1 c.2.1 (x i).2.2.2.1 (x i).2.2.2.2 w).2.2
     have data : samples (R i) (x i).2.2.2.1 (x i).2.2.2.2 = readData (x i).2.2 := by
       simp [samples,R,questions,eq,entry,readData,pairEval]
     rw [data] at h

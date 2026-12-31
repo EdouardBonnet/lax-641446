@@ -57,13 +57,13 @@ theorem assemble (V : Verified H E) (M : Menu I (fun F => (E F).bits) A.common.q
       (∀ F, Satisfiable F → Lax641446.TruthSlots.Positive (X F)) ∧
       (∀ F, ¬ Satisfiable F → Lax641446.AnalyticSoundness.Negative (X F) q) := by
   obtain ⟨J,inst,a,large,fit,N,rep⟩ := rep
-  obtain ⟨C,read⟩ := ProgramBank.build M J fit
+  obtain ⟨C,read⟩ := Lax641446.ProgramBank.build M J fit
   let D := experiment M J fit C
-  obtain ⟨S,hS⟩ := UniformComparison.sampler D read N V.R V.m
+  obtain ⟨S,hS⟩ := Lax641446.UniformComparison.sampler D read N V.R V.m
   have same (F : Formula) : Lax641446.ComparisonTransfer.Same (V.scheme F) (scheme D N F) := by
     intro g mg bg
-    exact (rep F g mg bg).trans (integral M J fit N C F g).symm
-  apply ComparisonTransfer.assemble V a large _ same _ (M.reader i false) S primary hS
+    exact (rep F g mg bg).trans (Lax641446.HistoryKernel.integral M J fit N C F g).symm
+  apply Lax641446.ComparisonTransfer.assemble V a large _ same _ (M.reader i false) S primary hS
   intro F s
   change (0:ℚ)<1/(D.index.count F:ℚ)
   have := D.pos F

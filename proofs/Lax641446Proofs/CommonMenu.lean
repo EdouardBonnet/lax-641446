@@ -70,9 +70,9 @@ independent vertical mode. Transport modes by the size equalities.
 theorem family (q : ℕ) (hq : 0<q) (mix : ℝ) (hm : 0<mix) :
     ∃ (A : Calibration q) (E : Tests A mix) (I : Type) (_ : Fintype I)
       (V : Menu (Option I) (fun F => (E F).bits) A.common.queries), Nonempty (Shared I E V) := by
-  obtain ⟨A,E,⟨O⟩⟩ := OrdinaryFamily.build q hq mix hm
+  obtain ⟨A,E,⟨O⟩⟩ := Lax641446.OrdinaryFamily.build q hq mix hm
   obtain ⟨P,B,E',h⟩ := ProgramReduction.matching O
-  obtain ⟨V,prim,correct⟩ := PublicMenu.menu E' P B (fun F => (h F).1)
+  obtain ⟨V,prim,correct⟩ := Lax641446.PublicMenu.menu E' P B (fun F => (h F).1)
   choose et eo ec h₁ h₂ using correct
   refine ⟨A,E',Modes O,inferInstance,V,⟨fun F => key (et F) (eo F) (ec F),prim,
     fun F => ⟨h₁ F,h₂ F⟩,?_⟩⟩

@@ -25,7 +25,7 @@ conclusion: Lax641446.GapReduction.exists_approximation_answer
 -/
 theorem exists_approximation_answer (G : Graph) {C : ℝ} (hC : 1 ≤ C) :
     ∃ s, ApproxAnswer C G s := by
-  obtain ⟨S, hS, hmin⟩ := Graph.exists_minimizing_cut G
+  obtain ⟨S, hS, hmin⟩ := Lax641446.FiniteCuts.attained G
   refine ⟨bitsOfCut G S, bitsOfCut_length G S, ?_, ?_⟩
   · simpa using hS
   · rw [cutOfBits_bitsOfCut, hmin]

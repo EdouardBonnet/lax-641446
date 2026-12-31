@@ -48,7 +48,7 @@ private theorem translateLaw (t : Test H M) (P : Sampler M k) (x : Labels b k H.
 theorem response_regular (t : Test H M) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h) (r : Predicate b) :
     Regular (fun z : Labels b k H.history × ℝ => Lax641446.SharedLookupKernel.response t P h z.1 r z.2) := by
   let κ := kernel P Fin.elim0 t.pre t.stage t.post (0 : Score b) H.radius (t.stage.count-1)
-  have radii := fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1
+  have radii := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
   have pr : IsProbabilityMeasure κ := Lax641446Proofs.CoarseBackground.kernel_probability P _ _ _ _ _ _ radii _
   let v := fun z : (Labels b k H.history × ℝ) × Score b =>
     indicator (h (translate t.stage.scale z.1.2 r (frozenScore H.history z.1.1 + z.2)))
@@ -92,7 +92,7 @@ private theorem trial_regular (t : Test H M) (P : Sampler M k) (h : Score b → 
     (mv : Measurable (outer H P h)) (γ B : ℝ) : Regular (Function.uncurry (trial t P h γ B)) := by
   have mm : Measurable (fun z : Program b k × Labels b k H.history × ℝ =>
       Lax641446.SharedLookupKernel.response t P h z.2.1 z.1.eval z.2.2) :=
-    measurable_from_prod_countable_right (fun p => measurable t P h mh p.eval)
+    measurable_from_prod_countable_right (fun p => Lax641446.PredicateSignal.measurable t P h mh p.eval)
   have mr := mm.comp ((measurable_fst.comp measurable_snd).prodMk (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))
   refine ⟨Measurable.ite (measurableSet_le (mv.comp measurable_fst) measurable_const)
     (Measurable.ite (measurableSet_le measurable_const (continuous_abs.measurable.comp mr)) measurable_const measurable_const)
@@ -178,7 +178,7 @@ theorem distribution (D : Family H M) (P : Sampler M k) (h : Score b → Bool) (
   refine ⟨by rw [←eq i0]; exact (Lax641446Proofs.ScoreMarginals.regular_reveal μ S (rf i0)).integrable η,?_⟩
   let A : Set (Fin t.count × Labels b k H.history) :=
     {z | γ ≤ |Lax641446.SelectedStage.coarse D P h j z.1 z.2| ∧ outer H P h z.2≤B}
-  have signal (i : Fin t.count) := Lax641446Proofs.SharedLookupKernel.common D P h mh j i
+  have signal (i : Fin t.count) := Lax641446.SharedLookupKernel.common D P h mh j i
   have ident : A.indicator (1 : (Fin t.count × Labels b k H.history) → ℝ)=Function.uncurry f := by
     funext z
     rcases z with ⟨i,y⟩
@@ -243,9 +243,9 @@ theorem good_stage {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Lax641446.FormulaCompar
           ∫ x, Lax641446.PredicateSignal.mass (D.test j) P h (Lax641446.FormulaSchedule.gamma q) M.bound x ∂η := by
   let P := (Z.tests F).sampler
   let ν := Lax641446.FormulaHistory.variance (Z.tests F) (Z.grid F) h
-  obtain ⟨D,j,d,orient,signal⟩ := Lax641446Proofs.SelectedStage.exists_stage Z F h mh positive low
-  have mv := (Lax641446Proofs.GradientEnvelope.means Z F h mh ν low).2.1
-  have eq := distribution D P h mh mv j (Lax641446.FormulaSchedule.gamma q) (Lax641446.FormulaSchedule.clip q)
+  obtain ⟨D,j,d,orient,signal⟩ := Lax641446.SelectedStage.exists_stage Z F h mh positive low
+  have mv := (Lax641446.GradientEnvelope.means Z F h mh ν low).2.1
+  have eq := Lax641446.PredicateSignal.distribution D P h mh mv j (Lax641446.FormulaSchedule.gamma q) (Lax641446.FormulaSchedule.clip q)
   refine ⟨D,j,d,orient,?_,?_⟩
   · rw [(Z.tests F).bound_eq]
     exact eq.1

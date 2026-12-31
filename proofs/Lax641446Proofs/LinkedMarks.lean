@@ -107,16 +107,16 @@ theorem active_iff (a : Rates r) (total : (∀ w, ∃ v, R w v) ∧ (∀ v, ∃ 
     (x : WorldPair M k H.history) (y : WorldPair N k H.history) (h : Noisy r R k H.history x y) :
     x ∈ active H pre s post eq n m cnt i ↔ y ∈ active H pre s post eq n m cnt i := by
   have eqv (w : Cube b) (v : Cube d) (hv : R w v) :=
-    hits a w v hv n m s.rate (fun t => coordinate pre s post eq x (t.cast cnt))
+    Lax641446.LinkedMarks.hits a w v hv n m s.rate (fun t => coordinate pre s post eq x (t.cast cnt))
       (fun t => coordinate pre s post eq y (t.cast cnt))
       (fun t => coords _ pre s post eq x y h (t.cast cnt))
   constructor
   · rintro ⟨w,hw,hx⟩
     obtain ⟨v,hv⟩ := total.1 w
-    exact ⟨v,(LinkedScores.labels _ _ _ _ h w v hv).symm.trans hw,(eqv w v hv).1 hx⟩
+    exact ⟨v,(Lax641446.LinkedScores.labels _ _ _ _ h w v hv).symm.trans hw,(eqv w v hv).1 hx⟩
   · rintro ⟨v,hv,hy⟩
     obtain ⟨w,hw⟩ := total.2 v
-    exact ⟨w,(LinkedScores.labels _ _ _ _ h w v hw).trans hv,(eqv w v hw).2 hy⟩
+    exact ⟨w,(Lax641446.LinkedScores.labels _ _ _ _ h w v hw).trans hv,(eqv w v hw).2 hy⟩
 
 end
 end Lax641446Proofs.LinkedMarks

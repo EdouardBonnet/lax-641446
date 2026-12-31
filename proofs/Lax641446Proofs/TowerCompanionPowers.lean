@@ -49,7 +49,7 @@ theorem coordinates {K : Type} [Field K] (r : ℕ) (large : 1<r) (n : ℕ)
   have gen (l : Fin n) : represents (φ b) (φ b⁻¹) L.basis ((build r n).generator l) (y l) := by
     intro c
     have col := L.basis.sum_repr (y l*L.basis c)
-    simp only [y,Lax641446Proofs.TowerCompanion.matrices r large n L] at col
+    simp only [y,Lax641446.TowerCompanion.matrices r large n L] at col
     simpa only [Algebra.smul_def,value_map,mul_comm (L.basis _) _,φ,b,y] using col
   let pos : 0<r := by omega
   let zero : Index r n := fun _ => ⟨0,pos⟩

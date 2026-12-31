@@ -91,9 +91,9 @@ theorem family (q : ℕ) (hq : 0 < q) (mix : ℝ) (hm : 0 < mix) :
     ∃ A : Calibration q, Nonempty (Plan (A.funding hq) A.common.queries) ∧
       ∀ F, Nonempty (Presentation A.common mix (lower q) (upper q) (clip q) F) := by
   obtain ⟨c,c1,B,K,γ,a,lo,up⟩ := signs q
-  obtain ⟨C,all⟩ := Lax641446Proofs.ScoreTestParameters.presentations mix (lower q) (upper q) (clip q) hm lo up.le
+  obtain ⟨C,all⟩ := Lax641446.ScoreTestParameters.presentations mix (lower q) (upper q) (clip q) hm lo up.le
   obtain ⟨A,rfl⟩ := calibrate q hq C
-  exact ⟨A,Lax641446Proofs.FundedHistory.exists_plan (A.funding hq) A.common.queries,all⟩
+  exact ⟨A,Lax641446.FundedHistory.exists_plan (A.funding hq) A.common.queries,all⟩
 
 /--
 ---

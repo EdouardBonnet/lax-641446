@@ -55,7 +55,7 @@ theorem column (D : Data e s μ) (src : Along c encodeFormula F)
     (t : ∀ x, Fin (sizeOfList e s (width (F x)))) (ht : Small c (fun x => (t x).val))
     {i : α → ℕ} (hi : Small c i) (li : ∀ x, i x<width (F x)) :
     Item c (fun x => compute e s (width (F x)) (t x) ⟨i x,li x⟩) := by
-  obtain ⟨p,hp,ok⟩ := SystemWriters.pencil e s D.pos D.size D.room
+  obtain ⟨p,hp,ok⟩ := Lax641446.SystemWriters.pencil e s D.pos D.size D.room
   obtain ⟨u,hu,eu⟩ := src
   obtain ⟨v,hv,ev⟩ := ht
   obtain ⟨w,hw,ew⟩ := hi
@@ -130,11 +130,11 @@ theorem sampler (D : Data e s μ) :
   let : ∀ F, Fintype (Seed e s F) := fun F => inferInstanceAs (Fintype (Seed e s F))
   let : ∀ F, Nonempty (Seed e s F) := fun F => inferInstanceAs (Nonempty (Seed e s F))
   let T : Code (fun F => Fin (sizeOfList e s (width F))) := ⟨_,ComputedTests.count D,fun _ => Equiv.refl _⟩
-  obtain ⟨hc,cr⟩ := FiniteIndex.two T (fixed (Coeff K))
+  obtain ⟨hc,cr⟩ := Lax641446.FiniteIndex.two T (fixed (Coeff K))
   let V := pair T (fixed (Coeff K)) hc
-  obtain ⟨hz,zr⟩ := FiniteIndex.two D.index.base V
+  obtain ⟨hz,zr⟩ := Lax641446.FiniteIndex.two D.index.base V
   let Z : Code (Seed e s) := pair D.index.base V hz
-  refine UniformPrograms.sampler Z _ (ComputedTests.size D) (test D) (slots K)
+  refine Lax641446.UniformPrograms.sampler Z _ (ComputedTests.size D) (test D) (slots K)
     (fun _ => rfl) (index D) (fun F => law D F) ?_
   intro α c F src z hz
   obtain ⟨ho,hv⟩ := (zr c F src z).mp hz

@@ -37,9 +37,9 @@ theorem banks (S : Coding e s) :
       Polytime c encodeFormula F → ∀ v : ∀ x, Bank e s (F x),
         Reads C c F v → BankReads c F v := by
   let B : Code (fun F => Space e s F) := ⟨S.size,S.count,S.label⟩
-  obtain ⟨hc,cols⟩ := FiniteIndex.many (Fin 3) B
+  obtain ⟨hc,cols⟩ := Lax641446.FiniteIndex.many (Fin 3) B
   let V := tuple (I:=Fin 3) B hc
-  obtain ⟨hr,rows⟩ := FiniteIndex.many (Fin 3) V
+  obtain ⟨hr,rows⟩ := Lax641446.FiniteIndex.many (Fin 3) V
   refine ⟨tuple (I:=Fin 3) V hr,?_⟩
   intro α c F src v h i j
   have row := (rows c F src v).mp h i
@@ -51,7 +51,7 @@ theorem invariant (S : Coding e s) :
       (F : α → Formula), Polytime c encodeFormula F → ∀ v : ∀ x, Param e s (F x) .invariance,
         Reads C c F v → Entry c F (fun x => (v x).val) := by
   let B : Code (fun F => Space e s F) := ⟨S.size,S.count,S.label⟩
-  obtain ⟨hf,free⟩ := FiniteIndex.many Free B
+  obtain ⟨hf,free⟩ := Lax641446.FiniteIndex.many Free B
   let V := tuple (I:=Free) B hf
   refine ⟨⟨V.count,V.time,fun F => (omitZero e s F).trans (V.num F)⟩,?_⟩
   intro α c F src v h i j
@@ -76,14 +76,14 @@ theorem build {K : Type} [Field K] [Fintype K] [CharP K 2] {q s : ℕ} {e : Fin 
     ∃ C : Code (fun F => Param e s F t), ∀ {α : Type} (c : α → BitString)
       (F : α → Formula), Polytime c encodeFormula F → ∀ v : ∀ x, Param e s (F x) t,
         Reads C c F v → Read c F e s t v := by
-  obtain ⟨S⟩ := SpanIndex.build e s D.pos D.size D.room
+  obtain ⟨S⟩ := Lax641446.SpanIndex.build e s D.pos D.size D.room
   obtain ⟨C,read⟩ := banks S
   cases t with
   | clause _ => exact ⟨fixed Unit,fun _ _ _ _ _ => trivial⟩
   | invariance => exact invariant S
   | homogeneous _ _ _ => exact ⟨C,fun c F src v h => read c F src v h⟩
   | additive _ _ =>
-    obtain ⟨hp,both⟩ := FiniteIndex.two C C
+    obtain ⟨hp,both⟩ := Lax641446.FiniteIndex.two C C
     refine ⟨pair C C hp,?_⟩
     intro α c F src v h
     obtain ⟨l,r⟩ := (both c F src v).mp h

@@ -121,7 +121,7 @@ theorem local_column (φ : F →+* K) (r : ℕ) (large : 1<r) (n : ℕ) (L : Lev
   have A : Represents φ u (start r (variableAt u)) (rhs r RatFunc.X⁻¹) :=
     ((V.pow r).add V).inv (fun h => nz (by rw [rhs,h,inv_zero]))
   dsimp only
-  rw [Lax641446Proofs.TowerCompanionPowers.coordinates r large n L q l j i]
+  rw [Lax641446.TowerCompanionPowers.coordinates r large n L q l j i]
   exact ((scale_spec r large H e φ u).pow (q^l)).mul (run A (A.inv nz) _)
 
 end

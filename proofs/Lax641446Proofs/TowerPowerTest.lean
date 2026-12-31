@@ -12,7 +12,7 @@ variable {K : Type} [Field K]
 
 private theorem poly_order (p : Polynomial K) (nz : p≠0) :
     (incl K (p : PowerSeries K)).order=p.natTrailingDegree := by
-  apply Lax641446Proofs.TowerNorm.regular
+  apply Lax641446.TowerNorm.regular
   apply PowerSeries.order_eq_nat.mpr
   simp only [Polynomial.coeff_coe]
   exact ⟨p.coeff_natTrailingDegree_ne_zero.mpr nz,fun _ hi => coeff_eq_zero_of_lt_natTrailingDegree hi⟩
@@ -30,7 +30,7 @@ theorem ratio (p q : Polynomial K) (nz : q≠0) (h : ℕ) :
       ((map_ne_zero_iff Polynomial.coeToPowerSeries.ringHom (Polynomial.coe_injective K)).mpr A)
   let t := incl K PowerSeries.X
   have tne : t≠0 := (map_ne_zero_iff _ (IsFractionRing.injective (PowerSeries K) (LaurentSeries K))).mpr PowerSeries.X_ne_zero
-  have torder : t.order=1 := Lax641446Proofs.TowerNorm.regular _ 1 PowerSeries.order_X
+  have torder : t.order=1 := Lax641446.TowerNorm.regular _ 1 PowerSeries.order_X
   let a := incl K (p : PowerSeries K)
   let b := incl K (q : PowerSeries K)
   have A : a≠0 := nonzero p P
@@ -39,7 +39,7 @@ theorem ratio (p q : Polynomial K) (nz : q≠0) (h : ℕ) :
   have o := HahnSeries.order_mul C B
   rw [div_mul_cancel₀ _ B] at o
   change t^h*(a/b)∈_ ↔ _
-  rw [Lax641446Proofs.TowerIntegralCriterion.nonnegative,HahnSeries.order_mul (pow_ne_zero _ tne) C,
+  rw [Lax641446.TowerIntegralCriterion.nonnegative,HahnSeries.order_mul (pow_ne_zero _ tne) C,
     HahnSeries.order_pow,nsmul_eq_mul,torder,mul_one]
   have left : a.order=p.natTrailingDegree := poly_order p P
   have right : b.order=q.natTrailingDegree := poly_order q nz
@@ -112,16 +112,16 @@ private theorem field_test {E I : Type} [Field E] [Fintype I] [Algebra (LaurentS
   let z := φ (algebraMap T E t)
   have ord : z.order=Fintype.card I := by
     rw [show z.order=_ from scalar_order b φ norm t,
-      show t.order=1 from Lax641446Proofs.TowerNorm.regular _ 1 PowerSeries.order_X,mul_one]
+      show t.order=1 from Lax641446.TowerNorm.regular _ 1 PowerSeries.order_X,mul_one]
   have tnz : t≠0 := (map_ne_zero_iff _ (IsFractionRing.injective (PowerSeries K) T)).mpr PowerSeries.X_ne_zero
   have zz : z≠0 := (map_ne_zero_iff _ φ.injective).mpr ((map_ne_zero_iff _ (algebraMap T E).injective).mpr tnz)
-  have reg := Lax641446Proofs.TowerIntegralCriterion.branch b φ coords norm
+  have reg := Lax641446.TowerIntegralCriterion.branch b φ coords norm
   apply (reg y).mpr
-  apply (Lax641446Proofs.TowerIntegralCriterion.nonnegative _).mpr
+  apply (Lax641446.TowerIntegralCriterion.nonnegative _).mpr
   by_cases zero : y=0
   · simp [zero]
   have Y : φ y≠0 := (map_ne_zero_iff _ φ.injective).mpr zero
-  have scaled := (Lax641446Proofs.TowerIntegralCriterion.nonnegative _).mp ((reg _).mp h)
+  have scaled := (Lax641446.TowerIntegralCriterion.nonnegative _).mp ((reg _).mp h)
   rw [Algebra.smul_def,map_pow,map_mul,map_pow,map_pow] at scaled
   change 0≤(z^S*(φ y)^Q).order at scaled
   rw [HahnSeries.order_mul (pow_ne_zero S zz) (pow_ne_zero Q Y),HahnSeries.order_pow,
@@ -140,13 +140,13 @@ private theorem zero_test [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s)
   let := (Lax641446.TowerParameter.chart K 0).toAlgebra
   change ∀ y : LaurentSeries K ⊗[RatFunc K] L.F, regular (K:=K) (_ • y^Q) → regular (K:=K) y
   intro y h
-  obtain ⟨D,e,_,_,_⟩ := Lax641446Proofs.TowerZeroFiber.identify s positive n L liftable
+  obtain ⟨D,e,_,_,_⟩ := Lax641446.TowerZeroFiber.identify s positive n L liftable
   apply (regular_equiv e _).mp
   have H := (regular_equiv e _).mpr h
   rw [map_smul,map_pow] at H
   let (j : D.I) := ((algebraMap (LaurentSeries K) (D.E j)).comp (incl K)).toAlgebra
   change IsIntegral (PowerSeries K) _ at H ⊢
-  rw [Lax641446Proofs.TowerIntegralCriterion.product D.E] at H ⊢
+  rw [Lax641446.TowerIntegralCriterion.product D.E] at H ⊢
   intro j
   have deg : Fintype.card (D.J j)≤(2^s)^n := by
     rw [←D.degree]
@@ -176,9 +176,9 @@ theorem unscale [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (n : ℕ)
   let := v.toAlgebra
   have pole : (rhs (2^s) (v RatFunc.X⁻¹)).order= -1 := by
     cases u with
-    | none => exact (Lax641446Proofs.TowerPoleFiber.places (K:=K) s positive).1
-    | some a => exact (Lax641446Proofs.TowerPoleFiber.places s positive).2 a (bad a rfl) (by simpa using zero)
-  obtain ⟨D,e,_,_⟩ := Lax641446Proofs.TowerPoleFiber.identify s positive n L liftable v pole
+    | none => exact (Lax641446.TowerPoleFiber.places (K:=K) s positive).1
+    | some a => exact (Lax641446.TowerPoleFiber.places s positive).2 a (bad a rfl) (by simpa using zero)
+  obtain ⟨D,e,_,_⟩ := Lax641446.TowerPoleFiber.identify s positive n L liftable v pole
   change ∀ y : LaurentSeries K ⊗[RatFunc K] L.F, regular (K:=K) (_ • y^Q) → regular (K:=K) y
   intro y h
   have H := (regular_equiv e _).mpr h
@@ -220,7 +220,7 @@ theorem criterion [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (n : �
     let := ((algebraMap (LaurentSeries K) (LaurentSeries K ⊗[RatFunc K] L.F)).comp (incl K)).toAlgebra
     exact bounds.2 _ ((show IsIntegral (PowerSeries K) y from h).pow Q)
   · intro h
-    apply unscale s positive n L liftable u bad (H+B) Q large
+    apply Lax641446.TowerPowerTest.unscale s positive n L liftable u bad (H+B) Q large
     have inCoords : within b 0 (t^H • y^Q) := by
       simpa only [within,pow_zero,one_mul,map_smul,Finsupp.smul_apply,smul_eq_mul] using h
     have integral := bounds.1 _ inCoords
@@ -267,7 +267,7 @@ theorem rational_coordinates [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0
   let g : L.F →+* T ⊗[RatFunc K] L.F := Algebra.TensorProduct.includeRight.toRingHom
   change N*(H+B)<Q → (regular (K:=K) (t^d • g x) ↔ _)
   intro large
-  rw [criterion s positive n L liftable u bad Q large]
+  rw [Lax641446.TowerPowerTest.criterion s positive n L liftable u bad Q large]
   have eq (i : Fin N) : t^H*(b.repr ((t^d • g x)^Q)) i=
       t^(H+d*Q)*v (L.basis.repr (x^Q) (ix.symm i)) := by
     have shift : (t^d • g x)^Q = t^(d*Q) • g (x^Q) := by rw [_root_.smul_pow,pow_mul t d Q,map_pow g x Q]
@@ -300,7 +300,7 @@ theorem polynomial_test [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (
       passes u (L.basis.repr (x^Q) j) (H+d*Q)) := by
   dsimp only
   intro large
-  rw [rational_coordinates s positive n L liftable u bad d Q x large]
-  exact forall_congr' fun _ => cleared _ _ _
+  rw [Lax641446.TowerPowerTest.rational_coordinates s positive n L liftable u bad d Q x large]
+  exact forall_congr' fun _ => Lax641446.TowerPowerTest.cleared _ _ _
 
 end Lax641446Proofs.TowerPowerTest

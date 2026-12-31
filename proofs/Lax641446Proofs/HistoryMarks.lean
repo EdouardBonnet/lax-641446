@@ -24,12 +24,12 @@ theorem batch_marginal (P : Sampler M k) (l : ℕ) (pre : List Stage) (s : Stage
     MeasurePreserving (pick (M:=M) (k:=k) l pre s post) (worldLaw P l (pre++s::post)) (batchLaw P (endSize k l pre) s) := by
   induction pre generalizing l with
   | nil =>
-    have := Lax641446Proofs.ScoreHistory.probability P (nextSize k l s) post
+    have := Lax641446.ScoreHistory.probability P (nextSize k l s) post
     exact measurePreserving_fst
   | cons q qs ih =>
-    have single := (Lax641446Proofs.PresentedTrials.distribution P (2^l) q.rate q.lower q.upper).1
+    have single := (Lax641446.PresentedTrials.distribution P (2^l) q.rate q.lower q.upper).1
     have batch : IsProbabilityMeasure (batchLaw P l q) := by unfold batchLaw; infer_instance
-    have rest := Lax641446Proofs.ScoreHistory.probability P (nextSize k l q) (qs++s::post)
+    have rest := Lax641446.ScoreHistory.probability P (nextSize k l q) (qs++s::post)
     exact (ih (nextSize k l q)).comp measurePreserving_snd
 
 theorem same_cell {l : ℕ} (old : Names b l) (pre : List Stage) (s : Stage) (post : List Stage)
@@ -46,7 +46,7 @@ private theorem match_rows {l n r N : ℕ} (α : ℝ) (cnt : n+r=N) (old : Names
     (fun i => x (i.cast cnt))∈marked M k (2^l) n r α w ↔ (fun i => x (i.cast cnt))∈marked M k (2^l) n r α v := by
   subst N
   change x∈marked M k (2^l) n r α w ↔ x∈marked M k (2^l) n r α v
-  rw [←Lax641446Proofs.MarkedTrials.cell_event M k n r α old x w,←Lax641446Proofs.MarkedTrials.cell_event M k n r α old x v,same]
+  rw [←Lax641446.MarkedTrials.cell_event M k n r α old x w,←Lax641446.MarkedTrials.cell_event M k n r α old x v,same]
 
 private theorem pulled {n r : ℕ} (js pre : List Stage) (s : Stage) (post : List Stage) (eq : js=pre++s::post) (cnt : n+r=s.count)
     (x : WorldPair M k js) (w v : Assignment b)
@@ -61,10 +61,10 @@ private theorem core_law (P : Sampler M k) (js pre : List Stage) (s : Stage) (po
     MeasurePreserving (coordinate (M:=M) (k:=k) pre s post eq)
       ((Lax641446.FrozenScoreExperiment.law P 0 js).prod (Lax641446.HistoryNoise.noiseLaw k 0 js r)) (batchLaw P (endSize k 0 pre) s) := by
   subst js
-  have := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 (pre++s::post) r pos).1
-  have := Lax641446Proofs.ScoreHistory.probability P 0 (pre++s::post)
-  have := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 (pre++s::post)).1
-  exact ((batch_marginal P 0 pre s post).comp measurePreserving_snd).comp measurePreserving_fst
+  have := (Lax641446.HistoryNoise.support (M:=M) k 0 (pre++s::post) r pos).1
+  have := Lax641446.ScoreHistory.probability P 0 (pre++s::post)
+  have := (Lax641446.FrozenScoreExperiment.bounds P 0 (pre++s::post)).1
+  exact ((Lax641446.HistoryMarks.batch_marginal P 0 pre s post).comp measurePreserving_snd).comp measurePreserving_fst
 
 private theorem renumber {N n : ℕ} (e : n=N) {Y : Type} [MeasurableSpace Y] (μ : Measure Y) [IsProbabilityMeasure μ] :
     MeasurePreserving (fun x : Fin N → Y => fun i : Fin n => x (i.cast e)) (Measure.pi (fun _ : Fin N => μ)) (Measure.pi (fun _ : Fin n => μ)) := by
@@ -79,8 +79,8 @@ theorem released (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage)
   let J := 2^(endSize k 0 pre)
   let ρ := sampleLaw P J s.rate s.lower s.upper
   let d := fun z : WorldPair M k H.history => fun i : Fin (n+r) => coordinate pre s post eq z (i.cast cnt)
-  have := (Lax641446Proofs.PresentedTrials.distribution P J s.rate s.lower s.upper).1
-  have base := core_law P H.history pre s post eq H.radius (fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1)
+  have := (Lax641446.PresentedTrials.distribution P J s.rate s.lower s.upper).1
+  have base := core_law P H.history pre s post eq H.radius (fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1)
   have rnd : MeasurePreserving d (law H P) (Measure.pi (fun _ : Fin (n+r) => ρ)) := (renumber cnt ρ).comp base
   have evt w := Lax641446Proofs.MarkedTrials.marked_m M k J n r s.rate w
   constructor
@@ -118,7 +118,7 @@ theorem compare_raw (H : Plan U k) (P : Sampler M k) (D : BitSystem b) (same : M
   let J := 2^l
   let s := live S
   let r := S.slots/2-S.batch
-  have paid := Lax641446Proofs.FundedHistory.at_stage H before S later split
+  have paid := Lax641446.FundedHistory.at_stage H before S later split
   have cnt : S.batch+r=s.count := by have h := paid.fits; change S.batch+(S.slots/2-S.batch)=S.slots/2; omega
   have eq : H.history=pre++s::later.map live := by simp [Plan.history,split,pre,s]
   let act := active (M:=M) H pre s (later.map live) eq S.batch r cnt
@@ -135,21 +135,21 @@ theorem compare_raw (H : Plan U k) (P : Sampler M k) (D : BitSystem b) (same : M
     positivity))
   let W : ℝ≥0 := ⟨U.T/U.marked J S,(div_pos U.T_pos markedPos).le⟩
   let Y := Lax641446.WeightedComparison.scale V W
-  refine ⟨eq,cnt,Y,?_,Lax641446Proofs.WeightedComparison.bounded V W R bounded,?_,?_,?_⟩
+  refine ⟨eq,cnt,Y,?_,Lax641446.WeightedComparison.bounded V W R bounded,?_,?_,?_⟩
   · intro g mg
-    rw [Lax641446Proofs.WeightedComparison.raw,rep g mg]
+    rw [Lax641446.WeightedComparison.raw,rep g mg]
     rfl
-  · rw [Lax641446Proofs.WeightedComparison.raw]
+  · rw [Lax641446.WeightedComparison.raw]
     change (W:ℝ)*V.raw (fun _ _ => 1) ≤ (W:ℝ)*Lax641446.HistoryVariation.cells H before.length*(15/(8*H.radius (before.length+1)))
     rw [mul_assoc]
     apply mul_le_mul_of_nonneg_left _ W.coe_nonneg
     simpa only [pre,List.length_map] using mass
   · intro w good
-    rw [Lax641446Proofs.WeightedComparison.raw,witness,rel.2 w]
+    rw [Lax641446.WeightedComparison.raw,witness,rel.2 w]
     let old : Names b l := fun _ => none
-    have pay := Lax641446Proofs.MarkedTrials.funded P D same w good old U S paid hm hp hu floor
+    have pay := Lax641446.MarkedTrials.funded P D same w good old U S paid hm hp hu floor
     have ev : {x | cell (refine old (fun i => questions (x i))) w ∈ marks M k S.batch r S.replacement old x} =
-        marked M k J S.batch r S.replacement w := by ext x; exact Lax641446Proofs.MarkedTrials.cell_event _ _ _ _ _ _ _ _
+        marked M k J S.batch r S.replacement w := by ext x; exact Lax641446.MarkedTrials.cell_event _ _ _ _ _ _ _ _
     dsimp only at pay
     rw [ev] at pay
     have changeRate (u v : ℝ) (lo : 0≤u) (hi : u≤1) (lv : 0≤v) (hv : v≤1) (eq : u=v) :
@@ -159,7 +159,7 @@ theorem compare_raw (H : Plan U k) (P : Sampler M k) (D : BitSystem b) (same : M
       (paid.rate_half.trans (by norm_num)) rate]
     exact pay
   · intro h mh
-    rw [Lax641446Proofs.WeightedComparison.raw]
+    rw [Lax641446.WeightedComparison.raw]
     exact mul_le_mul_of_nonneg_left (grad h mh) W.coe_nonneg
 
 /--

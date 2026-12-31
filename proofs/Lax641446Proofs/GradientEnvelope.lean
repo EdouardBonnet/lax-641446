@@ -19,16 +19,16 @@ private instance primaryPr (P : Sampler M k) (js : List Stage) (c : Coord (halve
 theorem conditional_reg (H : Plan U k) (P : Sampler M k) (S : Finset (Coord (halves H.history)))
     (f : Lax641446.FrozenScoreExperiment.Sample M k 0 H.history → ℝ) (rf : Regular f) : Regular (conditional H P S f) := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
-  have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
-  exact Lax641446Proofs.ScoreMarginals.regular_reveal _ S (Lax641446Proofs.HistoryGradients.average_regular μ (rf.comp (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable))
+  have pμ : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
+  exact Lax641446Proofs.ScoreMarginals.regular_reveal _ S (Lax641446Proofs.HistoryGradients.average_regular μ (rf.comp (Lax641446.PrimaryHistories.coupling P H.history).measurable))
 
 theorem conditional_mean (H : Plan U k) (P : Sampler M k) (S : Finset (Coord (halves H.history)))
     (f : Lax641446.FrozenScoreExperiment.Sample M k 0 H.history → ℝ) (rf : Regular f) :
     (∫ x, conditional H P S f x ∂Measure.pi (raw P.primary))=∫ y, f y ∂Lax641446.FrozenScoreExperiment.law P 0 H.history := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
-  have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pμ : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   let η := raw (h:=halves H.history) P.primary
-  have mp := Lax641446Proofs.PrimaryHistories.coupling P H.history
+  have mp := Lax641446.PrimaryHistories.coupling P H.history
   have reg := rf.comp mp.measurable
   apply (Lax641446Proofs.ScoreMarginals.expectation η S (Lax641446Proofs.HistoryGradients.average_regular μ reg)).trans
   apply (integral_prod _ (reg.integrable ((Measure.pi η).prod μ))).symm.trans
@@ -38,9 +38,9 @@ theorem mono_conditional (H : Plan U k) (P : Sampler M k) (S : Finset (Coord (ha
     (f g : Lax641446.FrozenScoreExperiment.Sample M k 0 H.history → ℝ) (rf : Regular f) (rg : Regular g)
     (le : ∀ x, f x≤g x) (x : Labels b k H.history) : conditional H P S f x≤conditional H P S g x := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
-  have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pμ : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   let η := raw (h:=halves H.history) P.primary
-  have mp := (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable
+  have mp := (Lax641446.PrimaryHistories.coupling P H.history).measurable
   have av {v} (r : Regular v) := Lax641446Proofs.HistoryGradients.average_regular μ (r.comp mp)
   have sp : Measurable (fun y : Labels b k H.history => splice S x y) := (Lax641446Proofs.ScoreMarginals.measurable_splice S).comp (measurable_const.prodMk measurable_id)
   apply integral_mono (((av rf).comp sp).integrable (Measure.pi η)) (((av rg).comp sp).integrable (Measure.pi η))
@@ -124,9 +124,9 @@ theorem means {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
   let η := raw (h:=halves H.history) P.primary
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let S := background (Lax641446.SharedStages.exterior H.history)
-  have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pμ : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   let K := vector (M:=(Z.tests F).M) H h
-  obtain ⟨d,last,cost,_⟩ := Lax641446Proofs.GradientChain.orientation Z F h mh ν low
+  obtain ⟨d,last,cost,_⟩ := Lax641446.GradientChain.orientation Z F h mh ν low
   let a (t : Fin (N+1)) (y) := normOne (K t.val y)
   let e (j : Fin N) (y) := normOne (fun i => group (d j).parent (K (j.val+1) y) i-K j.val y i)
   let top (y) := a (Fin.last N) y+∑ j, e j y
@@ -204,7 +204,7 @@ theorem cutoff {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F :
   let η := raw (h:=halves H.history) P.primary
   let μ := Measure.pi η
   let S := background (Lax641446.SharedStages.exterior H.history)
-  obtain ⟨mu,mv,iu,iv,nn,eq,bd⟩ := means Z F h mh ν low
+  obtain ⟨mu,mv,iu,iv,nn,eq,bd⟩ := Lax641446.GradientEnvelope.means Z F h mh ν low
   refine ⟨(measurableSet_le mu measurable_const).inter (measurableSet_le mv measurable_const),?_,?_⟩
   · let A := kept H P h B
     have incl : Aᶜ ⊆ {x | B≤u x}∪{x | B≤v x} := by

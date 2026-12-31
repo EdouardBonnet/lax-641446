@@ -68,7 +68,7 @@ theorem key {b k d q : ℕ} (C : Coding b q) (ss : List ℝ) (hd : 0<d) (draw : 
   apply congrArg C.number
   apply Subtype.ext
   funext w
-  rw [Lax641446Proofs.ScoreKeys.round_local]
+  rw [Lax641446.ScoreKeys.round_local]
   simp [template,evaluate]
 
 /--
@@ -105,7 +105,7 @@ theorem counts {b k d q : ℕ} (C : Coding b q) (ss : List ℝ) (hd : 0<d) (draw
     X.seeds=d^ss.length ∧ X.patterns=(2^(2^k))^ss.length ∧ X.slots=(2*C.radius*C.mesh+1)^(2^C.arity) ∧
       0<X.seeds ∧ (∀ s, X.seed s=1/(d^(ss.length):ℕ)) ∧ total X.experiment.law=1 := by
   let X := template C ss hd draw fit
-  have mass := Lax641446Proofs.NumericalExperiments.integrate X (fun _ => 1)
+  have mass := Lax641446.NumericalExperiments.Template.integrate X (fun _ => 1)
   have norm := congrArg (fun r : ℚ => (r:ℝ)) X.normalized
   push_cast at norm
   have prob (t) : IsProbabilityMeasure (X.law t) := inferInstanceAs (IsProbabilityMeasure (Measure.pi (fun _ : Fin ss.length => amplitude)))
@@ -129,7 +129,7 @@ theorem law {b k d q : ℕ} (C : Coding b q) (ss : List ℝ) (hd : 0<d) (draw : 
   let Q := Lax641446.FourCalibration.uniform (Fin d) ⟨⟨0,hd⟩⟩
   let read := fun i : Fin d => (draw i).eval
   have prod := Lax641446Proofs.PrimitivePrograms.products (fun _ : Fin ss.length => Q) read
-  have mix := Lax641446Proofs.ScoreErasureProduct.law (predicateLaw hd draw) ss G mG c cap 0
+  have mix := Lax641446.ScoreErasureProduct.law (predicateLaw hd draw) ss G mG c cap 0
   simp only [zero_add] at mix
   rw [←mix]
   change _ = mean (sampled (fun _ : Fin ss.length => mapLaw Q read)) (fun r => conditioned ss r G 0)
@@ -166,8 +166,8 @@ theorem evaluated {b k d q : ℕ} (C : Coding b q) (ss : List ℝ) (hd : 0<d) (d
   have range (t : ℝ) : |cut t|≤R := abs_le.mpr ⟨le_max_left _ _,max_le (by linarith) (min_le_left _ _)⟩
   obtain ⟨c,cap⟩ := bounded R r
   have obs : Measurable (fun B : Score b => g (cut (B w))) := mg.comp (measurable_const.max (measurable_const.min (measurable_pi_apply w)))
-  have replace := law C ss hd draw fit (fun B => g (cut (B w))) obs c (fun B => cap _ (range _))
-  rw [←Lax641446Proofs.PrimaryScoreLaw.expectation _ ss w g mg bounded]
+  have replace := Lax641446.DemandTemplate.law C ss hd draw fit (fun B => g (cut (B w))) obs c (fun B => cap _ (range _))
+  rw [←Lax641446.PrimaryScoreLaw.expectation _ ss w g mg bounded]
   refine Eq.trans ?_ (replace.trans ?_)
   · unfold Template.average
     apply Finset.sum_congr rfl
@@ -177,7 +177,7 @@ theorem evaluated {b k d q : ℕ} (C : Coding b q) (ss : List ℝ) (hd : 0<d) (d
     filter_upwards [bounded_score ss draw (decodeSeed d ss.length s)] with v hv
     rw [clip _ (hv w)]
   · apply integral_congr_ae
-    filter_upwards [(Lax641446Proofs.PrimaryScoreLaw.probability (predicateLaw hd draw) ss).2] with B hB
+    filter_upwards [(Lax641446.PrimaryScoreLaw.probability (predicateLaw hd draw) ss).2] with B hB
     rw [clip _ (hB w)]
 
 end

@@ -59,7 +59,7 @@ private theorem integrate_tag (P : Sampler M k) (μ : Measure X) [SFinite μ] (J
   rw [←lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   apply lintegral_congr
   intro x
-  have h := tag P J α h0 h1 (c x) (F x) (mF.comp (measurable_const.prodMk measurable_id))
+  have h := Lax641446.PresentedForcing.tag P J α h0 h1 (c x) (F x) (mF.comp (measurable_const.prodMk measurable_id))
   rw [fixed,weight] at h
   exact h
 
@@ -122,8 +122,8 @@ theorem batch (P : Sampler M k) (μ : Measure X) [SFinite μ] (J n : ℕ) (i : F
   let ν := Measure.pi (fun _ : Fin n => ρ)
   let E := Lax641446.PresentedForcing.Exterior X M k J n
   let η := exteriorLaw P μ J n α h0 h1
-  have pr : IsProbabilityMeasure ρ := (Lax641446Proofs.PresentedTrials.distribution P J α h0 h1).1
-  have efin : SFinite η := by dsimp [η,exteriorLaw]; have := (Lax641446Proofs.PresentedTrials.distribution P J α h0 h1).1; infer_instance
+  have pr : IsProbabilityMeasure ρ := (Lax641446.PresentedTrials.distribution P J α h0 h1).1
+  have efin : SFinite η := by dsimp [η,exteriorLaw]; have := (Lax641446.PresentedTrials.distribution P J α h0 h1).1; infer_instance
   let split (z : X × (Fin (n+1) → Sample M k J)) : E × Trial M k J := (remaining i z,(z.2 i).2)
   have slot := (Measure.measurePreserving_swap (μ := ρ) (ν := ν)).comp (measurePreserving_piFinSuccAbove (fun _ : Fin (n+1) => ρ) i)
   have assoc := (measurePreserving_prodAssoc μ ν ρ).symm.comp ((MeasurePreserving.id μ).prod slot)
@@ -143,7 +143,7 @@ theorem batch (P : Sampler M k) (μ : Measure X) [SFinite μ] (J n : ℕ) (i : F
     rw [Fin.insertNth_self_removeNth]
   have id := pushed.lintegral_comp mt
   simp only [test,split,Q,eq] at id
-  exact id.trans (adaptive P η J α h0 h1 m σ mσ Q mq)
+  exact id.trans (Lax641446.PresentedForcing.adaptive P η J α h0 h1 m σ mσ Q mq)
 
 /--
 ---

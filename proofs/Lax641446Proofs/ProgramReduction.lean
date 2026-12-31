@@ -18,7 +18,7 @@ theorem matching (O : Ordinary E) :
       (E' : Tests A mix), ∀ F, Public P R (E' F) ∧ (E' F).bits=(E F).bits ∧
         ∃ e : (E' F).D.count=O.n+1, ∀ i, ((E' F).D.test i).arity=O.ar (i.cast e) := by
   let line : Draws O.L.slots := O.first ▸ O.T 0
-  obtain ⟨D,hD⟩ := LineWriters.project O.L line
+  obtain ⟨D,hD⟩ := Lax641446.LineWriters.project O.L line
   have all (F : Formula) : Inputs D O.T (E F).D (encodeFormula F) := by
     refine ⟨?_,O.tests F⟩
     apply hD _ (E F).D.walk.bit _ (O.field F)
@@ -63,12 +63,12 @@ theorem reduction (hq : 0<q) (O : Ordinary E) (comp : Comparisons hq O) :
       (∀ F, (X F).comparison.average (fun _ _ => 1) ≤ (W:ℝ)) ∧
       (∀ F, Satisfiable F → Lax641446.TruthSlots.Positive (X F)) ∧
       (∀ F, ¬ Satisfiable F → Lax641446.AnalyticSoundness.Negative (X F) q) := by
-  obtain ⟨P,R,E',publicRead⟩ := samplers O
+  obtain ⟨P,R,E',publicRead⟩ := Lax641446.ProgramReduction.samplers O
   obtain ⟨H,V,S,pairs⟩ := comp P R E' publicRead
   have reads (F : Formula) : Reads P (encodeFormula F) (E' F).publicSeeds.primary := by
     obtain ⟨_,_,_,h,_⟩ := (publicRead F).1
     exact h
-  obtain ⟨X,writer,mass,yes,no⟩ := ScoreWriters.assemble V ⟨P,S,reads,pairs⟩
+  obtain ⟨X,writer,mass,yes,no⟩ := Lax641446.ScoreWriters.assemble V ⟨P,S,reads,pairs⟩
   exact ⟨V.W,X,writer,by simpa only [Rat.cast_natCast] using mass,yes,no⟩
 
 end

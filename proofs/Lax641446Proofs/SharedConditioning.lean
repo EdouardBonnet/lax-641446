@@ -150,7 +150,7 @@ theorem expectation (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin 
   let J := 2^(endSize k 0 D.pre)
   let R := freshLaw P (chosen (J:=J) none)
   let T := (Lax641446.PrimaryScoreLaw.pmf (Lax641446.FourCalibration.uniform (Fin J → Bool) inferInstance)).toMeasure
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pη : IsProbabilityMeasure η := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pτ : IsProbabilityMeasure τ := Lax641446Proofs.PresentedForcing.trialPr P _ _ _ _
   have pR : IsProbabilityMeasure R := by unfold R freshLaw; infer_instance
   have pT : IsProbabilityMeasure T := inferInstanceAs (IsProbabilityMeasure (Lax641446.PrimaryScoreLaw.pmf _).toMeasure)
@@ -158,8 +158,8 @@ theorem expectation (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin 
   let insertPayload := fun z : History H M × Fresh b k => (z.1,((none,z.2) : Payload D))
   let g := fun z => f (applyTrial z)
   have mk : Measurable insertPayload := measurable_fst.prodMk (measurable_const.prodMk measurable_snd)
-  have m := (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const (a:=x) |>.prodMk measurable_id)
-  have ma : Measurable applyTrial := (Lax641446Proofs.RedrawnSlot.law D P i).measurable.comp ((m.comp measurable_fst).prodMk measurable_snd)
+  have m := (Lax641446.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const (a:=x) |>.prodMk measurable_id)
+  have ma : Measurable applyTrial := (Lax641446.RedrawnSlot.law D P i).measurable.comp ((m.comp measurable_fst).prodMk measurable_snd)
   have rf : Regular g := ⟨mf.comp ma,C,fun z => bound _⟩
   have tag_m : MeasurableSet {y : History H M | (sample D i y).2.1=none} :=
     measurableSet_eq_fun (measurable_fst.comp (measurable_snd.comp (Lax641446Proofs.AmplitudeVariation.sample_m D P i))) measurable_const
@@ -177,7 +177,7 @@ theorem expectation (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin 
     simp only [eq]
     exact Lax641446Proofs.PrimaryPresentations.pushed mp _ ((rf.comp mk).1)
   dsimp only
-  rw [←Lax641446Proofs.RedrawnSlot.conditional D P i x _ rt.1,shared_eq]
+  rw [←Lax641446.RedrawnSlot.conditional D P i x _ rt.1,shared_eq]
   change (∫ z, tagged D i f (applyTrial z) ∂η.prod τ)=(1-D.stage.rate)*∫ z, g (insertPayload z) ∂η.prod R
   rw [integral_prod _ ((rt.comp ma).integrable _),integral_prod _ ((rf.comp mk).integrable _),←integral_const_mul]
   apply integral_congr_ae

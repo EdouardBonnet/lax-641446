@@ -35,8 +35,8 @@ theorem menu (F : Draws 4) (ht : 0<t) (V : Fin t → Draws k) (U : Fin o → Dra
         (∀ h : Nonempty (Fin M.system.types), M.system.mix=uniform _ h) →
         Covers V M.system x → Pairs U M.system x → Ready P R M x := by
   obtain ⟨P,hP⟩ := PrimaryWriters.uniform_draw ht V (c+1)
-  have vs (s : Fin (c+1) → Fin t) := ConjunctionWriters.conjunctions F (fun i => V (s i))
-  have os (j : Fin o) (s : Fin c → Fin t) := ConjunctionWriters.ordered F (U j).1 (U j).2 (fun i => V (s i))
+  have vs (s : Fin (c+1) → Fin t) := Lax641446.ConjunctionWriters.conjunctions F (fun i => V (s i))
+  have os (j : Fin o) (s : Fin c → Fin t) := Lax641446.ConjunctionWriters.ordered F (U j).1 (U j).2 (fun i => V (s i))
   choose W hW using vs
   choose Y Z hYZ using os
   let R : Key t o c → Draws ((c+1)*k) × Draws ((c+1)*k)
@@ -92,9 +92,9 @@ theorem retaining (D : Draws 4) (T : ∀ i, Draws (ar i))
         Draws C.queries × Draws C.queries)
       (E' : ∀ F, Presentation C mix lo up bd F),
       ∀ F, Public P R (E' F) ∧ (E' F).bits=(E F).bits ∧ Inputs D T (E' F).D (encodeFormula F) := by
-  obtain ⟨V,U,good⟩ := PrimitiveWriters.primitive D T room pos fit
+  obtain ⟨V,U,good⟩ := Lax641446.PrimitiveWriters.primitive D T room pos fit
   have ht : 0<Fintype.card (Node n ar) := Fintype.card_pos_iff.mpr ⟨.inl .one⟩
-  have run := menu D ht V U (C.length-1)
+  have run := Lax641446.FreshWriters.menu D ht V U (C.length-1)
   have eq : C.length-1+1=C.length := by have := C.length_ge; omega
   have dim : (C.length-1+1)*k=C.queries := by rw [eq,← len]
   rw [dim] at run

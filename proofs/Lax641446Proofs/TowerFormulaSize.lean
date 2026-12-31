@@ -54,7 +54,7 @@ theorem growth (q : ℕ) (hr : 2≤r) : Grows r (cost r q) := by
   have hH : Grows r (bound r) := by
     apply ((c (5*r+1)).mul (((d.mul d).mul d).mul d)).mono
     intro n
-    simpa [bound,pow_succ] using (TowerAlgorithmBounds.windows r n 1 hr).2.1
+    simpa [bound,pow_succ] using (Lax641446.TowerAlgorithmBounds.windows r n 1 hr).2.1
   have w : Grows r (fun n => width r (bound r n)) := ((c (r+1)).mul hH).add (c 1) hr
   have dim : Grows r (dimension r) := d.mul w
   have l : Grows r (limit r) := by
@@ -96,7 +96,7 @@ theorem polynomial (r q : ℕ) (hr : 2≤r) :
   obtain ⟨k,hk⟩ := growth q hr
   refine ⟨k*r,fun F => ?_⟩
   let d := Lax641446.FormulaAddresses.width F
-  obtain ⟨hd,small⟩ := FormulaAddresses.size F
+  obtain ⟨hd,small⟩ := Lax641446.FormulaAddresses.size F
   have short : r^(Nat.clog r d)<r*d := by
     cases hn : Nat.clog r d with
     | zero => rw [pow_zero]; exact lt_of_lt_of_le hr (Nat.le_mul_of_pos_right r hd)
@@ -130,7 +130,7 @@ theorem matrices {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2]
   let r := 2^s
   have hr : 2≤r := Nat.one_lt_pow positive.ne' (by decide)
   have hq : r≤q := by change q=r^2 at size; nlinarith
-  obtain ⟨k,hk⟩ := polynomial r q hr
+  obtain ⟨k,hk⟩ := Lax641446.TowerFormulaSize.polynomial r q hr
   refine ⟨k,fun F => ?_⟩
   let d := Lax641446.FormulaAddresses.width F
   let n := level s d
@@ -139,16 +139,16 @@ theorem matrices {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2]
   have sizeK : Fintype.card K=(2^s)^2 :=
     (Fintype.card_congr e.symm).trans ((Fintype.card_fin _).trans size)
   have ht : sizeOfList e s d ≤ q*r^n := by
-    obtain ⟨nd,ls⟩ := TowerTupleList.listing e s n
+    obtain ⟨nd,ls⟩ := Lax641446.TowerTupleList.listing e s n
     change (enumerate e s n).length ≤ _
-    rw [←List.toFinset_card_of_nodup nd,ls,TowerPoints.count K s positive sizeK n]
+    rw [←List.toFinset_card_of_nodup nd,ls,Lax641446.TowerPoints.count K s positive sizeK n]
     apply Nat.mul_le_mul_right
     rw [sizeK,←size]
     exact Nat.sub_le _ _
-  have he : A.length ≤ rowCount r n q := TowerMatrixSize.count e hr hq n
+  have he : A.length ≤ rowCount r n q := Lax641446.TowerMatrixSize.count e hr hq n
   have hg : (generators e s n).length=dimension r n := by
     simp only [generators,List.length_map]
-    exact (RowElimination.kernel A).1
+    exact (Lax641446.RowElimination.kernel A).1
   have hc : cost r q n ≤ L := hk F
   unfold cost at hc
   have nonneg : 0 ≤ (2:ℕ)^(charge r q*r^n) := Nat.zero_le _

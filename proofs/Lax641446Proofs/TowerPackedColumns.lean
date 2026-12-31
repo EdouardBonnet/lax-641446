@@ -100,7 +100,7 @@ theorem packing_eq [CharP K 2] [IsAlgClosed K] (s : ℕ) (pos : 0<s) (n H : ℕ)
   suffices aux : ∀ w, w=(A.card+1)*H+1 →
       ∃ σ : Fin (length (r^n) A H) ≃ Fin (r^n*w),
         ∀ x : Fin (r^n*w) → F, sectionAt L H x = groundValue F L A H (x ∘ σ) by
-    exact aux _ (by rw [show A.card=r from (TowerGlobalSpace.fixed_points s pos).1])
+    exact aux _ (by rw [show A.card=r from (Lax641446.TowerGlobalSpace.fixed_points s pos).1])
   rintro _ rfl
   let d := (A.card+1)*H+1
   refine ⟨reorder r n d,fun x => ?_⟩

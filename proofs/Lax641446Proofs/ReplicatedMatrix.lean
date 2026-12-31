@@ -75,8 +75,8 @@ theorem cell (T : Tables) (κ : ℕ) (a b c : ℚ≥0) (u v : Fin (T.blocks κ).
   let I := input T κ
   let i := B.key u
   let j := B.key v
-  have uu := locate T κ u
-  have vv := locate T κ v
+  have uu := Lax641446.ReplicatedMatrix.locate T κ u
+  have vv := Lax641446.ReplicatedMatrix.locate T κ v
   have aux (i : Fin T.keys) : I.auxiliary i=T.auxiliary κ i := by
     change (if T.retained i=0 then ((input T κ).count i:ℚ)/(input T κ).order else 0)=_
     rw [counts,order_eq]

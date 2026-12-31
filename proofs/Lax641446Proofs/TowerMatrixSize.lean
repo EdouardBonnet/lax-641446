@@ -80,8 +80,8 @@ theorem height (hr : 2≤r) (hq : r≤q) (n : ℕ) (u : Option F) (j : Index r n
   apply (height_mul _ _).trans
   apply Nat.add_le_add
   · exact (fracPower _ _).trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ h₁) _)
-  · apply (TowerPolynomialData.height _ _ _).trans
-    apply Nat.mul_le_mul (TowerExpressionSize.expanded r n q hr hq _ _)
+  · apply (Lax641446.TowerPolynomialData.height _ _ _).trans
+    apply Nat.mul_le_mul (Lax641446.TowerExpressionSize.expanded r n q hr hq _ _)
     rw [inverse,max_self]
     exact max_le (by unfold constantHeight; omega) h₂
 
@@ -116,8 +116,8 @@ theorem count [DecidableEq F] (e : Fin q ≃ F) (hr : 2≤r) (hq : r≤q) (n : �
   · simp
   intro k
   simp only [rows,List.length_ofFn]
-  apply TowerNegativeRows.row_bound _ _ (columnHeight r n q)
+  apply Lax641446.TowerNegativeRows.row_bound _ _ (columnHeight r n q)
   intro a
-  exact (le_max_right _ _).trans (height hr hq n u (finFunctionFinEquiv.symm k) a)
+  exact (le_max_right _ _).trans (Lax641446.TowerMatrixSize.height hr hq n u (finFunctionFinEquiv.symm k) a)
 
 end Lax641446Proofs.TowerMatrixSize

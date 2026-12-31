@@ -188,19 +188,19 @@ theorem localRows (e : Fin q ≃ K) (hr : 2≤r) (hq : r≤q) (u : Option K)
   have allowed : Small c h :=
     ((hN.sub (Small.const 1)).mul shift).add ((Small.const (pole r u)).mul hQ)
   have hj : Small c (fun x => (finFunctionFinEquiv (j x)).val) := by simpa [j] using hi
-  have a := ColumnWriters.columns_fp e c r hr L n u j precision.machine hn.machine
+  have a := Lax641446.ColumnWriters.columns_fp e c r hr L n u j precision.machine hn.machine
     hN.machine hH.machine hl.machine hQ.machine hj.machine
   have valid (x : α) (t : Fin (D x)) : (A x t).valid := by
-    obtain ⟨P,_,_⟩ := TowerField.evaluable (AlgebraicClosure K) r hr (n x)
+    obtain ⟨P,_,_⟩ := Lax641446.TowerField.evaluable (AlgebraicClosure K) r hr (n x)
     let z := decode r (n x) (width r (bound r (n x))) t
-    exact (TowerPowerColumns.local_column (algebraMap K (AlgebraicClosure K)) r hr (n x) P
+    exact (Lax641446.TowerPowerColumns.local_column (algebraMap K (AlgebraicClosure K)) r hr (n x) P
       q (steps r (n x) q) (bound r (n x)) z.2.val u (j x) z.1).1
   have room (x : α) : Dense.first (denominator (A x)) < L x := by
     apply Nat.lt_succ_of_le
-    have le := TowerNegativeRows.row_bound (A x) 0 (columnHeight r (n x) q)
-      (fun t => (le_max_right _ _).trans (TowerMatrixSize.height hr hq _ u (j x) t))
+    have le := Lax641446.TowerNegativeRows.row_bound (A x) 0 (columnHeight r (n x) q)
+      (fun t => (le_max_right _ _).trans (Lax641446.TowerMatrixSize.height hr hq _ u (j x) t))
     simpa only [count,Nat.sub_zero,D,dimension] using le
-  obtain ⟨len,cells⟩ := LocalBlockWriters.block e c L D h A precision.machine dim.machine
+  obtain ⟨len,cells⟩ := Lax641446.LocalBlockWriters.block e c L D h A precision.machine dim.machine
     allowed.machine a valid room
   have form (x : α) : Lax641446.TowerEquationList.rows (by omega : 0<r) (n x) q (bound r (n x)) u (i x) =
       List.ofFn (fun p : Fin (count (A x) (h x)) => entry (A x) p) := by
@@ -231,7 +231,7 @@ theorem equations {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {
   have hr : 2≤r := Nat.one_lt_pow pos.ne' (by decide)
   have hq : r≤q := by rw [size,pow_two]; exact Nat.le_mul_of_pos_right r (by omega)
   let n := fun F => level s (Lax641446.FormulaAddresses.width F)
-  obtain ⟨hn,hN,hH,_,hl,hQ,_,hc,_⟩ := TowerParameterWriters.parameters r q hr
+  obtain ⟨hn,hN,hH,_,hl,hQ,_,hc,_⟩ := Lax641446.TowerParameterWriters.parameters r q hr
   let blocks := fun F (u : Option K) => (List.finRange (r^(n F))).flatMap
     (Lax641446.TowerEquationList.rows (by omega : 0<r) (n F) q (bound r (n F)) u)
   have each (u : Option K) :
@@ -261,6 +261,6 @@ are computed from the formula and the two requested indices.
 theorem pencil {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q : ℕ}
     (e : Fin q ≃ K) (s : ℕ) (pos : 0<s) (size : q=(2^s)^2)
     (room : 2^s+1<q-2^s) : Pencil e s :=
-  TowerPencilWriters.compile e s pos size room (equations e s pos size)
+  Lax641446.TowerPencilWriters.compile e s pos size room (Lax641446.SystemWriters.equations e s pos size)
 
 end Lax641446Proofs.SystemWriters

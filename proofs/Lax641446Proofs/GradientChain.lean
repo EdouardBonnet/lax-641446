@@ -18,14 +18,14 @@ private theorem label_m (js : List Stage) (t : ℕ) (w : Assignment b) :
     Measurable (fun z : WorldPair M k js => label js t z w) := by
   let read (o : Names b (endSize k 0 js)) := Lax641446.GradientChain.normalize _ (Lax641446.HistoryVariation.project k 0 js t (cell o w))
   have eq (z : WorldPair M k js) : label js t z w=read (ending Fin.elim0 js z.1.2) :=
-    congrArg (Lax641446.GradientChain.normalize _) (Lax641446Proofs.HistoryVariation.ancestor Fin.elim0 js t z.1.2 w).symm
+    congrArg (Lax641446.GradientChain.normalize _) (Lax641446.HistoryVariation.ancestor Fin.elim0 js t z.1.2 w).symm
   rw [funext eq]
   exact (measurable_of_finite read).comp ((Lax641446Proofs.CumulativeComparison.end_m Fin.elim0 js).comp (measurable_snd.comp measurable_fst))
 
 private theorem sampled_reg (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h) (t : ℕ) (i : Fin (count k H.history t)) :
     Regular (Lax641446.GradientAverages.atZero (H.radius t) i (Lax641446.HistoryGradients.lookup
       (base (M:=M) H.history t t) (label H.history t) h)) := by
-  apply Lax641446Proofs.HistoryGradients.derivative_regular _ (((Lax641446Proofs.FundedHistory.stages H).2.2.2 _).1)
+  apply Lax641446Proofs.HistoryGradients.derivative_regular _ (((Lax641446.FundedHistory.stages H).2.2.2 _).1)
   · exact Lax641446Proofs.HistoryGradients.lookup_m _ _ _ (Lax641446Proofs.HistoryProjection.base_m H P t t) (label_m H.history t) mh
   · intro z
     change |Lax641446.FiniteWeights.indicator _|≤1
@@ -34,7 +34,7 @@ private theorem sampled_reg (H : Plan U k) (P : Sampler M k) (h : Score b → Bo
 theorem vector_regular (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h) (t : ℕ) (i : Fin (count k H.history t)) :
     Regular (fun x => vector (M:=M) H h t x i) := by
   let η := noiseLaw k 0 H.history H.radius
-  have : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius (fun j => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 j).1)).1
+  have : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius (fun j => ((Lax641446.FundedHistory.stages H).2.2.2 j).1)).1
   exact Lax641446Proofs.HistoryGradients.average_regular η (sampled_reg H P h mh t i)
 
 /--
@@ -52,8 +52,8 @@ theorem marked (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh : Mea
       Lax641446.HistoryVariation.variation H P j (fun i => Prod.fst ⁻¹' mark i) h := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let η := noiseLaw k 0 H.history H.radius
-  have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius (fun t => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 t).1)).1
+  have pμ : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pη : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius (fun t => ((Lax641446.FundedHistory.stages H).2.2.2 t).1)).1
   apply Finset.sum_le_sum
   intro i _
   let D := Lax641446.GradientAverages.atZero (H.radius (j+1)) i (Lax641446.HistoryGradients.lookup
@@ -92,7 +92,7 @@ private theorem frame (H : Plan U k) (j : Fin U.stages) : Frame H j := by
     simp only [pre,before,List.length_map,List.length_take,List.length_reverse,H.length,Nat.min_eq_left j.isLt.le]
   have sz := prefix_size k 0 (pre H j) (stage H j) (post H j)
   rw [←split,time] at sz
-  have fits := (Lax641446Proofs.FundedHistory.at_stage H _ _ _ seq).fits
+  have fits := (Lax641446.FundedHistory.at_stage H _ _ _ seq).fits
   refine ⟨split,time,?_,?_,?_⟩
   · unfold count
     rw [sz.2]
@@ -109,7 +109,7 @@ private theorem local_cells (js pre : List Stage) (s : Stage) (post : List Stage
   let y := Lax641446.HistorySplit.split 0 pre (s::post) z.1.2
   let o := ending Fin.elim0 pre y.1
   have a := prefix_cells Fin.elim0 pre s post z.1.2 w
-  have r := (Lax641446Proofs.ScoreCells.refinement o (fun i => questions (y.2.1 i)) w).1
+  have r := (Lax641446.ScoreCells.refinement o (fun i => questions (y.2.1 i)) w).1
   exact ⟨(congrArg Fin.val r).trans a.1.symm,a.2.symm⟩
 
 private theorem cast_average {js : List Stage} {m n t u : ℕ} (e : m=n) (et : t=u) (ξ : ℕ → ℝ)
@@ -149,7 +149,7 @@ private theorem cost (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh
   let G := average H.radius j₀ B (fun z w => π (c z w)) h
   let K := vector (M:=M) H h
   let p := if drop then d.deleted (M:=M) h else K j
-  have comp := Lax641446Proofs.HistoryGradients.comparison H P (pre H j) (stage H j) (post H j) eq erase h mh
+  have comp := Lax641446.HistoryGradients.comparison H P (pre H j) (stage H j) (post H j) eq erase h mh
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let err := fun x => normOne (fun i => group π (F x) i-G x i)
   have bnd : Integrable err μ ∧ (∫ x, err x ∂μ)≤ν/U.stages := by
@@ -181,8 +181,8 @@ private theorem cost (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh
 theorem deleted_regular (H : Plan U k) (P : Sampler M k) (h : Score b → Bool) (mh : Measurable h)
     (j : Fin U.stages) (d : Frame H j) (i : Fin (count k H.history j)) : Regular (fun x => d.deleted (M:=M) h x i) := by
   let η := noiseLaw k 0 H.history H.radius
-  have pos (t) := ((Lax641446Proofs.FundedHistory.stages H).2.2.2 t).1
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius pos).1
+  have pos (t) := ((Lax641446.FundedHistory.stages H).2.2.2 t).1
+  have pη : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius pos).1
   let π := parentIndex k (pre H j) (stage H j)
   have mc := Lax641446Proofs.HistoryProjection.facts H P (pre H j) (stage H j) (post H j) d.split
     (some (Lax641446.ProjectionBudget.subbatch (choice H j) d.fits)) (le_refl _)
@@ -249,7 +249,7 @@ theorem orientation {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
   let K := vector (M:=(Z.tests F).M) H h
   let d := frame H
   let N := Z.calibration.stages
-  have pμ : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pμ : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have rg (t) (u) := vector_regular H P h mh t u
   have reg (t) : Integrable (fun x => normOne (K t x)) μ := integrable_finsetSum _ fun u _ => ((rg t u).integrable μ).abs
   have stageCost (j : Fin N) (p : Lax641446.FrozenScoreExperiment.Sample (Z.tests F).M Z.calibration.common.queries 0 H.history → Fin (count _ H.history j) → ℝ)
@@ -260,7 +260,7 @@ theorem orientation {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
     · exact cost H P h mh ν j (d j) false (low.stage j (some (.inl false)))
     · exact cost H P h mh ν j (d j) true (low.stage j (some (.inl true)))
   have last : (∫ x, normOne (K N x) ∂μ)≤Lax641446.FormulaSchedule.T q*ν := by
-    have v := marked H P h mh (N-1) (fun _ => Set.univ)
+    have v := Lax641446.GradientChain.marked H P h mh (N-1) (fun _ => Set.univ)
     simp only [Set.preimage_univ,Measure.restrict_univ] at v
     have bd := v.trans low.finalVariation
     have t : N-1+1=N := Nat.sub_add_cancel (show 1≤N from Z.calibration.stages_pos)
@@ -269,7 +269,7 @@ theorem orientation {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
     rw [integral_finsetSum _ (fun i _ => ((rg N i).integrable μ).abs)]
     exact bd
   refine ⟨d,last,stageCost,?_⟩
-  exact Lax641446Proofs.ScoreStageOrientation.telescope μ (fun i : Fin (N+1) => count _ H.history i.val)
+  exact Lax641446.ScoreStageOrientation.telescope μ (fun i : Fin (N+1) => count _ H.history i.val)
     (fun j => (d j).parent) (fun t => K t.val) (fun j => (d j).deleted (M:=(Z.tests F).M) h)
     _ ν (fun i => reg i.val) (fun j => defect_int μ (d j).parent _ _ (rg (j.val+1)) (fun i => (deleted_regular H P h mh j (d j) i).1))
     last stageCost Z.calibration.stages_pos

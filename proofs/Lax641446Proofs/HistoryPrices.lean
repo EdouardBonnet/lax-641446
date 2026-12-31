@@ -23,17 +23,17 @@ theorem lookup {X : Type} [MeasurableSpace X] {n : ℕ}
     measurable_from_prod_countable_right measurable_pi_apply).comp (mc.prodMk mv)
 
 instance cellFinite (j : ℕ) : IsFiniteMeasure (cellNoise H j) := by
-  have pos := ((FundedHistory.stages H).2.2.2 (j+1)).1
-  have := (VariationMeasure.half_law _ pos).1
-  have := (CellSmoothing.product (cells H j-1) _ pos).1
+  have pos := ((Lax641446.FundedHistory.stages H).2.2.2 (j+1)).1
+  have := (Lax641446.VariationMeasure.half_law _ pos).1
+  have := (Lax641446.CellSmoothing.product (cells H j-1) _ pos).1
   unfold cellNoise
   infer_instance
 
 instance projectFinite (pre : List Stage) (s : Stage) : IsFiniteMeasure (projectNoise H pre s) := by
-  have pos := fun j => ((FundedHistory.stages H).2.2.2 j).1
-  have := (VariationMeasure.full_law _ (pos pre.length)).1
-  have := (CellSmoothing.product (2^(endSize k 0 pre)-1) _ (pos pre.length)).1
-  have := (CellSmoothing.product (2^(nextSize k (endSize k 0 pre) s)) _ (pos (pre.length+1))).1
+  have pos := fun j => ((Lax641446.FundedHistory.stages H).2.2.2 j).1
+  have := (Lax641446.VariationMeasure.full_law _ (pos pre.length)).1
+  have := (Lax641446.CellSmoothing.product (2^(endSize k 0 pre)-1) _ (pos pre.length)).1
+  have := (Lax641446.CellSmoothing.product (2^(nextSize k (endSize k 0 pre) s)) _ (pos (pre.length+1))).1
   unfold projectNoise Lax641446.ProjectionComparisons.noise
   infer_instance
 

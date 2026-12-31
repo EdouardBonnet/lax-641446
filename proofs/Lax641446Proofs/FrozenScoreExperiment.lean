@@ -13,7 +13,7 @@ namespace Slots
 open Lax641446.PrimaryScoreLaw
 
 local instance demandPr (Q : Law (Predicate b)) (ss : List ℝ) : IsProbabilityMeasure (demand Q ss) :=
-  (Lax641446Proofs.PrimaryScoreLaw.probability Q ss).1
+  (Lax641446.PrimaryScoreLaw.probability Q ss).1
 
 private def one (s : ℝ) (z : Predicate b × ℝ) : Score b := fun w => s*z.2*indicator (z.1 w)
 private theorem one_m (s : ℝ) : Measurable (one (b := b) s) := by
@@ -79,8 +79,8 @@ stage, recovering the full list of primary slots in paper order.
 theorem demand (P : Sampler M k) {l : ℕ} (old : Names b l) (js : List Stage) :
     MeasurePreserving (score old js 0) (law P l js)
       (Lax641446.PrimaryScoreLaw.demand (vertical M none) (Lax641446.DemandSlots.scales (stages js))) := by
-  have prob (a : ℕ) := Lax641446Proofs.ScoreHistory.probability P a js
-  have law (a : ℕ) := Lax641446Proofs.ScoreHistory.demand_marginal P a js
+  have prob (a : ℕ) := Lax641446.ScoreHistory.probability P a js
+  have law (a : ℕ) := Lax641446.ScoreHistory.demand_marginal P a js
   have product := (law 0).prod (law l)
   let Q := vertical M none
   let μ := Lax641446.PrimaryScoreLaw.demand Q (weights js)
@@ -103,10 +103,10 @@ theorem evaluated (P : Sampler M k) {l : ℕ} (old : Names b l) (js : List Stage
     (g : ℝ → ℝ) (mg : Measurable g) (bounded : Lax641446.DemandSlots.BoundedOnIntervals g) :
     (∫ x, g (score old js 0 x w) ∂law P l js) = Lax641446.TruthSlots.stack (vertical M none)
       (Lax641446.DemandSlots.scales (stages js)) (fun B => g (B w)) 0 := by
-  have h := demand P old js
+  have h := Lax641446.FrozenScoreExperiment.demand P old js
   have m : Measurable (fun B : Score b => g (B w)) := mg.comp (measurable_pi_apply w)
   rw [←integral_map h.measurable.aemeasurable m.aestronglyMeasurable,h.map_eq]
-  exact Lax641446Proofs.PrimaryScoreLaw.expectation _ _ w g mg bounded
+  exact Lax641446.PrimaryScoreLaw.expectation _ _ w g mg bounded
 
 /--
 ---
@@ -126,9 +126,9 @@ theorem locality {l : ℕ} (old : Names b l) (js : List Stage) (t : ℕ) (x : La
   refine ⟨Fin.addCases nf na,fun a => table 0 js 0 x.1 (number _ (fun i => a (Fin.castAdd _ i))) +
     table l js t x.2 (number _ (fun j => a (Fin.natAdd _ j))),?_⟩
   intro w
-  have frozen := (Lax641446Proofs.ScoreHistory.locality origin js 0 x.1 w).1
+  have frozen := (Lax641446.ScoreHistory.locality origin js 0 x.1 w).1
   rw [initial] at frozen
-  have current := (Lax641446Proofs.ScoreHistory.locality old js t x.2 w).1
+  have current := (Lax641446.ScoreHistory.locality old js t x.2 w).1
   change start 0 js x.1 w+after old js t x.2 w=_
   rw [frozen,current]
   simp [restrictBits,cell,nf,na]
@@ -145,10 +145,10 @@ bounds at each assignment on the joint full-measure event.
 theorem bounds (P : Sampler M k) (l : ℕ) (js : List Stage) :
     IsProbabilityMeasure (law P l js) ∧ ∀ᵐ x ∂law P l js, ∀ (old : Names b l) (t : ℕ) (w : Assignment b),
       |score old js t x w| ≤ 2*(js.map (fun j => (j.count:ℝ)*|j.scale|)).sum := by
-  have prob (a : ℕ) := Lax641446Proofs.ScoreHistory.probability P a js
+  have prob (a : ℕ) := Lax641446.ScoreHistory.probability P a js
   refine ⟨by unfold law; infer_instance,?_⟩
-  filter_upwards [(Measure.quasiMeasurePreserving_fst (μ := worldLaw P 0 js) (ν := worldLaw P l js)).ae (Lax641446Proofs.ScoreHistory.range P 0 js),
-    (Measure.quasiMeasurePreserving_snd (μ := worldLaw P 0 js) (ν := worldLaw P l js)).ae (Lax641446Proofs.ScoreHistory.range P l js)] with z hf ha
+  filter_upwards [(Measure.quasiMeasurePreserving_fst (μ := worldLaw P 0 js) (ν := worldLaw P l js)).ae (Lax641446.ScoreHistory.range P 0 js),
+    (Measure.quasiMeasurePreserving_snd (μ := worldLaw P 0 js) (ν := worldLaw P l js)).ae (Lax641446.ScoreHistory.range P l js)] with z hf ha
   intro old t w
   have cap := hf (Fin.elim0 : Names b 0) w 0
   rw [initial] at cap
@@ -166,8 +166,8 @@ theorem displacement (P : Sampler M k) (p : ℝ) (m : ℕ) (hp : 0 < p) (hm : 0 
     {l : ℕ} (old : Names b l) (js : List Stage) (fits : ∀ j ∈ js, j.count*j.scale^2*p*m ≤ 4) (t : ℕ) (w : Assignment b) :
     let d := fun x : Lax641446.FrozenScoreExperiment.Sample M k l js => score old js t x w-score old js 0 x w
     Integrable d (law P l js) ∧ (∫ x, |d x| ∂law P l js) ≤ ((js.take t).map (allocation p m)).sum := by
-  have prob (a : ℕ) := Lax641446Proofs.ScoreHistory.probability P a js
-  have h := Lax641446Proofs.ScoreHistory.displacement P p m hp hm old js fits t w
+  have prob (a : ℕ) := Lax641446.ScoreHistory.probability P a js
+  have h := Lax641446.ScoreHistory.displacement P p m hp hm old js fits t w
   dsimp only at h ⊢
   simp only [score,Pi.add_apply,initial,add_sub_add_left_eq_sub]
   refine ⟨h.1.comp_snd (worldLaw P 0 js),?_⟩

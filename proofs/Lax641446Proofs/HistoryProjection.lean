@@ -16,15 +16,15 @@ local instance namesDiscrete (b a : ℕ) : DiscreteMeasurableSpace (Names b a) :
 theorem base_m (H : Plan U k) (P : Sampler M k) (j t : ℕ) : Measurable (base (M:=M) (k:=k) H.history j t) := by
   let js := H.history
   let old : Names b 0 := Fin.elim0
-  have pr := (Lax641446Proofs.ScoreHistory.demand_marginal P 0 js).measurable
+  have pr := (Lax641446.ScoreHistory.demand_marginal P 0 js).measurable
   have shift : Measurable (prefixShift (M:=M) (k:=k) js j) := by
     cases j with
     | zero => exact measurable_const
     | succ j =>
       apply measurable_pi_lambda
       intro w
-      exact (Lax641446Proofs.HistoryNoise.measurable (M:=M) (k:=k) old js j w).comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
-  have fit := (Lax641446Proofs.FundedHistory.stages H).2.2.1
+      exact (Lax641446.HistoryNoise.measurable (M:=M) (k:=k) old js j w).comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
+  have fit := (Lax641446.FundedHistory.stages H).2.2.1
   change Measurable ((fun z : WorldPair M k js => Lax641446.FrozenScoreExperiment.score old js t z.1)+prefixShift js j)
   apply Measurable.add _ shift
   apply measurable_pi_lambda
@@ -46,13 +46,13 @@ private theorem base_rows {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+
   change cell (ending old js z.1.1) w=cell (ending old js z.1.1) v at left
   change cell (ending old js z.1.2) w=cell (ending old js z.1.2) v at right
   have init (ss : List Stage) (x : World M k 0 ss) : after old ss 0 x=start 0 ss x := by cases ss <;> rfl
-  have fr : start 0 js z.1.1 w=start 0 js z.1.1 v := by rw [←init,(Lax641446Proofs.ScoreHistory.locality old js 0 z.1.1 w).1,(Lax641446Proofs.ScoreHistory.locality old js 0 z.1.1 v).1,left]
-  have ac : after old js t z.1.2 w=after old js t z.1.2 v := by rw [(Lax641446Proofs.ScoreHistory.locality old js t z.1.2 w).1,(Lax641446Proofs.ScoreHistory.locality old js t z.1.2 v).1,right]
+  have fr : start 0 js z.1.1 w=start 0 js z.1.1 v := by rw [←init,(Lax641446.ScoreHistory.locality old js 0 z.1.1 w).1,(Lax641446.ScoreHistory.locality old js 0 z.1.1 v).1,left]
+  have ac : after old js t z.1.2 w=after old js t z.1.2 v := by rw [(Lax641446.ScoreHistory.locality old js t z.1.2 w).1,(Lax641446.ScoreHistory.locality old js t z.1.2 v).1,right]
   have sh : prefixShift js j z w=prefixShift js j z v := by
     cases j with
     | zero => rfl
     | succ j =>
-      simp only [prefixShift,Lax641446Proofs.HistoryNoise.localization]
+      simp only [prefixShift,Lax641446.HistoryNoise.localization]
       exact congrArg (Lax641446.HistoryNoise.table k 0 js j z.2) right
   exact ⟨congrArg₂ (·+·) (congrArg₂ (·+·) fr ac) sh,right⟩
 
@@ -65,13 +65,13 @@ private theorem marginal (P : Sampler M k) (js pre : List Stage) (s : Stage) (po
   let js := pre++s::post
   let μ := worldLaw P 0 js
   let η := Lax641446.HistoryNoise.noiseLaw k 0 js r
-  have : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 js r pos).1
-  have : IsProbabilityMeasure μ := Lax641446Proofs.ScoreHistory.probability P 0 js
-  have := Lax641446Proofs.ScoreHistory.probability P 0 pre
-  have := Lax641446Proofs.ScoreHistory.probability P (endSize k 0 pre) (s::post)
-  have := Lax641446Proofs.ScoreHistory.probability P (nextSize k (endSize k 0 pre) s) post
+  have : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 js r pos).1
+  have : IsProbabilityMeasure μ := Lax641446.ScoreHistory.probability P 0 js
+  have := Lax641446.ScoreHistory.probability P 0 pre
+  have := Lax641446.ScoreHistory.probability P (endSize k 0 pre) (s::post)
+  have := Lax641446.ScoreHistory.probability P (nextSize k (endSize k 0 pre) s) post
   let mp := (Lax641446Proofs.CumulativeComparison.end_m (M:=M) (k:=k) (Fin.elim0 : Names b 0) pre).measurePreserving (worldLaw P 0 pre)
-  have pr := (Lax641446Proofs.HistorySplit.independent P 0 pre (s::post)).comp ((measurePreserving_snd (μ:=μ) (ν:=μ)).comp (measurePreserving_fst (μ:=μ.prod μ) (ν:=η)))
+  have pr := (Lax641446.HistorySplit.independent P 0 pre (s::post)).comp ((measurePreserving_snd (μ:=μ) (ν:=μ)).comp (measurePreserving_fst (μ:=μ.prod μ) (ν:=η)))
   exact (mp.prod measurePreserving_fst).comp pr
 
 private theorem child_rows {l : ℕ} (old : Names b l) (pre : List Stage) (s : Stage) (post : List Stage) (x : World M k l (pre++s::post)) (w v : Assignment b)
@@ -97,7 +97,7 @@ theorem trial_m {l : ℕ} (P : Sampler M k) (s : Stage) (old : Names b l) :
   apply measurable_pi_lambda
   intro w
   have md := (Lax641446Proofs.ScoreReplacementCost.difference_m M (cell old) w).comp
-    (Lax641446Proofs.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).2.measurable
+    (Lax641446.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).2.measurable
   have mi : Measurable (fun z : Lax641446.PresentedTrials.Sample M k (2^l) => z.1.2*indicator (z.1.1.eval w)) :=
     (measurable_snd.comp measurable_fst).mul ((measurable_of_finite (fun v : Lax641446.ScoreCells.Program b k => indicator (v.eval w))).comp (measurable_fst.comp measurable_fst))
   simpa only [Pi.add_def,Function.comp_apply,Lax641446.ScoreReplacementCost.difference,decode,sub_add_cancel,trialScore] using md.add mi
@@ -117,7 +117,7 @@ theorem facts (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (p
     ∀ z : WorldPair M k H.history, ∀ w v, restrictBits (Lax641446Proofs.CumulativeComparison.names H fit z false) w=restrictBits (Lax641446Proofs.CumulativeComparison.names H fit z false) v →
       coarse H.history pre s post eq erased z w=coarse H.history pre s post eq erased z v ∧ refined H.history pre s post eq z w=refined H.history pre s post eq z v := by
   let l := endSize k 0 pre
-  have me := (marginal P H.history pre s post eq H.radius (fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1)).measurable
+  have me := (marginal P H.history pre s post eq H.radius (fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1)).measurable
   refine ⟨?_,?_,?_⟩
   · cases erased with
     | none => exact base_m H P pre.length pre.length
@@ -135,7 +135,7 @@ theorem facts (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Stage) (p
       let q := extract H.history pre s post eq z
       have de : selected q.1 s true d q.2 w=selected q.1 s true d q.2 v := by
         change cell (nextNames q.1 q.2) w=cell (nextNames q.1 q.2) v at child
-        simp only [selected,if_true,Lax641446Proofs.PresentedTrials.cells]
+        simp only [selected,if_true,Lax641446.PresentedTrials.cells]
         exact congrArg (fun u => s.scale*∑ i ∈ d, onCell q.2 i u) child
       exact congrArg₂ (·-·) (r _).1 de
 
@@ -143,14 +143,14 @@ private theorem deleted_bound (H : Plan U k) (P : Sampler M k) (pre : List Stage
     ∀ᵐ z ∂law H P, ∀ (d : Finset (Fin s.count)) w, let q := extract H.history pre s post eq z
       |selected q.1 s true d q.2 w|≤d.card*|s.scale| := by
   let l := endSize k 0 pre
-  have := Lax641446Proofs.ScoreHistory.probability P 0 pre
+  have := Lax641446.ScoreHistory.probability P 0 pre
   let ρ := (worldLaw P 0 pre).map (ending (M:=M) (k:=k) Fin.elim0 pre)
   have : IsProbabilityMeasure ρ := Measure.isProbabilityMeasure_map (Lax641446Proofs.CumulativeComparison.end_m (M:=M) (k:=k) Fin.elim0 pre).aemeasurable
-  have one := (Lax641446Proofs.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).1
+  have one := (Lax641446.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).1
   have : IsProbabilityMeasure (batchLaw P l s) := by unfold batchLaw; infer_instance
-  have ex := marginal P H.history pre s post eq H.radius (fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1)
+  have ex := marginal P H.history pre s post eq H.radius (fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1)
   have ev := (measurePreserving_snd (μ:=ρ) (ν:=batchLaw P l s)).comp ex
-  filter_upwards [ev.quasiMeasurePreserving.ae (Lax641446Proofs.ScoreHistory.deletion P l s)] with z h d w
+  filter_upwards [ev.quasiMeasurePreserving.ae (Lax641446.ScoreHistory.deletion P l s)] with z h d w
   exact h _ w true d
 
 private def preceding (js : List Stage) (r : ℕ → ℝ) : ℕ → ℝ
@@ -161,8 +161,8 @@ private theorem base_bound (H : Plan U k) (P : Sampler M k) (j : ℕ) :
     ∀ᵐ z ∂law H P, ∀ w t, |base H.history j t z w|≤2*(H.history.map (fun q => (q.count:ℝ)*|q.scale|)).sum+preceding H.history H.radius j := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius
-  have hs := Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history
-  have hn := Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius (fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1)
+  have hs := Lax641446.FrozenScoreExperiment.bounds P 0 H.history
+  have hn := Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius (fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1)
   have : IsProbabilityMeasure μ := hs.1
   have : IsProbabilityMeasure η := hn.1
   filter_upwards [(Measure.quasiMeasurePreserving_fst (μ:=μ) (ν:=η)).ae hs.2,(Measure.quasiMeasurePreserving_snd (μ:=μ) (ν:=η)).ae hn.2] with z hz hr w t
@@ -181,10 +181,10 @@ private theorem previous_bound (P : Sampler M k) (pre : List Stage) (s : Stage) 
   let j := pre.length
   let σ := worldLaw P 0 js
   let η := Lax641446.HistoryNoise.noiseLaw k 0 js r
-  have : IsProbabilityMeasure σ := Lax641446Proofs.ScoreHistory.probability P 0 js
-  have : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 js r pos).1
+  have : IsProbabilityMeasure σ := Lax641446.ScoreHistory.probability P 0 js
+  have : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 js r pos).1
   let d (x : World M k 0 js) := after Fin.elim0 js (j+1) x w-after Fin.elim0 js j x w
-  have up := Lax641446Proofs.HistorySplit.update P Fin.elim0 pre s post p m hp hm fits w
+  have up := Lax641446.HistorySplit.update P Fin.elim0 pre s post p m hp hm fits w
   have eq (z : WorldPair M k js) : |base js j (j+1) z w-base js j j z w|=|d z.1.2| := by
     dsimp only [base,Lax641446.FrozenScoreExperiment.score,Pi.add_apply,d]; rw [add_sub_add_right_eq_sub,add_sub_add_left_eq_sub]
   change (∫ z, |base js j (j+1) z w-base js j j z w| ∂(σ.prod σ).prod η)≤_
@@ -210,10 +210,10 @@ theorem compare_raw (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : Sta
   let j := pre.length
   let l := endSize k 0 pre
   let μ := law H P
-  have params := Lax641446Proofs.FundedHistory.stages H
+  have params := Lax641446.FundedHistory.stages H
   have pos i := (params.2.2.2 i).1
-  have hs := Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history
-  have hn := Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius pos
+  have hs := Lax641446.FrozenScoreExperiment.bounds P 0 H.history
+  have hn := Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius pos
   have : IsProbabilityMeasure μ := by
     have := hs.1; have := hn.1; unfold μ law; infer_instance
   have f := facts H P pre s post eq erased fit

@@ -94,7 +94,7 @@ theorem fold (A B : List (Row F m)) :
     refine ⟨len.trans (by simp [eliminate]),fun x => ?_⟩
     rw [List.foldl_cons,mem]
     change x ∈ space (eliminate B (linearDot a)) ∧ _ ↔ _
-    rw [step,Submodule.mem_inf, LinearMap.mem_ker]
+    rw [Lax641446.RowElimination.step,Submodule.mem_inf, LinearMap.mem_ker]
     change (x ∈ space B ∧ dot a x = 0) ∧ _ ↔ _
     simp [and_assoc]
 

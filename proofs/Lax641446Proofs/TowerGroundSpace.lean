@@ -42,7 +42,7 @@ theorem inWindow (F : Type) [Field F] [Fintype F] [Algebra F K] [CharP K 2] [IsA
     rw [action,size,pow_two,pow_mul,h,h]
   dsimp only
   intro H room
-  obtain ⟨W,lower,member⟩ := TowerFiniteWindow.dimension s positive n L liftable H room
+  obtain ⟨W,lower,member⟩ := Lax641446.TowerFiniteWindow.dimension s positive n L liftable H room
   let e := packing N A H
   let V := W.map e.toLinearMap
   have stable (x) (hx : x∈V) : (fun i => (x i)^Fintype.card F)∈V := by

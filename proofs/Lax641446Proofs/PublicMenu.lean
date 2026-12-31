@@ -83,9 +83,9 @@ and replacement programs. Reindex them together on every formula.
 theorem family (q : ℕ) (hq : 0<q) (mix : ℝ) (hm : 0<mix) :
     ∃ (A : Calibration q) (E : Tests A mix) (t o c : ℕ)
       (V : Menu (Option (Key t o c)) (fun F => (E F).bits) A.common.queries), Aligned E V := by
-  obtain ⟨A,E,⟨O⟩⟩ := OrdinaryFamily.build q hq mix hm
-  obtain ⟨P,R,E',h⟩ := ProgramReduction.samplers O
-  obtain ⟨V,hV⟩ := menu E' P R (fun F => (h F).1)
+  obtain ⟨A,E,⟨O⟩⟩ := Lax641446.OrdinaryFamily.build q hq mix hm
+  obtain ⟨P,R,E',h⟩ := Lax641446.ProgramReduction.samplers O
+  obtain ⟨V,hV⟩ := Lax641446.PublicMenu.menu E' P R (fun F => (h F).1)
   exact ⟨A,E',_,_,_,V,hV⟩
 
 end

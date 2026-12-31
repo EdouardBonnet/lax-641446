@@ -35,10 +35,10 @@ private theorem ends_m (X : State b a n m Ω) (i : Fin (n+1)) (side : Bool) : Me
 
 private theorem noise_law (n m : ℕ) (η ξ : ℝ) (hp : 0<η) (hq : 0<ξ) :
     IsFiniteMeasure (noise n m η ξ) ∧ (noise n m η ξ).real univ=15/(8*η) := by
-  have u := Lax641446Proofs.VariationMeasure.full_law η hp
+  have u := Lax641446.VariationMeasure.full_law η hp
   have := u.1
-  have := (Lax641446Proofs.CellSmoothing.product n η hp).1
-  have := (Lax641446Proofs.CellSmoothing.product m ξ hq).1
+  have := (Lax641446.CellSmoothing.product n η hp).1
+  have := (Lax641446.CellSmoothing.product m ξ hq).1
   unfold noise
   refine ⟨inferInstance,?_⟩
   rw [←univ_prod_univ,measureReal_prod_prod,probReal_univ (μ:=(law n η).prod (law m ξ)),mul_one,u.2.2]
@@ -48,9 +48,9 @@ private theorem draw (η ξ : ℝ) (hp : 0<η) (hq : 0<ξ) (i : Fin (n+1)) :
   let D := Lax641446.VariationMeasure.full η
   let Y := law n η
   let Z := law m ξ
-  have d := Lax641446Proofs.VariationMeasure.full_law η hp
-  have y := Lax641446Proofs.CellSmoothing.product n η hp
-  have z := Lax641446Proofs.CellSmoothing.product m ξ hq
+  have d := Lax641446.VariationMeasure.full_law η hp
+  have y := Lax641446.CellSmoothing.product n η hp
+  have z := Lax641446.CellSmoothing.product m ξ hq
   have : IsFiniteMeasure D := d.1
   have : IsProbabilityMeasure Y := y.1
   have : IsProbabilityMeasure Z := z.1
@@ -145,14 +145,14 @@ private theorem pointwise (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq :
   have mf : Measurable (Function.uncurry F) := (measurable_of_finite indicator).comp (mh.comp ((child_m X).comp (measurable_const.prodMk measurable_fst)))
   have mg : Measurable (Function.uncurry G) := (measurable_of_finite indicator).comp (mh.comp ((old_m X).comp (measurable_const.prodMk measurable_fst)))
   have ind (u : Bool) : |indicator u|≤1 := by cases u <;> norm_num [Lax641446.FiniteWeights.indicator]
-  have p := Lax641446Proofs.ProjectedGradients.funded X.parent δ η ξ hp hq F G mf mg 1 (fun _ _ => ind _) (fun _ _ => ind _) 0
+  have p := Lax641446.ProjectedGradients.funded X.parent δ η ξ hp hq F G mf mg 1 (fun _ _ => ind _) (fun _ _ => ind _) 0
   have af : averaged δ F=fun v => indicator (h (X.child x v)) := by funext v; simp [averaged,F]
   have ag : averaged δ G=fun v => indicator (h (X.old x v)) := by funext v; simp [averaged,G]
   rw [af,ag,show liftCells X.parent 0=0 from rfl] at p
   apply p.trans_eq
-  have := (Lax641446Proofs.VariationMeasure.full_law η hp).1
-  have := (Lax641446Proofs.CellSmoothing.product n η hp).1
-  have := (Lax641446Proofs.CellSmoothing.product m ξ hq).1
+  have := (Lax641446.VariationMeasure.full_law η hp).1
+  have := (Lax641446.CellSmoothing.product n η hp).1
+  have := (Lax641446.CellSmoothing.product m ξ hq).1
   have := (noise_law n m η ξ hp hq).1
   unfold projectedCost
   apply Finset.sum_congr rfl
@@ -164,7 +164,7 @@ private theorem pointwise (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq :
     rw [integral_fun_fst g,probReal_univ,one_smul]
     exact integral_congr_ae (Eventually.of_forall fun v => color _ _)
   simp only [cost,zero_add,inn]
-  rw [←Lax641446Proofs.VariationMeasure.integrate (-η) η η (by linarith)]
+  rw [←Lax641446.VariationMeasure.integrate (-η) η η (by linarith)]
   have mi := (cut_m X h mh i).comp (measurable_const (a:=x) |>.prodMk measurable_id)
   have ii : Integrable (fun z => cut X h i (x,z)) (noise n m η ξ) := .of_bound mi.aestronglyMeasurable 1 (Eventually.of_forall fun z => cut_bd ..)
   change (∫ t, _ ∂Lax641446.VariationMeasure.full η)=∫ z, _ ∂(Lax641446.VariationMeasure.full η).prod ((law n η).prod (law m ξ))
@@ -189,15 +189,15 @@ theorem realized_raw (X : State b a n m Ω) (η ξ : ℝ) (hp : 0<η) (hq : 0<ξ
   have := X.prob
   let V i := Lax641446.NamedComparison.scheme (sample X η ξ hp hq i) 1
   let U := combine (Nat.succ_pos n) V
-  have sup i := Lax641446Proofs.NamedComparison.support (sample X η ξ hp hq i) 1 R (bounded X η ξ hp hq R room i)
+  have sup i := Lax641446.NamedComparison.support (sample X η ξ hp hq i) 1 R (bounded X η ξ hp hq R room i)
   have rep (g : Score b → Score b → ℝ) (mg : Measurable (Function.uncurry g))
       (ig : ∀ i, Integrable (fun z => g (X.ends i false z) (X.ends i true z)) (X.law.prod N)) :
       U.raw g=∑ i, ∫ z, g (X.ends i false z) (X.ends i true z) ∂X.law.prod N := by
-    rw [Lax641446Proofs.ComparisonTemplates.sum _ _ _ mg]
-    exact Finset.sum_congr rfl fun i _ => by simpa only [V,sample,NNReal.coe_one,one_mul] using Lax641446Proofs.NamedComparison.raw (sample X η ξ hp hq i) 1 g mg (ig i)
+    rw [Lax641446.ComparisonTemplates.sum _ _ _ mg]
+    exact Finset.sum_congr rfl fun i _ => by simpa only [V,sample,NNReal.coe_one,one_mul] using Lax641446.NamedComparison.raw (sample X η ξ hp hq i) 1 g mg (ig i)
   have integral (g : Score b → Score b → ℝ) (mg : Lax641446.FiniteLaws.Test g) :=
     rep g mg.1 (fun i => ScoreIntegrals.integrable _ mg (ends_m X i false) (ends_m X i true))
-  refine ⟨U,integral,Lax641446Proofs.ComparisonTemplates.bounded_sum _ V R (fun i => (sup i).1),?_,?_,?_⟩
+  refine ⟨U,integral,Lax641446.ComparisonTemplates.bounded_sum _ V R (fun i => (sup i).1),?_,?_,?_⟩
   · rw [rep _ measurable_const (fun _ => integrable_const _)]
     have mass : (X.law.prod N).real univ=15/(8*η) := by
       rw [←univ_prod_univ,measureReal_prod_prod,probReal_univ (μ:=X.law),one_mul,hn.2]

@@ -1,10 +1,13 @@
 import Lax641446.FieldLoops
 import Lax641446Proofs.MatrixEncoding
+import Lax641446Proofs.FormulaNameWriters
 import Lax323828Proofs.PCPFoundation.Classes.P.BoundedQuant
 
 namespace Lax641446Proofs.FieldLoops
 open Lax641446.GapReduction Lax641446.MatrixEncoding Lax641446.TableWriters Lax641446.FieldLoops
 open Lax641446Proofs.MatrixEncoding
+open Lax641446Proofs.TowerParameterWriters (payload payload_fp payload_block)
+open Lax641446Proofs.FormulaNameWriters (pop pop_fp pop_block)
 open Lax323828Proofs.PCPFoundation Lax323828Proofs.PCPFoundation.Complexity
 open scoped Classical
 
@@ -101,7 +104,7 @@ theorem freq_fp (hn : UnaryFn n) (hf : Fast fun w => f (pairFst w) (pairSnd w).l
   intro z
   simp only [freq,pairFst_pair,pairSnd_pair,List.length_replicate]
 
-theorem sums [CharP K 2] (hn : UnaryFn n) (hf : Fast fun w => f (pairFst w) (pairSnd w).length) :
+private theorem sum_by_frequency [CharP K 2] (hn : UnaryFn n) (hf : Fast fun w => f (pairFst w) (pairSnd w).length) :
     Fast fun z => ∑ i ∈ Finset.range (n z), f z i := by
   have part (s : Finset K) : Fast fun z => ∑ v ∈ s, freq n f v z • v := by
     induction s using Finset.induction_on with
@@ -160,6 +163,24 @@ theorem loops [CharP K 2] (e : K ≃ Fin q) (n : BitString → ℕ) (f : BitStri
     Polytime id (code e) (fun z => ∏ i ∈ Finset.range (n z), f z i) := by
   have h := unary_of_machine length
   have b := reader e body
-  exact ⟨(sums h b).write e,(products h b).write e⟩
+  exact ⟨(sum_by_frequency h b).write e,(products h b).write e⟩
+
+/-- Use the bounded-loop machine with the enumeration of the fixed field.
+Reading the unary output gives the equality predicates used by the pencil algorithms. -/
+theorem sums [CharP K 2] (hn : UnaryFn n) (hf : Fast fun w => f (pairFst w) (pairSnd w).length) :
+    Fast fun z => ∑ i ∈ Finset.range (n z), f z i := by
+  let e := Fintype.equivFin K
+  have body : Polytime oneIndex (code e) (fun p => f p.1 p.2) := by
+    obtain ⟨g,hg,eq⟩ := extend (hf.write e)
+    refine realize _ _ _ _ (mem_FP_comp (mem_FP_pair payload_fp pop_fp) hg) fun p => ?_
+    simp only [Function.comp_apply,oneIndex,encodePair,payload_block,pop_block]
+    simpa only [id_eq,pairFst_pair,pairSnd_pair,unary,List.length_replicate] using
+      eq (pair p.1 (unary p.2))
+  have sum := (Lax641446.FieldLoops.loops e n f (machine_of_unary hn) body).1
+  obtain ⟨g,hg,eq⟩ := extend sum
+  have num : UnaryFn fun z => (e (∑ i ∈ Finset.range (n z), f z i)).val :=
+    unary_of_machine (realize _ _ _ g hg (fun z => eq z))
+  intro v
+  exact (FPPred.eq num (UnaryFn.const (e v).val)).of_iff fun _ => by simp [Fin.val_inj]
 
 end Lax641446Proofs.FieldLoops

@@ -30,7 +30,7 @@ theorem with_seeds {K : Type} [Field K] [Fintype K] [CharP K 2] (F : Formula) (�
         ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
       (¬Satisfiable F → FieldGap D tolerance) := by
   let label := (position C times).label
-  obtain ⟨marg,raw,sat,unsat⟩ := NumberedTests.correct F C times label mixing large bit nb
+  obtain ⟨marg,raw,sat,unsat⟩ := Lax641446.NumberedTests.correct F C times label mixing large bit nb
   exact ⟨Lax641446.NumberedTests.system F C times label mixing bit nb marg,
     raw,rfl,rfl,rfl,fun _ => rfl,sat,unsat⟩
 
@@ -50,7 +50,7 @@ theorem construct {K : Type} [Field K] [Fintype K] [CharP K 2] (F : Formula) (μ
         (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
         ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
       (¬Satisfiable F → FieldGap D tolerance) := by
-  obtain ⟨D,_,ok⟩ := with_seeds F μ mixing large times bit nb C
+  obtain ⟨D,_,ok⟩ := Lax641446.FormulaTests.with_seeds F μ mixing large times bit nb C
   exact ⟨D,ok⟩
 
 end

@@ -70,10 +70,10 @@ theorem spectrum (slot : ι → Fin n) (ρ : ℝ) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1
     have sp (x y : (i : ι) → X i) : splice Finset.univ x y = x := by funext i; simp [splice]
     have full (x : (i : ι) → X i) : reveal μ Finset.univ f x = f x := by simp [reveal,sp]
     simpa only [full, Finset.powerset_univ,e,mass] using
-      Lax641446Proofs.ScoreMarginals.energy μ Finset.univ f mf C cap
+      Lax641446.ScoreMarginals.energy μ Finset.univ f mf C cap
   have d m : (∫ x, ∫ y, (f x-f (splice (retained slot m) x y))^2 ∂Measure.pi μ ∂Measure.pi μ) =
       2*((∑ t, e t)-∑ t ∈ (retained slot m).powerset, e t) := by
-    rw [Lax641446Proofs.ScoreMarginals.distance μ _ f mf C cap,all,Lax641446Proofs.ScoreMarginals.energy μ _ f mf C cap]
+    rw [Lax641446.ScoreMarginals.distance μ _ f mf C cap,all,Lax641446.ScoreMarginals.energy μ _ f mf C cap]
     rfl
   simp only [noise,d,mean_scale,mean_sub,mean_const,integrated,stays,←Finset.sum_sub_distrib]
   apply congrArg (fun x : ℝ => 2*x)
@@ -107,7 +107,7 @@ theorem tail (slot : ι → Fin n) (ρ : ℝ) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1)
     (k : ℕ) (large : 1 ≤ k*ρ) (f : ((i : ι) → X i) → ℝ) (mf : Measurable f)
     (C : ℝ) (cap : ∀ x, |f x| ≤ C) :
     (∑ s : Finset ι with k < (s.image slot).card, mass μ f s) ≤ noise μ slot ρ h0 h1 f := by
-  rw [spectrum μ slot ρ h0 h1 f mf C cap,Finset.mul_sum,Finset.sum_filter]
+  rw [Lax641446.ScoreNoiseSpectrum.spectrum μ slot ρ h0 h1 f mf C cap,Finset.mul_sum,Finset.sum_filter]
   apply Finset.sum_le_sum
   intro s _
   have nonneg : 0 ≤ mass μ f s := integral_nonneg fun _ => sq_nonneg _

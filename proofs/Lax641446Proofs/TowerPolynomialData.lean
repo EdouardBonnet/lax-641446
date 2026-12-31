@@ -28,7 +28,7 @@ degree is exactly the index found by the scan.
 theorem first_degree [DecidableEq F] (p : Dense F) (nonzero : Dense.poly p≠0) :
     Dense.first p=(Dense.poly p).natTrailingDegree := by
   let d := (Dense.poly p).natTrailingDegree
-  have nz : Dense.coeff p d≠0 := coefficient p d ▸ (Dense.poly p).coeff_natTrailingDegree_ne_zero.mpr nonzero
+  have nz : Dense.coeff p d≠0 := Lax641446.TowerPolynomialData.coefficient p d ▸ (Dense.poly p).coeff_natTrailingDegree_ne_zero.mpr nonzero
   have lt : d<p.length := by
     by_contra! le
     simp [Dense.coeff,List.getElem?_eq_none le] at nz
@@ -39,7 +39,7 @@ theorem first_degree [DecidableEq F] (p : Dense F) (nonzero : Dense.poly p≠0) 
   · intro j hj
     have bound := hj.trans lt
     have z := coeff_eq_zero_of_lt_natTrailingDegree (p:=Dense.poly p) hj
-    simpa [coefficient,Dense.coeff,List.getElem?_eq_getElem bound] using z
+    simpa [Lax641446.TowerPolynomialData.coefficient,Dense.coeff,List.getElem?_eq_getElem bound] using z
 
 theorem poly_add (a b : Dense F) : Dense.poly (Dense.add a b)=Dense.poly a+Dense.poly b := by
   induction a generalizing b with

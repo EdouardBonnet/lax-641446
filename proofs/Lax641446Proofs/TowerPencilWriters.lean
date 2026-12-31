@@ -51,10 +51,10 @@ theorem succeeds [Fintype K] [CharP K 2] (e : Fin q ≃ K) (s : ℕ) (pos : 0<s)
   have card : Fintype.card K=q := (Fintype.card_congr e.symm).trans (Fintype.card_fin _)
   rw [←card] at room
   have many : (1:ℝ) ≤ (Fintype.card K-2^s:ℕ) := by exact_mod_cast (by omega : 1≤Fintype.card K-2^s)
-  obtain ⟨_,rank,_⟩ := TowerEquationList.span_bound e s pos (card.trans size)
+  obtain ⟨_,rank,_⟩ := Lax641446.TowerEquationList.span_bound e s pos (card.trans size)
     (level s d) room (2*((2^s:ℕ)+1:ℕ)) (le_mul_of_one_le_right (by positivity) many)
   have reach : d≤(2^s)^(level s d) := Nat.le_pow_clog (Nat.one_lt_pow pos.ne' (by decide)) d
-  obtain ⟨R,t,h,_,_⟩ := RowNormalization.systematic _ _ (reach.trans rank)
+  obtain ⟨R,t,h,_,_⟩ := Lax641446.RowNormalization.systematic _ _ (reach.trans rank)
   exact ⟨R,t,h⟩
 
 /--
@@ -71,12 +71,12 @@ theorem compile {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q 
     (room : 2^s+1<q-2^s) (system : System e s) : Pencil e s := by
   obtain ⟨k,A,hk,ha,eqA⟩ := system
   have hr : 2≤2^s := Nat.one_lt_pow pos.ne' (by decide)
-  obtain ⟨b,hb,eqB⟩ := TowerValueWriters.machine (TowerParameterWriters.parameters (2^s) q hr).2.2.2.1
-  obtain ⟨d,m,hd,hm,_,spec⟩ := TowerSpanWriters.parameters q s pos
-  obtain ⟨V,hv,read⟩ := TowerValueWriters.entries e s pos size
-  obtain ⟨X,hx,sol⟩ := EliminationWriters.kernel e k b A hk (machine_of_unary hb) ha
+  obtain ⟨b,hb,eqB⟩ := TowerValueWriters.machine (Lax641446.TowerParameterWriters.parameters (2^s) q hr).2.2.2.1
+  obtain ⟨d,m,hd,hm,_,spec⟩ := Lax641446.TowerSpanWriters.parameters q s pos
+  obtain ⟨V,hv,read⟩ := Lax641446.TowerValueWriters.entries e s pos size
+  obtain ⟨X,hx,sol⟩ := Lax641446.EliminationWriters.kernel e k b A hk (machine_of_unary hb) ha
   have prod := MatrixTape.toReads e (multiply_fp hb (access hx) (access hv))
-  obtain ⟨B,hB,result⟩ := NormalizationWriters.normalize e b m d _ (machine_of_unary hb) hm hd prod
+  obtain ⟨B,hB,result⟩ := Lax641446.NormalizationWriters.normalize e b m d _ (machine_of_unary hb) hm hd prod
   refine ⟨fun z t i => B z i t,MatrixTape.toReads e ?_,?_⟩
   · intro u t i hu ht hi
     exact access hB hu hi ht

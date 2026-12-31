@@ -26,13 +26,13 @@ mask group gives a bijection on all masked positions.
 theorem build {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q : ℕ}
     (e : Fin q ≃ K) (s : ℕ) (pos : 0<s) (size : q=(2^s)^2)
     (room : 2^s+1<q-2^s) : Nonempty (Numbering e s) := by
-  obtain ⟨S⟩ := SpanIndex.build e s pos size room
+  obtain ⟨S⟩ := Lax641446.SpanIndex.build e s pos size room
   let C : Code (fun F => Space e s F) := ⟨S.size,S.count,S.label⟩
-  obtain ⟨hc,cols⟩ := FiniteIndex.many Groups C
+  obtain ⟨hc,cols⟩ := Lax641446.FiniteIndex.many Groups C
   let V := tuple (I:=Groups) C hc
-  obtain ⟨hv,rows⟩ := FiniteIndex.many Groups V
+  obtain ⟨hv,rows⟩ := Lax641446.FiniteIndex.many Groups V
   let B : Code (Mat e s) := tuple (I:=Groups) V hv
-  obtain ⟨hm,mask⟩ := FiniteIndex.two B (fixed Kˣ)
+  obtain ⟨hm,mask⟩ := Lax641446.FiniteIndex.two B (fixed Kˣ)
   have read {α : Type} (c : α → BitString) (F : α → Formula) (src : Polytime c encodeFormula F)
       (A : ∀ x, Mat e s (F x)) : Reads B c F A ↔ Entry c F A := by
     apply (rows c F src A).trans

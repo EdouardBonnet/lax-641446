@@ -118,13 +118,13 @@ private theorem kept {b k g : ℕ} (as : List (Description b k g)) :
       refine ⟨by simp; omega,nd,?_⟩
       intro d hd
       rcases List.mem_cons.mp hd with rfl | tail
-      · exact ⟨v,hv,((comparison _ _).2.mp eq).symm⟩
+      · exact ⟨v,hv,((Lax641446.KeyEnumeration.comparison _ _).2.mp eq).symm⟩
       · exact cover d tail
     · rw [keep,if_neg hit]
       have fresh : evaluate a ∉ (keep as).map evaluate := by
         intro mem
         obtain ⟨r,hr,eq⟩ := List.mem_map.mp mem
-        exact hit (List.any_eq_true.mpr ⟨r,hr,(comparison a r).2.mpr eq.symm⟩)
+        exact hit (List.any_eq_true.mpr ⟨r,hr,(Lax641446.KeyEnumeration.comparison a r).2.mpr eq.symm⟩)
       refine ⟨by simp [len],by simpa using And.intro fresh nd,?_⟩
       intro d hd
       rcases List.mem_cons.mp hd with rfl | tail
@@ -153,9 +153,9 @@ theorem enumeration (b k : ℕ) {g : ℕ} (base : Fin g) :
     · intro name; simp [table_size,rows,vector_size]
   · intro a
     obtain ⟨r,hr,eq⟩ := n.2.2 a (candidate base a)
-    have existsMatch : ∃ d ∈ keys b k base, equal a d = true := ⟨r,hr,(comparison a r).2.mpr eq.symm⟩
+    have existsMatch : ∃ d ∈ keys b k base, equal a d = true := ⟨r,hr,(Lax641446.KeyEnumeration.comparison a r).2.mpr eq.symm⟩
     have lt := List.findIdx_lt_length_of_exists existsMatch
-    exact ⟨lt,((comparison _ _).2.mp (List.findIdx_getElem (w := lt))).symm⟩
+    exact ⟨lt,((Lax641446.KeyEnumeration.comparison _ _).2.mp (List.findIdx_getElem (w := lt))).symm⟩
 
 /--
 ---
@@ -170,7 +170,7 @@ theorem numbering (b k : ℕ) {g : ℕ} (base : Fin g) :
       (e ⟨evaluate a,a,rfl⟩).val = rank base a := by
   let ds := keys b k base
   let f (i : Fin ds.length) : Key b k g := ⟨evaluate (ds.get i),ds.get i,rfl⟩
-  have all := enumeration b k base
+  have all := Lax641446.KeyEnumeration.enumeration b k base
   have inj : Function.Injective f := by
     intro i j h
     have eq := congrArg Subtype.val h
@@ -209,7 +209,7 @@ theorem grid (b k A m : ℕ) (hA : 0 < A) (hm : 0 < m) :
         (C.round (fun w => f (restrictBits names w))).val = rank base (names,fun r => gridIndex A m (f r)) := by
   let base := (0 : Fin (2*A*m+1))
   let n := (keys b k base).length
-  obtain ⟨e,lookup⟩ := numbering b k base
+  obtain ⟨e,lookup⟩ := Lax641446.KeyEnumeration.numbering b k base
   let constKey (v : Fin (2*A*m+1)) : Key b k (2*A*m+1) := ⟨fun _ => v,(fun _ => none,fun _ => v),rfl⟩
   have large : 0 < 2*A*m := by positivity
   let one : Fin (2*A*m+1) := ⟨1,by omega⟩
@@ -233,7 +233,7 @@ theorem grid (b k A m : ℕ) (hA : 0 < A) (hm : 0 < m) :
   have found : roundKey base (gridIndex A m) (fun w => f (restrictBits names w)) = (⟨evaluate d,d,rfl⟩ : Key b k (2*A*m+1)) := by
     apply Subtype.ext
     funext w
-    exact Lax641446Proofs.ScoreKeys.round_local base (gridIndex A m) names f w
+    exact Lax641446.ScoreKeys.round_local base (gridIndex A m) names f w
   change (e (roundKey base (gridIndex A m) (fun w => f (restrictBits names w)))).val = rank base d
   rw [found]
   exact lookup d

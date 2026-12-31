@@ -65,14 +65,14 @@ the diagonal. On that pair use the exclusive disjunction of the answers.
 theorem literals (D : Draws 4) (room : 8≤k) (paired : Bool) :
     ∃ P : Draws k, ∀ {b : ℕ} (B : BitSystem b) (x : BitString), D.bits x=b →
       Single P x (typeOf B (.literal paired)).law := by
-  obtain ⟨I,hI⟩ := QuestionWriters.indices D
+  obtain ⟨I,hI⟩ := Lax641446.QuestionWriters.indices D
   cases paired
   · let f (a : Bool) (w : Cube 1) := decide (w 0 = a)
-    obtain ⟨P,Q,h⟩ := QuestionWriters.endpoints I (by omega : 1≤k) f f
+    obtain ⟨P,Q,h⟩ := Lax641446.QuestionWriters.endpoints I (by omega : 1≤k) f f
     exact ⟨P,fun B x hx => (side (h _ _ _ (hI x _ B.bits_pos hx))).1⟩
-  · obtain ⟨II,hII⟩ := QuestionWriters.independent I
+  · obtain ⟨II,hII⟩ := Lax641446.QuestionWriters.independent I
     let f (a : Bool) (w : Cube 2) := decide ((w 0 ^^ w 1) = a)
-    obtain ⟨P,Q,h⟩ := QuestionWriters.endpoints II (by omega : 2≤k) f f
+    obtain ⟨P,Q,h⟩ := Lax641446.QuestionWriters.endpoints II (by omega : 2≤k) f f
     refine ⟨P,?_⟩
     intro b B x hx
     have hp := (side (h _ _ _ (hII _ _ _ (hI x _ B.bits_pos hx)))).1
@@ -116,13 +116,13 @@ theorem tuples (D : Draws 4) (room : 8≤k) (paired sg : Bool) (i : Fin 4) :
     ∃ P Q : Draws k, ∀ {b : ℕ} (B : BitSystem b) (x : BitString), Questions D x B.four.law B.four.query →
       Joint P Q x (orderOf B (.tuple paired sg i)).pair := by
   cases paired
-  · obtain ⟨P,Q,h⟩ := QuestionWriters.endpoints D (by omega : 4≤k)
+  · obtain ⟨P,Q,h⟩ := Lax641446.QuestionWriters.endpoints D (by omega : 4≤k)
       (fun t w => (fourPair sg i t w).1) (fun t w => (fourPair sg i t w).2)
     refine ⟨P,Q,?_⟩
     intro b B x hx
     cases sg <;> exact h _ _ _ hx
-  · obtain ⟨E,hE⟩ := QuestionWriters.independent D
-    obtain ⟨P,Q,h⟩ := QuestionWriters.endpoints E room
+  · obtain ⟨E,hE⟩ := Lax641446.QuestionWriters.independent D
+    obtain ⟨P,Q,h⟩ := Lax641446.QuestionWriters.endpoints E room
       (fun t w => (fourPair sg i t (xorList w)).1) (fun t w => (fourPair sg i t (xorList w)).2)
     refine ⟨P,Q,?_⟩
     intro b B x hx
@@ -166,9 +166,9 @@ indices separately allows the two sampled positions to coincide.
 theorem triples (D : Draws 4) (room : 8≤k) (sg : Bool) (i : Fin 3) :
     ∃ P Q : Draws k, ∀ {b : ℕ} (B : BitSystem b) (x : BitString), D.bits x=b →
       Joint P Q x (orderOf B (.triple sg i)).pair := by
-  obtain ⟨I,hI⟩ := QuestionWriters.indices D
-  obtain ⟨II,hII⟩ := QuestionWriters.independent I
-  obtain ⟨P,Q,h⟩ := QuestionWriters.endpoints II (by omega : 2≤k)
+  obtain ⟨I,hI⟩ := Lax641446.QuestionWriters.indices D
+  obtain ⟨II,hII⟩ := Lax641446.QuestionWriters.independent I
+  obtain ⟨P,Q,h⟩ := Lax641446.QuestionWriters.endpoints II (by omega : 2≤k)
     (fun t w => (triplePair sg i t w).1) (fun t w => (triplePair sg i t w).2)
   refine ⟨P,Q,?_⟩
   intro b B x hx

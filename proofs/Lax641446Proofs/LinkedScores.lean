@@ -184,7 +184,7 @@ theorem projection (js pre : List Stage) (s : Stage) (post : List Stage) (eq : j
   subst js
   have e := part hv (empty _ _) pre s post x.1.2 y.1.2 h.1.2
   refine ⟨next_eq hv e.1 e.2,?_⟩
-  have eb := fun t => (scores _ x y h pre.length t).2.2.2 w v hv
+  have eb := fun t => (Lax641446.LinkedScores.scores _ x y h pre.length t).2.2.2 w v hv
   cases erased with
   | none => exact eb _
   | some S =>

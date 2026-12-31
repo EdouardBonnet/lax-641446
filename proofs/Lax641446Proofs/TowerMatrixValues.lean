@@ -58,7 +58,7 @@ private theorem summand (D : Atlas F s n L) (H : ℕ) (j : Positions F s n)
   obtain ⟨p,hp,cp⟩ := chart_scale D j H z.2.val
   let c := PowerSeries.C (φ (x a))
   have hc : chart K (φ j.1.val) (RatFunc.C (φ (x a)))=incl K c :=
-    TowerLocalBasis.constants (some (φ j.1.val)) _
+    Lax641446.TowerLocalBasis.constants (some (φ j.1.val)) _
   refine ⟨(c*p)*∏ i : Fin n, y i.castSucc^(z.1 i).val,?_,?_⟩
   · rw [Algebra.smul_def,map_mul,D.scalars,map_mul,hc,hp,L.monomials]
     simp only [map_mul,map_prod,map_pow,hy,z]

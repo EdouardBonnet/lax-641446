@@ -27,7 +27,7 @@ theorem merge {a R m : ℕ} {b : Formula → ℕ} (S T : Samples a R m)
   let B : Fin 2 → Samples a R m := ![S,T]
   let C (F : Formula) : Fin 2 → Scheme (b F) a := ![U F,V F]
   have two : 0<2 := by decide
-  obtain ⟨P,hP⟩ := SamplerSums.combine_readers two B
+  obtain ⟨P,hP⟩ := Lax641446.SamplerSums.combine_readers two B
   refine ⟨P,fun F => combine two (C F),fun F => ⟨hP _ _ ?_,?_⟩,?_⟩
   · intro i
     fin_cases i
@@ -40,7 +40,7 @@ theorem merge {a R m : ℕ} {b : Formula → ℕ} (S T : Samples a R m)
     intro t
     exact div_pos (pos _ _) (by positivity)
   · intro F g mg
-    rw [ComparisonTemplates.sum _ _ _ mg,Fin.sum_univ_two]
+    rw [Lax641446.ComparisonTemplates.sum _ _ _ mg,Fin.sum_univ_two]
     rfl
 
 omit [Fintype I] in
@@ -48,12 +48,12 @@ theorem refresh (D : Shared I E M) {a R m : ℕ} (hm : 0<m) (fit : (scales H).le
     ∃ (P : Samples a R m) (U : ∀ F, Scheme (E F).bits a), Readable P U ∧
       ∀ F (G : Grid (E F).bits A.common.queries (scales H)) g, Measurable (Function.uncurry g) →
         (Lax641446.ResamplingLaw.formula hq A H (E F) G).raw g=(U F).raw g := by
-  obtain ⟨B⟩ := KeyWriters.numbering a (2*R*m+1) (Nat.succ_pos _)
+  obtain ⟨B⟩ := Lax641446.KeyWriters.numbering a (2*R*m+1) (Nat.succ_pos _)
   have pos : 0<2048*(100*q)^2 := by positivity
   let W := 16*(100*q)
   let U (F : Formula) := Lax641446.ResamplingTemplate.scheme (Lax641446.DemandWriters.coding B hm (E F).bits)
     (scales H) pos (E F).publicSeeds.positive (E F).publicSeeds.primary fit W
-  obtain ⟨P,hP⟩ := ResamplingWriters.sampler (M.reader none false) (scales H) B hm pos fit W
+  obtain ⟨P,hP⟩ := Lax641446.ResamplingWriters.sampler (M.reader none false) (scales H) B hm pos fit W
   refine ⟨P,U,fun F => ⟨hP _ _ _ (D.primary F),?_⟩,?_⟩
   · intro i
     have : Nonempty (Fin (E F).publicSeeds.count) := ⟨⟨0,(E F).publicSeeds.positive⟩⟩
@@ -63,22 +63,22 @@ theorem refresh (D : Shared I E M) {a R m : ℕ} (hm : 0<m) (fit : (scales H).le
     positivity
   · intro F G g mg
     unfold Lax641446.ResamplingLaw.formula U
-    rw [ResamplingTemplate.realized _ _ _ _ _ _ _ _ mg,ResamplingTemplate.realized _ _ _ _ _ _ _ _ mg]
+    rw [Lax641446.ResamplingTemplate.realized _ _ _ _ _ _ _ _ mg,Lax641446.ResamplingTemplate.realized _ _ _ _ _ _ _ _ mg]
 
 theorem historyReader (D : Shared I E M) (H : Plan (A.funding hq) A.common.queries)
     {a R m : ℕ} (fit : Fintype.card (Slots (Copies H.history) (Option I) × Fin A.common.queries)≤a) :
     ∃ (P : Samples a R m) (U : ∀ F, Scheme (E F).bits a), Readable P U ∧
       ∀ F g, Lax641446.FiniteLaws.Test g → total H (Lax641446.HistoryPrices.original H (E F).sampler) g=(U F).raw g := by
-  obtain ⟨T,eq⟩ := MatchedPrices.numerical H D fit
-  obtain ⟨C,read⟩ := ProgramBank.build M _ fit
+  obtain ⟨T,eq⟩ := Lax641446.MatchedPrices.numerical H D fit
+  obtain ⟨C,read⟩ := Lax641446.ProgramBank.build M _ fit
   let Z := experiment M (Copies H.history) fit C
-  obtain ⟨P,hP⟩ := UniformComparison.sampler Z read T R m
+  obtain ⟨P,hP⟩ := Lax641446.UniformComparison.sampler Z read T R m
   refine ⟨P,Lax641446.UniformComparison.scheme Z T,fun F => ⟨hP F,?_⟩,?_⟩
   · intro s
     change (0:ℚ)<1/(Z.index.count F:ℚ)
     have := Z.pos F
     positivity
-  · exact fun F g mg => (eq F g mg).trans (HistoryKernel.integral M _ fit T C F g).symm
+  · exact fun F g mg => (eq F g mg).trans (Lax641446.HistoryKernel.integral M _ fit T C F g).symm
 
 theorem assembled (D : Shared I E M) (H : Plan (A.funding hq) A.common.queries) :
     ∃ (W : ℕ) (X : Formula → Source), Writers (fun F => (X F).tables.core q) ∧
@@ -99,7 +99,7 @@ theorem assembled (D : Shared I E M) (H : Plan (A.funding hq) A.common.queries) 
     obtain ⟨J,rep⟩ := raw F
     rw [e F g mg,rep g ⟨mg,bg⟩]
     exact congrArg₂ (· + ·) (u F J g mg) (y F g ⟨mg,bg⟩)
-  exact ⟨V.W,ComparisonTransfer.assemble V a large Z same (fun F => (hZ F).2)
+  exact ⟨V.W,Lax641446.ComparisonTransfer.assemble V a large Z same (fun F => (hZ F).2)
     (M.reader none false) P D.primary (fun F => (hZ F).1)⟩
 
 /--
@@ -118,8 +118,8 @@ theorem analytic_experiments (q : ℕ) (hq : 0 < q) :
       (∀ F, (X F).comparison.average (fun _ _ => 1)≤(W:ℝ)) ∧
       (∀ F, Satisfiable F → Lax641446.TruthSlots.Positive (X F)) ∧
       (∀ F, ¬Satisfiable F → Lax641446.AnalyticSoundness.Negative (X F) κ) := by
-  obtain ⟨A,E,I,inst,M,⟨D⟩⟩ := CommonMenu.family q hq 1 zero_lt_one
-  obtain ⟨H⟩ := FundedHistory.exists_plan (A.funding hq) A.common.queries
+  obtain ⟨A,E,I,inst,M,⟨D⟩⟩ := Lax641446.CommonMenu.family q hq 1 zero_lt_one
+  obtain ⟨H⟩ := Lax641446.FundedHistory.exists_plan (A.funding hq) A.common.queries
   obtain ⟨W,X,writes,bound,yes,no⟩ := assembled D H
   refine ⟨q,W,X,le_rfl,writes,fun F => ?_,yes,no⟩
   exact_mod_cast bound F

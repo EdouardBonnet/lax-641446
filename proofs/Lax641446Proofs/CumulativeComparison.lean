@@ -59,12 +59,12 @@ theorem measurable_pair (H : Plan U k) (P : Sampler M k) (j : ℕ) (side : Bool)
     Measurable (pair (M:=M) (k:=k) H.history j side) := by
   let js := H.history
   let old : Names b 0 := Fin.elim0
-  have m0 := (Lax641446Proofs.FrozenScoreExperiment.demand P old js).measurable
+  have m0 := (Lax641446.FrozenScoreExperiment.demand P old js).measurable
   cases side with
   | false => exact m0.comp measurable_fst
   | true =>
-    have active := (Lax641446Proofs.FundedHistory.stages H).2.2.1
-    have ms := (Lax641446Proofs.ScoreHistory.demand_marginal P 0 js).measurable
+    have active := (Lax641446.FundedHistory.stages H).2.2.1
+    have ms := (Lax641446.ScoreHistory.demand_marginal P 0 js).measurable
     apply measurable_pi_lambda
     intro w
     have m := (measurable_pi_apply w).comp ms
@@ -72,7 +72,7 @@ theorem measurable_pair (H : Plan U k) (P : Sampler M k) (j : ℕ) (side : Bool)
       (fun s hs => (active s hs).1) (j+1) w).1
     have updated : Measurable (fun x : World M k 0 js => after old js (j+1) x w) := by
       simpa only [Pi.add_def,Function.comp_apply,sub_add_cancel] using md.add m
-    have mn : Measurable (fun z : WorldPair M k js => Lax641446.HistoryNoise.shift old js j z.1.2 z.2 w) := (Lax641446Proofs.HistoryNoise.measurable (M:=M) (k:=k) old js j w).comp
+    have mn : Measurable (fun z : WorldPair M k js => Lax641446.HistoryNoise.shift old js j z.1.2 z.2 w) := (Lax641446.HistoryNoise.measurable (M:=M) (k:=k) old js j w).comp
       ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
     exact ((m.comp (measurable_fst.comp measurable_fst)).add (updated.comp (measurable_snd.comp measurable_fst))).add mn
 
@@ -89,9 +89,9 @@ theorem local_rows {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+endSize
     congrArg (Lax641446.ScoreCells.number _) hr
   have init (ss : List Stage) (t : World M k 0 ss) : after old ss 0 t=start 0 ss t := by cases ss <;> rfl
   have initial := init js z.1.1
-  have frozen (u) := (Lax641446Proofs.ScoreHistory.locality old js 0 z.1.1 u).1
-  have curr (t u) := (Lax641446Proofs.ScoreHistory.locality old js t z.1.2 u).1
-  have no (u) := Lax641446Proofs.HistoryNoise.localization old js j z.1.2 z.2 u
+  have frozen (u) := (Lax641446.ScoreHistory.locality old js 0 z.1.1 u).1
+  have curr (t u) := (Lax641446.ScoreHistory.locality old js t z.1.2 u).1
+  have no (u) := Lax641446.HistoryNoise.localization old js j z.1.2 z.2 u
   have f : start 0 js z.1.1 w=start 0 js z.1.1 v := by rw [←initial,frozen,frozen,left]
   have c (t) : after old js t z.1.2 w=after old js t z.1.2 v := by rw [curr,curr,right]
   have n : Lax641446.HistoryNoise.shift old js j z.1.2 z.2 w=Lax641446.HistoryNoise.shift old js j z.1.2 z.2 v := by rw [no,no,right]
@@ -103,9 +103,9 @@ theorem supported (H : Plan U k) (P : Sampler M k) (j : ℕ) (R : ℕ) (room : r
     IsProbabilityMeasure (law H P) ∧ ∀ᵐ z ∂law H P, ∀ side w, |pair H.history j side z w|≤R := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius
-  have positive := fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1
-  have history := Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history
-  have radii := Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius positive
+  have positive := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have history := Lax641446.FrozenScoreExperiment.bounds P 0 H.history
+  have radii := Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius positive
   have p : IsProbabilityMeasure μ := history.1
   have n : IsProbabilityMeasure η := radii.1
   refine ⟨inferInstanceAs (IsProbabilityMeasure (μ.prod η)),?_⟩
@@ -135,18 +135,18 @@ theorem realized (H : Plan U k) (P : Sampler M k) (j : ℕ) (valid : j<U.stages)
     ⟨law H P,inferInstance,names H fit,pair H.history j,named H fit,measurable_pair H P j,local_rows H fit j⟩
   let W : ℝ≥0 := ⟨weight U,div_nonneg (mul_nonneg U.T_pos.le (Nat.cast_nonneg _)) U.e_pos.le⟩
   let S := Lax641446.NamedComparison.scheme X W
-  obtain ⟨bound,mass,seeds,dim⟩ := Lax641446Proofs.NamedComparison.support X W R sup
-  have rep : Represents H P j S := fun g mg hi => Lax641446Proofs.NamedComparison.raw X W g mg hi
+  obtain ⟨bound,mass,seeds,dim⟩ := Lax641446.NamedComparison.support X W R sup
+  have rep : Represents H P j S := fun g mg hi => Lax641446.NamedComparison.raw X W g mg hi
   refine ⟨S,rep,bound,mass.trans ?_,?_,seeds,dim⟩
   · change weight U * (law H P).real Set.univ=weight U
     simp
   · intro w
-    obtain ⟨_,_,fits,radii⟩ := Lax641446Proofs.FundedHistory.stages H
-    have h := (Lax641446Proofs.HistoryNoise.cumulative P U.p U.stages U.p_pos U.stages_pos Fin.elim0 H.history
+    obtain ⟨_,_,fits,radii⟩ := Lax641446.FundedHistory.stages H
+    have h := (Lax641446.HistoryNoise.cumulative P U.p U.stages U.p_pos U.stages_pos Fin.elim0 H.history
       (fun s hs => (fits s hs).1) H.radius (fun i => (radii i).1) (j+1) j w).1.abs
     rw [rep (fun X Y => |Y w-X w|) (continuous_abs.measurable.comp (((measurable_pi_apply w).comp measurable_snd).sub
       ((measurable_pi_apply w).comp measurable_fst))) h]
-    exact Lax641446Proofs.FundedHistory.cumulative H P Fin.elim0 w j valid
+    exact Lax641446.FundedHistory.cumulative H P Fin.elim0 w j valid
 
 private theorem zero_one (c : Bool) : 0 ≤ indicator c ∧ indicator c≤1 := by cases c <;> norm_num [indicator]
 private theorem disagreement (c d : Bool) : 0≤disagree c d ∧ disagree c d≤1 := by cases c <;> cases d <;> norm_num [disagree]
@@ -211,12 +211,12 @@ theorem transfer (H : Plan U k) (P : Sampler M k) (j : ℕ) {a : ℕ} (S : Schem
       ∂Lax641446.FrozenScoreExperiment.law P 0 H.history) ≤ U.e*ν/U.stages := by
   let μ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius
-  have p : IsProbabilityMeasure μ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
-  have n : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius
-    (fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1)).1
+  have p : IsProbabilityMeasure μ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
+  have n : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius
+    (fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1)).1
   let before := h ∘ Lax641446.FrozenScoreExperiment.score Fin.elim0 H.history 0 (M:=M) (k:=k)
   let after := h ∘ second (M:=M) (k:=k) H.history j
-  have mb : Measurable before := mh.comp (Lax641446Proofs.FrozenScoreExperiment.demand P Fin.elim0 H.history).measurable
+  have mb : Measurable before := mh.comp (Lax641446.FrozenScoreExperiment.demand P Fin.elim0 H.history).measurable
   have ma : Measurable after := mh.comp (measurable_pair H P j true)
   let D := fun z => disagree (before z.1) (after z)
   have dis : Measurable (Function.uncurry disagree) := measurable_of_finite _

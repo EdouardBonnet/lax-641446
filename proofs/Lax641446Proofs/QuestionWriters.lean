@@ -37,8 +37,8 @@ theorem endpoints [Nonempty A] (D : Draws k) (room : k≤l) (f g : A → Cube k 
     ∃ P Q : Draws l, ∀ {b : ℕ} {Y : Type} [Fintype Y] (L : Law Y)
       (r : Y → Fin k → Fin b) (x : BitString), Questions D x L r →
       Joint P Q x (mapLaw (joint L (uniform A inferInstance)) (fun p => (response r f p,response r g p))) := by
-  obtain ⟨P,hP⟩ := TargetWriters.transform D (rule room f)
-  obtain ⟨Q,hQ⟩ := TargetWriters.transform D (rule room g)
+  obtain ⟨P,hP⟩ := Lax641446.TargetWriters.transform D (rule room f)
+  obtain ⟨Q,hQ⟩ := Lax641446.TargetWriters.transform D (rule room g)
   refine ⟨P,Q,?_⟩
   rintro b Y _ L r x ⟨d,hd,e,h,read⟩
   refine ⟨_,Nat.mul_pos hd Fintype.card_pos,_,_,hP _ _ read,hQ _ _ read,?_⟩

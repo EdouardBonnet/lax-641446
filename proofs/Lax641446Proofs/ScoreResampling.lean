@@ -52,7 +52,7 @@ private theorem slot {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProba
   let d := fun z : Ω × Ω => f z.1-f z.2
   change MemLp d 2 _ ∧ _ = 0 ∧ variance d _ = _
   have md : Measurable d := (mf.comp measurable_fst).sub (mf.comp measurable_snd)
-  obtain ⟨prob,l,r⟩ := marginals μ ρ h0 h1
+  obtain ⟨prob,l,r⟩ := Lax641446.ScoreResampling.marginals μ ρ h0 h1
   have moments (Q : Measure (Ω × Ω)) [IsProbabilityMeasure Q]
       (l : MeasurePreserving Prod.fst Q μ) (r : MeasurePreserving Prod.snd Q μ) :
       MemLp d 2 Q ∧ (∫ z, d z ∂Q) = 0 := by
@@ -95,7 +95,7 @@ private theorem sum_moments {n : ℕ} {Ω : Fin n → Type} [∀ i, MeasurableSp
     MemLp (difference f) 2 law ∧ (∫ z, difference f z ∂law) = 0 ∧
       variance (difference f) law = 2*ρ*∑ i, variance (f i) (μ i) := by
   let Q := fun i => refresh (μ i) ρ
-  have prob (i) : IsProbabilityMeasure (Q i) := (marginals (μ i) ρ h0 h1).1
+  have prob (i) : IsProbabilityMeasure (Q i) := (Lax641446.ScoreResampling.marginals (μ i) ρ h0 h1).1
   let d := fun i (z : Ω i × Ω i) => f i z.1-f i z.2
   have part := fun i => slot (μ i) (f i) (mf i) (hf i) ρ h0 h1
   have lp i : MemLp (d i) 2 (Q i) := (part i).1
@@ -149,7 +149,7 @@ theorem cost {n : ℕ} {Ω : Fin n → Type} [∀ i, MeasurableSpace (Ω i)]
     rw [div_le_one (by positivity)]
     nlinarith [sq_nonneg (T-1)]
   let Q := fun i => refresh (μ i) ρ
-  have prob (i) : IsProbabilityMeasure (Q i) := (marginals (μ i) ρ h0 h1).1
+  have prob (i) : IsProbabilityMeasure (Q i) := (Lax641446.ScoreResampling.marginals (μ i) ρ h0 h1).1
   have lp := (sum_moments μ f mf hf ρ h0 h1).1
   let D := difference f
   let E := ∫ z, |D z| ∂Measure.pi Q
@@ -158,7 +158,7 @@ theorem cost {n : ℕ} {Ω : Fin n → Type} [∀ i, MeasurableSpace (Ω i)]
     have la : MemLp (fun z => |D z|) 2 (Measure.pi Q) := lp.norm
     rw [variance_eq_sub la] at v
     simpa only [Pi.pow_apply,sq_abs] using sub_nonneg.mp v
-  have eq := moment μ f mf hf ρ h0 h1
+  have eq := Lax641446.ScoreResampling.moment μ f mf hf ρ h0 h1
   have bound : E^2 ≤ 2*ρ*(2/3) := jensen.trans (eq.le.trans (mul_le_mul_of_nonneg_left total (by positivity)))
   have scaled := mul_le_mul_of_nonneg_left bound (sq_nonneg (16*T))
   have cancel : (16*T)^2*(2*ρ*(2/3)) = 1/6 := by dsimp [ρ]; field_simp; ring
@@ -212,7 +212,7 @@ theorem truth_integrable {b : ℕ} (P : Law (Predicate b)) (w : Assignment b) (s
     Integrable (fun z => |difference (fun i : Fin ss.length => atTruth w (ss.get i)) z|) (Measure.pi (fun _ : Fin ss.length => refresh μ ρ)) := by
   let μ := (pmf P).toMeasure.prod amplitude
   have each (i : Fin ss.length) := primary_slot P w (ss.get i)
-  have pr : IsProbabilityMeasure (refresh μ ρ) := (marginals μ ρ h0 h1).1
+  have pr : IsProbabilityMeasure (refresh μ ρ) := (Lax641446.ScoreResampling.marginals μ ρ h0 h1).1
   exact ((sum_moments (fun _ : Fin ss.length => μ) _ (fun i => (each i).1) (fun i => (each i).2.1) ρ h0 h1).1.integrable one_le_two).abs
 
 /--
@@ -234,7 +234,7 @@ theorem truth {b : ℕ} (P : Law (Predicate b)) (w : Assignment b) (stages : Lis
   let μ := (pmf P).toMeasure.prod amplitude
   let f (i : Fin ss.length) := atTruth w (ss.get i)
   have each (i:Fin ss.length) := primary_slot P w (ss.get i)
-  apply cost (fun _ : Fin ss.length => μ) f (fun i => (each i).1) (fun i => (each i).2.1) T ht
+  apply Lax641446.ScoreResampling.cost (fun _ : Fin ss.length => μ) f (fun i => (each i).1) (fun i => (each i).2.1) T ht
   have eq : (∑ i, ProbabilityTheory.variance (f i) μ) = Lax641446.DemandSlots.variance p ss := by
     simp_rw [show ∀ i, ProbabilityTheory.variance (f i) μ = p*(ss.get i)^2/6 from fun i => (each i).2.2]
     rw [← Fin.sum_ofFn]

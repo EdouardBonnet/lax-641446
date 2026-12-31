@@ -41,19 +41,19 @@ theorem code [Fintype F] [CharP F 2] (e : Fin q ≃ F) (s : ℕ) (positive : 0<s
   let A := fixed k r
   let φ := algebraMap F k
   have hr : 1<r := Nat.one_lt_pow positive.ne' (by decide)
-  obtain ⟨L,hL,_⟩ := TowerField.evaluable k r hr n
-  obtain ⟨D⟩ := TowerZeroCount.construct (F:=F) s positive size n L hL
+  obtain ⟨L,hL,_⟩ := Lax641446.TowerField.evaluable k r hr n
+  obtain ⟨D⟩ := Lax641446.TowerZeroCount.construct (F:=F) s positive size n L hL
   obtain ⟨W,rank,domain⟩ := TowerGroundSpace.inWindow F s positive size n L hL H (le_refl _)
-  obtain ⟨num,number⟩ := TowerTupleList.positions e s n L D
+  obtain ⟨num,number⟩ := Lax641446.TowerTupleList.positions e s n L D
   obtain ⟨C,dim,norm,words⟩ := TowerEvaluationCode.numbered s positive size n L hL D H W
     domain room rate budget num
-  obtain ⟨σ,pack⟩ := TowerPackedColumns.packing_eq s positive n H L F
+  obtain ⟨σ,pack⟩ := Lax641446.TowerPackedColumns.packing_eq s positive n H L F
   have transfer (x : Fin (dimension r n) → F) :
       test (by positivity : 0<r) n H x=true ↔ x ∘ σ ∈ W := by
-    rw [domain,TowerGroundMatrix.global_test s positive size n H L hL x,pack x]
+    rw [domain,Lax641446.TowerGroundMatrix.global_test s positive size n H L hL x,pack x]
   have evaluation (x : Fin (dimension r n) → F) (i : Positions F s n) :
       φ (values e s n x (num i)) = residue D (groundValue F L A H (x ∘ σ)) i := by
-    rw [←pack x,TowerMatrixValues.formula s n H (width r H) L D x i]
+    rw [←pack x,Lax641446.TowerMatrixValues.formula s n H (width r H) L D x i]
     unfold values
     rw [number]
   refine ⟨C,rank.trans dim.ge,norm,fun y => ?_⟩

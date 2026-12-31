@@ -160,7 +160,7 @@ theorem schedule (P : Parameters) (cells : List StageChoice → ℕ) (positive :
       obtain ⟨ss,len,prior,noise,bounds⟩ := ih
       have J := positive ss
       have ζ : (0:ℝ) < ((ss.head?.map StageChoice.noise).getD ξ:ℚ) := by exact_mod_cast noise
-      obtain ⟨S,ok⟩ := choose P (cells ss) (15*(cells ss:ℝ)/(8*((ss.head?.map StageChoice.noise).getD ξ:ℚ)))
+      obtain ⟨S,ok⟩ := Lax641446.ScoreFunding.Parameters.choose P (cells ss) (15*(cells ss:ℝ)/(8*((ss.head?.map StageChoice.noise).getD ξ:ℚ)))
         (by positivity)
       refine ⟨S::ss,by simp [len],.cons prior ok,ok.noise_pos,?_⟩
       intro i hi

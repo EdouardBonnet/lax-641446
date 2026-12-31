@@ -26,7 +26,7 @@ theorem compare {b d : ℕ} {X : Type} [MeasurableSpace X] {Y : Type} [Measurabl
     {g : Score b → Score b → ℝ} {g' : Score d → Score d → ℝ}
     (hg : Test g) (hg' : Test g') (eq : Agrees S g g') :
     value μ f g=value ν f' g' :=
-  CommonDraws.expectation h _ _ (hg.1.comp ((mf false).prodMk (mf true)))
+  Lax641446.CommonDraws.expectation h _ _ (hg.1.comp ((mf false).prodMk (mf true)))
     (hg'.1.comp ((mf' false).prodMk (mf' true)))
     (fun x y t => eq _ _ _ _ (same x y t false) (same x y t true))
 
@@ -43,13 +43,13 @@ theorem prior (j : ℕ) :
     cumulative H j L.ordinary g=cumulative H j K.ordinary g' := by
   unfold Lax641446.HistoryPrices.cumulative
   congr 1
-  refine CommonDraws.expectation h.common _ _ ?_ ?_ ?_
+  refine Lax641446.CommonDraws.expectation h.common _ _ ?_ ?_ ?_
   · exact mg.1.comp ((CumulativeComparison.measurable_pair H P j false).prodMk
       (CumulativeComparison.measurable_pair H P j true))
   · exact mg'.1.comp ((CumulativeComparison.measurable_pair H Q j false).prodMk
       (CumulativeComparison.measurable_pair H Q j true))
   · intro x y xy
-    have pair := LinkedScores.scores _ x y xy j j
+    have pair := Lax641446.LinkedScores.scores _ x y xy j j
     exact eq _ _ _ _ pair.1 pair.2.1
 
 theorem marked (j : ℕ) (A : Fin (cells H j-1+1) → Set (Space H M))
@@ -60,12 +60,12 @@ theorem marked (j : ℕ) (A : Fin (cells H j-1+1) → Set (Space H M))
   unfold variationCost
   apply Finset.sum_congr rfl
   intro i _
-  have matched := ScoreIntegrals.restrict h.common _ _ (ma i) (mb i) (same i)
-  refine compare (CommonDraws.pair matched (CommonDraws.identical _)) _ _
-    (HistoryPrices.cell_measurable H P _ _) (HistoryPrices.cell_measurable H Q _ _) ?_ mg mg' eq
+  have matched := Lax641446.ScoreIntegrals.restrict h.common _ _ (ma i) (mb i) (same i)
+  refine compare (Lax641446.CommonDraws.pair matched (CommonDraws.identical _)) _ _
+    (Lax641446.HistoryPrices.cell_measurable H P _ _) (Lax641446.HistoryPrices.cell_measurable H Q _ _) ?_ mg mg' eq
   intro x y xy side w v hv
-  have hs := (LinkedScores.scores _ _ _ xy.1 j j).2.1 w v hv
-  have hl := LinkedScores.labels H j _ _ xy.1 w v hv
+  have hs := (Lax641446.LinkedScores.scores _ _ _ xy.1 j j).2.1 w v hv
+  have hl := Lax641446.LinkedScores.labels H j _ _ xy.1 w v hv
   simp only [cellEnd,adjust,xy.2,hs,hl]
 
 theorem projected (pre : List Stage) (s : Stage) (post : List Stage) (e : H.history=pre++s::post)
@@ -74,25 +74,25 @@ theorem projected (pre : List Stage) (s : Stage) (post : List Stage) (e : H.hist
   unfold projection
   apply Finset.sum_congr rfl
   intro i _
-  refine compare (CommonDraws.pair h.common (CommonDraws.identical _)) _ _
-    (HistoryPrices.projection_measurable H P _ _ _ _ _ _)
-    (HistoryPrices.projection_measurable H Q _ _ _ _ _ _) ?_ mg mg' eq
+  refine compare (Lax641446.CommonDraws.pair h.common (CommonDraws.identical _)) _ _
+    (Lax641446.HistoryPrices.projection_measurable H P _ _ _ _ _ _)
+    (Lax641446.HistoryPrices.projection_measurable H Q _ _ _ _ _ _) ?_ mg mg' eq
   intro x y xy side w v hv
-  obtain ⟨hc,hs⟩ := LinkedScores.projection _ pre s post e erased _ _ xy.1 w v hv
-  have hb := (LinkedScores.scores _ _ _ xy.1 pre.length (pre.length+1)).2.2.2 w v hv
+  obtain ⟨hc,hs⟩ := Lax641446.LinkedScores.projection _ pre s post e erased _ _ xy.1 w v hv
+  have hb := (Lax641446.LinkedScores.scores _ _ _ xy.1 pre.length (pre.length+1)).2.2.2 w v hv
   cases side <;> simp only [projectEnd,xy.2,hs,hc,hb,Bool.false_eq_true,↓reduceIte]
 
 theorem changed (pre : List Stage) (s : Stage) (post : List Stage) (e : H.history=pre++s::post)
     {n : ℕ} (pos : 0<n) (slot : Fin n → Fin s.count) (req : Request M) :
     adjacent H pre.length (L.changed pre s post e pos slot req) g =
     adjacent H pre.length (K.changed pre s post e pos slot (request r req)) g' := by
-  have positive := fun i => ((FundedHistory.stages H).2.2.2 i).1
-  have := (HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
+  have positive := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
   have c := h.forced pre s post e pos slot req
-  refine compare (CommonDraws.pair c (CommonDraws.identical _)) _ _
+  refine compare (Lax641446.CommonDraws.pair c (CommonDraws.identical _)) _ _
     (fun _ => AdjacentNoise.score_m H P _ _) (fun _ => AdjacentNoise.score_m H Q _ _) ?_ mg mg' eq
   intro x y xy side
-  exact (LinkedScores.scores _ _ _ xy pre.length (if side then pre.length+1 else pre.length)).2.2.1
+  exact (Lax641446.LinkedScores.scores _ _ _ xy pre.length (if side then pre.length+1 else pre.length)).2.2.1
 
 def reindex (r : Relabel M N) : Form M ≃ Form N :=
   Equiv.optionCongr (Equiv.sumCongr (Equiv.refl _) (request r))
@@ -112,7 +112,7 @@ theorem stage_cost (a : Rates r) (both : (∀ w, ∃ v, R w v) ∧ (∀ v, ∃ w
         exact congrArg (fun x => _ * x) (marked H P Q h mg mg' eq _ _ _
           (HistoryMarks.released H P _ _ _ e _ _ cnt).1
           (HistoryMarks.released H Q _ _ _ e _ _ cnt).1
-          (LinkedMarks.active_iff a both H _ _ _ _ _ _ cnt))
+          (Lax641446.LinkedMarks.active_iff a both H _ _ _ _ _ _ cnt))
       · rfl
     · simp only [show reindex r (some (.inl i))=some (.inl i) from rfl]
       split
@@ -175,13 +175,13 @@ theorem invariant (D : Shared I E V) [Fintype I] :
     Invariant V (Copies B.history) (family B D) := by
   constructor
   · intro F z
-    exact (SplitPrices.costs B F V (D.ix F) (E F).sampler (D.law F)).finite z
+    exact (Lax641446.SplitPrices.costs B F V (D.ix F) (E F).sampler (D.law F)).finite z
   · intro F z G t same g g' mg mg' eq
     obtain ⟨r,a,align⟩ := D.match_modes F G
-    apply transfer B (E F).sampler (E G).sampler a (FiniteLaws.partners _ _ same)
+    apply Lax641446.MatchedPrices.transfer B (E F).sampler (E G).sampler a (Lax641446.FiniteLaws.partners _ _ same)
       (L:=given B F V (D.ix F) z) (K:=given B G V (D.ix G) t) _ mg mg' eq
-    exact ⟨WorldCoupling.normal B V _ _ r z t align same,
-      fun pre s post e _ pos slot req => WorldCoupling.replacement B V _ _ r z t align same
+    exact ⟨Lax641446.WorldCoupling.normal B V _ _ r z t align same,
+      fun pre s post e _ pos slot req => Lax641446.WorldCoupling.replacement B V _ _ r z t align same
         (E F).sampler (E G).sampler pre s post e pos slot req⟩
 
 theorem numbered {I J : Type} [Fintype I] [Fintype J] {bits : Formula → ℕ}
@@ -189,7 +189,7 @@ theorem numbered {I J : Type} [Fintype I] [Fintype J] {bits : Formula → ℕ}
     (hs : ∀ F, ∃ r : Fintype (Seed V J F), @Splits (bits F) (Seed V J F) r (C F) (K F)) {a : ℕ}
     (fit : Fintype.card (Slots J I × Fin k)≤a) :
     ∃ T, ∀ F g, Test g → C F g=Lax641446.HistoryKernel.average V J fit T F g := by
-  obtain ⟨T,t⟩ := FiniteLaws.numerical V J K h fit
+  obtain ⟨T,t⟩ := Lax641446.FiniteLaws.numerical V J K h fit
   refine ⟨T,fun F g mg => ?_⟩
   have e : Splits (C F) (K F) := by
     let s := (inferInstance : Fintype (Seed V J F))
@@ -213,7 +213,7 @@ theorem numerical (D : Shared I E V) [Fintype I] {a : ℕ}
       Lax641446.HistoryKernel.average V (Copies B.history) fit T F g := by
   exact numbered V (Lax641446.MatchedPrices.family B D)
     (fun F => total B (Lax641446.HistoryPrices.original B (E F).sampler))
-    (invariant B D) (fun F => ⟨_,SplitPrices.costs B F V (D.ix F) (E F).sampler (D.law F)⟩) fit
+    (Lax641446.MatchedPrices.invariant B D) (fun F => ⟨_,Lax641446.SplitPrices.costs B F V (D.ix F) (E F).sampler (D.law F)⟩) fit
 
 end
 end Lax641446Proofs.MatchedPrices

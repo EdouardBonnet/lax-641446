@@ -90,7 +90,7 @@ private theorem reach (r : ℕ) (large : 1<r) (n : ℕ) (y : Fin (n+1) → Laure
   induction i using Fin.reverseInduction with
   | last => simp
   | cast j ih =>
-    have le := (step r large (y j.castSucc)).2
+    have le := (Lax641446.TowerOrderGrowth.step r large (y j.castSucc)).2
     rw [steps] at le
     calc load j.castSucc ≤ (r:ℤ)*load j.succ := le
          _ ≤ (r:ℤ)*((r:ℤ)^j.succ.rev.val*load (Fin.last n)) :=
@@ -113,7 +113,7 @@ theorem generators (r : ℕ) (large : 1<r) (n : ℕ) (y : Fin (n+1) → LaurentS
     (steps : ∀ i : Fin n, (y i.castSucc)^r+y i.castSucc=rhs r (y i.succ)) :
     ∀ i : Fin n, |(y i.castSucc).order| ≤ (r:ℤ)^n*|(rhs r (y (Fin.last n))).order| := by
   intro i
-  have point := (step r large (y i.castSucc)).1
+  have point := (Lax641446.TowerOrderGrowth.step r large (y i.castSucc)).1
   rw [steps] at point
   refine point.trans ((reach r large n y steps i.succ).trans ?_)
   apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
@@ -139,7 +139,7 @@ theorem shifted [CharP K 2] (s : ℕ) (positive : 0<s) (n e : ℕ) (y : Fin (n+1
   have shift : (y i.castSucc-c)^r+(y i.castSucc-c)=(y i.castSucc)^r+y i.castSucc := by
     rw [show r=2^s from rfl,sub_pow_char_pow _ _ s,fixed]
     linear_combination -(CharTwo.add_self_eq_zero c)
-  have point := (step r large (y i.castSucc-c)).1
+  have point := (Lax641446.TowerOrderGrowth.step r large (y i.castSucc-c)).1
   rw [shift,steps] at point
   refine point.trans ((reach r large n y steps i.succ).trans ?_)
   calc (r:ℤ)^i.succ.rev.val*|(rhs r (y (Fin.last n))).order| ≤ (r:ℤ)^i.succ.rev.val*((r:ℤ)*e) :=

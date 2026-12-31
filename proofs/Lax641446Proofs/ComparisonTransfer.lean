@@ -110,8 +110,8 @@ theorem enlarge {b k a : ℕ} {ss : List ℝ} (G : Grid b k ss) (fit : G.coding.
       funext w
       exact Subsingleton.elim (α:=Fin 1) _ _
     exact (by decide : (0:ℕ)≠1) (congrArg Fin.val same)
-  obtain ⟨two,C,ar,rad,mesh,_⟩ := KeyEnumeration.grid b a _ _ rp G.coding.positive
-  have kc := KeyEnumeration.enumeration b a (0 : Fin (2*G.coding.radius*G.coding.mesh+1))
+  obtain ⟨two,C,ar,rad,mesh,_⟩ := Lax641446.KeyEnumeration.grid b a _ _ rp G.coding.positive
+  have kc := Lax641446.KeyEnumeration.enumeration b a (0 : Fin (2*G.coding.radius*G.coding.mesh+1))
   refine ⟨⟨_,two,C,?_,?_,?_,?_⟩,ar,rad,mesh⟩
   · rw [ar]; exact G.fit.trans fit
   · rw [rad]; exact G.room
@@ -146,7 +146,7 @@ theorem assemble (V : Verified H E) (a : ℕ) (large : V.a≤a) (U : ∀ F, Sche
     obtain ⟨G,ga,gr,gm⟩ := V.grids F
     obtain ⟨J,ja,jr,jm⟩ := enlarge G (ga.trans_le large)
     exact ⟨J,ja,jr.trans gr,jm.trans gm⟩
-  have support (F : Formula) := bounded _ _ (same F) (pos F) (V.bounded F)
+  have support (F : Formula) := Lax641446.ComparisonTransfer.bounded _ _ (same F) (pos F) (V.bounded F)
   have mass (F : Formula) := same F (fun _ _ => 1) measurable_const ⟨1,by simp⟩
   have data : ∃ W : Verified H E, W.a=a ∧ W.R=V.R ∧ W.m=V.m ∧ W.W=V.W ∧ HEq W.scheme U := by
     refine ⟨⟨a,V.R,V.m,V.W,U,grids,support,?_,?_,?_,?_⟩,rfl,rfl,rfl,rfl,HEq.rfl⟩
@@ -176,7 +176,7 @@ theorem assemble (V : Verified H E) (a : ℕ) (large : V.a≤a) (U : ∀ F, Sche
     exact ⟨S,pairs⟩
   obtain ⟨B,hB⟩ := samples
   rw [←ww]
-  exact ScoreWriters.assemble W ⟨D,B,primary,hB⟩
+  exact Lax641446.ScoreWriters.assemble W ⟨D,B,primary,hB⟩
 
 end
 end Lax641446Proofs.ComparisonTransfer

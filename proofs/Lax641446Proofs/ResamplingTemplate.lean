@@ -109,7 +109,7 @@ theorem support {b k h d q : ℕ} (C : Coding b q) (ss : List ℝ) (hh : 0<h) (h
         exact mul_le_of_le_one_right (abs_nonneg _) (val _)
       _ = radius ss := by rw [←Fin.sum_ofFn]; exact congrArg List.sum (List.ofFn_getElem_eq_map ss abs)
       _ ≤ _ := room
-  · rw [realized C ss hh hd draw fit W _ measurable_const]
+  · rw [Lax641446.ResamplingTemplate.realized C ss hh hd draw fit W _ measurable_const]
     have nh : (h:ℝ)≠0 := by positivity
     have nd : (d:ℝ)≠0 := by positivity
     simp [Draw,Atom,nh,nd]

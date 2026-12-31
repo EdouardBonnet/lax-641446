@@ -48,7 +48,7 @@ private theorem expanded (old : Names b l) (pre : List Stage) (s : Stage) (post 
   let o := ending old pre z.1
   have zero : after (nextNames o z.2.1) post 0 z.2.2=start _ post z.2.2 := by cases post <;> rfl
   have step : after o (s::post) 1 z.2=actual o s z.2.1+start _ post z.2.2 := congrArg (actual o s z.2.1+·) zero
-  rw [Lax641446Proofs.HistorySplit.score old pre (s::post) 1 x,step]
+  rw [Lax641446.HistorySplit.score old pre (s::post) 1 x,step]
   exact (add_assoc ..).symm
 
 /--
@@ -102,8 +102,8 @@ theorem erased (js pre : List Stage) (s : Stage) (post : List Stage) (eq : js=pr
       parentIndex k pre s (cell (nextNames (extract js pre s post rfl (x,r)).1 (extract js pre s post rfl (x,r)).2) w)
     rw [ext,orig]
     apply Fin.ext
-    exact (congrArg Fin.val (Lax641446Proofs.ScoreCells.refinement o (fun j => questions (Function.update z.2.1 i t j)) w).1).trans
-      (congrArg Fin.val (Lax641446Proofs.ScoreCells.refinement o (fun j => questions (z.2.1 j)) w).1).symm
+    exact (congrArg Fin.val (Lax641446.ScoreCells.refinement o (fun j => questions (Function.update z.2.1 i t j)) w).1).trans
+      (congrArg Fin.val (Lax641446.ScoreCells.refinement o (fun j => questions (z.2.1 j)) w).1).symm
 
 theorem update_eq (l : ℕ) (pre : List Stage) (s : Stage) (post : List Stage)
     (i : Fin s.count) (z : Lax641446.PresentedForcing.Trial M k (2^(endSize k l pre))) (x : World M k l (pre++s::post)) :
@@ -161,7 +161,7 @@ theorem stable (d : Frame H j) (P : Sampler M k) (h : Score b → Bool) (mh : Me
       funext w
       change coarse H.history a s b' d.split (some E) (y,r) w+v (parentIndex k a s (refined H.history a s b' d.split (y,r) w))=_
       rw [same]
-      have keep := erased H.history a s b' d.split E idx mem (sample.1,z) x r
+      have keep := Lax641446.DeletedOrientation.erased H.history a s b' d.split E idx mem (sample.1,z) x r
       rw [keep.1,keep.2 w]
     exact ⟨eq,funext fun q => congrArg (fun u : ℝ => decide (0≤u)) (congrFun eq _)⟩
 

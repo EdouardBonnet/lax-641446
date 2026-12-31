@@ -10,7 +10,7 @@ noncomputable section
 variable {b k : ℕ} {M : Tests b}
 
 private instance batch_probability (P : Sampler M k) (l : ℕ) (j : Stage) : IsProbabilityMeasure (batchLaw P l j) := by
-  have := (Lax641446Proofs.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper).1
+  have := (Lax641446.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper).1
   unfold batchLaw; infer_instance
 
 /--
@@ -40,7 +40,7 @@ private theorem repeated (Q : Law (Predicate b)) (ss : List ℝ) (s : ℝ) (n : 
       (demand Q (List.replicate n s ++ ss)) := by
   let μ := (pmf Q).toMeasure.prod amplitude
   have hμ : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure ((pmf Q).toMeasure.prod amplitude))
-  have hss := (Lax641446Proofs.PrimaryScoreLaw.probability Q ss).1
+  have hss := (Lax641446.PrimaryScoreLaw.probability Q ss).1
   induction n with
   | zero =>
     have h : addPrimary (b := b) (n := 0) s = Prod.snd := by funext z w; simp [addPrimary]
@@ -81,11 +81,11 @@ theorem demand_marginal (P : Sampler M k) (l : ℕ) (js : List Stage) :
     let Q := vertical M none
     let μ := (pmf Q).toMeasure.prod amplitude
     let f (x : Sample M k (2^l)) := (x.1.1.eval,x.1.2)
-    have smp := Lax641446Proofs.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper
+    have smp := Lax641446.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper
     have samplePr := smp.1
     have st := smp.2
-    have restPr := probability P (nextSize k l j) js
-    have pr := (Lax641446Proofs.ScorePathMenu.distribution M (2^l) j.rate j.lower j.upper).1
+    have restPr := Lax641446.ScoreHistory.probability P (nextSize k l j) js
+    have pr := (Lax641446.ScorePathMenu.distribution M (2^l) j.rate j.lower j.upper).1
     have one : MeasurePreserving f (sampleLaw P (2^l) j.rate j.lower j.upper) μ :=
       (measurePreserving_fst (μ := μ) (ν := Lax641446.ScorePathMenu.trial M (2^l) j.rate j.lower j.upper)).comp st
     have batch := measurePreserving_pi _ _ (fun _ : Fin j.count => one)
@@ -121,8 +121,8 @@ theorem one {l : ℕ} (P : Sampler M k) (old : Names b l) (j : Stage) (w : Assig
     Measurable d ∧ Integrable d (batchLaw P l j) ∧ (∫ x, |d x| ∂batchLaw P l j) ≤ allocation p m j := by
   let η := Lax641446.ScoreReplacementCost.law M (vertical M none) (2^l) j.rate j.lower j.upper
   let f := Lax641446.ScoreReplacementCost.displacement M (n := j.count) (cell old) w j.scale
-  have single := Lax641446Proofs.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper
-  have sem := (Lax641446Proofs.ScorePathMenu.distribution M (2^l) j.rate j.lower j.upper).1
+  have single := Lax641446.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper
+  have sem := (Lax641446.ScorePathMenu.distribution M (2^l) j.rate j.lower j.upper).1
   have prob : IsProbabilityMeasure η := by unfold η Lax641446.ScoreReplacementCost.law; infer_instance
   let mapBatch (x : Batch M k l j) (i : Fin j.count) := decode (x i)
   have pushed : MeasurePreserving mapBatch (batchLaw P l j) (Measure.pi fun _ : Fin j.count => η) :=
@@ -132,7 +132,7 @@ theorem one {l : ℕ} (P : Sampler M k) (old : Names b l) (j : Stage) (w : Assig
   have eq (x : Batch M k l j) : actual old j x w-primary j x w = f (mapBatch x) := by
     simp only [actual,primary,f,Lax641446.ScoreReplacementCost.displacement,←mul_sub,←Finset.sum_sub_distrib]
     rfl
-  have integ := ((Lax641446Proofs.ScoreReplacementCost.slot M (vertical M none) (2^l) j.rate j.lower j.upper (cell old) w).1.integrable (by norm_num : (1:ℝ≥0∞) ≤ 2))
+  have integ := ((Lax641446.ScoreReplacementCost.slot M (vertical M none) (2^l) j.rate j.lower j.upper (cell old) w).1.integrable (by norm_num : (1:ℝ≥0∞) ≤ 2))
   have if' : Integrable f (Measure.pi fun _ : Fin j.count => η) := by
     apply Integrable.const_mul
     apply integrable_finsetSum
@@ -141,7 +141,7 @@ theorem one {l : ℕ} (P : Sampler M k) (old : Names b l) (j : Stage) (w : Assig
   refine ⟨by simpa only [funext eq,Function.comp_def] using mf.comp pushed.measurable,?_,?_⟩
   · simpa only [funext eq,Function.comp_def] using pushed.integrable_comp_of_integrable if'
   · simp only [eq]
-    have bound := Lax641446Proofs.ScoreReplacementCost.stage M (vertical M none) (2^l) j.count j.rate j.lower j.upper (cell old) w j.scale p m hp hm hs
+    have bound := Lax641446.ScoreReplacementCost.stage M (vertical M none) (2^l) j.count j.rate j.lower j.upper (cell old) w j.scale p m hp hm hs
     change (∫ x, |f (mapBatch x)| ∂batchLaw P l j) ≤ _
     have mab : Measurable (fun v => |f v|) := continuous_abs.measurable.comp mf
     rw [←integral_map pushed.measurable.aemeasurable mab.aestronglyMeasurable,pushed.map_eq]
@@ -155,7 +155,7 @@ theorem ancestor {l : ℕ} (old : Names b l) (js : List Stage) (x : World M k l 
   | cons j js ih =>
     change parent l j.count k (prefixCell k (nextSize k l j) js (cell (ending (nextNames old x.1) js x.2) w)) = cell old w
     rw [ih]
-    exact (Lax641446Proofs.ScoreCells.refinement old _ w).1
+    exact (Lax641446.ScoreCells.refinement old _ w).1
 
 private theorem zero_after {l : ℕ} (old : Names b l) (js : List Stage) (x : World M k l js) :
     after old js 0 x = start l js x := by cases js <;> rfl
@@ -187,7 +187,7 @@ theorem locality {l : ℕ} (old : Names b l) (js : List Stage) (t : ℕ)
         rw [zero_after] at rest
         have ev (i : Fin j.count) : (x.1 i).1.1.eval w =
             (x.1 i).1.1.test (answers (cell old' w) i 0) := by
-          exact congrArg (x.1 i).1.1.test ((Lax641446Proofs.ScoreCells.refinement old (fun i => questions (x.1 i)) w).2 i 0).symm
+          exact congrArg (x.1 i).1.1.test ((Lax641446.ScoreCells.refinement old (fun i => questions (x.1 i)) w).2 i 0).symm
         simp only [after,start,Pi.add_apply,table,ending,Nat.zero_sub,if_true]
         change primary j x.1 w+start (nextSize k l j) js x.2 w=_
         simp only [primary,ev,rest,old']
@@ -197,7 +197,7 @@ theorem locality {l : ℕ} (old : Names b l) (js : List Stage) (t : ℕ)
         have rest := (ih old' t x.2).1
         simp only [after,Pi.add_apply,table,ending,Nat.succ_ne_zero,if_false,Nat.succ_sub_one]
         change actual old j x.1 w+after old' js t x.2 w=_
-        simp only [actual,Lax641446Proofs.PresentedTrials.cells,rest,old']
+        simp only [actual,Lax641446.PresentedTrials.cells,rest,old']
         congr 1
         exact congrArg (fun u => j.scale*∑ i, onCell x.1 i u) previous.symm
     · simp only [endSize,List.map_cons,List.sum_cons,nextSize,add_assoc] at count ⊢
@@ -216,7 +216,7 @@ theorem deletion (P : Sampler M k) (l : ℕ) (j : Stage) :
     ∀ᵐ x ∂batchLaw P l j, ∀ (old : Names b l) w d (S : Finset (Fin j.count)),
       |selected old j d S x w| ≤ S.card*|j.scale| := by
   let μ := sampleLaw P (2^l) j.rate j.lower j.upper
-  have one := Lax641446Proofs.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper
+  have one := Lax641446.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper
   have prob : IsProbabilityMeasure μ := one.1
   have good := one.2.quasiMeasurePreserving.ae (Lax641446Proofs.ScoreReplacementCost.state_bound M (vertical M none) j.rate j.lower j.upper)
   let ok (z : Sample M k (2^l)) := ∀ (old : Names b l) w, |z.1.2*indicator (z.1.1.eval w)| ≤ 1 ∧ |trialScore old z w| ≤ 1
@@ -249,9 +249,9 @@ theorem range (P : Sampler M k) (l : ℕ) (js : List Stage) :
   | cons j js ih =>
     let μ := batchLaw P l j
     let ν := worldLaw P (nextSize k l j) js
-    have pr : IsProbabilityMeasure ν := probability P (nextSize k l j) js
+    have pr : IsProbabilityMeasure ν := Lax641446.ScoreHistory.probability P (nextSize k l j) js
     change ∀ᵐ x ∂μ.prod ν, _
-    filter_upwards [(Measure.quasiMeasurePreserving_fst (μ := μ) (ν := ν)).ae (deletion P l j),
+    filter_upwards [(Measure.quasiMeasurePreserving_fst (μ := μ) (ν := ν)).ae (Lax641446.ScoreHistory.deletion P l j),
       (Measure.quasiMeasurePreserving_snd (μ := μ) (ν := ν)).ae (ih (nextSize k l j))] with x hx ht
     intro old w t
     simp only [List.map_cons,List.sum_cons]
@@ -281,7 +281,7 @@ theorem cumulative (P : Sampler M k) (p : ℝ) (m : ℕ) (hp : 0 < p) (hm : 0 < 
       let μ := batchLaw P l j
       let ν := worldLaw P (nextSize k l j) js
       have pr : IsProbabilityMeasure μ := batch_probability P l j
-      have pr' : IsProbabilityMeasure ν := probability P (nextSize k l j) js
+      have pr' : IsProbabilityMeasure ν := Lax641446.ScoreHistory.probability P (nextSize k l j) js
       let d (x : X) := actual old j x w-primary j x w
       let f (o : Names b (nextSize k l j)) (y : Y) := after o js t y w-start (nextSize k l j) js y w
       let a : ℝ := ((js.take t).map (allocation p m)).sum

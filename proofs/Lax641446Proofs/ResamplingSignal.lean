@@ -63,14 +63,14 @@ theorem mask_distance {n N : ℕ} {Y : Type} [MeasurableSpace Y] (a : Fin n ≃ 
   let pick (z : Bool × Y × Y) := (z.2.1,if z.1=false then z.2.2 else z.2.1)
   let data (z : (Fin N → Bool) × (Fin n → Y) × (Fin n → Y)) := fun i => pick (z.1 (a i),z.2.1 i,z.2.2 i)
   let obs (z : Fin n → Y × Y) := disagree (H (fun i => (z i).1)) (H (fun i => (z i).2))
-  have prob : IsProbabilityMeasure (refresh μ ρ) := (Lax641446Proofs.ScoreResampling.marginals μ ρ h0 h1).1
+  have prob : IsProbabilityMeasure (refresh μ ρ) := (Lax641446.ScoreResampling.marginals μ ρ h0 h1).1
   have hb : B {false}=ENNReal.ofReal ρ := by unfold B; rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]; rfl
   have selected := Lax641446Proofs.ResamplingLaw.select_pair B μ false ρ h0 hb
   have joint : MeasurePreserving data (Q.prod (P.prod P)) (Measure.pi (fun _ : Fin n => refresh μ ρ)) := by
     have mask : MeasurePreserving (fun m : Fin N → Bool => fun i => m (a i)) Q (Measure.pi fun _ : Fin n => B) := by
       change MeasurePreserving _ (pmf (maskLaw N ρ h0 h1)).toMeasure _; rw [bernoulli_pi]; exact relabel a B
-    have xy := Lax641446Proofs.ResamplingLaw.product (fun _ : Fin n => μ) (fun _ => μ)
-    have packs := Lax641446Proofs.ResamplingLaw.product (fun _ : Fin n => B) (fun _ => μ.prod μ)
+    have xy := Lax641446.ResamplingLaw.product (fun _ : Fin n => μ) (fun _ => μ)
+    have packs := Lax641446.ResamplingLaw.product (fun _ : Fin n => B) (fun _ => μ.prod μ)
     exact (measurePreserving_pi _ _ (fun _ : Fin n => selected)).comp (packs.comp (mask.prod xy))
   have left : Measurable (fun z : Fin n → Y × Y => H (fun i => (z i).1)) :=
     mH.comp (measurable_pi_lambda _ fun i => measurable_fst.comp (measurable_pi_apply i))
@@ -105,7 +105,7 @@ private theorem ungroup_law {b n m : ℕ} {h : Fin m → ℕ} (P : Law (Predicat
     cases bit
     · exact measurable_fst.comp (measurable_pi_apply _)
     · exact measurable_snd.comp (measurable_pi_apply _)
-  have pairs := Lax641446Proofs.ResamplingLaw.product (fun _ : Fin n => (pmf P).toMeasure) (fun _ => amplitude)
+  have pairs := Lax641446.ResamplingLaw.product (fun _ : Fin n => (pmf P).toMeasure) (fun _ => amplitude)
   have both := Lax641446Proofs.PrimaryScoreCoordinates.pack_law P e
   refine ⟨mu,?_⟩
   rw [←pairs.map_eq,Measure.map_map mu pairs.measurable]
@@ -172,7 +172,7 @@ theorem lookup {b k d q r m : ℕ} {h : Fin m → ℕ} (C : Lax641446.ScoreKeys.
   have mY : Measurable hRaw := mH.comp (Lax641446Proofs.PrimaryScoreCoordinates.score_m ss e)
   have mJ : Measurable J := mY.comp law.measurable
   have mf : Measurable f := (measurable_of_finite indicator).comp mY
-  have pr : IsProbabilityMeasure (refresh μ ρ) := (Lax641446Proofs.ScoreResampling.marginals μ ρ h0 h1).1
+  have pr : IsProbabilityMeasure (refresh μ ρ) := (Lax641446.ScoreResampling.marginals μ ρ h0 h1).1
   have assess (side : Bool) (z : Fin ss.length → (Predicate b × ℝ) × (Predicate b × ℝ)) :
       Lax641446.ResamplingLaw.pairScore ss side z =
         Lax641446.PrimaryScoreCoordinates.score ss e (ungroup e (fun i => if side then (z i).2 else (z i).1)) := by
@@ -189,13 +189,13 @@ theorem lookup {b k d q r m : ℕ} {h : Fin m → ℕ} (C : Lax641446.ScoreKeys.
       (mJ.comp (measurable_pi_lambda _ fun i => measurable_snd.comp (measurable_pi_apply i)))) _
   have mb : Measurable (Function.uncurry (fun X Y : Score b => disagree (H X) (H Y))) :=
     (measurable_of_finite (Function.uncurry disagree)).comp ((mH.comp measurable_fst).prodMk (mH.comp measurable_snd))
-  have compiled := Lax641446Proofs.ResamplingLaw.comparison C ss hr hd draw fit W _ mb
+  have compiled := Lax641446.ResamplingLaw.comparison C ss hr hd draw fit W _ mb
   dsimp only at compiled
   simp only [dc] at compiled
   change U.raw _ = W*noise (entry P) (slotNumber h) ρ h0 h1 f
   rw [compiled int]
   apply congrArg ((W:ℝ) * ·)
-  rw [show (∫ z, D z ∂Measure.pi (fun _ : Fin ss.length => refresh μ ρ)) = _ from mask_distance a μ ρ h0 h1 J mJ]
+  rw [show (∫ z, D z ∂Measure.pi (fun _ : Fin ss.length => refresh μ ρ)) = _ from Lax641446.ResamplingSignal.mask_distance a μ ρ h0 h1 J mJ]
   unfold noise
   apply congrArg (mean (maskLaw _ ρ h0 h1))
   funext mask

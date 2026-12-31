@@ -63,7 +63,7 @@ its coordinates in order.
 theorem positions (e : Fin q ≃ F) (s n : ℕ) (L : Level K (2^s) n) (D : Atlas F s n L) :
     ∃ num : Positions F s n ≃ Fin (enumerate e s n).length, ∀ i, tuple e s n (num i)=D.tuple i := by
   let xs := enumerate e s n
-  obtain ⟨unique,mem⟩ := listing e s n
+  obtain ⟨unique,mem⟩ := Lax641446.TowerTupleList.listing e s n
   have covers : xs.toFinset = Finset.univ.image (fun i => List.ofFn (D.tuple i)) :=
     mem.trans (D.coverage.symm.trans (by congr 1; exact Subsingleton.elim _ _))
   have find (j : Positions F s n) : ∃ i, xs.get i=List.ofFn (D.tuple j) := by

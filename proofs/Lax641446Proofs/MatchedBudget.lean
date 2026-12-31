@@ -22,7 +22,7 @@ theorem marked_integral (t : Test H M) (P : Sampler M k) {n r : ℕ} (cnt : n+r=
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let E := Lax641446.EmpiricalGradients.event t n r cnt
   let K := vector (M:=M) H h (t.pre.length+1)
-  have pr : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pr : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have me u := Lax641446Proofs.EmpiricalGradients.event_m t P n r cnt u
   have mi u : Integrable ((E u).indicator (fun x => |K x u|)) ρ :=
     ((Lax641446Proofs.GradientChain.vector_regular H P h mh _ u).integrable ρ).abs.indicator (me u)
@@ -59,7 +59,7 @@ theorem payment {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F 
   let J := 2^(endSize Z.calibration.common.queries 0 (pre H j))
   have seq : H.choices.reverse=before H j++S::afterStage H j := by
     simp only [S,before,afterStage,choice,List.getElem_cons_drop,List.take_append_drop]
-  have paid := Lax641446Proofs.FundedHistory.at_stage H _ _ _ seq
+  have paid := Lax641446.FundedHistory.at_stage H _ _ _ seq
   let hp : 0<S.batch := paid.batch_pos
   let t := full M d hp
   let cnt := Lax641446.MatchedBudget.split M d hp
@@ -67,7 +67,7 @@ theorem payment {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F 
   let r := rest H j
   let E := Lax641446.EmpiricalGradients.event t n r cnt
   let V := Lax641446.HistoryVariation.variation H P (pre H j).length (Lax641446.HistoryMarks.active H (pre H j) (stage H j) (post H j) d.split n r cnt) h
-  have mark := Lax641446Proofs.GradientChain.marked H P h mh (pre H j).length E
+  have mark := Lax641446.GradientChain.marked H P h mh (pre H j).length E
   change (∑ u, ∫ x in E u, |vector (M:=M) H h ((pre H j).length+1) x u| ∂Lax641446.FrozenScoreExperiment.law P 0 H.history) ≤ V at mark
   obtain ⟨_,_,cost⟩ := low.stage j none
   have raw : U.T/U.marked J S*V≤U.T*ν := cost
@@ -105,7 +105,7 @@ private theorem ratio_regular (d : Frame H j) (hp : 0<(choice H j).batch) (P : S
   let r := rest H j
   let β := beta M (2^(endSize k 0 (pre H j))) (stage H j).rate
   let frac := fun x => frequency t cnt x (tagMatch m (descriptor d h x))
-  have ms := (Lax641446Proofs.DeletedOrientation.stable d P h mh).1
+  have ms := (Lax641446.DeletedOrientation.stable d P h mh).1
   have bit (i : Fin n) : Measurable (fun x => indicator (tagMatch m (descriptor d h x) (sample t ((i.castAdd r).cast cnt) x))) := by
     let tag := fun x : History H M => (sample t ((i.castAdd r).cast cnt) x).2.1
     have mt : Measurable tag := measurable_fst.comp (measurable_snd.comp (Lax641446Proofs.AmplitudeVariation.sample_m t P _))
@@ -152,11 +152,11 @@ theorem orientation {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
   let P := (Z.tests F).sampler
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let Δ := Z.calibration.delta
-  obtain ⟨hp,pos,mi,bound⟩ := payment Z F h mh ν hn low d
+  obtain ⟨hp,pos,mi,bound⟩ := Lax641446.MatchedBudget.payment Z F h mh ν hn low d
   let t := full M d hp
   let cnt := Lax641446.MatchedBudget.split M d hp
   let β := beta M (2^(endSize Z.calibration.common.queries 0 (pre H j))) (stage H j).rate
-  have pr : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pr : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have ei := (loss_regular H P d h mh).integrable ρ
   refine ⟨hp,fun m => ?_⟩
   have rat := ratio_regular d hp P h mh m pos
@@ -167,7 +167,7 @@ theorem orientation {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix)
     let sgn := fun u : Fin (count _ H.history ((pre H j).length+1)) =>
       direction (d.deleted (M:=M) h x (d.parent (u.cast (congrArg (fun a => count _ H.history (a+1)) d.time))))
     have s_bd u : |sgn u|≤1 := by unfold sgn direction; split <;> norm_num
-    have e := Lax641446Proofs.MatchedGradients.defect t cnt hp h mh x m (descriptor d h x) sgn s_bd pos
+    have e := Lax641446.MatchedGradients.defect t cnt hp h mh x m (descriptor d h x) sgn s_bd pos
     have c := local_cost d h x (pre H j).length d.time
     dsimp only at e
     change _*(frequency t cnt x (tagMatch m (descriptor d h x))/β)≤2*_+2/β*markedMass t cnt h x at e

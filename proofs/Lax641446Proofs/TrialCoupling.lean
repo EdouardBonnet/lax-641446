@@ -96,7 +96,7 @@ theorem trials (r : Relabel M N) (R : Cube b → Cube d → Prop)
     rw [Measure.dirac_prod,Measure.dirac_prod]
     exact CommonDraws.map (CommonDraws.identical _) (measurable_const.prodMk measurable_id)
       (measurable_const.prodMk measurable_id) (fun _ _ e => ⟨h,e⟩)
-  exact CommonDraws.weaken (CommonDraws.pair hp ht) (fun _ _ t => ⟨t.1.1,t.1.2,t.2⟩)
+  exact CommonDraws.weaken (Lax641446.CommonDraws.pair hp ht) (fun _ _ t => ⟨t.1.1,t.1.2,t.2⟩)
 
 end
 end Lax641446Proofs.TrialCoupling

@@ -39,14 +39,14 @@ theorem branch (r : ℕ) (large : 1<r) (n e : ℕ) (t : LaurentSeries K) (ord : 
   let A : ℤ := (r:ℤ)^(n+1)*e
   let f (i : Fin n) := (y i.castSucc)^(u i:ℕ)
   change t^(exponent r n)*(∏ i,f i)∈_
-  apply (Lax641446Proofs.TowerIntegralCriterion.nonnegative _).mpr
+  apply (Lax641446.TowerIntegralCriterion.nonnegative _).mpr
   by_cases Z : t^(exponent r n)*(∏ i,f i)=0
   · simp [Z]
   have nz := mul_ne_zero_iff.mp Z
   have lower (i : Fin n) : -A≤(y i.castSucc).order := by
     apply (abs_le.mp ?_).1
     calc |(y i.castSucc).order| ≤ (r:ℤ)^n*|(rhs r (y (Fin.last n))).order| :=
-           Lax641446Proofs.TowerOrderGrowth.generators r large n y steps i
+           Lax641446.TowerOrderGrowth.generators r large n y steps i
          _ ≤ (r:ℤ)^n*((r:ℤ)*e) := mul_le_mul_of_nonneg_left initial (by positivity)
          _ = A := by simp only [A,pow_succ]; ring
   have term (i : Fin n) : -(A*r)≤(f i).order := by
@@ -92,7 +92,7 @@ private theorem fibre_field {E I : Type} [Field E] [Fintype I] [Algebra (Laurent
   let t := incl K PowerSeries.X
   have ord : (g t).order=Fintype.card I := by
     rw [show (g t).order=_ from scalar_order b φ norm t,
-      show t.order=1 from Lax641446Proofs.TowerNorm.regular _ 1 PowerSeries.order_X,mul_one]
+      show t.order=1 from Lax641446.TowerNorm.regular _ 1 PowerSeries.order_X,mul_one]
   have first : |(rhs r (φ (y (Fin.last n)))).order|≤(r:ℤ)*Fintype.card I := by
     rw [init,show rhs r (φ (algebraMap (LaurentSeries K) E x)) = g (rhs r x) from (map_rhs g r x).symm,
       show (g (rhs r x)).order=_ from scalar_order b φ norm (rhs r x),abs_mul,
@@ -101,10 +101,10 @@ private theorem fibre_field {E I : Type} [Field E] [Fintype I] [Algebra (Laurent
   have jump (i : Fin n) : (φ (y i.castSucc))^r+φ (y i.castSucc)=rhs r (φ (y i.succ)) := by
     rw [←map_pow,←map_add,steps]
     exact map_rhs φ.toRingHom r _
-  apply (Lax641446Proofs.TowerIntegralCriterion.branch b φ coords norm _).mpr
+  apply (Lax641446.TowerIntegralCriterion.branch b φ coords norm _).mpr
   rw [Algebra.smul_def,map_mul,map_prod]
   simp only [map_pow]
-  exact branch r large n (Fintype.card I) (g t) ord (φ ∘ y) jump first u
+  exact Lax641446.TowerMonomialBounds.branch r large n (Fintype.card I) (g t) ord (φ ∘ y) jump first u
 
 private theorem base_bound [CharP K 2] (s : ℕ) (positive : 0<s) (a : Option K)
     (bad : ∀ z, a=some z → z^(2^s)=z) : |(rhs (2^s) (place K a RatFunc.X⁻¹)).order|≤(2^s:ℕ) := by
@@ -114,19 +114,19 @@ private theorem base_bound [CharP K 2] (s : ℕ) (positive : 0<s) (a : Option K)
   cases a with
   | none =>
     rw [show (rhs r (place K none RatFunc.X⁻¹)).order= -1 from
-      (Lax641446Proofs.TowerPoleFiber.places (K:=K) s positive).1]
+      (Lax641446.TowerPoleFiber.places (K:=K) s positive).1]
     simpa only [abs_neg,abs_one] using one
   | some a =>
     by_cases Z : a=0
     · subst a
       have atzero : place K (some 0) RatFunc.X⁻¹=incl K PowerSeries.X := by
-        simpa only [place,map_zero,zero_add] using (Lax641446Proofs.TowerParameter.expansions K 0 0).1
-      obtain ⟨b,_,eq,order,_,_⟩ := Lax641446Proofs.TowerPlaces.small r large
+        simpa only [place,map_zero,zero_add] using (Lax641446.TowerParameter.expansions K 0 0).1
+      obtain ⟨b,_,eq,order,_,_⟩ := Lax641446.TowerPlaces.small r large
         (PowerSeries.X : PowerSeries K) PowerSeries.constantCoeff_X PowerSeries.X_ne_zero
       have deg : b.order=r := by simpa [PowerSeries.order_X] using order
-      rw [atzero,eq,Lax641446Proofs.TowerNorm.regular b r deg,abs_of_nonneg (Int.natCast_nonneg _)]
+      rw [atzero,eq,Lax641446.TowerNorm.regular b r deg,abs_of_nonneg (Int.natCast_nonneg _)]
     · rw [show (rhs r (place K (some a) RatFunc.X⁻¹)).order= -1 from
-        (Lax641446Proofs.TowerPoleFiber.places s positive).2 a (bad a rfl) Z]
+        (Lax641446.TowerPoleFiber.places s positive).2 a (bad a rfl) Z]
       simpa only [abs_neg,abs_one] using one
 
 theorem regular_equiv {A S : Type} [CommRing A] [CommRing S]
@@ -154,11 +154,11 @@ private theorem zero_clears [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<
     subst z
     simp)
   change regular (K:=K) ((incl K PowerSeries.X)^(exponent r n) • g (L.basis u))
-  obtain ⟨D,e,values,_,_⟩ := Lax641446Proofs.TowerZeroFiber.identify s positive n L liftable
+  obtain ⟨D,e,values,_,_⟩ := Lax641446.TowerZeroFiber.identify s positive n L liftable
   apply (regular_equiv e _).mp
   let (j : D.I) := ((algebraMap (LaurentSeries K) (D.E j)).comp (incl K)).toAlgebra
   change IsIntegral (PowerSeries K) _
-  rw [Lax641446Proofs.TowerIntegralCriterion.product D.E]
+  rw [Lax641446.TowerIntegralCriterion.product D.E]
   intro j
   have product : (e (g (L.basis u))) j=∏ l : Fin n, (D.y j l.castSucc)^(u l:ℕ) := by
     rw [L.monomials]
@@ -201,9 +201,9 @@ theorem exceptional [CharP K 2] [IsAlgClosed K] (s : ℕ) (positive : 0<s) (n : 
     exact zero_clears s positive n L liftable u
   · have pole : (rhs r (v RatFunc.X⁻¹)).order= -1 := by
       cases a with
-      | none => exact (Lax641446Proofs.TowerPoleFiber.places (K:=K) s positive).1
-      | some z => exact (Lax641446Proofs.TowerPoleFiber.places s positive).2 z (bad z rfl) (by simpa using zero)
-    obtain ⟨D,e,values,_⟩ := Lax641446Proofs.TowerPoleFiber.identify s positive n L liftable v pole
+      | none => exact (Lax641446.TowerPoleFiber.places (K:=K) s positive).1
+      | some z => exact (Lax641446.TowerPoleFiber.places s positive).2 z (bad z rfl) (by simpa using zero)
+    obtain ⟨D,e,values,_⟩ := Lax641446.TowerPoleFiber.identify s positive n L liftable v pole
     apply (regular_equiv e _).mp
     have product : e (g (L.basis u))=∏ l : Fin n, (D.y l.castSucc)^(u l:ℕ) := by
       rw [L.monomials]

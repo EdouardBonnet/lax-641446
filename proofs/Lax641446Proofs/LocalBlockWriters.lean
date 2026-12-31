@@ -36,11 +36,11 @@ theorem first (hL : Small c L) {p : α → Dense K} (hp : Plain c L p)
   obtain ⟨v,hv,eq⟩ := hp src time (fun p => p.2.isLt)
   apply search hL (fun x i => Dense.coeff (p x) i≠0) _ room
   · intro x
-    rw [TowerPolynomialData.first_degree _ (valid x),←TowerPolynomialData.coefficient]
+    rw [Lax641446.TowerPolynomialData.first_degree _ (valid x),←Lax641446.TowerPolynomialData.coefficient]
     exact Polynomial.coeff_natTrailingDegree_ne_zero.mpr (valid x)
   · intro x i hi
-    rw [TowerPolynomialData.first_degree _ (valid x)] at hi
-    rw [←TowerPolynomialData.coefficient,Polynomial.coeff_eq_zero_of_lt_natTrailingDegree hi]
+    rw [Lax641446.TowerPolynomialData.first_degree _ (valid x)] at hi
+    rw [←Lax641446.TowerPolynomialData.coefficient,Polynomial.coeff_eq_zero_of_lt_natTrailingDegree hi]
     simp
   · exact ⟨_,(hv 0).not,fun x => by rw [eq]⟩
 

@@ -95,7 +95,7 @@ private theorem unit_endpoint (req : Request M) {l : ℕ} (o : Names b l)
 
 private theorem batch_bounds (P : Sampler M k) (l : ℕ) (s : Stage) : ∀ᵐ x ∂batchLaw P l s, ∀ i (o : Names b l) w,
     |(x i).1.2*indicator ((x i).1.1.eval w)|≤1 ∧ |trialScore o (x i) w|≤1 := by
-  have source := Lax641446Proofs.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper
+  have source := Lax641446.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper
   have prob := source.1
   have good := source.2.quasiMeasurePreserving.ae (Lax641446Proofs.ScoreReplacementCost.state_bound M (Lax641446.WidthThreshold.vertical M none) s.rate s.lower s.upper)
   apply ae_all_iff.mpr
@@ -116,14 +116,14 @@ private theorem numeric {js : List Stage} (P : Sampler M k) (pre : List Stage) (
   let D := (pmf (Lax641446.FourCalibration.uniform (Fin J → Bool) inferInstance)).toMeasure
   let F := freshLaw P (mode req)
   let Γ := (μ.prod I).prod (D.prod F)
-  have m := Lax641446Proofs.FrozenScoreExperiment.bounds P 0 js
+  have m := Lax641446.FrozenScoreExperiment.bounds P 0 js
   have pμ : IsProbabilityMeasure μ := m.1
   have pF : IsProbabilityMeasure F := by unfold F freshLaw; infer_instance
-  have p0 := Lax641446Proofs.ScoreHistory.probability P 0 js
+  have p0 := Lax641446.ScoreHistory.probability P 0 js
   have proj : MeasurePreserving (fun z : Draw M k N J js => z.1.1) Γ μ := measurePreserving_fst.comp measurePreserving_fst
   have draw : MeasurePreserving (fun z : Draw M k N J js => z.2.2) Γ F := measurePreserving_snd.comp measurePreserving_snd
   have batch : MeasurePreserving (fun z : Draw M k N J js => pick 0 pre s post z.1.1.2) Γ (batchLaw P l s) :=
-    ((Lax641446Proofs.HistoryMarks.batch_marginal P 0 pre s post).comp measurePreserving_snd).comp proj
+    ((Lax641446.HistoryMarks.batch_marginal P 0 pre s post).comp measurePreserving_snd).comp proj
   have fresh : ∀ᵐ y ∂F, |y.2.1|≤1 := (Measure.quasiMeasurePreserving_snd (μ:=(pmf (P.fresh (mode req))).toMeasure) (ν:=amplitude.prod time)).ae
     ((Measure.quasiMeasurePreserving_fst (μ:=amplitude) (ν:=time)).ae Lax641446Proofs.PrimaryScoreLaw.amplitude_support)
   filter_upwards [proj.quasiMeasurePreserving.ae m.2,batch.quasiMeasurePreserving.ae (batch_bounds P l s),draw.quasiMeasurePreserving.ae fresh] with z hz hbatch hy w
@@ -165,13 +165,13 @@ theorem distribution (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : St
   let Q := Lax641446.ForcedHistory.law H P pre s post eq pos slot req
   have m := rebuilt_m (k:=k) pre s post eq slot req
   have mp : MeasurePreserving _ _ Q := m.measurePreserving _
-  have ws := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have ws := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have fr : IsProbabilityMeasure (freshLaw P (mode req)) := by unfold freshLaw; infer_instance
   have pr : IsProbabilityMeasure (Lax641446.ForcedHistory.trialLaw P H.history req N (2^(endSize k 0 pre)) pos) := by unfold Lax641446.ForcedHistory.trialLaw; infer_instance
   refine ⟨mp,Measure.isProbabilityMeasure_map m.aemeasurable,?_⟩
   have measurable : Measurable (Lax641446.FrozenScoreExperiment.score (M:=M) (k:=k) Fin.elim0 H.history (pre.length+1)) := by
-    have means := (Lax641446Proofs.FundedHistory.stages H).2.2.1
-    have mu := (Lax641446Proofs.ScoreHistory.demand_marginal P 0 H.history).measurable
+    have means := (Lax641446.FundedHistory.stages H).2.2.1
+    have mu := (Lax641446.ScoreHistory.demand_marginal P 0 H.history).measurable
     apply measurable_pi_lambda
     intro w
     have st := (measurable_pi_apply w).comp mu
@@ -196,15 +196,15 @@ theorem comparison_raw (H : Plan U k) (P : Sampler M k) (pre : List Stage) (s : 
       (∀ w, S.raw (fun X Y => |X w-Y w|)≤c*H.radius (j+1)) ∧
       ∀ h : Score b → Bool, Measurable h →
         c*(∫ x, |average H j j h x-average H j (j+1) h x| ∂Q) ≤ S.raw (fun X Y => disagree (h X) (h Y)) := by
-  obtain ⟨_,pr,sup⟩ := distribution H P pre s post eq pos slot req
-  have len := (Lax641446Proofs.FundedHistory.stages H).1
+  obtain ⟨_,pr,sup⟩ := Lax641446.ForcedHistory.distribution H P pre s post eq pos slot req
+  have len := (Lax641446.FundedHistory.stages H).1
   rw [eq,List.length_append,List.length_cons] at len
-  obtain ⟨V,bd,mass,rep,truth,low⟩ := Lax641446Proofs.AdjacentNoise.realized H P pre.length (by omega) _ c a R fit _ sup room
+  obtain ⟨V,bd,mass,rep,truth,low⟩ := Lax641446.AdjacentNoise.realized H P pre.length (by omega) _ c a R fit _ sup room
   refine ⟨V,?_,bd,mass,truth,low⟩
   intro g mg
   apply rep g mg.1
-  have positive := fun i => ((FundedHistory.stages H).2.2.2 i).1
-  have := (HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
+  have positive := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
   exact ScoreIntegrals.integrable _ mg (AdjacentNoise.score_m H P _ _) (AdjacentNoise.score_m H P _ _)
 
 /--

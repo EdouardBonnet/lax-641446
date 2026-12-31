@@ -17,13 +17,13 @@ variable {K : Type} [Field K] [Fintype K] {q s : ℕ} {e : Fin q ≃ K} {μ : �
 
 theorem bound [CharP K 2] (D : Data e s μ) :
     ∃ power : ℕ, ∀ F, bits (pencil D F)≤(2*(3*formulaSize F+1))^power := by
-  obtain ⟨_,m,_,_,_,spec⟩ := TowerSpanWriters.parameters q s D.pos
+  obtain ⟨_,m,_,_,_,spec⟩ := Lax641446.TowerSpanWriters.parameters q s D.pos
   refine ⟨q*(q-2^s)*2^s*(101^2+1),fun F => ?_⟩
   have len : m (encodeFormula F)=(pencil D F).m :=
     (spec F).2.1.trans (TowerTupleWriters.cardinal e s D.pos D.size _).symm
   have pos : 0<(pencil D F).m := Nat.zero_lt_of_lt (Classical.choice (D.nonempty F)).isLt
   have card : Fintype.card K=q := (Fintype.card_congr e.symm).trans (Fintype.card_fin _)
-  apply (TowerTestFamily.positions (pencil D F)).trans
+  apply (Lax641446.TowerTestFamily.positions (pencil D F)).trans
   rw [card,pow_mul _ (q*(q-2^s)*2^s)]
   apply le_trans _ (Nat.pow_le_pow_left (spec F).2.2 _)
   rw [←pow_mul,len]
@@ -65,8 +65,8 @@ def Works [CharP K 2] (D : Data e s μ) (P : ∀ i, Draws (ar K i))
 theorem samplers [CharP K 2] (D : Data e s μ) (small : μ≤1/10^6) :
     ∃ P : ∀ i, Draws (ar K i), ∀ F (h : Marginals F (pencil D F) D.times (labels D F)),
       Works D P F (Lax641446.NumberedTests.system F (pencil D F) D.times (labels D F) small D.bit D.nb h) := by
-  obtain ⟨line,read⟩ := LineSampler.sampler D
-  choose extra sampled using ExtraSampler.sampler D
+  obtain ⟨line,read⟩ := Lax641446.LineSampler.sampler D
+  choose extra sampled using Lax641446.ExtraSampler.sampler D
   let ix := Fintype.equivFin (Kind K)
   let P : ∀ i, Draws (ar K i) :=
     Fin.cases (motive:=fun i => Draws (ar K i)) line (fun i => extra (ix.symm i))
@@ -83,7 +83,7 @@ theorem given [CharP K 2] (D : Data e s μ) (small : μ≤1/10^6) (large : 128�
   obtain ⟨C,all⟩ := ScoreTestParameters.preserving mix (lower r) (upper r) (clip r) lo up.le
     (B:=(Fintype.card Kˣ:ℝ)) (k:=Fintype.card (Kind K)) (power:=power) hm (Works D P) (by
       intro F
-      obtain ⟨h,raw,yes,no⟩ := NumberedTests.correct F (pencil D F) D.times (labels D F)
+      obtain ⟨h,raw,yes,no⟩ := Lax641446.NumberedTests.correct F (pencil D F) D.times (labels D F)
         small large D.bit D.nb
       exact ⟨_,_,read F h,raw,poly F,rfl,rfl,rfl,fun _ => rfl,yes,no⟩)
   obtain ⟨A,rfl⟩ := FormulaSchedule.calibrate r hr C
@@ -114,7 +114,7 @@ theorem build (q : ℕ) (hq : 0<q) (mix : ℝ) (hm : 0<mix) :
   let K := Ground s
   let : Fintype K := Fintype.ofFinite K
   obtain ⟨rate,size,room,budget,spatial,mask,large,times,bit,nb⟩ := h
-  obtain ⟨D⟩ := ComputedTests.build (Fintype.equivFin K).symm s hs size rate μ
+  obtain ⟨D⟩ := Lax641446.ComputedTests.build (Fintype.equivFin K).symm s hs size rate μ
     room budget spatial mask times bit nb
   exact given D (min_le_right _ _) large q hq mix (min_le_left _ _)
 

@@ -82,7 +82,7 @@ theorem determinant (A : Mat I K) : sumDet A = Matrix.det A := by
   have eq : Finset.univ.powerset = (Finset.univ : Finset (Finset I)) := by
     ext t
     simp
-  rw [←full,←twice (images A) Finset.univ]
+  rw [←full,←Lax641446.ClauseSubsetSums.twice (images A) Finset.univ]
   unfold sumDet
   simp only [expand]
   conv => rhs; unfold transform; rw [eq]
@@ -98,7 +98,7 @@ theorem coeff (t : Finset I → K) : coefficients t = transform t := by
     rw [transform,subs,Finset.sum_filter]
     simp [extend,MinorSlack.diag]
   funext s
-  exact (twice (coefficients t) s).symm.trans (congrArg (fun f => transform f s) eq)
+  exact (Lax641446.ClauseSubsetSums.twice (coefficients t) s).symm.trans (congrArg (fun f => transform f s) eq)
 
 /--
 ---
@@ -117,6 +117,6 @@ theorem formula (F : Formula) (address : ℕ → Finset I) (a : Pattern) (A : Ma
   rw [coeff]
   apply Finset.sum_congr rfl
   intro s _
-  exact congrArg (_ * ·) (determinant (I:=↥s) (K:=K) (fun i j => A i j)).symm
+  exact congrArg (_ * ·) (Lax641446.ClauseSubsetSums.determinant (I:=↥s) (K:=K) (fun i j => A i j)).symm
 
 end Lax641446Proofs.ClauseSubsetSums

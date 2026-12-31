@@ -23,7 +23,7 @@ private theorem path_m (M : Tests b) (m : Mode M) (σ : Bool) (w : Assignment b)
 
 private theorem path_cap (M : Tests b) (m : Mode M) (σ : Bool) (w : Assignment b) :
     ∀ᵐ x ∂dataLaw M m, |path M m σ x w| ≤ 1 := by
-  filter_upwards [Lax641446Proofs.ScorePathMenu.oriented M m] with x hx using (hx σ w).2.2.2
+  filter_upwards [Lax641446.ScorePathMenu.oriented M m] with x hx using (hx σ w).2.2.2
 
 private theorem trial_integral (M : Tests b) (J : ℕ) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     (f : Option (Tag M J) × Data b → ℝ) (mf : Measurable f) (hi : ∀ c, Integrable (fun x => f (c,x)) (payload M J c)) :
@@ -103,7 +103,7 @@ theorem state_bound (M : Tests b) (P : Law (Predicate b)) {J : ℕ} (α : ℝ) (
       |update M cell (fun x => z.1.2*indicator (z.1.1 x)) z.2 w| ≤ 1 := by
   let R := (pmf P).toMeasure.prod amplitude
   let Q := trial M J α h0 h1
-  have hQ : IsProbabilityMeasure Q := (Lax641446Proofs.ScorePathMenu.distribution M J α h0 h1).1
+  have hQ : IsProbabilityMeasure Q := (Lax641446.ScorePathMenu.distribution M J α h0 h1).1
   have ha : ∀ᵐ z ∂R, |z.2| ≤ 1 := (Measure.quasiMeasurePreserving_snd (μ := (pmf P).toMeasure) (ν := amplitude)).ae
     Lax641446Proofs.PrimaryScoreLaw.amplitude_support
   have all : ∀ᵐ z ∂Q, ∀ c : Fin J, ∀ w : Assignment b, ∀ a : ℝ, |a| ≤ 1 → |chosen M c w a z| ≤ 1 :=
@@ -175,7 +175,7 @@ theorem slot (M : Tests b) (P : Law (Predicate b)) (J : ℕ) (α : ℝ) (h0 : 0 
   let Q := trial M J α h0 h1
   let d := difference M cell w
   let old (z : Predicate b × ℝ) := z.2*indicator (z.1 w)
-  have qprob : IsProbabilityMeasure Q := (Lax641446Proofs.ScorePathMenu.distribution M J α h0 h1).1
+  have qprob : IsProbabilityMeasure Q := (Lax641446.ScorePathMenu.distribution M J α h0 h1).1
   have bounded : ∀ᵐ z ∂R, |old z| ≤ 1 := by
     filter_upwards [(Measure.quasiMeasurePreserving_snd (μ := (pmf P).toMeasure) (ν := amplitude)).ae
       Lax641446Proofs.PrimaryScoreLaw.amplitude_support] with z hz
@@ -232,13 +232,13 @@ theorem stage (M : Tests b) (P : Law (Predicate b)) (J n : ℕ) (α : ℝ) (h0 :
       4*Real.sqrt (α/(p*m)) := by
   let μ := law M P J α h0 h1
   have prob : IsProbabilityMeasure μ := by
-    have := (Lax641446Proofs.ScorePathMenu.distribution M J α h0 h1).1
+    have := (Lax641446.ScorePathMenu.distribution M J α h0 h1).1
     dsimp [μ,law]
     infer_instance
   let d := difference M cell w
   let Q := Measure.pi (fun _ : Fin n => μ)
   let D (x : Fin n → State M J) := ∑ i, d (x i)
-  obtain ⟨lp,zero,sec⟩ := slot M P J α h0 h1 cell w
+  obtain ⟨lp,zero,sec⟩ := Lax641446.ScoreReplacementCost.slot M P J α h0 h1 cell w
   have part (i : Fin n) := lp.comp_measurePreserving (measurePreserving_eval (fun _ : Fin n => μ) i)
   have total : MemLp D 2 Q := memLp_finsetSum Finset.univ (fun i _ => part i)
   have mean0 : (∫ x, D x ∂Q) = 0 := by

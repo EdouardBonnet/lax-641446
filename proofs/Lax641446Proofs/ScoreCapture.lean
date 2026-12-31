@@ -17,8 +17,8 @@ private theorem local_energy (F : Finset (Slot h)) (i : Slot h) (f : ((i : Coord
       ∑ s : Finset (Coord h), (if hit F i s then 1 else 0)*mass μ f s := by
   have inc : present F i ⊆ both F i := Finset.subset_insert _ _
   have form (S : Finset (Coord h)) : S.powerset = Finset.univ.filter (· ⊆ S) := by ext; simp
-  rw [Lax641446Proofs.ScoreMarginals.increment μ _ _ inc f mf C cap,
-    Lax641446Proofs.ScoreMarginals.energy μ _ f mf C cap,Lax641446Proofs.ScoreMarginals.energy μ _ f mf C cap,
+  rw [Lax641446.ScoreMarginals.increment μ _ _ inc f mf C cap,
+    Lax641446.ScoreMarginals.energy μ _ f mf C cap,Lax641446.ScoreMarginals.energy μ _ f mf C cap,
     form,form,Finset.sum_filter,Finset.sum_filter,←Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro s _
@@ -76,7 +76,7 @@ private theorem distinguish (k : ℕ) (room : ∀ j, 2*k ≤ h j) (s : Finset (C
     have le := Finset.single_le_sum (f := fun j => (on j).card+(off j).card) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)
     rw [total] at le
     exact (Nat.mul_le_mul_left 2 (le.trans size)).trans (room j)
-  have pre := Lax641446Proofs.ScoreFreezing.capture h on off separate small
+  have pre := Lax641446.ScoreFreezing.capture h on off separate small
   rw [total] at pre
   refine (pow_le_pow_of_le_one (by norm_num : (0:ℝ) ≤ 1/4) (by norm_num) size).trans (pre.trans ?_)
   apply mean_mono
@@ -121,7 +121,7 @@ one distinguished contribution per component gives the lower bound.
 theorem signal (k : ℕ) (room : ∀ j, 2*k ≤ h j)
     (f : ((i : Coord h) → X i) → ℝ) (mf : Measurable f) (C : ℝ) (cap : ∀ x, |f x| ≤ C) :
     (1/4:ℝ)^k*(∑ s : Finset (Coord h) with active k s, mass μ f s) ≤ captured μ f := by
-  rw [projection μ f mf C cap,Finset.sum_filter,Finset.mul_sum]
+  rw [Lax641446.ScoreCapture.projection μ f mf C cap,Finset.sum_filter,Finset.mul_sum]
   apply Finset.sum_le_sum
   intro s _
   have nn : 0 ≤ mass μ f s := integral_nonneg fun _ => sq_nonneg _
@@ -149,7 +149,7 @@ theorem from_noise (k : ℕ) (room : ∀ j, 2*k ≤ h j)
     (resampling : noise μ (slotNumber h) ρ h0 h1 f ≤ ν/16) :
     (1/4:ℝ)^(k+2)*ν ≤ captured μ f := by
   let e := mass μ f
-  have high := (Lax641446Proofs.ScoreNoiseSpectrum.tail μ (slotNumber h) ρ h0 h1 k large f mf C cap).trans resampling
+  have high := (Lax641446.ScoreNoiseSpectrum.tail μ (slotNumber h) ρ h0 h1 k large f mf C cap).trans resampling
   have degree (s : Finset (Coord h)) : (s.image (slotNumber h)).card = (s.image Prod.fst).card := by
     change (s.image (Fintype.equivFin (Slot h) ∘ Prod.fst)).card = _
     rw [← Finset.image_image,Finset.card_image_of_injective _ (Fintype.equivFin _).injective]
@@ -157,7 +157,7 @@ theorem from_noise (k : ℕ) (room : ∀ j, 2*k ≤ h j)
   have full (x : (i : Coord h) → X i) : reveal μ Finset.univ f x = f x := by
     have sp (y : (i : Coord h) → X i) : splice Finset.univ x y = x := by funext i; simp [splice]
     simp [reveal,sp]
-  have all := Lax641446Proofs.ScoreMarginals.energy μ Finset.univ f mf C cap
+  have all := Lax641446.ScoreMarginals.energy μ Finset.univ f mf C cap
   simp only [full,Finset.powerset_univ] at all
   have noamp (s : Finset (Coord h)) : s ⊆ presentations h ↔ ¬ ∃ i, (i,true) ∈ s := by
     constructor
@@ -169,7 +169,7 @@ theorem from_noise (k : ℕ) (room : ∀ j, 2*k ≤ h j)
       · simp [presentations]
       · exact False.elim (none ⟨i,hc⟩)
   have forms : (presentations h).powerset = Finset.univ.filter (· ⊆ presentations h) := by ext; simp
-  rw [all,Lax641446Proofs.ScoreMarginals.energy μ _ f mf C cap,forms,Finset.sum_filter,←Finset.sum_sub_distrib] at erasure
+  rw [all,Lax641446.ScoreMarginals.energy μ _ f mf C cap,forms,Finset.sum_filter,←Finset.sum_sub_distrib] at erasure
   have diff : (∑ s : Finset (Coord h), (e s - (if s ⊆ presentations h then e s else 0))) ≤
       (∑ s : Finset (Coord h) with active k s, e s) + (∑ s : Finset (Coord h) with k < (s.image Prod.fst).card, e s) := by
     rw [Finset.sum_filter,Finset.sum_filter,←Finset.sum_add_distrib]
@@ -179,7 +179,7 @@ theorem from_noise (k : ℕ) (room : ∀ j, 2*k ≤ h j)
     by_cases yes : ∃ i, (i,true) ∈ s <;> by_cases small : (s.image Prod.fst).card ≤ k <;>
       simp [active,noamp,yes,small,lt_iff_not_ge,nn]
   have total := erasure.trans diff
-  have captured_bound := signal μ k room f mf C cap
+  have captured_bound := Lax641446.ScoreCapture.signal μ k room f mf C cap
   apply le_trans _ captured_bound
   rw [pow_add]
   have lower : ν/16 ≤ ∑ s : Finset (Coord h) with active k s, e s := by linarith only [total,high,positive]

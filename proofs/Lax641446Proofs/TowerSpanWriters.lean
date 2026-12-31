@@ -55,8 +55,8 @@ private theorem fromDim (q s : ℕ) (pos : 0<s)
   have h := spec F
   dsimp only
   rw [h]
-  exact ⟨rfl,rfl,(vectors q s _ pos (FormulaAddresses.size F).1).trans
-    (Nat.pow_le_pow_left (FormulaAddresses.size F).2 _)⟩
+  exact ⟨rfl,rfl,(vectors q s _ pos (Lax641446.FormulaAddresses.size F).1).trans
+    (Nat.pow_le_pow_left (Lax641446.FormulaAddresses.size F).2 _)⟩
 
 /--
 ---
@@ -106,9 +106,9 @@ theorem labels {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q :
         ∃ out : BitString → ℕ, Polytime id unary out ∧
           ∀ z F, src z=encodeFormula F → ∀ A : span (compute e s (width F)),
             (∀ i j : Fin (width F), A.val i j=M z i j) → out z=(num F A).val := by
-  obtain ⟨d,m,hd,hm,hq,spec⟩ := parameters q s pos
+  obtain ⟨d,m,hd,hm,hq,spec⟩ := Lax641446.TowerSpanWriters.parameters q s pos
   let n := fun z => Lax641446.SpanWriters.size e (d z) (m z) (p z)
-  have hn : Polytime id unary n := (SpanWriters.machines e d m p p hd hm hq hp hp).1
+  have hn : Polytime id unary n := (Lax641446.SpanWriters.machines e d m p p hd hm hq hp hp).1
   have card : Fintype.card K=q := (Fintype.card_congr e.symm).trans (Fintype.card_fin _)
   have each (F : Formula) :
       ∃ num : span (compute e s (width F)) ≃ Fin (n (encodeFormula F)),
@@ -116,9 +116,9 @@ theorem labels {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q :
         (∀ i j : Fin (width F), A.val i j=M i j) →
         (num A).val=label e (d (encodeFormula F)) (m (encodeFormula F)) (p (encodeFormula F)) M := by
     have hm' : m (encodeFormula F)=sizeOfList e s (width F) := by
-      obtain ⟨nd,ls⟩ := TowerTupleList.listing e s (level s (width F))
+      obtain ⟨nd,ls⟩ := Lax641446.TowerTupleList.listing e s (level s (width F))
       rw [(spec F).2.1,sizeOfList,←List.toFinset_card_of_nodup nd,ls,
-        TowerPoints.count K s pos (card.trans size),card]
+        Lax641446.TowerPoints.count K s pos (card.trans size),card]
       rfl
     have he : Lax641446.SpanWriters.size e (width F) (sizeOfList e s (width F)) (p (encodeFormula F)) = n (encodeFormula F) := by
       dsimp only [n]
@@ -126,7 +126,7 @@ theorem labels {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q :
     have eq : (fun t : Fin (sizeOfList e s (width F)) =>
         fun i : Fin (width F) => p (encodeFormula F) t i) = compute e s (width F) :=
       funext fun t => funext (columns F t)
-    have res := SpanWriters.numbering e (width F) (sizeOfList e s (width F)) (p (encodeFormula F))
+    have res := Lax641446.SpanWriters.numbering e (width F) (sizeOfList e s (width F)) (p (encodeFormula F))
     let P := fun u : Fin (sizeOfList e s (width F)) → Fin (width F) → K =>
       ∃ num : span u ≃ Fin (Lax641446.SpanWriters.size e (width F)
         (sizeOfList e s (width F)) (p (encodeFormula F))),
@@ -141,7 +141,7 @@ theorem labels {K : Type} [Field K] [DecidableEq K] [Fintype K] [CharP K 2] {q :
   intro src source M hM
   obtain ⟨g,hg,eq⟩ := extend source
   have hs : src ∈ FP := mem_FP_of_eq hg eq
-  have run := (SpanWriters.machines e (d ∘ src) (m ∘ src) (p ∘ src) M
+  have run := (Lax641446.SpanWriters.machines e (d ∘ src) (m ∘ src) (p ∘ src) M
     (machine_of_unary ((unary_of_machine hd).comp hs))
     (machine_of_unary ((unary_of_machine hm).comp hs))
     (machine_of_unary ((unary_of_machine hq).comp hs)) (pull hp hs) hM).2

@@ -23,8 +23,8 @@ private theorem inserted (old : Names b l) (pre : List Stage) (s : Stage) (post 
       (B+(deleted old pre s post 0 cnt i (x,r)).1) w + contribution old pre s post a.1 z w := by
   let a := Lax641446.CoarseBackground.separate l pre s post (x,r)
   let y := install l pre s post (i.cast cnt) z x
-  have eq := Lax641446Proofs.CoarseBackground.lookup old pre s post B (y,r)
-  have upd := Lax641446Proofs.ExteriorCoordinates.separate l pre s post (i.cast cnt) z x r
+  have eq := Lax641446.CoarseBackground.lookup old pre s post B (y,r)
+  have upd := Lax641446.ExteriorCoordinates.separate l pre s post (i.cast cnt) z x r
   change Lax641446.CoarseBackground.separate l pre s post (y,r)=(a.1,Function.update a.2 (i.cast cnt) z) at upd
   rw [upd] at eq
   dsimp only at eq
@@ -94,16 +94,16 @@ theorem state_at_m (D : Test H M) (P : Sampler M k) (σ : History H M → Descri
   let take := fun z : History H M × Noise k 0 H.history =>
     ((D.split ▸ z.1.2,D.split ▸ z.2) : World M k 0 (D.pre++D.stage::D.post) × Noise k 0 (D.pre++D.stage::D.post))
   let parts := Lax641446.CoarseBackground.separate (M:=M) (k:=k) 0 D.pre D.stage D.post
-  have times : ∀ t, 0<H.radius t := fun t => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 t).1
+  have times : ∀ t, 0<H.radius t := fun t => ((Lax641446.FundedHistory.stages H).2.2.2 t).1
   have mt : Measurable take := (Lax641446Proofs.SharedLookupKernel.cast_law P _ _ D.split H.radius).measurable.comp
     ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
-  have mp : Measurable parts := (Lax641446Proofs.CoarseBackground.independent P 0 D.pre D.stage D.post H.radius times).measurable
-  have mm := (Lax641446Proofs.CoarseBackground.marginal P Fin.elim0 D.pre D.stage D.post 0 H.radius times (D.stage.count-1)
+  have mp : Measurable parts := (Lax641446.CoarseBackground.independent P 0 D.pre D.stage D.post H.radius times).measurable
+  have mm := (Lax641446.CoarseBackground.marginal P Fin.elim0 D.pre D.stage D.post 0 H.radius times (D.stage.count-1)
     (population D i) ((D.slot i).cast (population D i).symm)).measurable
   have old : Measurable (fun z => ending Fin.elim0 D.pre (parts (take z)).1.1.1) :=
     (Lax641446Proofs.CumulativeComparison.end_m (M:=M) (k:=k) Fin.elim0 D.pre).comp
       (measurable_fst.comp (measurable_fst.comp (measurable_fst.comp (mp.comp mt))))
-  have frozen := (Lax641446Proofs.ScoreHistory.demand_marginal P 0 H.history).measurable
+  have frozen := (Lax641446.ScoreHistory.demand_marginal P 0 H.history).measurable
   refine (Measurable.add (frozen.comp (measurable_fst.comp measurable_fst)) (measurable_fst.comp (mm.comp mt))).prodMk ?_
   apply measurable_pi_lambda
   intro w
@@ -154,19 +154,19 @@ theorem marginal (D : Test H M) (P : Sampler M k) (σ : History H M → Descript
   let κ := backgroundLaw D P x
   let B := frozenScore H.history x
   let Ψ := fun (i : Fin D.count) (z : History H M × Noise k 0 H.history) => (state D σ i z.1 z.2).1
-  obtain ⟨pμ,active,freeze⟩ := Lax641446Proofs.ExteriorHistories.history H P x
+  obtain ⟨pμ,active,freeze⟩ := Lax641446.ExteriorHistories.history H P x
   have mupr : IsProbabilityMeasure μ := pμ
-  have times : ∀ t, 0<H.radius t := fun t => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 t).1
-  have pτ : IsProbabilityMeasure τ := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius times).1
+  have times : ∀ t, 0<H.radius t := fun t => ((Lax641446.FundedHistory.stages H).2.2.2 t).1
+  have pτ : IsProbabilityMeasure τ := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius times).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
-  have slot : IsProbabilityMeasure (slotLaw P 0 D.pre D.stage) := (Lax641446Proofs.PresentedTrials.distribution P _ _ _ _).1
+  have slot : IsProbabilityMeasure (slotLaw P 0 D.pre D.stage) := (Lax641446.PresentedTrials.distribution P _ _ _ _).1
   have pκ : IsProbabilityMeasure κ := Lax641446Proofs.CoarseBackground.kernel_probability P Fin.elim0 D.pre D.stage D.post B H.radius times (D.stage.count-1)
   have proj := (Lax641446Proofs.SharedLookupKernel.cast_law P _ _ D.split H.radius).comp (active.prod (MeasurePreserving.id τ))
   have at_i (i : Fin D.count) : MeasurePreserving (Ψ i) (μ.prod τ) κ := by
     let cnt := population D i
     let id := (D.slot i).cast cnt.symm
     let F := fun z : History H M × Noise k 0 H.history => (deleted Fin.elim0 D.pre D.stage D.post B cnt id (D.split ▸ z.1.2,D.split ▸ z.2)).1
-    have del := Lax641446Proofs.CoarseBackground.marginal P Fin.elim0 D.pre D.stage D.post B H.radius times (D.stage.count-1) cnt id
+    have del := Lax641446.CoarseBackground.marginal P Fin.elim0 D.pre D.stage D.post B H.radius times (D.stage.count-1) cnt id
     have mp : MeasurePreserving F (μ.prod τ) κ :=
       (measurePreserving_fst (μ:=κ) (ν:=slotLaw P 0 D.pre D.stage)).comp (del.comp proj)
     have agree (z : History H M × Noise k 0 H.history) (hz : start 0 H.history z.1.1=B) : Ψ i z=F z := by

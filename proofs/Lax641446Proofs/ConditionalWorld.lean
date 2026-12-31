@@ -38,7 +38,7 @@ instance pairProb (js : List Stage) (z : Seed V (Places js ⊕ Places js) F) :
 
 theorem slot [Fintype I] (P : Sampler M k) (h : Correct F V ix P) (l : ℕ) (j : Stage) :
     sampleLaw P (2^l) j.rate j.lower j.upper=mix (single F V ix l j) := by
-  have mixSlot := ConditionalSlot.sample P (2^l) j.rate j.lower j.upper (V.n none F)
+  have mixSlot := Lax641446.ConditionalSlot.sample P (2^l) j.rate j.lower j.upper (V.n none F)
     (fun i => V.n (some i) F) (V.pos none F) (fun i => V.pos (some i) F) ix
     (fun t => V.draw none F t false)
     (fun i t => (V.draw (some i) F t false,V.draw (some i) F t true)) h.1 h.2
@@ -50,7 +50,7 @@ theorem batch [Fintype I] (P : Sampler M k) (h : Correct F V ix P) (l : ℕ) (j 
       Measure.pi fun i => single F V ix l j (z i)) := by
   unfold batchLaw
   simp only [slot F V ix P h l j]
-  exact UniformMixtures.pi (fun _ : Fin j.count => single F V ix l j)
+  exact Lax641446.UniformMixtures.pi (fun _ : Fin j.count => single F V ix l j)
 
 /--
 ---
@@ -69,7 +69,7 @@ theorem average [Fintype I] (P : Sampler M k) (h : Correct F V ix P)
     rw [worldLaw]
     exact (UniformMixtures.const (I:=Seed V (Places []) F) (Measure.dirac ())).symm
   | cons j js ih =>
-    rw [worldLaw,batch F V ix P h,ih,UniformMixtures.prod]
+    rw [worldLaw,batch F V ix P h,ih,Lax641446.UniformMixtures.prod]
     let e : Seed V (Places (j::js)) F ≃ Seed V (Fin j.count) F × Seed V (Places js) F :=
       Equiv.sumArrowEquivProdArrow (Fin j.count) (Places js) (Row V F)
     exact UniformMixtures.reindex e.symm (world F V ix l (j::js))
@@ -85,7 +85,7 @@ randomness after the program seeds have been fixed.
 -/
 theorem frozen [Fintype I] (P : Sampler M k) (h : Correct F V ix P) (js : List Stage) :
     Lax641446.FrozenScoreExperiment.law P 0 js = mix (history F V ix js) := by
-  rw [Lax641446.FrozenScoreExperiment.law,average F V ix P h,UniformMixtures.prod]
+  rw [Lax641446.FrozenScoreExperiment.law,Lax641446.ConditionalWorld.average F V ix P h,Lax641446.UniformMixtures.prod]
   exact UniformMixtures.reindex (Equiv.sumArrowEquivProdArrow (Places js) (Places js)
     (Row V F)).symm (history F V ix js)
 

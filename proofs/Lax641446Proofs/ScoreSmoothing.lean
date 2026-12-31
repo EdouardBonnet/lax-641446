@@ -120,7 +120,7 @@ endpoint values for a locally integrable lookup.
 theorem endpoints (ξ : ℝ) (pos : 0<ξ) (h : ℝ → ℝ) (localInt : LocallyIntegrable h volume)
     (x : ℝ) : HasDerivAt (smooth ξ h)
     (∫ b in 0..ξ, -densitySlope ξ b*(h (x+b)-h (x-b))) x := by
-  obtain ⟨cd,compact,der,_,_,_⟩ := Lax641446Proofs.ScoreSmoothing.kernel ξ pos
+  obtain ⟨cd,compact,der,_,_,_⟩ := Lax641446.ScoreSmoothing.kernel ξ pos
   let L := ContinuousLinearMap.mul ℝ ℝ
   have eq : smooth ξ h = density ξ ⋆[L,volume] h := by
     funext x; change (∫ b, density ξ b*h (x+b))=∫ b, density ξ b*h (x-b)
@@ -153,7 +153,7 @@ bounds its magnitude by the comparison with absolute endpoint costs.
 -/
 theorem variation (ξ : ℝ) (pos : 0 < ξ) (h : ℝ → ℝ) (localInt : LocallyIntegrable h volume) (x : ℝ) :
     |deriv (smooth ξ h) x| ≤ endpointCost ξ h x := by
-  rw [(Lax641446Proofs.ScoreSmoothing.endpoints ξ pos h localInt x).deriv]
+  rw [(Lax641446.ScoreSmoothing.endpoints ξ pos h localInt x).deriv]
   refine (intervalIntegral.abs_integral_le_integral_abs pos.le).trans_eq ?_
   apply intervalIntegral.integral_congr
   intro b hb
@@ -172,7 +172,7 @@ positive displacement. Every other coordinate stays constant.
 theorem truth (ξ : ℝ) (pos : 0 < ξ) (z : ℝ) : endpointCost ξ (fun y => y) z = 1 ∧
     ∀ c : ℝ, endpointCost ξ (fun _ => c) z = 0 := by
   refine ⟨?_,fun c => by simp [endpointCost]⟩
-  refine Eq.trans ?_ (Lax641446Proofs.ScoreSmoothing.kernel ξ pos).2.2.2.2.2
+  refine Eq.trans ?_ (Lax641446.ScoreSmoothing.kernel ξ pos).2.2.2.2.2
   apply intervalIntegral.integral_congr
   intro b hb
   rw [uIcc_of_le pos.le] at hb

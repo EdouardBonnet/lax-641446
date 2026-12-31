@@ -153,7 +153,7 @@ theorem demand_law (P : Law (Predicate b)) (ss : List ℝ) (e : Slot h ≃ Fin s
   have good : Regular F := ⟨mf,C,cap⟩
   rw [unpacked P e _ (good.comp (score_m ss e))]
   simp only [score,pack,Equiv.apply_symm_apply,amplitudes ss _ F good,predicate_average]
-  simpa [mixed] using Lax641446Proofs.ScoreErasureProduct.law P ss F mf C cap 0
+  simpa [mixed] using Lax641446.ScoreErasureProduct.law P ss F mf C cap 0
 
 /--
 ---
@@ -200,9 +200,9 @@ theorem amplitude_signal (P : Law (Predicate b)) (ss : List ℝ) (e : Slot h ≃
   have cap (y) : |F y| ≤ 1 := by cases hy : H y <;> simp [F,hy,Lax641446.FiniteWeights.indicator]
   have reg : Regular f := good.comp (score_m ss e)
   have ident (y) : (F y)^2 = F y := by cases hy : H y <;> simp [F,hy,Lax641446.FiniteWeights.indicator]
-  have law := demand_law P ss e F good.1 1 cap
+  have law := Lax641446.PrimaryScoreCoordinates.demand_law P ss e F good.1 1 cap
   have sq : (∫ v, (f v)^2 ∂Measure.pi μ) = m := by simpa only [f,ident] using law
-  have := (Lax641446Proofs.PrimaryScoreLaw.probability P ss).1
+  have := (Lax641446.PrimaryScoreLaw.probability P ss).1
   have m0 : 0 ≤ m := integral_nonneg (fun y => by cases hy : H y <;> simp [F,hy,Lax641446.FiniteWeights.indicator])
   have m1 : m ≤ 1 := by
     have bound := norm_integral_le_of_norm_le_const (μ := demand P ss) (f := F)
@@ -212,21 +212,21 @@ theorem amplitude_signal (P : Law (Predicate b)) (ss : List ℝ) (e : Slot h ≃
       _ ≤ 1 := by simpa [m] using bound
   let g (r : Fin ss.length → Predicate b) := conditioned ss r F 0
   have center : mean (prior P ss.length) g = m := by
-    simpa [g,m,mixed] using Lax641446Proofs.ScoreErasureProduct.law P ss F good.1 1 cap 0
+    simpa [g,m,mixed] using Lax641446.ScoreErasureProduct.law P ss F good.1 1 cap 0
   have conditional_sq : (∫ v, (reveal μ (presentations h) f v)^2 ∂Measure.pi μ) =
       mean (prior P ss.length) (fun r => (g r)^2) := by
     have gr := (Lax641446Proofs.ScoreMarginals.regular_reveal μ (presentations h) reg).sq
     rw [unpacked P e _ gr]
     have point (r a) : reveal μ (presentations h) f (pack e (r,a)) = g r := by
-      rw [conditional P ss e F good.1 1 cap]
+      rw [Lax641446.PrimaryScoreCoordinates.conditional P ss e F good.1 1 cap]
       simp [pack,g]
     simp [point,predicate_average]
   change noise μ (slotNumber h) ρ h0 h1 f ≤ (m*(1-m))/16 → _
   intro noise_bound
-  apply Lax641446Proofs.ScoreCapture.from_noise μ k room ρ h0 h1 large f reg.1 1 (fun v => cap (score ss e v))
+  apply Lax641446.ScoreCapture.from_noise μ k room ρ h0 h1 large f reg.1 1 (fun v => cap (score ss e v))
     (m*(1-m)) (mul_nonneg m0 (sub_nonneg.mpr m1)) _ noise_bound
   rw [sq,conditional_sq]
-  have er := Lax641446Proofs.ScoreErasureProduct.contraction P ss F good.1 1 cap 0
+  have er := Lax641446.ScoreErasureProduct.contraction P ss F good.1 1 cap 0
   simp only [zero_add,ident] at er
   change 2*(mean (prior P ss.length) (fun r => (g r)^2)-(mean (prior P ss.length) g)^2) ≤ m-m^2 at er
   rw [center] at er

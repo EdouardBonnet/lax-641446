@@ -28,7 +28,7 @@ theorem project [DecidableEq I] (n : I → ℕ) (hn : ∀ i, 0<n i) (i : I) (μ 
 
 theorem fixed (μ : I → Measure X) [∀ i, IsFiniteMeasure (μ i)] (ν : Measure Y)
     [IsFiniteMeasure ν] : (mix μ).prod ν = mix (fun i => (μ i).prod ν) := by
-  have h := UniformMixtures.prod μ (fun _ : Unit => ν)
+  have h := Lax641446.UniformMixtures.prod μ (fun _ : Unit => ν)
   rw [UniformMixtures.const] at h
   exact h.trans (fst (fun i => (μ i).prod ν))
 
@@ -115,7 +115,7 @@ theorem sample (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0≤α) (h1 : α≤1
     apply Finset.sum_congr rfl
     intro c _
     rw [fl,UniformMixtures.map _ (f:=fun y : Fresh b k => (c,y)) (measurable_const.prodMk measurable_id)]
-  rw [sampleLaw,tl,←primary,atomic hd,fixed,UniformMixtures.prod]
+  rw [sampleLaw,tl,←primary,atomic hd,fixed,Lax641446.UniformMixtures.prod]
   rfl
 
 end

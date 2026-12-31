@@ -14,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false
 theorem left {I X Y : Type} [Fintype I] [MeasurableSpace X] [MeasurableSpace Y]
     (μ : Measure X) [IsFiniteMeasure μ] (ν : I → Measure Y) [∀ i, IsFiniteMeasure (ν i)] :
     μ.prod (mix ν) = mix (fun i => μ.prod (ν i)) := by
-  have h := UniformMixtures.prod (fun _ : Unit => μ) ν
+  have h := Lax641446.UniformMixtures.prod (fun _ : Unit => μ) ν
   rw [UniformMixtures.const] at h
   apply h.trans
   apply (UniformMixtures.reindex (Equiv.prodComm Unit I) (fun p => μ.prod (ν p.1))).trans
@@ -52,10 +52,10 @@ theorem original [Fintype I] (P : Sampler M k) (h : Correct F V ix P) :
     Lax641446.CumulativeComparison.law H P = mix (main F V ix H) := by
   let : Nonempty (Row V F) := ⟨fun i => ⟨0,V.pos i F⟩⟩
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius
-  have positive := fun i => ((FundedHistory.stages H).2.2.2 i).1
-  have : IsProbabilityMeasure η := (HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
+  have positive := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
   change (Lax641446.FrozenScoreExperiment.law P 0 H.history).prod η = _
-  rw [ConditionalWorld.frozen F V ix P h,ConditionalSlot.fixed]
+  rw [Lax641446.ConditionalWorld.frozen F V ix P h,ConditionalSlot.fixed]
   exact (ConditionalSlot.fst (J:=Row V F) (fun z => (history F V ix H.history z).prod η)).symm.trans
     (UniformMixtures.reindex (split F V H.history).symm (main F V ix H))
 
@@ -72,9 +72,9 @@ theorem rebuilt [Fintype I] (P : Sampler M k) (h : Correct F V ix P)
     (pre : List Stage) (s : Stage) (post : List Stage) (eq : H.history=pre++s::post)
     {N : ℕ} (pos : 0<N) (slot : Fin N → Fin s.count) (req : Request M) :
     law H P pre s post eq pos slot req = mix (forced F V ix H pre s post eq pos slot req) := by
-  have mr := (ForcedHistory.distribution H P pre s post eq pos slot req).1.measurable
-  rw [law,Lax641446.ForcedHistory.trialLaw,ConditionalWorld.frozen F V ix P h,
-    reserveLaw F V ix P h,ConditionalSlot.fixed,left,UniformMixtures.prod,UniformMixtures.map _ mr]
+  have mr := (Lax641446.ForcedHistory.distribution H P pre s post eq pos slot req).1.measurable
+  rw [law,Lax641446.ForcedHistory.trialLaw,Lax641446.ConditionalWorld.frozen F V ix P h,
+    reserveLaw F V ix P h,ConditionalSlot.fixed,left,Lax641446.UniformMixtures.prod,UniformMixtures.map _ mr]
   exact UniformMixtures.reindex (split F V H.history).symm (forced F V ix H pre s post eq pos slot req)
 
 end

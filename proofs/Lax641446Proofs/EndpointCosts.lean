@@ -28,7 +28,7 @@ theorem expense_range (D : Test H M) (P : Sampler M k) (σ : History H M → Des
       ∀ x a b, 0≤expense D P σ h x a b ∧ expense D P σ h x a b≤1 := by
   obtain ⟨md,bd⟩ := drop_range D P σ ms h mh
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
-  have r := Lax641446Proofs.ExteriorIntegration.parameter H P D.indexLaw _ md 1
+  have r := Lax641446.ExteriorIntegration.parameter H P D.indexLaw _ md 1
     (fun z => (abs_of_nonneg (bd z.1.1 z.1.2 z.2).1).le.trans (bd ..).2)
   exact ⟨r.1,fun x a b => ⟨integral_nonneg (fun y => (bd a b y).1),(le_abs_self _).trans (r.2 x (a,b))⟩⟩
 
@@ -62,9 +62,9 @@ theorem mean (D : Test H M) (P : Sampler M k) (σ : History H M → Descriptor D
   let F := fun z : (History H M × Fin D.count) × Data b => drop D σ h (choose m false z.2) (choose m true z.2) z.1
   let G := fun z : History H M × (Fin D.count × Data b) => F ((z.1,z.2.1),z.2.2)
   have pγ : IsProbabilityMeasure γ := by unfold γ dataLaw; infer_instance
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
-  have pm (x) : IsProbabilityMeasure (μ x) := (Lax641446Proofs.ExteriorHistories.history H P x).1
+  have pm (x) : IsProbabilityMeasure (μ x) := (Lax641446.ExteriorHistories.history H P x).1
   have ch := fun side => Lax641446Proofs.SignedLookups.choice_m m side
   obtain ⟨me,be⟩ := expense_range D P σ ms h mh
   obtain ⟨md,bd⟩ := drop_range D P σ ms h mh
@@ -82,13 +82,13 @@ theorem mean (D : Test H M) (P : Sampler M k) (σ : History H M → Descriptor D
   have one (x) : cost D P σ h m x=∫ z, G z ∂(μ x).prod (D.indexLaw.prod γ) :=
     (integral_prod_symm F (rf.integrable ((μ x).prod D.indexLaw |>.prod γ))).symm.trans (regroup (μ x))
   simp_rw [one]
-  rw [Lax641446Proofs.ExteriorIntegration.mean H P (D.indexLaw.prod γ) G rG.1 rG.2.choose rG.2.choose_spec,←regroup ρ]
+  rw [Lax641446.ExteriorIntegration.mean H P (D.indexLaw.prod γ) G rG.1 rG.2.choose rG.2.choose_spec,←regroup ρ]
   have push := (MeasurePreserving.id (ρ.prod D.indexLaw)).prod (semantic_law P m)
   rw [←Lax641446Proofs.PrimaryPresentations.pushed push F mF]
   apply integral_congr_ae
   filter_upwards with x
-  have eq0 := Lax641446Proofs.SignedLookups.endpoint D m σ h x false
-  have eq1 := Lax641446Proofs.SignedLookups.endpoint D m σ h x true
+  have eq0 := Lax641446.SignedLookups.endpoint D m σ h x false
+  have eq1 := Lax641446.SignedLookups.endpoint D m σ h x true
   exact congrArg (fun v => max v 0) (congrArg₂ (·-·) eq0.symm eq1.symm)
 
 /--
@@ -109,9 +109,9 @@ theorem paid {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : L
     (∫ x, cost D P (descriptor d h) h m x ∂Measure.pi (raw P.primary))≤10*(choice Z.plan j).scale*Z.calibration.delta*ν := by
   let D := tested (Z.tests F).M d hp
   let P := (Z.tests F).sampler
-  have eq := (mean D P (descriptor d h) (Lax641446Proofs.DeletedOrientation.stable d P h mh).1 h mh m).2.2
+  have eq := (Lax641446.EndpointCosts.mean D P (descriptor d h) (Lax641446.DeletedOrientation.stable d P h mh).1 h mh m).2.2
   have tm : (pre Z.plan j).length=j.val := d.time
-  have path := Lax641446Proofs.ForcedDecrease.decrease Z F h mh ν hn lowCut d good hp m
+  have path := Lax641446.ForcedDecrease.decrease Z F h mh ν hn lowCut d good hp m
   refine eq.le.trans ?_
   change (∫ x, max (Lax641446.ForcedDecrease.lookup D m (descriptor d h) h ((pre Z.plan j).length) x 0-
     Lax641446.ForcedDecrease.lookup D m (descriptor d h) h ((pre Z.plan j).length) x 1) 0 ∂law D P m)≤_

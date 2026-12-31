@@ -84,14 +84,14 @@ theorem sampler (D : Data e s μ) (t : Kind K) :
     ∃ P : Lax641446.DemandWriters.Draws (slots K), ∀ F, Sampled P (encodeFormula F) (test D t F) := by
   let : ∀ F, Fintype (Seed e s t F) := fun F => inferInstanceAs (Fintype (Seed e s t F))
   let : ∀ F, Nonempty (Seed e s t F) := fun F => inferInstanceAs (Nonempty (Seed e s t F))
-  obtain ⟨C,read⟩ := ParamIndex.build D t
-  obtain ⟨hp,both⟩ := FiniteIndex.two C D.index.base
+  obtain ⟨C,read⟩ := Lax641446.ParamIndex.build D t
+  obtain ⟨hp,both⟩ := Lax641446.FiniteIndex.two C D.index.base
   let Z : Code (Seed e s t) := pair C D.index.base hp
-  refine UniformPrograms.sampler Z _ (ComputedTests.size D) (test D t) (slots K)
+  refine Lax641446.UniformPrograms.sampler Z _ (ComputedTests.size D) (test D t) (slots K)
     (fun _ => rfl) (index D t) (law D t) ?_
   intro α c F src z hz
   obtain ⟨hv,ha⟩ := (both c F src z).mp hz
-  obtain ⟨query,eval⟩ := ExpressionReaders.compile D c F src t _ (read c F src _ hv) _
+  obtain ⟨query,eval⟩ := Lax641446.ExpressionReaders.compile D c F src t _ (read c F src _ hv) _
     ((D.index.read c F src _).mp ha)
   constructor
   · intro i

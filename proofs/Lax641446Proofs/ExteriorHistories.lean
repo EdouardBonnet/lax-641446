@@ -16,7 +16,7 @@ private instance primaryPr (P : Sampler M k) (js : List Stage) (c : Coord (halve
   rcases c with ⟨i,d⟩; cases d <;> dsimp only [raw,field] <;> infer_instance
 
 theorem restore_m (H : Plan U k) (P : Sampler M k) (x : Labels b k H.history) : Measurable (restore (M:=M) H x) :=
-  (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable.comp
+  (Lax641446.PrimaryHistories.coupling P H.history).measurable.comp
     (((Lax641446Proofs.ScoreMarginals.measurable_splice (fixed H.history)).comp (measurable_const.prodMk measurable_fst)).prodMk measurable_snd)
 
 theorem restore_law (H : Plan U k) (P : Sampler M k) (x : Labels b k H.history) :
@@ -60,18 +60,18 @@ theorem history (H : Plan U k) (P : Sampler M k) (x : Labels b k H.history) :
       ∀ᵐ z ∂law H P x, start 0 H.history z.1=Lax641446.ExteriorCoordinates.frozenScore H.history x := by
   let μ := (Measure.pi (raw (h:=halves H.history) P.primary)).prod (Lax641446.FrozenScoreExperiment.law P 0 H.history)
   let R := restore (M:=M) H x
-  have pr := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
-  have pm := Lax641446Proofs.ScoreHistory.probability P 0 H.history
+  have pr := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pm := Lax641446.ScoreHistory.probability P 0 H.history
   have mp := restore_law H P x
   have proj : MeasurePreserving (fun a => (Lax641446.PrimaryHistories.rebuild (M:=M) H.history a.1 a.2).2) μ (worldLaw P 0 H.history) :=
-    measurePreserving_snd.comp (Lax641446Proofs.PrimaryHistories.coupling P H.history)
+    measurePreserving_snd.comp (Lax641446.PrimaryHistories.coupling P H.history)
   refine ⟨Measure.isProbabilityMeasure_map mp.measurable.aemeasurable,⟨measurable_snd,?_⟩,?_⟩
   · rw [←mp.map_eq,Measure.map_map measurable_snd mp.measurable]
     exact (congrArg (fun f => μ.map f) (funext fun a => (parts H x a).2)).trans proj.map_eq
   · rw [←mp.map_eq,ae_map_iff mp.measurable.aemeasurable]
     · exact Filter.Eventually.of_forall fun a => (parts H x a).1
     · apply measurableSet_eq_fun _ measurable_const
-      exact (Lax641446Proofs.ScoreHistory.demand_marginal P 0 H.history).measurable.comp measurable_fst
+      exact (Lax641446.ScoreHistory.demand_marginal P 0 H.history).measurable.comp measurable_fst
 
 /--
 ---
@@ -87,7 +87,7 @@ theorem expectation (H : Plan U k) (P : Sampler M k) (f : History H M → ℝ) (
     (∀ x, (∫ y, f y ∂law H P x)=conditional H P (fixed H.history) f x) ∧
     Measurable (fun x => ∫ y, f y ∂law H P x) ∧
     (∫ x, (∫ y, f y ∂law H P x) ∂Measure.pi (raw P.primary))=∫ y, f y ∂Lax641446.FrozenScoreExperiment.law P 0 H.history := by
-  have pr := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pr := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have rf : Regular f := ⟨mf,C,cap⟩
   have each (x : Labels b k H.history) : (∫ y, f y ∂law H P x)=conditional H P (fixed H.history) f x := by
     rw [←Lax641446Proofs.PrimaryPresentations.pushed (restore_law H P x) f mf]

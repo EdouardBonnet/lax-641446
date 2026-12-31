@@ -171,8 +171,8 @@ theorem ordinary (D : Draws k) (room : k≤l) (i : Fin k) :
         Reads P x u ∧ Reads Q x v ∧
         pairLaw hd u v = mapLaw (ordinaryDraw T)
           (fun z => (T.event z.1 z.2,literal (T.query z.1 (i.cast ar.symm)) (z.2 (i.cast ar.symm)))) := by
-  obtain ⟨P,first⟩ := transform D (targetRule room)
-  obtain ⟨Q,second⟩ := transform D (literalRule room i)
+  obtain ⟨P,first⟩ := Lax641446.TargetWriters.transform D (targetRule room)
+  obtain ⟨Q,second⟩ := Lax641446.TargetWriters.transform D (literalRule room i)
   refine ⟨P,Q,?_⟩
   rintro b T x ⟨ar,d,hd,e,h,read⟩
   subst k

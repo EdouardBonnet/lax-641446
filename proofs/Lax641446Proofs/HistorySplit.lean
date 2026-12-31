@@ -12,7 +12,7 @@ local instance namesSpace (b a : ℕ) : MeasurableSpace (Names b a) := ⊤
 local instance namesDiscrete (b a : ℕ) : DiscreteMeasurableSpace (Names b a) := ⟨fun _ => trivial⟩
 
 private theorem batchProb (P : Sampler M k) (l : ℕ) (s : Stage) : IsProbabilityMeasure (batchLaw P l s) := by
-  have := (Lax641446Proofs.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).1
+  have := (Lax641446.PresentedTrials.distribution P (2^l) s.rate s.lower s.upper).1
   unfold batchLaw; infer_instance
 
 /--
@@ -28,15 +28,15 @@ theorem independent (P : Sampler M k) (l : ℕ) (pre post : List Stage) :
       ((worldLaw P l pre).prod (worldLaw P (endSize k l pre) post)) := by
   induction pre generalizing l with
   | nil =>
-    have := Lax641446Proofs.ScoreHistory.probability P l post
+    have := Lax641446.ScoreHistory.probability P l post
     change MeasurePreserving (fun x : World M k l post => ((),x)) (worldLaw P l post) ((Measure.dirac ()).prod (worldLaw P l post))
     exact ⟨measurable_const.prodMk measurable_id,(Measure.dirac_prod (ν:=worldLaw P l post) ()).symm⟩
   | cons s pre ih =>
     let l' := nextSize k l s
     have := batchProb P l s
-    have := Lax641446Proofs.ScoreHistory.probability P l' pre
-    have := Lax641446Proofs.ScoreHistory.probability P (endSize k l' pre) post
-    have := Lax641446Proofs.ScoreHistory.probability P l' (pre++post)
+    have := Lax641446.ScoreHistory.probability P l' pre
+    have := Lax641446.ScoreHistory.probability P (endSize k l' pre) post
+    have := Lax641446.ScoreHistory.probability P l' (pre++post)
     exact (measurePreserving_prodAssoc (batchLaw P l s) (worldLaw P l' pre) (worldLaw P (endSize k l' pre) post)).symm.comp ((MeasurePreserving.id _).prod (ih l'))
 
 /--
@@ -95,9 +95,9 @@ theorem update (P : Sampler M k) {l : ℕ} (o : Names b l) (pre : List Stage) (s
   let μ := worldLaw P l pre
   let τ := batchLaw P j s
   let ν := worldLaw P (nextSize k j s) post
-  have : IsProbabilityMeasure μ := Lax641446Proofs.ScoreHistory.probability P l pre
+  have : IsProbabilityMeasure μ := Lax641446.ScoreHistory.probability P l pre
   have : IsProbabilityMeasure τ := batchProb P j s
-  have : IsProbabilityMeasure ν := Lax641446Proofs.ScoreHistory.probability P (nextSize k j s) post
+  have : IsProbabilityMeasure ν := Lax641446.ScoreHistory.probability P (nextSize k j s) post
   let t (u : Names b j) (y : Batch M k j s) := actual u s y w-primary s y w
   have step (u : Names b j) := Lax641446Proofs.ScoreHistory.one P u s w p m hp hm fits
   let T (z : World M k l pre × Batch M k j s) := t (ending o pre z.1) z.2
@@ -107,11 +107,11 @@ theorem update (P : Sampler M k) {l : ℕ} (o : Names b l) (pre : List Stage) (s
   have it : Integrable T (μ.prod τ) := joint.2.1
   let project (x : World M k l (pre++s::post)) := let z := split l pre (s::post) x; (z.1,z.2.1)
   have pres : MeasurePreserving project (worldLaw P l (pre++s::post)) (μ.prod τ) :=
-    ((MeasurePreserving.id μ).prod (measurePreserving_fst (μ:=τ) (ν:=ν))).comp (independent P l pre (s::post))
+    ((MeasurePreserving.id μ).prod (measurePreserving_fst (μ:=τ) (ν:=ν))).comp (Lax641446.HistorySplit.independent P l pre (s::post))
   have init (u : Names b (nextSize k j s)) (x : World M k (nextSize k j s) post) : after u post 0 x=start _ post x := by cases post <;> rfl
   have eq (x : World M k l (pre++s::post)) : after o (pre++s::post) (pre.length+1) x w-after o (pre++s::post) pre.length x w=T (project x) := by
-    have a := congrFun (score o pre (s::post) 1 x) w
-    have b := congrFun (score o pre (s::post) 0 x) w
+    have a := congrFun (Lax641446.HistorySplit.score o pre (s::post) 1 x) w
+    have b := congrFun (Lax641446.HistorySplit.score o pre (s::post) 0 x) w
     simp only [Nat.add_zero] at b
     rw [a,b]
     dsimp only [Pi.add_apply,after,start,T,t,project]

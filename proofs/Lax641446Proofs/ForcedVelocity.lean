@@ -72,7 +72,7 @@ private theorem parent_sign (d : Frame H j) (h : Score b → Bool) (x y : Histor
   have par : d.parent (c.cast (congrArg (fun a => count k H.history (a+1)) d.time))=(normalize _ (cell o w)).cast d.old := by
     unfold Frame.parent
     rw [fine]
-    have raw := congrArg Fin.val (Lax641446Proofs.ScoreCells.refinement o (fun i => questions (z i)) w).1
+    have raw := congrArg Fin.val (Lax641446.ScoreCells.refinement o (fun i => questions (z i)) w).1
     exact Fin.ext raw
   change direction (d.deleted (M:=M) h x (d.parent _))=sign (decide (0≤d.deleted (M:=M) h x ((normalize _ (cell o w)).cast d.old)))
   rw [par]
@@ -111,7 +111,7 @@ theorem speed (d : Frame H j) (hp : 0<(choice H j).batch) (P : Sampler M k)
       0≤orientation d h x.1.1 c*v ∧ orientation d h x.1.1 c*v≤2 := by
   let D := tested M d hp
   have pb : IsProbabilityMeasure ((Lax641446.FrozenScoreExperiment.law P 0 H.history).prod D.indexLaw) := by
-    have pr := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+    have pr := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
     have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
     infer_instance
   have hq := Lax641446Proofs.PrimaryPresentations.pmf_map (P.fresh m) Lax641446.PrimitivePrograms.pairEval
@@ -119,7 +119,7 @@ theorem speed (d : Frame H j) (hp : 0<(choice H j).batch) (P : Sampler M k)
   have mp : MeasurePreserving data (freshLaw P m) (dataLaw M m) := hq.prod (MeasurePreserving.id _)
   have pp : MeasurePreserving (fun x : Lax641446.ForcedPathLaw.Sample D => data x.2) (law D P m) (dataLaw M m) :=
     mp.comp measurePreserving_snd
-  filter_upwards [pp.quasiMeasurePreserving.ae (Lax641446Proofs.ScorePathMenu.oriented M m)] with x hx
+  filter_upwards [pp.quasiMeasurePreserving.ae (Lax641446.ScorePathMenu.oriented M m)] with x hx
   intro c
   let i := x.1.2
   let σ := descriptor d h x.1.1
@@ -133,7 +133,7 @@ theorem speed (d : Frame H j) (hp : 0<(choice H j).batch) (P : Sampler M k)
       Lax641446Proofs.SharedConditioning.sample_redraw D i _
     have e := jump o _ m σ x.2 tagged w
     have par : orientation d h x.1.1 (addr w)=sign (σ (cell o w)) := parent_sign d h x.1.1 y w
-    rw [Lax641446Proofs.TimedSlot.cells,show slope D i y w=_ from e,par]
+    rw [Lax641446.TimedSlot.cells,show slope D i y w=_ from e,par]
     obtain ⟨left,right,lower,_⟩ := hx (σ (cell o w)) w
     refine ⟨lower,?_⟩
     have bound := (abs_sub (endpoints M m (σ (cell o w)) (data x.2) w).2 _).trans (add_le_add right left)

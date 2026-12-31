@@ -28,7 +28,7 @@ private theorem abs_diff {n : ℕ} (i : Fin (n+1)) (F : X × Vec (n+1) → ℝ) 
 private theorem signed {n : ℕ} (ξ : ℝ) (pos : 0<ξ) (i : Fin (n+1)) (F : X × Vec (n+1) → ℝ)
     (mf : Measurable F) (C : ℝ) (bd : ∀ z, |F z|≤C) (x : X) :
     atZero ξ i F x=∫ z, difference i F (x,z) ∂(half ξ).prod (law n ξ) :=
-  Lax641446Proofs.VariationMeasure.signed_slice ξ pos i _ (mf.comp (measurable_const.prodMk measurable_id)) C (fun v => bd (x,v))
+  Lax641446.VariationMeasure.signed_slice ξ pos i _ (mf.comp (measurable_const.prodMk measurable_id)) C (fun v => bd (x,v))
 
 /--
 ---
@@ -45,8 +45,8 @@ theorem bounded (ξ : ℝ) (hξ : 0<ξ) (i : Fin n) (F : X × Vec n → ℝ) (mf
   cases n with
   | zero => exact Fin.elim0 i
   | succ n =>
-    have p := (Lax641446Proofs.CellSmoothing.product n ξ hξ).1
-    obtain ⟨fin,_,mass,_⟩ := Lax641446Proofs.VariationMeasure.half_law ξ hξ
+    have p := (Lax641446.CellSmoothing.product n ξ hξ).1
+    obtain ⟨fin,_,mass,_⟩ := Lax641446.VariationMeasure.half_law ξ hξ
     let ρ := (half ξ).prod (law n ξ)
     have eq := signed ξ hξ i F mf C bound
     refine ⟨(funext eq) ▸ (diff_m i F mf).stronglyMeasurable.integral_prod_right' (ν:=ρ) |>.measurable,?_⟩
@@ -73,8 +73,8 @@ theorem exchange (μ : Measure X) [IsProbabilityMeasure μ] (ξ : ℝ) (hξ : 0<
   cases n with
   | zero => exact Fin.elim0 i
   | succ n =>
-    have p := (Lax641446Proofs.CellSmoothing.product n ξ hξ).1
-    have fin := (Lax641446Proofs.VariationMeasure.half_law ξ hξ).1
+    have p := (Lax641446.CellSmoothing.product n ξ hξ).1
+    have fin := (Lax641446.VariationMeasure.half_law ξ hξ).1
     let ρ := (half ξ).prod (law n ξ)
     have pρ : IsFiniteMeasure ρ := inferInstanceAs (IsFiniteMeasure ((half ξ).prod (law n ξ)))
     let A := fun v => ∫ x, F (x,v) ∂μ
@@ -82,7 +82,7 @@ theorem exchange (μ : Measure X) [IsProbabilityMeasure μ] (ξ : ℝ) (hξ : 0<
     have cap (v) : |A v|≤C := (norm_integral_le_of_norm_le_const (μ:=μ) (f:=fun x => F (x,v)) (C:=C) (Filter.Eventually.of_forall fun x => bound (x,v))).trans (by simp)
     have it (v) : Integrable (fun x => F (x,v)) μ := .of_bound (mf.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable C (Filter.Eventually.of_forall fun x => bound (x,v))
     have reg : Integrable (difference i F) (μ.prod ρ) := .of_bound (diff_m i F mf).aestronglyMeasurable (2*C) (Filter.Eventually.of_forall (abs_diff i F C bound))
-    rw [Lax641446Proofs.VariationMeasure.signed_slice ξ hξ i A ma C cap]
+    rw [Lax641446.VariationMeasure.signed_slice ξ hξ i A ma C cap]
     simp only [signed ξ hξ i F mf C bound]
     change (∫ z, A (endpoints i true z)-A (endpoints i false z) ∂ρ)=∫ x, ∫ z, difference i F (x,z) ∂ρ ∂μ
     rw [←integral_prod _ reg,integral_prod_symm _ reg]

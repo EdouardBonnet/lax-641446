@@ -26,7 +26,7 @@ theorem stage_raw (H : Plan U k) (P : Sampler M k) (before : List StageChoice) (
   let pre := before.map live
   let J := 2^(endSize k 0 pre)
   let θ := allowance U J S req
-  have paid := Lax641446Proofs.FundedHistory.at_stage H before S later split
+  have paid := Lax641446.FundedHistory.at_stage H before S later split
   have fits : S.batch≤S.slots/2 := by have h := paid.fits; omega
   have all : 0<count S req ∧ count S req≤(live S).count := by
     cases req with

@@ -66,7 +66,7 @@ theorem population {T : Tables} {κ : ℕ} (R : Table) (h : Describes R (input T
       R.key v=((T.blocks κ).key v).val ∧ R.start (R.key v)=((T.blocks κ).center ((T.blocks κ).key v)).val := by
   refine ⟨(order h).trans (Lax641446Proofs.ReplicatedMatrix.order_eq T κ),?_⟩
   intro v
-  have found := Lax641446Proofs.ReplicatedMatrix.locate T κ v
+  have found := Lax641446.ReplicatedMatrix.locate T κ v
   have k := key h found.1
   exact ⟨k,k ▸ (start h _).trans found.2⟩
 
@@ -87,7 +87,7 @@ theorem capacity {T : Tables} {κ : ℕ} (R : Table) (h : Describes R (input T �
   replace h : Describes R I := h
   let i : Fin I.keys := (T.blocks κ).key u
   let j : Fin I.keys := (T.blocks κ).key v
-  have fp := population R h
+  have fp := Lax641446.IntegerReplication.population R h
   have ku : R.key u=i.val := (fp.2 u).1
   have kv : R.key v=j.val := (fp.2 v).1
   have aux (k : Fin I.keys) : I.auxiliary k=(R.slack k:ℚ)/R.order := by
@@ -102,7 +102,7 @@ theorem capacity {T : Tables} {κ : ℕ} (R : Table) (h : Describes R (input T �
   have E : (R.comparisonDen:ℚ)≠0 := by exact_mod_cast h.comparison_pos.ne'
   change _=I.capacity κ _ _ _ u v
   unfold Input.capacity
-  rw [(Lax641446Proofs.ReplicatedMatrix.locate T κ u).1,(Lax641446Proofs.ReplicatedMatrix.locate T κ v).1]
+  rw [(Lax641446.ReplicatedMatrix.locate T κ u).1,(Lax641446.ReplicatedMatrix.locate T κ v).1]
   dsimp only
   change _=_*(if u.val=I.start i ∧ v.val=I.start j then I.upper i j+2*(κ:ℚ)*(I.auxiliary i*I.retained j+I.auxiliary j*I.retained i) else 0)+
     (_+_/I.order)*((if u.val≠v.val ∧ I.start i=v.val then 1 else 0)+(if v.val≠u.val ∧ I.start j=u.val then 1 else 0))

@@ -41,7 +41,7 @@ theorem ordered (D : Test H M) (P : Sampler M k) (σ : History H M → Descripto
   let E := expense D P σ h x
   let V := smoothed D σ h
   let W := fun r => Lax641446.ScorePathEndpoints.width μ (V (low r)) (V (high r))
-  have p := (Lax641446Proofs.ExteriorHistories.history H P x).1
+  have p := (Lax641446.ExteriorHistories.history H P x).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
   have pr : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure ((Lax641446.ExteriorHistories.law H P x).prod D.indexLaw))
   have vi e : Integrable (V e) μ := (at_setting D P σ ms h mh e).integrable _
@@ -49,10 +49,10 @@ theorem ordered (D : Test H M) (P : Sampler M k) (σ : History H M → Descripto
       (E (high p.1) (high p.2)+E (low p.2) (low p.1))/s := by
     change max (W p.1/s-W p.2/s) 0≤_
     rw [positive_div _ _ s sc.le]
-    exact div_le_div_of_nonneg_right (Lax641446Proofs.ScorePathEndpoints.ordered μ (V (low p.1)) (V (high p.1))
+    exact div_le_div_of_nonneg_right (Lax641446.ScorePathEndpoints.ordered μ (V (low p.1)) (V (high p.1))
       (V (low p.2)) (V (high p.2)) (vi _) (vi _) (vi _) (vi _)) sc.le
   have bound := Lax641446Proofs.PrefixLaws.mean_mono Q one
-  have vals := Lax641446Proofs.WidthModeCosts.ordered D P σ h x j
+  have vals := Lax641446.WidthModeCosts.ordered D P σ h x j
   rw [Lax641446Proofs.PrefixLaws.mean_div,Lax641446Proofs.PrefixLaws.mean_add] at bound
   rw [vals.1,vals.2]
   exact bound
@@ -76,7 +76,7 @@ theorem amplitude (D : Test H M) (P : Sampler M k) (σ : History H M → Descrip
   let s := D.stage.scale
   let V := smoothed D σ h
   let E := expense D P σ h x
-  have p := (Lax641446Proofs.ExteriorHistories.history H P x).1
+  have p := (Lax641446.ExteriorHistories.history H P x).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
   have pr : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure ((Lax641446.ExteriorHistories.law H P x).prod D.indexLaw))
   have pa : IsProbabilityMeasure amps := inferInstanceAs (IsProbabilityMeasure Lax641446.PrimaryScoreLaw.amplitude)
@@ -99,10 +99,10 @@ theorem amplitude (D : Test H M) (P : Sampler M k) (σ : History H M → Descrip
     have loss {f g : ℝ → Setting b} (mf : Measurable f) (mg : Measurable g) : Integrable (fun a => E (f a) (g a)) amps :=
       (show Regular (fun a => E (f a) (g a)) from ⟨ex.1.comp (measurable_const.prodMk (mf.prodMk mg)),1,
         fun a => (abs_of_nonneg (ex.2 x _ _).1).le.trans (ex.2 x _ _).2⟩).integrable _
-    have bound := Lax641446Proofs.ScorePathEndpoints.amplitude μ amps lo hi A (vi _) (vi _) (fun a => vi _)
+    have bound := Lax641446.ScorePathEndpoints.amplitude μ amps lo hi A (vi _) (vi _) (fun a => vi _)
       (av.integrable _) (loss measurable_const ma) (loss ma measurable_const)
     have amp (a) : (∫ y, A a y ∂μ)=Lax641446.SharedLookupKernel.value D P h x r a :=
-      Lax641446Proofs.SignedLookups.amplitude D P σ ms h mh x r a
+      Lax641446.SignedLookups.amplitude D P σ ms h mh x r a
     have center (a) : c a/s=Lax641446.SharedLookupKernel.response D P h x r a := by
       change ((∫ y, A a y ∂μ)-(∫ a', (∫ y, A a' y ∂μ) ∂amps))/s=_
       simp only [amp]
@@ -115,7 +115,7 @@ theorem amplitude (D : Test H M) (P : Sampler M k) (σ : History H M → Descrip
     exact div_le_div_of_nonneg_right bound sc.le
   have result := Lax641446Proofs.PrefixLaws.mean_mono Q one
   rw [Lax641446Proofs.PrefixLaws.mean_div,Lax641446Proofs.PrefixLaws.mean_scale,Lax641446Proofs.PrefixLaws.mean_add] at result
-  obtain ⟨lc,rc⟩ := Lax641446Proofs.WidthModeCosts.amplitude D P σ ms h mh x
+  obtain ⟨lc,rc⟩ := Lax641446.WidthModeCosts.amplitude D P σ ms h mh x
   rw [lc,rc]
   exact result
 end

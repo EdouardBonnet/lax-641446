@@ -44,7 +44,7 @@ theorem system [Fintype F] (e : Fin q ≃ F) (pos : 0<r) (n H : ℕ) (x : Row F 
     x ∈ space (solve (equations e pos n H)) ↔ test pos n H x=true := by
   let : Decidable (constraints pos n H x) := by unfold constraints block; dsimp only; infer_instance
   have card : Fintype.card F = q := (Fintype.card_congr e.symm).trans (Fintype.card_fin _)
-  rw [(RowElimination.kernel _).2,test,decide_eq_true_iff]
+  rw [(Lax641446.RowElimination.kernel _).2,test,decide_eq_true_iff]
   unfold constraints
   rw [card]
   constructor
@@ -79,7 +79,7 @@ theorem span_bound [Fintype F] [CharP F 2] (e : Fin q ≃ F) (s : ℕ) (positive
     let C := space (generators e s n)
     (generators e s n).length=dimension (2^s) n ∧
       (2^s)^n ≤ Module.finrank F C ∧ NormControl C rate := by
-  obtain ⟨C,rank,norm,mem⟩ := TowerMatrixCode.code e s positive size n room rate budget
+  obtain ⟨C,rank,norm,mem⟩ := Lax641446.TowerMatrixCode.code e s positive size n room rate budget
   let A := equations e (by positivity : 0<2^s) n (bound (2^s) n)
   have eq : space (generators e s n) = C := by
     simp only [generators,RowElimination.tabulate_eq]
@@ -89,11 +89,11 @@ theorem span_bound [Fintype F] [CharP F 2] (e : Fin q ≃ F) (s : ℕ) (positive
     rw [mem,Submodule.mem_map]
     apply exists_congr
     intro x
-    rw [show x ∈ space (solve A) ↔ _ from system e _ n _ x]
+    rw [show x ∈ space (solve A) ↔ _ from Lax641446.TowerEquationList.system e _ n _ x]
     exact and_congr_right fun _ => eq_comm
   refine ⟨?_,eq.symm ▸ rank,eq.symm ▸ norm⟩
   dsimp only [generators]
   rw [List.length_map]
-  exact (RowElimination.kernel A).1
+  exact (Lax641446.RowElimination.kernel A).1
 
 end Lax641446Proofs.TowerEquationList

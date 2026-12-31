@@ -25,8 +25,8 @@ private theorem local_read (o : Names b l) (s : Stage) (x : Batch M k l s) (i : 
     trialScore o (atTime (x i) u) w=trialScore o (atTime (x i) u) v := by
   let y := Function.update x i (atTime (x i) u)
   have n : nextNames o y=nextNames o x := names o s x i u
-  have at_w := Lax641446Proofs.PresentedTrials.cells o y i w
-  have at_v := Lax641446Proofs.PresentedTrials.cells o y i v
+  have at_w := Lax641446.PresentedTrials.cells o y i w
+  have at_v := Lax641446.PresentedTrials.cells o y i v
   change trialScore o (y i) w=onCell y i (cell (nextNames o y) w) at at_w
   change trialScore o (y i) v=onCell y i (cell (nextNames o y) v) at at_v
   have same' : cell (nextNames o y) w=cell (nextNames o y) v := by simpa only [n] using same
@@ -195,10 +195,10 @@ theorem derivative (D : Test H M) (i : Fin D.count) (x : History H M) (h : Score
   let f := fun a => Lax641446.AdjacentNoise.average H D.pre.length t h (curve D i x a)
   let d := fun z => D.stage.scale*velocity D i x z
   have valid : t≤js.length := by change D.pre.length+1≤H.history.length; rw [D.split,List.length_append,List.length_cons]; omega
-  have du := Lax641446Proofs.HistoryPath.derivative H t valid h mh y d
-  have cu := change D i x u u
+  have du := Lax641446.HistoryPath.derivative H t valid h mh y d
+  have cu := Lax641446.TimedSlot.change D i x u u
   have eq (v : ℝ) : f (u+v)=Lax641446.HistoryPath.value js H.radius t y B h (v • d) := by
-    have cv := change D i x (u+v) u
+    have cv := Lax641446.TimedSlot.change D i x (u+v) u
     apply integral_congr_ae
     filter_upwards with r
     apply congrArg (fun s : Score b => indicator (h s))
@@ -206,7 +206,7 @@ theorem derivative (D : Test H M) (i : Fin D.count) (x : History H M) (h : Score
     change Lax641446.FrozenScoreExperiment.score Fin.elim0 js t (curve D i x (u+v)) w+shift Fin.elim0 js t (curve D i x (u+v)).2 r w =
       Lax641446.FrozenScoreExperiment.score Fin.elim0 js t y w+shift Fin.elim0 js t y.2 r w+
         v*(D.stage.scale*velocity D i x (Lax641446.HistoryPath.address js t y w))
-    rw [cv.1 w,cv.2.1 r t,cu.2.1 r t,cu.2.2 w,cells]
+    rw [cv.1 w,cv.2.1 r t,cu.2.1 r t,cu.2.2 w,Lax641446.TimedSlot.cells]
     ring
   have coef : (∑ c, d c*vector (M:=M) H h t y c)=D.stage.scale*∑ c, velocity D i x c*vector (M:=M) H h t y c := by
     simp only [d,mul_assoc,Finset.mul_sum]
@@ -231,7 +231,7 @@ theorem empty (H : Plan U k) (t : ℕ) (valid : t≤H.history.length) (x : Histo
   let B := Lax641446.FrozenScoreExperiment.score Fin.elim0 H.history t x
   let d : Lax641446.CellSmoothing.Vec (count k H.history t) := Pi.single c 1
   let F := Lax641446.HistoryPath.value H.history H.radius t x B h
-  have du := Lax641446Proofs.HistoryPath.derivative H t valid h mh x d
+  have du := Lax641446.HistoryPath.derivative H t valid h mh x d
   have same (u : ℝ) : F (u • d)=F 0 := by
     apply integral_congr_ae
     filter_upwards with r

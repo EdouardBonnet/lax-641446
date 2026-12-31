@@ -145,7 +145,7 @@ theorem prior (e : Fin q ≃ K) (c : α → BitString) (n m k : α → ℕ) (A :
   apply available (e:=e)
   refine ⟨_,data_fp e hM id_mem_FP,fun p => ?_⟩
   simp only [id_eq,snapshot,data,encodePair,pop_block,payload_block,me]
-  exact (MatrixTape.exact_entry e _ _ _).2
+  exact (Lax641446.MatrixTape.exact_entry e _ _ _).2
 
 def advanceTable (e : Fin q ≃ K) (n m : BitString → ℕ) (B : Table K) (w : BitString) :=
   state e n m (payload w) (counter w+1) (B w)

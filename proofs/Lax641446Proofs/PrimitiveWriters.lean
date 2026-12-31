@@ -71,9 +71,9 @@ private theorem getSpec {R : Draws k → Draws k → Prop} (h : ∃ P Q, R P Q) 
 
 private def ord (D : Draws 4) (T : ∀ i, Draws (ar i)) (room : 8≤k) (fit : ∀ i, ar i≤k) :
     Order n ar → Draws k × Draws k
-  | .tuple p sg i => getPair (ParityWriters.tuples D room p sg i)
-  | .triple sg i => getPair (ParityWriters.triples D room sg i)
-  | .ordinary ⟨j,i⟩ => getPair (TargetWriters.ordinary (T j) (fit j) i)
+  | .tuple p sg i => getPair (Lax641446.ParityWriters.tuples D room p sg i)
+  | .triple sg i => getPair (Lax641446.ParityWriters.triples D room sg i)
+  | .ordinary ⟨j,i⟩ => getPair (Lax641446.TargetWriters.ordinary (T j) (fit j) i)
 
 private def pick (sg : Bool) (E : Draws k × Draws k) := if sg then E.2 else E.1
 
@@ -81,7 +81,7 @@ private def typ (D : Draws 4) (T : ∀ i, Draws (ar i)) (room : 8≤k) (pos : �
     (fit : ∀ i, ar i≤k) : Name n → Draws k
   | .zero => fixed D k false
   | .one => fixed D k true
-  | .literal p => (ParityWriters.literals D room p).choose
+  | .literal p => (Lax641446.ParityWriters.literals D room p).choose
   | .tuple p sg => pick (!sg) (ord D T room fit (.tuple p sg 0))
   | .triple sg => pick (!sg) (ord D T room fit (.triple sg 0))
   | .ordinary j => (ord D T room fit (.ordinary ⟨j,⟨0,pos j⟩⟩)).1
@@ -107,11 +107,11 @@ private theorem ord_law (i : Order B.count (fun j => (B.test j).arity)) :
     Joint (ord D T room fit i).1 (ord D T room fit i).2 x (orderOf B i).pair := by
   have hb : D.bits x=b := by obtain ⟨_,_,_,_,r⟩ := q; exact r.bits
   cases i with
-  | tuple p sg i => exact getSpec (ParityWriters.tuples D room p sg i) B x q
-  | triple sg i => exact getSpec (ParityWriters.triples D room sg i) B x hb
+  | tuple p sg i => exact getSpec (Lax641446.ParityWriters.tuples D room p sg i) B x q
+  | triple sg i => exact getSpec (Lax641446.ParityWriters.triples D room sg i) B x hb
   | ordinary z =>
     obtain ⟨j,i⟩ := z
-    obtain ⟨ar,d,hd,u,v,hu,hv,eq⟩ := getSpec (TargetWriters.ordinary (T j) (fit j) i) _ _ (h j)
+    obtain ⟨ar,d,hd,u,v,hu,hv,eq⟩ := getSpec (Lax641446.TargetWriters.ordinary (T j) (fit j) i) _ _ (h j)
     exact ⟨d,hd,u,v,hu,hv,eq⟩
 
 include q h in
@@ -122,7 +122,7 @@ private theorem typ_law (i : Name B.count) :
   cases i with
   | zero => exact fixed_law q false
   | one => exact fixed_law q true
-  | literal p => exact (ParityWriters.literals D room p).choose_spec B x hb
+  | literal p => exact (Lax641446.ParityWriters.literals D room p).choose_spec B x hb
   | tuple p sg =>
     have e := ParityWriters.project (law (.tuple p sg 0)) (!sg)
     refine Eq.mp (congrArg (Single _ x) (law_eq _ _ (fun g => ?_))) e
@@ -202,12 +202,12 @@ theorem primary {C : Common} {mix lo up bd : ℝ} (D : Draws 4) (T : ∀ i, Draw
     ∃ (P : Draws C.queries) (E' : ∀ F, Presentation C mix lo up bd F),
       ∀ F, Reads P (encodeFormula F) (E' F).publicSeeds.primary ∧
         (E' F).bits=(E F).bits := by
-  obtain ⟨V,U,good⟩ := primitive D T room pos fit
+  obtain ⟨V,U,good⟩ := Lax641446.PrimitiveWriters.primitive D T room pos fit
   have ht : 0<Fintype.card (Node n ar) := Fintype.card_pos_iff.mpr ⟨.inl .one⟩
   have cov (F : Formula) : Covers V (E F).M.system (encodeFormula F) := by
     rw [(E F).source]
     exact (good _ _ (h F)).1
-  obtain ⟨P,E',law⟩ := PrimaryWriters.primary ht V len E cov
+  obtain ⟨P,E',law⟩ := Lax641446.PrimaryWriters.primary ht V len E cov
   exact ⟨P,E',fun F => ⟨(law F).1,(law F).2.1⟩⟩
 
 end

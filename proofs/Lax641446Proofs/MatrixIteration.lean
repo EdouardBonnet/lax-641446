@@ -35,7 +35,7 @@ theorem same_pack (e : Fin q ≃ K) (a b : ℕ) (A B : Grid K) (h : agree a b A 
 theorem recover (e : Fin q ≃ K) (n m : BitString → ℕ) (z : BitString) (t : ℕ) (A : Grid K) :
     agree (n z) (m z) (data e m (state e n m z t A)) A := by
   simp only [state,data,encodePair,pop_block,payload_block]
-  exact (MatrixTape.exact_entry e _ _ _).2
+  exact (Lax641446.MatrixTape.exact_entry e _ _ _).2
 
 theorem invariant (e : Fin q ≃ K) (n m : BitString → ℕ) (init : Table K) (step : Step K)
     (locality : ∀ z t A B, agree (n z) (m z) A B → agree (n z) (m z) (step z t A) (step z t B))

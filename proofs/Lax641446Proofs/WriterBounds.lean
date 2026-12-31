@@ -122,7 +122,7 @@ four requirements of the explicit instance bound.
 -/
 theorem instance_size (R : Formula → Instance) (time : Polytime encodeFormula encodeInstance R) :
     ∃ p, OutputBound R p := by
-  obtain ⟨p,len⟩ := length encodeFormula encodeInstance R time
+  obtain ⟨p,len⟩ := Lax641446.WriterBounds.length encodeFormula encodeInstance R time
   refine ⟨p+p,?_⟩
   intro F
   let I := R F
@@ -155,6 +155,6 @@ output bound to each choice of the fixed weights and threshold.
 theorem writers (K : Formula → Core)
     (graphs : ∀ a b c : ℚ≥0, Polytime encodeFormula encodeGraph (fun F => graphAt (K F) a b c))
     (instances : ∀ (a b c : ℚ≥0) (t : ℚ) (ht : 0 < t), Polytime encodeFormula encodeInstance (fun F => instanceAt (K F) a b c t ht)) : Writers K :=
-  ⟨graphs,fun a b c t ht => ⟨instances a b c t ht,instance_size _ (instances a b c t ht)⟩⟩
+  ⟨graphs,fun a b c t ht => ⟨instances a b c t ht,Lax641446.WriterBounds.instance_size _ (instances a b c t ht)⟩⟩
 
 end Lax641446Proofs.WriterBounds

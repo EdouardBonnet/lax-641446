@@ -132,7 +132,7 @@ theorem precision (r n a c : ℕ) (base : 2≤r) (coefficient : 1≤c)
     A*N^6 ≤ (2*N)^A*(2*N)^6 := Nat.mul_le_mul coeffbound (Nat.pow_le_pow_left (by omega) _)
     _ = (2*N)^(A+6) := (pow_add _ _ _).symm
     _ ≤ K := Nat.pow_le_pow_right (by omega) exponent
-  obtain ⟨_,hH,hL⟩ := windows r n c base
+  obtain ⟨_,hH,hL⟩ := Lax641446.TowerAlgorithmBounds.windows r n c base
   have endcap : L≤K := hL.trans cap
   have shift : H+(r+1)≤K := by
     apply le_trans _ endcap

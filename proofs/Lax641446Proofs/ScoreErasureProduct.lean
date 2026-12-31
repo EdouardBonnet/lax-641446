@@ -111,7 +111,7 @@ presentations gives the same recursion as the primary demand law.
 theorem law {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) (F : Score b → ℝ)
     (mf : Measurable F) (C : ℝ) (bounded : ∀ B, |F B| ≤ C) (B : Score b) :
     mixed P ss F B = ∫ Y, F (B+Y) ∂demand P ss := by
-  rw [Lax641446Proofs.PrimaryScoreLaw.integrate P ss F mf C bounded]
+  rw [Lax641446.PrimaryScoreLaw.integrate P ss F mf C bounded]
   induction ss generalizing B with
   | nil => exact mean_const _ _
   | cons s ss ih =>
@@ -202,7 +202,7 @@ private theorem contract_mixed {b} (P : Law (Predicate b)) (ss : List ℝ) (F : 
     have within := mean_mono P c
     rw [mean_scale,mean_sub] at within
     obtain ⟨C,cap⟩ := ru.2
-    have between := Lax641446Proofs.ScoreErasure.contraction P J (fun r => (rj r).1) C (U B)
+    have between := Lax641446.ScoreErasure.contraction P J (fun r => (rj r).1) C (U B)
       (fun r a => cap _) (fun r => congrArg U (keep B s r))
     change 2*spread P (fun r => ∫ a, J r a ∂amplitude) ≤ (mean P (fun r => ∫ a, (J r a)^2 ∂amplitude)) -
       (mean P (fun r => ∫ a, J r a ∂amplitude))^2 at between
@@ -231,7 +231,7 @@ theorem contraction {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) (F : Score
       (∫ Y, (F (B+Y))^2 ∂demand P ss) - (∫ Y, F (B+Y) ∂demand P ss)^2 := by
   have h : Regular F := ⟨mf,C,bounded⟩
   obtain ⟨m₂,c₂,b₂⟩ := h.sq
-  rw [← law P ss (fun x => (F x)^2) m₂ c₂ b₂, ← law P ss F mf C bounded]
+  rw [← Lax641446.ScoreErasureProduct.law P ss (fun x => (F x)^2) m₂ c₂ b₂, ← Lax641446.ScoreErasureProduct.law P ss F mf C bounded]
   exact contract_mixed P ss F h B
 
 /--
@@ -250,7 +250,7 @@ theorem binary {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) (h : Score b �
   have mf : Measurable F := (measurable_of_finite indicator).comp mh
   have bd y : |F y| ≤ 1 := by cases hh : h y <;> norm_num [F,indicator,hh]
   have sq y : (F y)^2 = F y := by cases hh : h y <;> norm_num [F,indicator,hh]
-  have H := contraction P ss F mf 1 bd 0
+  have H := Lax641446.ScoreErasureProduct.contraction P ss F mf 1 bd 0
   simp only [zero_add,sq] at H
   change ((∫ y, F y ∂demand P ss)*(1-∫ y, F y ∂demand P ss))/2 ≤
     (∫ y, F y ∂demand P ss)*(1-∫ y, F y ∂demand P ss)-spread (prior P ss.length) (fun r => conditioned ss r F 0)

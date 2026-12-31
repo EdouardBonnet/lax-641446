@@ -131,7 +131,7 @@ theorem machineDegree (r : ℕ) (hr : 2≤r) : Machine (atLevel r (fun n => r^n)
   apply (Machine.const r).power (machineLevel r) ((Machine.const r).mul addressWidth)
   intro F
   let d := Lax641446.FormulaAddresses.width F
-  have hd : 0<d := (FormulaAddresses.size F).1
+  have hd : 0<d := (Lax641446.FormulaAddresses.size F).1
   change r^(Nat.clog r d) ≤ r*d
   cases hn : Nat.clog r d with
   | zero => rw [pow_zero]; exact (show 1≤r by omega).trans (Nat.le_mul_of_pos_right r hd)
@@ -160,7 +160,7 @@ theorem parameters (r q : ℕ) (hr : 2≤r) :
   have n := machineLevel r
   have N := machineDegree r hr
   have len : Machine formulaSize := ⟨List.length,unaryLength_mem_FP,fun _ => rfl⟩
-  obtain ⟨k,hk⟩ := TowerFormulaSize.polynomial r q hr
+  obtain ⟨k,hk⟩ := Lax641446.TowerFormulaSize.polynomial r q hr
   have cap := ((c 2).mul (((c 3).mul len).add (c 1))).pow k
   have H : Machine (atLevel r (bound r)) := by
     have shift := ((n.add (c 2)).mul (c r)).mul (N.pow 2)

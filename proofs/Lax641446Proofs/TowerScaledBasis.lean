@@ -100,7 +100,7 @@ theorem construct {A : Type} [CommRing A] [Algebra (LaurentSeries K) A] (N δ : 
     dsimp only [pole] at le
     rw [HahnSeries.order_mul (pow_ne_zero h tnz) zero,HahnSeries.order_pow,to1,nsmul_eq_mul,mul_one]
     omega
-  exact at_exponent N δ h b c integral nz order entry
+  exact Lax641446.TowerScaledBasis.at_exponent N δ h b c integral nz order entry
 
 end
 end Lax641446Proofs.TowerScaledBasis

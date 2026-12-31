@@ -33,7 +33,7 @@ private theorem row_reg (js : List Stage) (t : ℕ) (x : Lax641446.FrozenScoreEx
     | zero => exact measurable_const
     | succ t =>
       change Measurable (fun r : Noise k 0 js => shift Fin.elim0 js t x.2 r w)
-      exact (Lax641446Proofs.HistoryNoise.measurable Fin.elim0 js t w).comp ((measurable_const (a:=x.2)).prodMk measurable_id)
+      exact (Lax641446.HistoryNoise.measurable Fin.elim0 js t w).comp ((measurable_const (a:=x.2)).prodMk measurable_id)
   refine ⟨(measurable_of_finite indicator).comp (mh.comp (measurable_pi_lambda _ (fun w => (measurable_const.add ((meas w).comp measurable_fst)).add ((measurable_pi_apply _).comp measurable_snd)))),?_⟩
   intro z
   unfold row
@@ -48,13 +48,13 @@ private theorem represented (js pre post : List Stage) (eq : js=pre++post) (t : 
   let t := pre.length
   let η := noiseLaw k 0 js ξ
   let ρ := Lax641446.CellSmoothing.law (count k js t) (ξ t)
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 js ξ pos).1
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.CellSmoothing.product _ _ (pos t)).1
+  have pη : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 js ξ pos).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.CellSmoothing.product _ _ (pos t)).1
   let c := Lax641446.HistoryPath.address js t x
   let obs (a : Score b) := indicator (h (fun w => B w+a w+v (c w)))
   have mo : Measurable obs := (measurable_of_finite indicator).comp (mh.comp (measurable_pi_lambda _ fun w => (measurable_const.add (measurable_pi_apply w)).add measurable_const))
   have bo (a) : |obs a|≤1 := by unfold obs; cases h _ <;> norm_num [indicator]
-  have sep := Lax641446Proofs.LevelNoise.integrated Fin.elim0 pre post x.2 ξ pos obs mo 1 bo
+  have sep := Lax641446.LevelNoise.integrated Fin.elim0 pre post x.2 ξ pos obs mo 1 bo
   let old := ending Fin.elim0 pre (Lax641446.HistorySplit.split 0 pre post x.2).1
   have en := endpoint Fin.elim0 pre post x.2 (fun _ => false)
   have eqn : 2^(endSize k 0 pre)=count k js t := by
@@ -115,16 +115,16 @@ theorem derivative (H : Plan U k) (t : ℕ) (valid : t≤H.history.length) (h : 
   let B := Lax641446.FrozenScoreExperiment.score Fin.elim0 js t x
   let F := row js t x B h
   let η := noiseLaw k 0 js H.radius
-  have pos (i) := ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1
-  have pη : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 js H.radius pos).1
+  have pos (i) := ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have pη : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k 0 js H.radius pos).1
   have f := row_reg js t x B h mh
   let A := preceding js H.radius t x B h
   have ma : Measurable A := (f.1.comp measurable_swap).stronglyMeasurable.integral_prod_right'.measurable
   have bd (v) : |A v|≤1 := (norm_integral_le_of_norm_le_const (μ:=η) (f:=fun r => F (r,v)) (C:=1) (Filter.Eventually.of_forall fun _ => f.2 _)).trans (by simp)
   have ids (i) : gradient (H.radius t) A 0 i=vector (M:=M) H h t x i :=
-    Lax641446Proofs.GradientAverages.exchange η _ (pos t) i F f.1 1 f.2
-  rw [smoothing H.history H.radius pos t valid x _ h mh]
-  simpa only [zero_add,zero_smul,ids] using Lax641446Proofs.CellSmoothing.path (H.radius t) (pos t) A ma 1 bd 0 d 0
+    Lax641446.GradientAverages.exchange η _ (pos t) i F f.1 1 f.2
+  rw [Lax641446.HistoryPath.smoothing H.history H.radius pos t valid x _ h mh]
+  simpa only [zero_add,zero_smul,ids] using Lax641446.CellSmoothing.path (H.radius t) (pos t) A ma 1 bd 0 d 0
 
 end
 end Lax641446Proofs.HistoryPath

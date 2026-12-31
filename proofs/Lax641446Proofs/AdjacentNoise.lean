@@ -13,7 +13,7 @@ variable {b k : ℕ} {M : Tests b} {U : Parameters}
 private theorem noise_m (js : List Stage) (t : ℕ) : Measurable (fun z : WorldPair M k js => Lax641446.HistoryNoise.shift Fin.elim0 js t z.1.2 z.2) := by
   apply measurable_pi_lambda
   intro w
-  exact (Lax641446Proofs.HistoryNoise.measurable (M:=M) (k:=k) Fin.elim0 js t w).comp
+  exact (Lax641446.HistoryNoise.measurable (M:=M) (k:=k) Fin.elim0 js t w).comp
     ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
 
 theorem score_m (H : Plan U k) (P : Sampler M k) (j t : ℕ) :
@@ -36,7 +36,7 @@ private theorem reads {a : ℕ} (H : Plan U k) (fit : endSize k 0 H.history+endS
   have cell : Lax641446.ScoreCells.cell (ending Fin.elim0 H.history z.1.2) w=Lax641446.ScoreCells.cell (ending Fin.elim0 H.history z.1.2) v :=
     congrArg (Lax641446.ScoreCells.number _) rows.2
   have nd (u) : Lax641446.HistoryNoise.shift Fin.elim0 H.history u z.1.2 z.2 w=Lax641446.HistoryNoise.shift Fin.elim0 H.history u z.1.2 z.2 v := by
-    rw [Lax641446Proofs.HistoryNoise.localization,Lax641446Proofs.HistoryNoise.localization,cell]
+    rw [Lax641446.HistoryNoise.localization,Lax641446.HistoryNoise.localization,cell]
   simp only [score,Pi.add_apply] at base ⊢
   rw [nd j] at base
   exact congrArg₂ (·+·) (add_right_cancel base) (nd t)
@@ -91,8 +91,8 @@ theorem realized (H : Plan U k) (P : Sampler M k) (j : ℕ) (valid : j<U.stages)
         c*(∫ x, |average H j j h x-average H j (j+1) h x| ∂Q) ≤ S.raw (fun X Y => disagree (h X) (h Y)) := by
   let η := Lax641446.HistoryNoise.noiseLaw k 0 H.history H.radius
   let μ := Q.prod η
-  have stages := Lax641446Proofs.FundedHistory.stages H
-  have radii := Lax641446Proofs.HistoryNoise.support (M:=M) k 0 H.history H.radius (fun i => (stages.2.2.2 i).1)
+  have stages := Lax641446.FundedHistory.stages H
+  have radii := Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius (fun i => (stages.2.2.2 i).1)
   have : IsProbabilityMeasure η := radii.1
   let t := fun (side : Bool) => if side then j+1 else j
   let X : Lax641446.NamedComparison.Sample b a (WorldPair M k H.history) :=
@@ -104,9 +104,9 @@ theorem realized (H : Plan U k) (P : Sampler M k) (j : ℕ) (valid : j<U.stages)
     have mem : t side∈[j,j+1] := by cases side <;> simp [t]
     exact ((abs_add_le ..).trans (add_le_add (hz w) (hn Fin.elim0 z.1.2 w (t side)).1)).trans (room _ mem)
   let S := Lax641446.NamedComparison.scheme X c
-  obtain ⟨hs,mass,_,_⟩ := Lax641446Proofs.NamedComparison.support X c R numeric
+  obtain ⟨hs,mass,_,_⟩ := Lax641446.NamedComparison.support X c R numeric
   have rep (g : Score b → Score b → ℝ) (mg : Measurable (Function.uncurry g)) (hi : Integrable (fun z => g (score H.history j j z) (score H.history j (j+1) z)) μ) :=
-    Lax641446Proofs.NamedComparison.raw X c g mg hi
+    Lax641446.NamedComparison.raw X c g mg hi
   refine ⟨S,hs,mass.trans ?_,rep,?_,?_⟩
   · change (c:ℝ)*μ.real Set.univ=c; simp
   · intro w

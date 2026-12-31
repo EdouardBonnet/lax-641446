@@ -33,8 +33,8 @@ private theorem installed (old : Names b l) (pre : List Stage) (s : Stage) (post
   let data : One M k l pre := ((p,a),(none,v))
   let parts := Lax641446.CoarseBackground.separate l pre s post (x,noise)
   let y := install l pre s post (i.cast cnt) data x
-  have link := Lax641446Proofs.CoarseBackground.lookup old pre s post B (y,noise)
-  have update := Lax641446Proofs.ExteriorCoordinates.separate l pre s post (i.cast cnt) data x noise
+  have link := Lax641446.CoarseBackground.lookup old pre s post B (y,noise)
+  have update := Lax641446.ExteriorCoordinates.separate l pre s post (i.cast cnt) data x noise
   change Lax641446.CoarseBackground.separate l pre s post (y,noise)=(parts.1,Function.update parts.2 (i.cast cnt) data) at update
   rw [update] at link
   dsimp only at link
@@ -105,21 +105,21 @@ theorem fixed (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D.coun
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 js
   let τ := noiseLaw k 0 js H.radius
   let κ := backgroundLaw D P x
-  have pp : IsProbabilityMeasure (worldLaw P 0 js) := Lax641446Proofs.ScoreHistory.probability P 0 js
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 js).1
+  have pp : IsProbabilityMeasure (worldLaw P 0 js) := Lax641446.ScoreHistory.probability P 0 js
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 js).1
   have pη : IsProbabilityMeasure η := inferInstanceAs (IsProbabilityMeasure (Measure.pi (raw (h:=halves js) P.primary)))
   have px : IsProbabilityMeasure (D.extraLaw P) := by unfold Test.extraLaw freshLaw; infer_instance
-  have all : ∀ t, 0<H.radius t := fun i => ((Lax641446Proofs.FundedHistory.stages H).2.2.2 i).1
-  have pτ : IsProbabilityMeasure τ := (Lax641446Proofs.HistoryNoise.support (M:=M) k 0 js H.radius all).1
-  have slot : IsProbabilityMeasure (slotLaw P 0 D.pre D.stage) := (Lax641446Proofs.PresentedTrials.distribution P _ _ _ _).1
+  have all : ∀ t, 0<H.radius t := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have pτ : IsProbabilityMeasure τ := (Lax641446.HistoryNoise.support (M:=M) k 0 js H.radius all).1
+  have slot : IsProbabilityMeasure (slotLaw P 0 D.pre D.stage) := (Lax641446.PresentedTrials.distribution P _ _ _ _).1
   have pκ : IsProbabilityMeasure κ := Lax641446Proofs.CoarseBackground.kernel_probability P Fin.elim0 D.pre D.stage D.post B H.radius all n
   let restore := fun z : Labels b k js × History H M => (Lax641446.PrimaryHistories.rebuild js z.1 z.2).2
   have restored : MeasurePreserving restore (η.prod ρ) (worldLaw P 0 js) :=
-    measurePreserving_snd.comp (Lax641446Proofs.PrimaryHistories.coupling P js)
+    measurePreserving_snd.comp (Lax641446.PrimaryHistories.coupling P js)
   have split : js=D.pre++D.stage::D.post := D.split
   let out := fun z : (Labels b k js × History H M) × Noise k 0 js =>
     (deleted Fin.elim0 D.pre D.stage D.post B cnt id (split ▸ restore z.1,split ▸ z.2)).1
-  have del := Lax641446Proofs.CoarseBackground.marginal P Fin.elim0 D.pre D.stage D.post B H.radius all n cnt id
+  have del := Lax641446.CoarseBackground.marginal P Fin.elim0 D.pre D.stage D.post B H.radius all n cnt id
   have kmap : MeasurePreserving out ((η.prod ρ).prod τ) κ :=
     (measurePreserving_fst (μ:=κ) (ν:=slotLaw P 0 D.pre D.stage)).comp
       (del.comp ((cast_law P js _ D.split H.radius).comp (restored.prod (MeasurePreserving.id τ))))
@@ -129,7 +129,7 @@ theorem fixed (D : Test H M) (P : Sampler M k) (sh : D.req=none) (i : Fin D.coun
   let R := both (exterior js) l
   have recover (y : Labels b k js) (z : History H M × D.Extra) (r : Noise k 0 js) :
       indicator (h (Lax641446.AdjacentNoise.score js D.pre.length D.pre.length (D.draw ((splice R x y,i),z),r)))=G ((y,z.1),r) := by
-    obtain ⟨frozen,live⟩ := Lax641446Proofs.ExteriorCoordinates.coordinates D i x y z
+    obtain ⟨frozen,live⟩ := Lax641446.ExteriorCoordinates.coordinates D i x y z
     simp only [sh,Lax641446.ForcedHistory.force] at live
     apply congrArg (fun v => indicator (h v))
     apply point D.pre t D.post D.split n cnt id _ B (restore (y,z.1)) r p a z.2.2 frozen
@@ -178,10 +178,10 @@ theorem common (D : Family H M) (P : Sampler M k) (h : Score b → Bool) (mh : M
   have reg : Regular (Lax641446.AdjacentNoise.average (M:=M) H t.pre.length t.pre.length h) :=
     ⟨rn.1,1,fun x => (abs_of_nonneg (rn.2 x).1).le.trans (rn.2 x).2⟩
   let ρ := (Lax641446.FrozenScoreExperiment.law P 0 H.history).prod (t.extraLaw P)
-  have ph := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have ph := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pe : IsProbabilityMeasure (t.extraLaw P) := by unfold Test.extraLaw freshLaw; infer_instance
   have pρ : IsProbabilityMeasure ρ := inferInstanceAs (IsProbabilityMeasure ((Lax641446.FrozenScoreExperiment.law P 0 H.history).prod (t.extraLaw P)))
-  have rv : Regular V := (Lax641446Proofs.PrimaryHistories.regular_average ρ (reg.comp (Lax641446Proofs.ForcedProjections.coupling t P).measurable)).comp (measurable_id.prodMk measurable_const)
+  have rv : Regular V := (Lax641446Proofs.PrimaryHistories.regular_average ρ (reg.comp (Lax641446.ForcedProjections.coupling t P).measurable)).comp (measurable_id.prodMk measurable_const)
   have rj : Regular J := Lax641446Proofs.ScoreMarginals.regular_reveal μ S rv
   have live : l∉fr := by
     change Lax641446.RedrawnSlot.label (D.test j) i∉fr
@@ -199,7 +199,7 @@ theorem common (D : Family H M) (P : Sampler M k) (h : Score b → Bool) (mh : M
     by_cases eq : d=c
     · subst d; simp [R,put,splice]
     · simp [R,put,splice,eq]
-  have tower := congrFun (Lax641446Proofs.ScoreMarginals.commute μ R S V rv.1 rv.2.choose rv.2.choose_spec) x
+  have tower := congrFun (Lax641446.ScoreMarginals.commute μ R S V rv.1 rv.2.choose rv.2.choose_spec) x
   rw [inter] at tower
   have averaged : reveal μ (present fr l) V x=∫ u, J (put u) ∂Lax641446.PrimaryScoreLaw.amplitude := by
     rw [←tower]
@@ -215,14 +215,14 @@ theorem common (D : Family H M) (P : Sampler M k) (h : Score b → Bool) (mh : M
       exact live (al ▸ ha)
     exact Function.update_of_ne ne ..
   have kernel (u) : J (put u)=value t P h x p.eval u := by
-    have fixed' := fixed t P (D.shared j) i h mh (put u)
+    have fixed' := Lax641446.SharedLookupKernel.fixed t P (D.shared j) i h mh (put u)
     have program : (put u) (l,false)=p := Function.update_of_ne (fun eq => Bool.false_ne_true (congrArg Prod.snd eq)) ..
     have amplitude : (put u) (l,true)=u := Function.update_self ..
     change J (put u)=value t P h (put u) ((put u) (l,false)).eval ((put u) (l,true)) at fixed'
     rw [program,amplitude,value_frozen t P h (put u) x (same u)] at fixed'
     exact fixed'
-  have both_eq : J x=value t P h x p.eval (x c) := fixed t P (D.shared j) i h mh x
-  have centered := Lax641446Proofs.ScoreAmplitudeBounds.tower μ fr l V rv.1 rv.2.choose rv.2.choose_spec x
+  have both_eq : J x=value t P h x p.eval (x c) := Lax641446.SharedLookupKernel.fixed t P (D.shared j) i h mh x
+  have centered := Lax641446.ScoreAmplitudeBounds.tower μ fr l V rv.1 rv.2.choose rv.2.choose_spec x
   change reveal μ S (Lax641446.ScoreAmplitudeBounds.basic μ fr l V) x=J x-reveal μ (present fr l) V x at centered
   rw [both_eq,averaged] at centered
   simp only [kernel] at centered

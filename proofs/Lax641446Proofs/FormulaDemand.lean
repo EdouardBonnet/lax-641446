@@ -33,8 +33,8 @@ theorem grids (k : ℕ) (ss : List ℝ) (extraArity extraRadius : ℕ) (W : ℝ)
   have mr : (0:ℝ)<m := by exact_mod_cast mp
   have cap : W≤(m:ℝ) := (Nat.le_ceil W).trans (by exact_mod_cast (Nat.le_succ _).trans (le_max_right 9 _))
   refine ⟨a,R,m,le_max_left _ _,le_max_left _ _,fun b => ?_⟩
-  obtain ⟨two,C,arity,rad,mesh,_⟩ := Lax641446Proofs.KeyEnumeration.grid b a R m rp mp
-  have count := Lax641446Proofs.KeyEnumeration.enumeration b a (0 : Fin (2*R*m+1))
+  obtain ⟨two,C,arity,rad,mesh,_⟩ := Lax641446.KeyEnumeration.grid b a R m rp mp
+  have count := Lax641446.KeyEnumeration.enumeration b a (0 : Fin (2*R*m+1))
   have kc := count.2.1.trans_eq count.1
   have fine : C.error<1/16 := by
     unfold Coding.error; rw [mesh]; apply (div_lt_div_iff₀ (by positivity) (by norm_num)).mpr
@@ -79,7 +79,7 @@ theorem law {C : Common} {mix lo up bd : ℝ} {F : Formula} (E : Presentation C 
     (template E G).average (fun s x => g (score E G s x w)) =
       Lax641446.TruthSlots.stack (Lax641446.TruthSlots.repeated E.D C.length) ss (fun B => g (B w)) 0 := by
   rw [←predicate E]
-  exact Lax641446Proofs.DemandTemplate.evaluated G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit w g mg bounded
+  exact Lax641446.DemandTemplate.evaluated G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit w g mg bounded
 
 /--
 ---
@@ -107,14 +107,14 @@ theorem tails {q : ℕ} (hq : 0<q) (A : Calibration q) (H : Plan (A.funding hq) 
     rw [←E.hit_eq,Lax641446.ExteriorSelection.Tests.p,E.source,E.length_eq]
   have scalar (g : ℝ → ℝ) (m : Measurable g) (bd : Lax641446.DemandSlots.BoundedOnIntervals g) :
       X.average (fun s v => g (z s v)) = Lax641446.DemandSlots.average A.common.hit (scales H) g 0 := by
-    rw [show X.average (fun s v => g (z s v)) = _ from law E G w g m bd,
+    rw [show X.average (fun s v => g (z s v)) = _ from Lax641446.FormulaDemand.law E G w g m bd,
       Lax641446Proofs.TruthSlots.evaluate_stack,Lax641446Proofs.TruthSlots.truth_rate E.D _ w perfect,rate]
     rfl
-  have ad := (Lax641446Proofs.FundedHistory.stages H).2.1
+  have ad := (Lax641446.FundedHistory.stages H).2.1
   have stats := Lax641446Proofs.DemandSlots.template_moments X z A.common.hit (Lax641446.FrozenScoreExperiment.stages H.history) ad scalar
-  have loc (s : Fin X.seeds) := Lax641446Proofs.DemandTemplate.local_score G.coding (scales H) E.publicSeeds.primary G.fit G.room
+  have loc (s : Fin X.seeds) := Lax641446.DemandTemplate.local_score G.coding (scales H) E.publicSeeds.primary G.fit G.room
     (Lax641446.DemandTemplate.decodeSeed E.publicSeeds.count (scales H).length s)
-  have norm := (Lax641446Proofs.DemandTemplate.counts G.coding (scales H) E.publicSeeds.positive E.publicSeeds.primary G.fit).2.2.2.2.2
+  have norm := (Lax641446.DemandTemplate.counts G.coding (scales H) E.publicSeeds.positive E.publicSeeds.primary G.fit).2.2.2.2.2
   exact ⟨w,perfect,Lax641446Proofs.ScoreMoments.template_tails X z
     (fun s => (measurable_pi_apply w).comp (loc s).1) G.coding.radius
     (fun s => (loc s).2.mono fun _ h => h.2 w) norm stats.1 stats.2.1 stats.2.2⟩
@@ -133,13 +133,13 @@ theorem family (q : ℕ) (hq : 0<q) (mix : ℝ) (hm : 0<mix) (extraArity extraRa
         (G : Grid E.bits A.common.queries (scales H)),
         G.coding.arity=a ∧ G.coding.radius=R ∧ G.coding.mesh=m ∧ 2*G.coding.error*W≤1 ∧
         Lax641446.FiniteWeights.total (template E G).experiment.law=1 ∧ (Satisfiable F → BalancedDemand E G) := by
-  obtain ⟨A,⟨H⟩,instances⟩ := Lax641446Proofs.FormulaSchedule.family q hq mix hm
-  obtain ⟨a,R,m,ha,hR,grid⟩ := grids A.common.queries (scales H) extraArity extraRadius W
+  obtain ⟨A,⟨H⟩,instances⟩ := Lax641446.FormulaSchedule.family q hq mix hm
+  obtain ⟨a,R,m,ha,hR,grid⟩ := Lax641446.FormulaDemand.grids A.common.queries (scales H) extraArity extraRadius W
   refine ⟨A,H,a,R,m,ha,hR,fun F => ?_⟩
   obtain ⟨E⟩ := instances F
   obtain ⟨G,ar,rad,mesh,cost⟩ := grid E.bits
-  have norm := (Lax641446Proofs.DemandTemplate.counts G.coding (scales H) E.publicSeeds.positive E.publicSeeds.primary G.fit).2.2.2.2.2
-  exact ⟨E,G,ar,rad,mesh,cost,norm,tails hq A H E G⟩
+  have norm := (Lax641446.DemandTemplate.counts G.coding (scales H) E.publicSeeds.positive E.publicSeeds.primary G.fit).2.2.2.2.2
+  exact ⟨E,G,ar,rad,mesh,cost,norm,Lax641446.FormulaDemand.tails hq A H E G⟩
 
 end
 end Lax641446Proofs.FormulaDemand

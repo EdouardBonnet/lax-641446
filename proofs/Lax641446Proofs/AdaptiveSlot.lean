@@ -16,7 +16,7 @@ theorem tag_m (D : Test H M) (m : Mode M) : Measurable (fun d : Descriptor D => 
 
 theorem draw_m (D : Test H M) (P : Sampler M k) (i : Fin D.count) (m : Mode M)
     (σ : History H M → Descriptor D) (ms : Measurable σ) : Measurable (Function.uncurry (Lax641446.AdaptiveSlot.draw D i m σ)) :=
-  (Lax641446Proofs.RedrawnSlot.law D P i).measurable.comp
+  (Lax641446.RedrawnSlot.law D P i).measurable.comp
     (measurable_fst.prodMk (((tag_m D m).comp (ms.comp measurable_fst)).prodMk measurable_snd))
 
 theorem matched_regular (D : Test H M) (P : Sampler M k) (i : Fin D.count) (m : Mode M)
@@ -75,16 +75,16 @@ theorem expectation (D : Test H M) (P : Sampler M k) (i : Fin D.count) (m : Mode
   let base := Lax641446.PrimaryHistories.rebuild (M:=M) H.history x
   let old := fun z : History H M × Payload D => redraw D i (base z.1,z.2)
   let forced := fun z : History H M × Fresh b k => Lax641446.AdaptiveSlot.draw D i m σ (base z.1) z.2
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pτ : IsProbabilityMeasure τ := Lax641446Proofs.PresentedForcing.trialPr P _ _ _ _
   have pR : IsProbabilityMeasure R := by unfold R freshLaw; infer_instance
-  have mb : Measurable base := (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const.prodMk measurable_id)
-  have mo : Measurable old := (Lax641446Proofs.RedrawnSlot.law D P i).measurable.comp ((mb.comp measurable_fst).prodMk measurable_snd)
+  have mb : Measurable base := (Lax641446.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const.prodMk measurable_id)
+  have mo : Measurable old := (Lax641446.RedrawnSlot.law D P i).measurable.comp ((mb.comp measurable_fst).prodMk measurable_snd)
   have mr : Measurable forced := (draw_m D P i m σ ms).comp ((mb.comp measurable_fst).prodMk measurable_snd)
   have rt := matched_regular D P i m σ ms f mf C cap
   have rf : Regular (fun z => f (forced z)) := ⟨mf.comp mr,C,fun _ => cap _⟩
   dsimp only
-  rw [←Lax641446Proofs.RedrawnSlot.conditional D P i x _ rt.1]
+  rw [←Lax641446.RedrawnSlot.conditional D P i x _ rt.1]
   change (∫ z, matched D i m σ f (old z) ∂ρ.prod τ)=β*∫ z, f (forced z) ∂ρ.prod R
   rw [integral_prod _ ((rt.comp mo).integrable _),integral_prod _ (rf.integrable _),←integral_const_mul]
   apply integral_congr_ae
@@ -109,11 +109,11 @@ theorem ordinary (D : Test H M) (P : Sampler M k) (i : Fin D.count) (m : Mode M)
   let τ := payloadLaw D P
   let R := freshLaw P m
   let β := Lax641446.MarkedTrials.beta M (2^(endSize k 0 D.pre)) D.stage.rate
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pτ : IsProbabilityMeasure τ := Lax641446Proofs.PresentedForcing.trialPr P _ _ _ _
   have pR : IsProbabilityMeasure R := by unfold R freshLaw; infer_instance
   have rt := matched_regular D P i m σ ms f mf C cap
-  have law := Lax641446Proofs.RedrawnSlot.law D P i
+  have law := Lax641446.RedrawnSlot.law D P i
   have mt := draw_m D P i m σ ms
   have rf : Regular (fun z : History H M × Fresh b k => f (Lax641446.AdaptiveSlot.draw D i m σ z.1 z.2)) :=
     ⟨mf.comp mt,C,fun _ => cap _⟩

@@ -14,8 +14,8 @@ variable {b k : ℕ} {M : Tests b} {U : Parameters} {H : Plan U k}
 private theorem answer_same {l : ℕ} (old : Names b l) (s : Stage) (x : Batch M k l s) (i : Fin s.count)
     (w v : Assignment b) (same : cell (nextNames old x) w=cell (nextNames old x) v) :
     (x i).1.1.eval w=(x i).1.1.eval v := by
-  have aw := (Lax641446Proofs.ScoreCells.refinement old (fun j => questions (x j)) w).2 i 0
-  have av := (Lax641446Proofs.ScoreCells.refinement old (fun j => questions (x j)) v).2 i 0
+  have aw := (Lax641446.ScoreCells.refinement old (fun j => questions (x j)) w).2 i 0
+  have av := (Lax641446.ScoreCells.refinement old (fun j => questions (x j)) v).2 i 0
   exact congrArg (x i).1.1.test (aw.symm.trans ((congrArg (fun z => answers z i 0) same).trans av))
 
 private theorem reads {l : ℕ} (old : Names b l) (pre : List Stage) (s : Stage) (post : List Stage) (i : Fin s.count)
@@ -179,10 +179,10 @@ theorem derivative (D : Test H M) (i : Fin D.count) (x : History H M) (shared : 
   let f (u : ℝ) := Lax641446.AdjacentNoise.average H D.pre.length t h (curve D i x u)
   let d := fun z => D.stage.scale*indicator (hit D i x z)
   have valid : t≤js.length := by change D.pre.length+1≤H.history.length; rw [D.split,List.length_append,List.length_cons]; omega
-  have du := Lax641446Proofs.HistoryPath.derivative H t valid h mh y d
-  have ca := change D i x shared a
+  have du := Lax641446.HistoryPath.derivative H t valid h mh y d
+  have ca := Lax641446.SharedSlotPath.change D i x shared a
   have eq (v : ℝ) : f (a+v)=Lax641446.HistoryPath.value js H.radius t y B h (v • d) := by
-    have cv := change D i x shared (a+v)
+    have cv := Lax641446.SharedSlotPath.change D i x shared (a+v)
     apply integral_congr_ae
     filter_upwards with r
     apply congrArg (fun s : Score b => indicator (h s))
@@ -190,7 +190,7 @@ theorem derivative (D : Test H M) (i : Fin D.count) (x : History H M) (shared : 
     change Lax641446.FrozenScoreExperiment.score Fin.elim0 js t (curve D i x (a+v)) w+shift Fin.elim0 js t (curve D i x (a+v)).2 r w =
       Lax641446.FrozenScoreExperiment.score Fin.elim0 js t (curve D i x a) w+shift Fin.elim0 js t y.2 r w+
         v*(D.stage.scale*indicator (hit D i x (Lax641446.HistoryPath.address js t y w)))
-    rw [cv.1 w,ca.1 w,cv.2.1 r t,ca.2.1 r t,ca.2.2 w,cells]
+    rw [cv.1 w,ca.1 w,cv.2.1 r t,ca.2.1 r t,ca.2.2 w,Lax641446.SharedSlotPath.cells]
     ring
   have coef : (∑ i', d i'*vector (M:=M) H h t y i')=D.stage.scale*∑ z, indicator (hit D i x z)*vector (M:=M) H h t y z := by
     simp only [d,mul_assoc,Finset.mul_sum]

@@ -126,7 +126,7 @@ theorem sampled_family (mix : ℝ) (positive : 0<mix) :
   refine ⟨bits C,D,seeded,?_,props⟩
   have qpow : q=2^(2*s) := by rw [size,Nat.mul_comm,pow_mul]
   calc
-    bits C ≤ q^(101^2*C.m+1) := positions C
+    bits C ≤ q^(101^2*C.m+1) := Lax641446.TowerTestFamily.positions C
     _ ≤ q^((101^2*c+1)*width F) := by
       apply Nat.pow_le_pow_right Fintype.card_pos
       nlinarith [show C.m≤c*width F from short.le]
@@ -148,7 +148,7 @@ theorem family (mix : ℝ) (positive : 0<mix) :
           (∀ x h, 0<D.questions.directions.weight h → Line f x h) ∧
           ∀ j e, (D.ordinary j).check e (fun i => f ((D.ordinary j).query e i))) ∧
         (¬Satisfiable F → FieldGap D Lax641446.FormulaTests.tolerance) := by
-  obtain ⟨μ,B,k,n,hμ,hm,all⟩ := sampled_family mix positive
+  obtain ⟨μ,B,k,n,hμ,hm,all⟩ := Lax641446.TowerTestFamily.sampled_family mix positive
   refine ⟨μ,B,k,n,hμ,hm,fun F => ?_⟩
   obtain ⟨b,D,_,rest⟩ := all F
   exact ⟨b,D,rest⟩

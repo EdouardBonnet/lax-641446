@@ -92,7 +92,7 @@ theorem curve_m (D : Test H M) (i : Fin D.count) : Measurable (Function.uncurry 
 private theorem sample_joint (P : Sampler M k) (js pre : List Stage) (s : Stage) (post : List Stage) (eq : js=pre++s::post) (i : Fin s.count) :
     Measurable (fun x : Lax641446.FrozenScoreExperiment.Sample M k 0 js => Lax641446.HistoryMarks.pick 0 pre s post (eq ▸ x.2) i) := by
   subst js
-  exact (measurable_pi_apply i).comp ((Lax641446Proofs.HistoryMarks.batch_marginal P 0 pre s post).measurable.comp measurable_snd)
+  exact (measurable_pi_apply i).comp ((Lax641446.HistoryMarks.batch_marginal P 0 pre s post).measurable.comp measurable_snd)
 
 theorem sample_m (D : Test H M) (P : Sampler M k) (i : Fin D.count) : Measurable (sample D i) :=
   sample_joint P H.history D.pre D.stage D.post D.split (D.slot i)
@@ -101,7 +101,7 @@ theorem address_m (js : List Stage) (t : ℕ) (w : Assignment b) :
     Measurable (fun x : Lax641446.FrozenScoreExperiment.Sample M k 0 js => Lax641446.HistoryPath.address js t x w) := by
   let read (o : Names b (endSize k 0 js)) := Lax641446.GradientChain.normalize _ (Lax641446.HistoryVariation.project k 0 js t (cell o w))
   have eq (x : Lax641446.FrozenScoreExperiment.Sample M k 0 js) : Lax641446.HistoryPath.address js t x w=read (ending Fin.elim0 js x.2) :=
-    congrArg (Lax641446.GradientChain.normalize _) (Lax641446Proofs.HistoryVariation.ancestor Fin.elim0 js t x.2 w).symm
+    congrArg (Lax641446.GradientChain.normalize _) (Lax641446.HistoryVariation.ancestor Fin.elim0 js t x.2 w).symm
   rw [funext eq]
   exact (measurable_of_finite read).comp ((Lax641446Proofs.CumulativeComparison.end_m Fin.elim0 js).comp measurable_snd)
 
@@ -151,10 +151,10 @@ theorem oscillation (D : Test H M) (P : Sampler M k) (i : Fin D.count) (x : Hist
   have pos (u) : 0 ≤ |D.stage.scale| * g u := mul_nonneg (abs_nonneg _) (mass_nonneg ..)
   have invariant (a z) : hit D i (curve D i x a) z=hit D i x z := by
     unfold hit
-    simp only [(Lax641446Proofs.SharedSlotPath.change D i x shared a).2.2,sample_curve]
-  have db (u) := Lax641446Proofs.SharedSlotPath.derivative D i x shared h mh u
+    simp only [(Lax641446.SharedSlotPath.change D i x shared a).2.2,sample_curve]
+  have db (u) := Lax641446.SharedSlotPath.derivative D i x shared h mh u
   obtain ⟨C,bd⟩ := rg.2
-  have val := interval _ (fun u => |D.stage.scale| * g u) rg.1 pos C (fun u => (le_abs_self _).trans (bd u))
+  have val := Lax641446.AmplitudeVariation.interval _ (fun u => |D.stage.scale| * g u) rg.1 pos C (fun u => (le_abs_self _).trans (bd u))
     (fun u => ⟨_,db u,?_⟩) a b' ha hb
   · simpa only [integral_const_mul,mul_assoc] using val
   · rw [abs_mul]

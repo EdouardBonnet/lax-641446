@@ -1,12 +1,15 @@
 import Lax641446.TableWriters
 import Lax641446Proofs.IntegerReplication
 import Lax641446Proofs.MatrixEncoding
+import Lax641446Proofs.FormulaNameWriters
 import Lax641446Proofs.WriterBounds
 
 namespace Lax641446Proofs.TableWriters
 open Lax641446.GapReduction Lax641446.IntegerReplication Lax641446.ScoreTables Lax641446.TableWriters
 open Lax641446.MatrixEncoding Lax641446.CompiledInstances Lax641446.ReplicatedMatrix
 open Lax641446Proofs.MatrixEncoding
+open Lax641446Proofs.TowerParameterWriters (payload payload_fp payload_block)
+open Lax641446Proofs.FormulaNameWriters (pop pop_fp pop_block)
 open Lax323828Proofs.PCPFoundation Lax323828Proofs.PCPFoundation.Complexity
 open Lax323828Proofs.RegisteredBridge
 set_option backward.isDefEq.respectTransparency false
@@ -122,21 +125,27 @@ theorem writers (T : Formula → Tables) (κ : ℕ) (R : BitString → Table) (r
     have m : UnaryFn D.denominator := (((UnaryFn.const s.denominator).mul E).mul hn).mul L
     have thresholdDen : UnaryFn D.thresholdDen := ((UnaryFn.const t.den).mul (hn.mul hn)).of_eq (fun z => by dsimp only [D]; simp [sq])
     have spec := scales_spec a b c
-    have num := num_fp read s κ (mem_FP_comp pairFst_mem_FP pairFst_mem_FP)
-      (UnaryFn.length (mem_FP_comp pairFst_mem_FP pairSnd_mem_FP)) UnaryFn.index
-    refine matrix_fp encodeFormula (fun F => instanceAt ((T F).core κ) a b c t ht) D hn num m
-      (UnaryFn.const t.num.natAbs) thresholdDen ?_ ?_ ?_
+    have num := num_fp read s κ (mem_FP_comp payload_fp payload_fp)
+      (UnaryFn.length (mem_FP_comp payload_fp pop_fp)) (UnaryFn.length pop_fp)
+    have alg : Algorithms D := by
+      refine ⟨machine_of_unary hn, ?_, machine_of_unary m,
+        machine_of_unary (UnaryFn.const t.num.natAbs), machine_of_unary thresholdDen⟩
+      refine realize _ _ _ _ num.mem_FP fun p => ?_
+      simp only [Function.comp_apply,indexCode,encodePair,payload_block,pop_block,unary,List.length_replicate]
+      rfl
+    refine Lax641446.MatrixEncoding.matrix encodeFormula
+      (fun F => instanceAt ((T F).core κ) a b c t ht) D alg ?_ ?_ ?_
     · intro F
-      exact (Lax641446Proofs.IntegerReplication.population _ (correct F)).1
+      exact (Lax641446.IntegerReplication.population _ (correct F)).1
     · intro F i j
-      have h := Lax641446Proofs.IntegerReplication.capacity _ (correct F) s spec.1 i j
+      have h := Lax641446.IntegerReplication.capacity _ (correct F) s spec.1 i j
       rw [spec.2.1,spec.2.2.1,spec.2.2.2] at h
       exact h.trans (Lax641446Proofs.ReplicatedMatrix.cell (T F) κ a b c i j)
     · intro F
       change (t.num.natAbs:ℚ)/(t.den*((R (encodeFormula F)).order)^2:ℕ)=t/(((T F).blocks κ).order:ℚ)^2
-      rw [(Lax641446Proofs.IntegerReplication.population _ (correct F)).1,abs_num t ht.le]
+      rw [(Lax641446.IntegerReplication.population _ (correct F)).1,abs_num t ht.le]
       push_cast
       have d : (t.den:ℚ)≠0 := by exact_mod_cast t.den_nz
       rw [←div_div,mul_div_cancel_right₀ t d]
-  exact Lax641446Proofs.WriterBounds.writers _ (fun a b c => (make a b c 1 (by decide)).1) (fun a b c t ht => (make a b c t ht).2)
+  exact Lax641446.WriterBounds.writers _ (fun a b c => (make a b c 1 (by decide)).1) (fun a b c t ht => (make a b c t ht).2)
 end Lax641446Proofs.TableWriters

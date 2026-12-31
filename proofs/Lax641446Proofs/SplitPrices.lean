@@ -33,9 +33,9 @@ theorem variation (P : Sampler M k) (j : ℕ)
     {I : Type} [Fintype I] (μ : I → Measure (Space H M)) [∀ i, IsFiniteMeasure (μ i)] :
     Splits (variationCost H j marks (mix μ)) (fun i => variationCost H j marks (μ i)) := by
   unfold variationCost
-  refine ScoreIntegrals.sum _ _ (fun i => ?_)
+  refine Lax641446.ScoreIntegrals.sum _ _ (fun i => ?_)
   rw [ScoreIntegrals.onSet _ _ (mm i),ConditionalSlot.fixed]
-  exact ScoreIntegrals.condition _ _ (HistoryPrices.cell_measurable H P j i)
+  exact Lax641446.ScoreIntegrals.condition _ _ (Lax641446.HistoryPrices.cell_measurable H P j i)
 
 /--
 ---
@@ -51,8 +51,8 @@ theorem projected (P : Sampler M k) (pre : List Stage) (s : Stage) (post : List 
     Splits (projection H pre s post eq erased (mix μ)) (fun i => projection H pre s post eq erased (μ i)) := by
   unfold projection
   rw [ConditionalSlot.fixed]
-  exact ScoreIntegrals.sum _ _ (fun i => ScoreIntegrals.condition _ _
-    (HistoryPrices.projection_measurable H P pre s post eq erased i))
+  exact Lax641446.ScoreIntegrals.sum _ _ (fun i => Lax641446.ScoreIntegrals.condition _ _
+    (Lax641446.HistoryPrices.projection_measurable H P pre s post eq erased i))
 
 theorem prior (P : Sampler M k) (j : ℕ)
     {I : Type} [Fintype I] (μ : I → Measure (Space H M)) [∀ i, IsFiniteMeasure (μ i)] :
@@ -63,24 +63,24 @@ theorem prior (P : Sampler M k) (j : ℕ)
     cases s
     · exact CumulativeComparison.measurable_pair H P j false
     · exact CumulativeComparison.measurable_pair H P j true
-  exact ScoreIntegrals.scale (ScoreIntegrals.condition μ f m) (weight U)
+  exact Lax641446.ScoreIntegrals.scale (Lax641446.ScoreIntegrals.condition μ f m) (weight U)
     (div_nonneg (mul_nonneg U.T_pos.le (Nat.cast_nonneg _)) U.e_pos.le)
 
 theorem smoothed (P : Sampler M k) (j : ℕ)
     {I : Type} [Fintype I] (μ : I → Measure (History M k H.history)) [∀ i, IsFiniteMeasure (μ i)] :
     Splits (adjacent H j (mix μ)) (fun i => adjacent H j (μ i)) := by
-  have pos := fun i => ((FundedHistory.stages H).2.2.2 i).1
-  have := (HistoryNoise.support (M:=M) k 0 H.history H.radius pos).1
+  have pos := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius pos).1
   unfold adjacent
   rw [ConditionalSlot.fixed]
-  exact ScoreIntegrals.condition _ _ (fun _ => AdjacentNoise.score_m H P _ _)
+  exact Lax641446.ScoreIntegrals.condition _ _ (fun _ => AdjacentNoise.score_m H P _ _)
 
 variable {I : Type} {bits : Formula → ℕ} (F : Formula) {M : Tests (bits F)}
     (V : Menu (Option I) bits k) (ix : Mode M → I)
 
 instance mainFinite (z : Seed V (Copies H.history) F) : IsFiniteMeasure (main F V ix H z) := by
-  have pos := fun i => ((FundedHistory.stages H).2.2.2 i).1
-  have := (HistoryNoise.support (M:=M) k 0 H.history H.radius pos).1
+  have pos := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius pos).1
   unfold main
   infer_instance
 
@@ -99,10 +99,10 @@ theorem localCost [Fintype I] (P : Sampler M k) (h : Correct F V ix P)
   let post := later.map live
   let s := live S
   let J := 2^(endSize k 0 pre)
-  have paid := FundedHistory.at_stage H before S later split
+  have paid := Lax641446.FundedHistory.at_stage H before S later split
   have small : S.batch≤s.count := by have f := paid.fits; change S.batch≤S.slots/2; omega
   have eq : H.history=pre++s::post := by simp [Plan.history,split,pre,post,s]
-  have orig := ConditionalHistory.original F V ix H P h
+  have orig := Lax641446.ConditionalHistory.original F V ix H P h
   dsimp only [pre,post,s] at eq small
   rcases form with _|(dropBatch|req)
   · have cnt : S.batch+(S.slots/2-S.batch)=s.count := by change _=S.slots/2; change S.batch≤S.slots/2 at small; omega
@@ -114,9 +114,9 @@ theorem localCost [Fintype I] (P : Sampler M k) (h : Correct F V ix P)
       have hm : 0<(U.modes:ℝ) := by exact_mod_cast U.modes_pos
       positivity))
     simp only [Lax641446.HistoryPrices.stage,dif_pos eq,dif_pos cnt,Lax641446.HistoryPrices.original,given,orig]
-    exact ScoreIntegrals.scale (variation H P pre.length _ measured (main F V ix H)) _ (div_nonneg U.T_pos.le markedPos.le)
+    exact Lax641446.ScoreIntegrals.scale (Lax641446.SplitPrices.variation H P pre.length _ measured (main F V ix H)) _ (div_nonneg U.T_pos.le markedPos.le)
   · simp only [Lax641446.HistoryPrices.stage,dif_pos eq,dif_pos small,Lax641446.HistoryPrices.original,given,orig]
-    exact ScoreIntegrals.scale (projected H P pre s post eq (if dropBatch then some (Lax641446.ProjectionBudget.subbatch S small) else none) (main F V ix H)) _ (mul_nonneg U.T_pos.le (Nat.cast_nonneg _))
+    exact Lax641446.ScoreIntegrals.scale (Lax641446.SplitPrices.projected H P pre s post eq (if dropBatch then some (Lax641446.ProjectionBudget.subbatch S small) else none) (main F V ix H)) _ (mul_nonneg U.T_pos.le (Nat.cast_nonneg _))
   · have all : 0<Lax641446.ForcedBudget.count S req ∧ Lax641446.ForcedBudget.count S req≤s.count := by
       cases req
       · exact ⟨paid.batch_pos.trans_le small,le_rfl⟩
@@ -127,11 +127,11 @@ theorem localCost [Fintype I] (P : Sampler M k) (h : Correct F V ix P)
       · exact mul_pos (mul_pos U.e_pos U.p_pos) (sq_pos_of_pos hs)
       · exact div_pos (mul_pos hs U.delta_pos) (by positivity)
     dsimp only [s] at all
-    have rebuilt := ConditionalHistory.rebuilt F V ix H P h pre s post eq all.1
+    have rebuilt := Lax641446.ConditionalHistory.rebuilt F V ix H P h pre s post eq all.1
       (fun i => i.castLE all.2) req
     dsimp only [pre,s,post] at rebuilt
     simp only [Lax641446.HistoryPrices.stage,dif_pos eq,dif_pos all,Lax641446.HistoryPrices.original,given,rebuilt]
-    exact ScoreIntegrals.scale (smoothed H P pre.length (forced F V ix H pre s post eq all.1 (fun i => i.castLE all.2) req)) _ (div_nonneg U.T_pos.le good.le)
+    exact Lax641446.ScoreIntegrals.scale (smoothed H P pre.length (forced F V ix H pre s post eq all.1 (fun i => i.castLE all.2) req)) _ (div_nonneg U.T_pos.le good.le)
 
 /--
 ---
@@ -144,13 +144,13 @@ Linearity then gives the total identity with one measure per seed.
 theorem costs [Fintype I] (P : Sampler M k) (h : Correct F V ix P) :
     Splits (total H (original H P)) (fun z => total H (given H F V ix z)) := by
   unfold total
-  refine ScoreIntegrals.add (ScoreIntegrals.sum _ _ ?_)
-    (ScoreIntegrals.add ?_ (ScoreIntegrals.sum _ _ ?_))
+  refine ScoreIntegrals.add (Lax641446.ScoreIntegrals.sum _ _ ?_)
+    (ScoreIntegrals.add ?_ (Lax641446.ScoreIntegrals.sum _ _ ?_))
   · intro i
-    simp only [Lax641446.HistoryPrices.original,given,ConditionalHistory.original F V ix H P h]
+    simp only [Lax641446.HistoryPrices.original,given,Lax641446.ConditionalHistory.original F V ix H P h]
     exact prior H P i _
-  · simp only [Lax641446.HistoryPrices.original,given,ConditionalHistory.original F V ix H P h]
-    exact variation H P _ _ (fun _ => MeasurableSet.univ) _
+  · simp only [Lax641446.HistoryPrices.original,given,Lax641446.ConditionalHistory.original F V ix H P h]
+    exact Lax641446.SplitPrices.variation H P _ _ (fun _ => MeasurableSet.univ) _
   · intro i
     apply localCost H F V ix P h
     simp only [before,choice,afterStage,List.getElem_cons_drop,List.take_append_drop]

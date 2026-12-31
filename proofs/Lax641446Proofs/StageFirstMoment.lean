@@ -35,7 +35,7 @@ private theorem norm_at (Z : Construction q hq mix) (F : Lax641446.GapReduction.
   let idx : Fin (Z.calibration.stages+1) := ⟨t,Nat.lt_succ_of_le fit⟩
   have le (x) : conditional H P S N x≤upper H P h x := Finset.le_sup'
     (fun i : Fin (Z.calibration.stages+1) => conditional H P S (fun y => normOne (vector H h i.val y)) x) (Finset.mem_univ idx)
-  obtain ⟨_,_,iu,_,_,_,hu⟩ := Lax641446Proofs.GradientEnvelope.means Z F h mh ν low
+  obtain ⟨_,_,iu,_,_,_,hu⟩ := Lax641446.GradientEnvelope.means Z F h mh ν low
   exact (Lax641446Proofs.GradientEnvelope.conditional_mean H P S N reg).symm.le.trans
     ((integral_mono ((Lax641446Proofs.GradientEnvelope.conditional_reg H P S N reg).integrable η) iu le).trans hu)
 
@@ -76,12 +76,12 @@ theorem mass (Z : Construction q hq mix) (F : Lax641446.GapReduction.Formula) (h
   let E := event t n r cnt
   let marked := Lax641446.HistoryMarks.active (M:=M) H pre s post eq n r cnt
   let V := Lax641446.HistoryVariation.variation H P pre.length marked h
-  have mark := Lax641446Proofs.GradientChain.marked H P h mh pre.length E
+  have mark := Lax641446.GradientChain.marked H P h mh pre.length E
   change (∑ u, ∫ x in E u, |vector (M:=M) H h (pre.length+1) x u| ∂ρ) ≤ V at mark
   have raw : U.T/U.marked J S*V≤U.T*ν := cap
   have split : H.choices.reverse=before H j++S::afterStage H j := by
     simp only [S,before,afterStage,choice,List.getElem_cons_drop,List.take_append_drop]
-  have paid := Lax641446Proofs.FundedHistory.at_stage H _ _ _ split
+  have paid := Lax641446.FundedHistory.at_stage H _ _ _ split
   have rate : (0:ℝ)<S.replacement := by exact_mod_cast paid.rate_pos
   have families : 0<U.families J := by unfold Parameters.families; exact mul_pos (mul_pos (by norm_num) (Nat.cast_pos.mpr U.modes_pos)) (pow_pos (by norm_num) _)
   have funded : 0<U.marked J S := lt_min U.p_pos (mul_pos U.delta_pos (div_pos rate families))
@@ -90,7 +90,7 @@ theorem mass (Z : Construction q hq mix) (F : Lax641446.GapReduction.Formula) (h
     have le : U.T*V≤U.T*(U.marked J S*ν) := raw.trans_eq (by ring)
     exact (le_of_mul_le_mul_left le U.T_pos).trans (mul_le_mul_of_nonneg_right (min_le_left ..) hn)
   have fine := norm_at Z F h mh ν low (pre.length+1) (by rw [time]; exact j.isLt)
-  have empirical := Lax641446Proofs.EmpiricalGradients.sum t P n r cnt h mh
+  have empirical := Lax641446.EmpiricalGradients.sum t P n r cnt h mh
   dsimp only
   rw [named]
   refine empirical.trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
@@ -150,7 +150,7 @@ theorem response (Z : Construction q hq mix) (F : Lax641446.GapReduction.Formula
     let a := D.response P h true ⟨j,i⟩ x
     have fair : 1/2≤1-t.stage.rate := by linarith only [(D.rate j).1]
     have cap : (1-t.stage.rate) * |a|≤4 * |t.stage.scale| * G i x :=
-      Lax641446Proofs.FineAmplitude.component t P (D.shared j) i h mh _ _ supp
+      Lax641446.FineAmplitude.component t P (D.shared j) i h mh _ _ supp
     have pos : 0≤G i x := integral_nonneg fun _ => integral_nonneg fun _ => Lax641446Proofs.FineAmplitude.weighted_nonneg ..
     change |a/t.stage.scale|≤_
     rw [abs_div]
@@ -175,7 +175,7 @@ theorem response (Z : Construction q hq mix) (F : Lax641446.GapReduction.Formula
     exact le
   have both := Finset.sum_le_sum (s:=Finset.univ) fun i _ => per i
   rw [←Finset.mul_sum] at both
-  have supply := mul_le_mul_of_nonneg_left (mass Z F h mh ν hn low D j) (by norm_num : (0:ℝ)≤8)
+  have supply := mul_le_mul_of_nonneg_left (Lax641446.StageFirstMoment.mass Z F h mh ν hn low D j) (by norm_num : (0:ℝ)≤8)
   refine (both.trans supply).trans ?_
   have price : 0≤T := (Z.calibration.funding hq).T_pos.le
   have diff : 0≤(t.count:ℝ)*p*ν*(16*T+40) := mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) Z.calibration.common.hit_pos.le) hn) (by linarith)

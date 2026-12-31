@@ -13,7 +13,7 @@ open scoped Classical
 variable {b k : ℕ} {M : Tests b} {U : Parameters} {H : Plan U k}
 
 instance prob (D : Test H M) (P : Sampler M k) (m : Mode M) : IsProbabilityMeasure (law D P m) := by
-  have h := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have h := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   unfold Lax641446.ForcedPathLaw.law Test.indexLaw freshLaw
   infer_instance
 
@@ -57,7 +57,7 @@ uniform time. Restoring the original grouping gives the stated law.
 -/
 theorem uniform_time (D : Test H M) (P : Sampler M k) (m : Mode M) :
     MeasurePreserving (Function.uncurry (retime D)) ((law D P m).prod time) (law D P m) := by
-  have pr := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pr := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   exact retime_law D P m _
 
 theorem uniform_slot (D : Test H M) (P : Sampler M k) (m : Mode M) (σ : History H M → Descriptor D) (ms : Measurable σ)
@@ -68,7 +68,7 @@ theorem uniform_slot (D : Test H M) (P : Sampler M k) (m : Mode M) (σ : History
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let η := freshLaw P m
   let K := fun i : Fin D.count => fun z : History H M × Fresh b k => f (Lax641446.AdaptiveSlot.draw D i m σ z.1 z.2)
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
   have pη : IsProbabilityMeasure η := by unfold η freshLaw; infer_instance
   have perm := (measurePreserving_prodAssoc D.indexLaw ρ η).comp
@@ -106,11 +106,11 @@ theorem costs {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
   let H := Z.plan
   let P := (Z.tests F).sampler
   let D := tested (Z.tests F).M d hp
-  have ms := (Lax641446Proofs.DeletedOrientation.stable d P h mh).1
+  have ms := (Lax641446.DeletedOrientation.stable d P h mh).1
   dsimp only
   constructor
   · rw [uniform_slot D P m _ ms _ (Lax641446Proofs.MatchedBudget.loss_regular H P d h mh)]
-    exact (Lax641446Proofs.ForcedMatchCost.bound Z F h mh ν hn low d good).choose_spec m
+    exact (Lax641446.ForcedMatchCost.bound Z F h mh ν hn low d good).choose_spec m
   · intro side
     let y := rebuild D m (descriptor d h)
     let u : ℝ := if side then 1 else 0
@@ -122,7 +122,7 @@ theorem costs {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
       exact abs_sub_le_iff.mpr ⟨by linarith [(rc.2 x).2,(rl.2 x).1],by linarith [(rc.2 x).1,(rl.2 x).2]⟩⟩
     have rr : Regular (fun x => f (y (retime D x u))) :=
       (rf.comp (rebuild_m D P m _ ms)).comp ((retime_m D).comp (measurable_id.prodMk measurable_const))
-    have fe := Lax641446Proofs.AdaptiveEndpoints.funded Z F h mh ν low d hp m side
+    have fe := Lax641446.AdaptiveEndpoints.funded Z F h mh ν low d hp m side
     refine Eq.trans_le ?_ fe
     exact integral_prod _ (rr.integrable (law D P m))
 

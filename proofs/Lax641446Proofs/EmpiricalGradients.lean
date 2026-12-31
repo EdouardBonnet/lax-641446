@@ -24,7 +24,7 @@ private theorem bit_at (D : Test H M) (i : Fin D.count) (x : History H M) (w : A
     bit D i x (Lax641446.HistoryPath.address H.history (D.pre.length+1) x w)=
       indicator (Lax641446.MarkedTrials.sharedHit w (sample D i x)) := by
   unfold bit Lax641446.MarkedTrials.sharedHit
-  rw [Lax641446Proofs.SharedSlotPath.cells]
+  rw [Lax641446.SharedSlotPath.cells]
   cases (sample D i x).2.1 <;> simp [indicator]
 
 private theorem off (D : Test H M) (n r : ℕ) (eq : n+r=D.count) (x : History H M) (u)
@@ -101,7 +101,7 @@ theorem sum (D : Test H M) (P : Sampler M k) (n r : ℕ) (eq : n+r=D.count) (h :
     (∑ i, ∫ y, weighted D i h y ∂ρ) ≤
       D.count*(2*M.p*(∫ y, normOne (K y) ∂ρ)+∑ u, ∫ y in event D n r eq u, |K y u| ∂ρ) := by
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   let K := vector (M:=M) H h (D.pre.length+1)
   let E := event D n r eq
   have wi i := (Lax641446Proofs.FineAmplitude.weighted_regular D P i h mh).integrable ρ

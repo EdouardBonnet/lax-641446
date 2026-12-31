@@ -104,7 +104,7 @@ theorem support (X : Sample b a Ω) (W : ℝ≥0) (R : ℕ) (bound : ∀ᵐ x �
     filter_upwards [ae_restrict_mem (μ:=X.law) (part_m X i),ae_mono Measure.restrict_le_self bound] with x hx hb
     intro side w
     rw [read X W i x hx side]; exact hb side w
-  · rw [raw X W _ measurable_const (integrable_const _)]
+  · rw [Lax641446.NamedComparison.raw X W _ measurable_const (integrable_const _)]
     simp
   · simp [scheme,Lists,Names,←pow_mul,Nat.mul_comm]
   · simp [scheme,Rows,Cube]

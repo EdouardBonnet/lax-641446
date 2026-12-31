@@ -71,11 +71,11 @@ theorem link (R : Cube (bits F) → Cube (bits G) → Prop) (align : ∀ m, ix m
     exact CommonDraws.weaken (CommonDraws.identical (Measure.dirac ())) (fun _ _ _ => by trivial)
   | cons j js ih =>
     rw [world,world]
-    refine CommonDraws.pair (CommonDraws.array (R:=Linked r R) ?_) (ih _ _ _ (fun p => h (.inr p)))
+    refine Lax641446.CommonDraws.pair (Lax641446.CommonDraws.array (R:=Linked r R) ?_) (ih _ _ _ (fun p => h (.inr p)))
     ·
       intro i
       unfold single
-      apply TrialCoupling.trials r R _ _ _ _ _ _ _ _ (h (.inl i) none false)
+      apply Lax641446.TrialCoupling.trials r R _ _ _ _ _ _ _ _ (h (.inl i) none false)
       intro m
       dsimp only
       rw [align]
@@ -92,7 +92,7 @@ theorem combined (align : ∀ m, ix m=iy (modesMap r m))
       (history G V iy H.history (fun p => t (some p)))
       (Both r (Match (programs V _ F z) (programs V _ G t)) k H.history) := by
   have h := rows H V z t same
-  exact CommonDraws.pair (link V ix iy r _ align _ _ _ _ (fun p => h (some (.inl p))))
+  exact Lax641446.CommonDraws.pair (link V ix iy r _ align _ _ _ _ (fun p => h (some (.inl p))))
     (link V ix iy r _ align _ _ _ _ (fun p => h (some (.inr p))))
 
 /--
@@ -106,9 +106,9 @@ theorem normal (align : ∀ m, ix m=iy (modesMap r m))
     (same : pattern (programs V _ F z)=pattern (programs V _ G t)) :
     Coupled (main F V ix H z) (main G V iy H t)
       (Noisy r (Match (programs V _ F z) (programs V _ G t)) k H.history) := by
-  have positive := fun i => ((FundedHistory.stages H).2.2.2 i).1
-  have hp := (HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
-  exact CommonDraws.pair (combined H V ix iy r z t align same) (CommonDraws.identical _)
+  have positive := fun i => ((Lax641446.FundedHistory.stages H).2.2.2 i).1
+  have hp := (Lax641446.HistoryNoise.support (M:=M) k 0 H.history H.radius positive).1
+  exact Lax641446.CommonDraws.pair (combined H V ix iy r z t align same) (CommonDraws.identical _)
 
 /--
 ---
@@ -134,12 +134,12 @@ theorem replacement (align : ∀ m, ix m=iy (modesMap r m))
     unfold reserve
     rw [e]
     exact TrialCoupling.payload _ _ _ ⟨rows H V z t same none _ false,rows H V z t same none _ true⟩
-  have left := (ForcedHistory.distribution H P pre s post eq pos slot req).1.measurable
-  have right := (ForcedHistory.distribution H Q pre s post eq pos slot (request r req)).1.measurable
+  have left := (Lax641446.ForcedHistory.distribution H P pre s post eq pos slot req).1.measurable
+  have right := (Lax641446.ForcedHistory.distribution H Q pre s post eq pos slot (request r req)).1.measurable
   unfold forced
   exact CommonDraws.map
-    (CommonDraws.pair (CommonDraws.pair (combined H V ix iy r z t align same) (CommonDraws.identical _))
-      (CommonDraws.pair (CommonDraws.identical _) hr)) left right (rebuild_pair r _ pre s post eq slot req)
+    (Lax641446.CommonDraws.pair (Lax641446.CommonDraws.pair (combined H V ix iy r z t align same) (CommonDraws.identical _))
+      (Lax641446.CommonDraws.pair (CommonDraws.identical _) hr)) left right (rebuild_pair r _ pre s post eq slot req)
 
 end
 end Lax641446Proofs.WorldCoupling

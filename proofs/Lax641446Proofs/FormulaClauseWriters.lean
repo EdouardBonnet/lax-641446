@@ -90,10 +90,11 @@ theorem lane (F : Formula) (s : Fin 3 → ℕ) (hs : ∀ i, s i < 2^(width F))
     field (input F s) j i a ↔ positions (address F) F[j] i=slots F s i ∧ pattern F[j] i=a i := by
   obtain ⟨hi,hl⟩ := triple F j hj i
   have h := first_correct F _ hi
-  have b := (at_literal F _ hi).2
-  rw [hl] at h b
+  rw [hl] at h
+  have sign : (!signAt (encodeFormula F) (3*j+i.val)) = pattern F[j] i :=
+    (Lax641446.FormulaNameWriters.entry reader F (correct_of_eq reader rfl rfl F) j hj i).2
   have p : payload (input F s) = encodeFormula F := payload_block _ _
-  rw [field,p,requested_input,h,b,positions,slots,pattern,address_iff _ _ _ (hs i)]
+  rw [field,p,requested_input,h,sign,positions,slots,address_iff _ _ _ (hs i)]
 
 theorem query_iff (F : Formula) (s : Fin 3 → ℕ) (hs : ∀ i, s i < 2^(width F)) (a : Fin 3 → Bool) :
     query (input F s) a ↔ ∃ c ∈ F, positions (address F) c=slots F s ∧ pattern c=a := by

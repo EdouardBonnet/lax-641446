@@ -136,7 +136,7 @@ theorem conjunctions (F : Draws 4) (D : Fin n → Draws k) :
   | succ n ih =>
     rw [Nat.succ_mul,Nat.add_comm]
     obtain ⟨P,h⟩ := ih (fun i => D i.succ)
-    obtain ⟨Q,r⟩ := concatenate (D 0) P
+    obtain ⟨Q,r⟩ := Lax641446.ConjunctionWriters.concatenate (D 0) P
     refine ⟨Q,?_⟩
     intro b L x hx inp
     obtain ⟨d,hd,u,hu,eq⟩ := inp 0
@@ -165,9 +165,9 @@ theorem ordered (F : Draws 4) (P Q : Draws k) (D : Fin n → Draws k) :
       Joint U V x (mapLaw (joint A (sampled L))
         (fun z => (conjunction (Fin.cons z.1.1 z.2),conjunction (Fin.cons z.1.2 z.2)))) := by
   rw [Nat.succ_mul,Nat.add_comm]
-  obtain ⟨T,h⟩ := conjunctions F D
-  obtain ⟨U,lread⟩ := concatenate P T
-  obtain ⟨V,rread⟩ := concatenate Q T
+  obtain ⟨T,h⟩ := Lax641446.ConjunctionWriters.conjunctions F D
+  obtain ⟨U,lread⟩ := Lax641446.ConjunctionWriters.concatenate P T
+  obtain ⟨V,rread⟩ := Lax641446.ConjunctionWriters.concatenate Q T
   refine ⟨U,V,?_⟩
   rintro b A L x hx ⟨d,hd,u,v,hu,hv,rfl⟩ inp
   obtain ⟨e,he,w,hw,eq⟩ := h L x hx inp

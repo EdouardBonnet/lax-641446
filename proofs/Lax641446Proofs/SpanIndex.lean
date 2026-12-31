@@ -43,8 +43,8 @@ theorem labels (e : Fin q ≃ K) (s : ℕ) (pos : 0<s) (size : q=(2^s)^2)
     (room : 2^s+1<q-2^s) :
     ∃ (N : Formula → ℕ) (num : ∀ F, Space e s F ≃ Fin (N F)),
       Small encodeFormula N ∧ Lookup e s N num := by
-  obtain ⟨p,hp,ok⟩ := SystemWriters.pencil e s pos size room
-  obtain ⟨n,num,hn,read⟩ := TowerSpanWriters.labels e s pos size p hp ok
+  obtain ⟨p,hp,ok⟩ := Lax641446.SystemWriters.pencil e s pos size room
+  obtain ⟨n,num,hn,read⟩ := Lax641446.TowerSpanWriters.labels e s pos size p hp ok
   refine ⟨fun F => n (encodeFormula F),num,⟨_,MatrixEncoding.unary_of_machine hn,fun _ => rfl⟩,?_⟩
   rintro α c F ⟨src,hs,eq⟩ A ⟨M,hm,he⟩
   obtain ⟨out,fast,spec⟩ := read src (MatrixEncoding.realize _ _ _ _ hs (fun _ => rfl)) M hm
@@ -58,8 +58,8 @@ theorem family (e : Fin q ≃ K) (s : ℕ) (pos : 0<s) (size : q=(2^s)^2)
       ∀ {α : Type} {c : α → BitString} {F : α → Formula} {t : α → ℕ}, Along c encodeFormula F →
         Small c t → Cells e c (fun x => width (F x)) (fun x => width (F x))
           (fun x => table (comb e s (F x) (t x))) := by
-  obtain ⟨p,hp,ok⟩ := SystemWriters.pencil e s pos size room
-  obtain ⟨_,m,_,hm,hv,spec⟩ := TowerSpanWriters.parameters q s pos
+  obtain ⟨p,hp,ok⟩ := Lax641446.SystemWriters.pencil e s pos size room
+  obtain ⟨_,m,_,hm,hv,spec⟩ := Lax641446.TowerSpanWriters.parameters q s pos
   have len (F : Formula) : m (encodeFormula F)=sizeOfList e s (width F) :=
     (spec F).2.1.trans (TowerTupleWriters.cardinal e s pos size _).symm
   refine ⟨⟨_,MatrixEncoding.unary_of_machine hv,fun F => congrArg (q^·) (len F)⟩,?_⟩

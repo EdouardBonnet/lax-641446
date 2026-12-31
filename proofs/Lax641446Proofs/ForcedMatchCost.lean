@@ -33,10 +33,10 @@ theorem transfer (D : Test H M) (P : Sampler M k) (cnt : n+r=D.count) (m : Mode 
   let idx := fun i : Fin n => (i.castAdd r).cast cnt
   let G := fun i => matched D (idx i) m σ (f i)
   let X := fun (i : Fin n) (z : History H M × Fresh b k) => f i (Lax641446.AdaptiveSlot.draw D (idx i) m σ z.1 z.2)
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have gi i : Integrable (G i) ρ := (Lax641446Proofs.AdaptiveSlot.matched_regular D P (idx i) m σ ms (f i) (mf i) (C i) (cap i)).integrable _
   have link i : (∫ y, G i y ∂ρ)=β*(∫ z, X i z ∂ρ.prod (freshLaw P m)) :=
-    Lax641446Proofs.AdaptiveSlot.ordinary D P (idx i) m σ ms (stable i) (f i) (mf i) (C i) (cap i)
+    Lax641446.AdaptiveSlot.ordinary D P (idx i) m σ ms (stable i) (f i) (mf i) (C i) (cap i)
   change (∑ i, ∫ z, X i z ∂ρ.prod (freshLaw P m))/(n:ℝ)=∫ y, ((∑ i, G i y)/(n:ℝ))/β ∂ρ
   rw [integral_div,integral_div,integral_finsetSum _ (fun i _ => gi i)]
   simp only [link,←Finset.mul_sum]
@@ -66,18 +66,18 @@ theorem bound {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F : 
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let n := (choice H j).batch
   let r := rest H j
-  obtain ⟨hp,cap⟩ := Lax641446Proofs.MatchedBudget.orientation Z F h mh ν hn low d good
+  obtain ⟨hp,cap⟩ := Lax641446.MatchedBudget.orientation Z F h mh ν hn low d good
   let t := full M d hp
   let cnt := Lax641446.MatchedBudget.split M d hp
   let idx := fun i : Fin n => (i.castAdd r).cast cnt
   let β := beta M (2^(endSize Z.calibration.common.queries 0 t.pre)) t.stage.rate
-  have pos : 0<β := (Lax641446Proofs.MatchedBudget.payment Z F h mh ν hn low d).choose_spec.1
-  have s := Lax641446Proofs.DeletedOrientation.stable d P h mh
+  have pos : 0<β := (Lax641446.MatchedBudget.payment Z F h mh ν hn low d).choose_spec.1
+  have s := Lax641446.DeletedOrientation.stable d P h mh
   have rf := Lax641446Proofs.MatchedBudget.loss_regular H P d h mh
   have fixed (i : Fin n) (x : History H M) (v : Lax641446.RedrawnSlot.Payload t) :
       descriptor d h (Lax641446.RedrawnSlot.redraw t (idx i) (x,v))=descriptor d h x := (s.2 i x v).2
   refine ⟨hp,fun m => ?_⟩
-  have link := transfer t P cnt m (descriptor d h) s.1 fixed (fun _ => loss d h)
+  have link := Lax641446.ForcedMatchCost.transfer t P cnt m (descriptor d h) s.1 fixed (fun _ => loss d h)
     (fun _ => rf.1) (fun _ => rf.2.choose) (fun _ => rf.2.choose_spec) pos
   refine link.le.trans ((le_of_eq ?_).trans (cap m).2)
   apply integral_congr_ae

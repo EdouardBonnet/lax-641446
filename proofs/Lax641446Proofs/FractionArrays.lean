@@ -110,7 +110,7 @@ theorem evolve (e : Fin q ≃ K) (hL : Small c L) (hcap : Small c cap) (hk : Sma
   have next := step src time (fun p => p.2.isLt) now
   have sz := size src (time.add (Small.const 1)) (fun p => p.2.isLt)
   have zero := size (Along.refl c) (Small.const 0) (fun _ => Nat.zero_le _)
-  have out := ArrayWriters.iterate e c (fun x => cap x*2) L k M
+  have out := Lax641446.ArrayWriters.iterate e c (fun x => cap x*2) L k M
     (hcap.mul (Small.const 2)).machine hL.machine hk.machine (init.store e cap zero)
     (next.store e (fun p => cap p.1) sz)
   exact vector (cap:=cap) (available out) (fun x => within _ _ le_rfl)

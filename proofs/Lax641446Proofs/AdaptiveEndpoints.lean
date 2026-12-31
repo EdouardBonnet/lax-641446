@@ -42,13 +42,13 @@ theorem domination (D : Test H M) (P : Sampler M k) (m : Mode M) (side : Bool)
   let E := Lax641446.ForcedHistory.rebuild (k:=k) D.pre D.stage D.post D.split D.slot (some (m,side))
   let G := fun a : α => fun e : Descriptor D × Fresh b k => f (E (a,e))
   let A := fun a : α => fun v : Fresh b k => G a (σ a.1,v)
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pi : IsProbabilityMeasure D.indexLaw := by unfold Test.indexLaw; infer_instance
   have pδ : IsProbabilityMeasure δ := inferInstanceAs (IsProbabilityMeasure (Lax641446.PrimaryScoreLaw.pmf _).toMeasure)
   have pη : IsProbabilityMeasure η := by unfold η freshLaw; infer_instance
   have pb : IsProbabilityMeasure B := inferInstanceAs (IsProbabilityMeasure (ρ.prod D.indexLaw))
   have mp : MeasurePreserving E (B.prod (δ.prod η)) ((uniformTest D m side).forcedLaw P) :=
-    (Lax641446Proofs.ForcedHistory.distribution H P D.pre D.stage D.post D.split D.pos D.slot (some (m,side))).1
+    (Lax641446.ForcedHistory.distribution H P D.pre D.stage D.post D.split D.pos D.slot (some (m,side))).1
   have rg : Regular (Function.uncurry G) := (show Regular f from ⟨mf,C,cap⟩).comp mp.measurable
   have ra : Regular (Function.uncurry A) := rg.comp (measurable_fst.prodMk
     ((ms.comp (measurable_fst.comp measurable_fst)).prodMk measurable_snd))
@@ -99,7 +99,7 @@ theorem funded {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F :
   have cap (y) : |f y|≤1 := by
     simp only [f,difference,abs_abs]
     exact abs_sub_le_iff.mpr ⟨by linarith [(rc.2 y).2,(rf.2 y).1],by linarith [(rc.2 y).1,(rf.2 y).2]⟩
-  have sel := domination D P m side (descriptor d h) (Lax641446Proofs.DeletedOrientation.stable d P h mh).1 f mf 1 cap (fun _ => abs_nonneg _)
+  have sel := Lax641446.AdaptiveEndpoints.domination D P m side (descriptor d h) (Lax641446.DeletedOrientation.stable d P h mh).1 f mf 1 cap (fun _ => abs_nonneg _)
   obtain ⟨eq,hp,size,comp⟩ := low.stage j (some (.inr (some (m,side))))
   have time : (before H j).length=j.val := by simpa only [pre,List.length_map] using d.time
   rw [time] at comp

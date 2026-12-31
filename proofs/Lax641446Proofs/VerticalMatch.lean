@@ -99,13 +99,13 @@ theorem conditional (D : Test H M) (P : Sampler M k) (cnt : n+r=D.count) (hn : 0
   let y := rebuild (M:=M) H.history x
   let G := fun i z => matched D (idx i) (.inl v) σ (mass D (idx i) h) (y z)
   let Z := fun (i : Fin n) (z : History H M × Fresh b k) => mass D (idx i) h (Lax641446.AdaptiveSlot.draw D (idx i) (.inl v) σ (y z.1) z.2)
-  have pr : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
-  have my : Measurable y := (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const.prodMk measurable_id)
+  have pr : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
+  have my : Measurable y := (Lax641446.PrimaryHistories.coupling P H.history).measurable.comp (measurable_const.prodMk measurable_id)
   have rf i := mass_regular D P (idx i) h mh
   have gi i : Integrable (G i) ρ := ((Lax641446Proofs.AdaptiveSlot.matched_regular D P (idx i) (.inl v) σ ms _
     (rf i).1 (rf i).2.choose (rf i).2.choose_spec).comp my).integrable _
   have link i : (∫ z, G i z ∂ρ)=β*(∫ z, Z i z ∂ρ.prod (freshLaw P (.inl v))) :=
-    Lax641446Proofs.AdaptiveSlot.expectation D P (idx i) (.inl v) σ ms (stable i) _ (rf i).1 (rf i).2.choose (rf i).2.choose_spec x
+    Lax641446.AdaptiveSlot.expectation D P (idx i) (.inl v) σ ms (stable i) _ (rf i).1 (rf i).2.choose (rf i).2.choose_spec x
   have eq : forced D P cnt v σ h x=∫ z, ((∑ i, G i z)/n)/β ∂ρ := by
     change (∑ i, ∫ z, Z i z ∂ρ.prod (freshLaw P (.inl v)))/n=_
     rw [integral_div,integral_div,integral_finsetSum _ (fun i _ => gi i)]
@@ -117,6 +117,6 @@ theorem conditional (D : Test H M) (P : Sampler M k) (cnt : n+r=D.count) (hn : 0
   rw [eq]
   apply integral_mono (((integrable_finsetSum Finset.univ (fun i _ => gi i)).div_const _).div_const _) ((ri.const_mul _).add (mi.const_mul _))
   intro z
-  exact (algebra D cnt v σ h (y z) β).le.trans (Lax641446Proofs.MatchedGradients.hit D cnt hn h mh (y z) v (σ (y z)) pos)
+  exact (algebra D cnt v σ h (y z) β).le.trans (Lax641446.MatchedGradients.hit D cnt hn h mh (y z) v (σ (y z)) pos)
 end
 end Lax641446Proofs.VerticalMatch

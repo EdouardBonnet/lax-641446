@@ -188,7 +188,7 @@ theorem expanded (r n q : ℕ) (hr : 2≤r) (hq : r≤q) (j u : Index r n) :
     unfold depth c
     have := Nat.mul_le_mul_left q (stepCount r n q hr hq)
     nlinarith
-  apply (tree r n q _ hr j u).trans
+  apply (Lax641446.TowerExpressionSize.tree r n q _ hr j u).trans
   rw [←pow_mul]
   apply (Nat.pow_le_pow_left (Nat.lt_two_pow_self (n:=r)).le _).trans
   rw [←pow_mul]

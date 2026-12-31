@@ -27,11 +27,11 @@ theorem parameter (H : Plan U k) (P : Sampler M k) (η : Measure A) [IsProbabili
   let Ω := (Labels b k H.history × History H M) × A
   let base := (μ.prod ρ).prod η
   let G := fun z : (Labels b k H.history × T) × Ω => f (z.1.2,restore H z.1.1 z.2.1,z.2.2)
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have pμ : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure (Measure.pi (raw (h:=halves H.history) P.primary)))
   have pr : IsProbabilityMeasure base := inferInstanceAs (IsProbabilityMeasure ((μ.prod ρ).prod η))
   have r : Measurable (Function.uncurry (restore (M:=M) H)) :=
-    (Lax641446Proofs.PrimaryHistories.coupling P H.history).measurable.comp
+    (Lax641446.PrimaryHistories.coupling P H.history).measurable.comp
       (((Lax641446Proofs.ScoreMarginals.measurable_splice (Lax641446.GradientEnvelope.fixed H.history)).comp
         (measurable_fst.prodMk (measurable_fst.comp measurable_snd))).prodMk (measurable_snd.comp measurable_snd))
   have mg : Measurable G := mf.comp ((measurable_snd.comp measurable_fst).prodMk
@@ -65,14 +65,14 @@ theorem mean (H : Plan U k) (P : Sampler M k) (η : Measure A) [IsProbabilityMea
       ∫ y, f y ∂(Lax641446.FrozenScoreExperiment.law P 0 H.history).prod η := by
   let ρ := Lax641446.FrozenScoreExperiment.law P 0 H.history
   let F := fun z : History H M => ∫ a, f (z,a) ∂η
-  have pρ : IsProbabilityMeasure ρ := (Lax641446Proofs.FrozenScoreExperiment.bounds P 0 H.history).1
+  have pρ : IsProbabilityMeasure ρ := (Lax641446.FrozenScoreExperiment.bounds P 0 H.history).1
   have rf : Regular f := ⟨mf,C,cap⟩
   have rF : Regular F := Lax641446Proofs.PrimaryHistories.regular_average η rf
   have one (x) : (∫ y, f y ∂(Lax641446.ExteriorHistories.law H P x).prod η)=∫ z, F z ∂Lax641446.ExteriorHistories.law H P x := by
-    have pr := (Lax641446Proofs.ExteriorHistories.history H P x).1
+    have pr := (Lax641446.ExteriorHistories.history H P x).1
     exact integral_prod _ (rf.integrable _)
   simp_rw [one]
   rw [integral_prod f (rf.integrable (ρ.prod η))]
-  exact (Lax641446Proofs.ExteriorHistories.expectation H P F rF.1 rF.2.choose rF.2.choose_spec).2.2
+  exact (Lax641446.ExteriorHistories.expectation H P F rF.1 rF.2.choose rF.2.choose_spec).2.2
 end
 end Lax641446Proofs.ExteriorIntegration

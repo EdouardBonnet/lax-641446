@@ -19,12 +19,12 @@ every numerical draw. Their support bounds supply integrable witness costs.
 theorem certify {C : Common} {mix lo up bd : ℝ} {F : Formula} {ss : List ℝ}
     (E : Presentation C mix lo up bd F) (G : Grid E.bits C.queries ss) (U : Scheme E.bits G.coding.arity)
     (bound : U.bounded G.coding.radius) : Certificate E G U := by
-  have count := Lax641446Proofs.DemandTemplate.counts G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit
-  have demand := Lax641446Proofs.DemandTemplate.local_score G.coding ss E.publicSeeds.primary G.fit G.room
-  have cmp := Lax641446Proofs.ComparisonTemplates.support G.coding U bound
+  have count := Lax641446.DemandTemplate.counts G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit
+  have demand := Lax641446.DemandTemplate.local_score G.coding ss E.publicSeeds.primary G.fit G.room
+  have cmp := Lax641446.ComparisonTemplates.support G.coding U bound
   exact ⟨count.2.2.2.2.2,count.2.2.2.2.1,fun s => (demand (Lax641446.DemandTemplate.decodeSeed E.publicSeeds.count ss.length s)).1,
-    cmp.1,Lax641446Proofs.DemandTemplate.key G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit,
-    Lax641446Proofs.ComparisonTemplates.joint_keys G.coding U,
+    cmp.1,Lax641446.DemandTemplate.key G.coding ss E.publicSeeds.positive E.publicSeeds.primary G.fit,
+    Lax641446.ComparisonTemplates.joint_keys G.coding U,
     fun s => (demand (Lax641446.DemandTemplate.decodeSeed E.publicSeeds.count ss.length s)).2,cmp.2.1,cmp.2.2⟩
 
 /--
@@ -53,8 +53,8 @@ theorem positive {mix : ℝ} {F : Formula} {q : ℕ} (hq : 0<q) (A : Calibration
   have rate : (system E.D).honest^A.common.length = A.common.hit := by
     rw [←E.hit_eq,Lax641446.ExteriorSelection.Tests.p,E.source,E.length_eq]
   refine ⟨E.D,f,A.common.length,Lax641446.FrozenScoreExperiment.stages H.history,lines,fun j e _ => ordinary j e,?_,?_,cost w honest⟩
-  · exact (congrArg (fun p => Lax641446.DemandSlots.Admissible p (Lax641446.FrozenScoreExperiment.stages H.history)) rate).mpr (Lax641446Proofs.FundedHistory.stages H).2.1
-  · exact Lax641446Proofs.FormulaDemand.law E G
+  · exact (congrArg (fun p => Lax641446.DemandSlots.Admissible p (Lax641446.FrozenScoreExperiment.stages H.history)) rate).mpr (Lax641446.FundedHistory.stages H).2.1
+  · exact Lax641446.FormulaDemand.law E G
 
 end
 end Lax641446Proofs.FormulaScores

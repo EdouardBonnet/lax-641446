@@ -46,7 +46,7 @@ theorem tower (F : Finset (Slot h)) (i : Slot h) (f : ((c : Coord h) → X c) �
   change (∫ y, (reveal μ T f (splice A x y)-reveal μ B f (splice A x y)) ∂Measure.pi μ) = _
   rw [integral_sub ((r T).integrable _) ((r B).integrable _)]
   change reveal μ A (reveal μ T f) x - reveal μ A (reveal μ B f) x = _
-  rw [Lax641446Proofs.ScoreMarginals.commute μ A T f mf C cap,Lax641446Proofs.ScoreMarginals.commute μ A B f mf C cap,inter,prior]
+  rw [Lax641446.ScoreMarginals.commute μ A T f mf C cap,Lax641446.ScoreMarginals.commute μ A B f mf C cap,inter,prior]
 
 private theorem first_order (g : ((c : Coord h) → X c) → ℝ) (reg : Regular g) :
     (∑ i : Slot h, ∫ x, (reveal μ {(i,true)} g x - ∫ y, g y ∂Measure.pi μ)^2 ∂Measure.pi μ) ≤
@@ -60,14 +60,14 @@ private theorem first_order (g : ((c : Coord h) → X c) → ℝ) (reg : Regular
   have top (x) : reveal μ Finset.univ g x = g x  := by
     have eq (y : (c : Coord h) → X c) : splice Finset.univ x y = x := by funext c; simp [splice]
     simp [reveal,eq]
-  have zero := Lax641446Proofs.ScoreMarginals.energy μ ∅ g mg C cap
+  have zero := Lax641446.ScoreMarginals.energy μ ∅ g mg C cap
   simp only [bottom,integral_const,Finset.powerset_empty,Finset.sum_singleton] at zero
   have e0 : (∫ y, g y ∂Measure.pi μ)^2 = E ∅ := by simpa [E,Lax641446.ScoreNoiseSpectrum.mass] using zero
-  have all := Lax641446Proofs.ScoreMarginals.energy μ Finset.univ g mg C cap
+  have all := Lax641446.ScoreMarginals.energy μ Finset.univ g mg C cap
   simp only [top,Finset.powerset_univ] at all
   have one (i : Slot h) : (∫ x, (reveal μ {(i,true)} g x - ∫ y, g y ∂Measure.pi μ)^2 ∂Measure.pi μ) = E (single i) := by
-    have step := Lax641446Proofs.ScoreMarginals.increment μ ∅ {(i,true)} (Finset.empty_subset _) g mg C cap
-    rw [Lax641446Proofs.ScoreMarginals.energy μ _ g mg C cap,Lax641446Proofs.ScoreMarginals.energy μ _ g mg C cap] at step
+    have step := Lax641446.ScoreMarginals.increment μ ∅ {(i,true)} (Finset.empty_subset _) g mg C cap
+    rw [Lax641446.ScoreMarginals.energy μ _ g mg C cap,Lax641446.ScoreMarginals.energy μ _ g mg C cap] at step
     have ps : ({(i,true)} : Finset (Coord h)).powerset = {∅,{(i,true)}} := by
       simpa using Finset.powerset_insert (∅ : Finset (Coord h)) (i,true)
     change _ = ∫ x, (component μ g {(i,true)} x)^2 ∂Measure.pi μ
@@ -276,16 +276,16 @@ theorem amplitude {b : ℕ} (P : Law (Predicate b)) (ss : List ℝ) (e : Slot h 
   let f := fun v : Sample b h => indicator (J v)
   have mF : Measurable (fun y => indicator (H y)) := (measurable_of_finite indicator).comp mH
   have cap (y) : |indicator (H y)| ≤ 1 := by cases H y <;> simp [indicator]
-  have center := Lax641446Proofs.PrimaryScoreCoordinates.demand_law P ss e _ mF 1 cap
-  have avg := average slotLaw J mJ
+  have center := Lax641446.PrimaryScoreCoordinates.demand_law P ss e _ mF 1 cap
+  have avg := Lax641446.ScoreAmplitudeBounds.average slotLaw J mJ
   dsimp only at avg
   rw [show (∫ v, indicator (J v) ∂Measure.pi slotLaw) = _ from center] at avg
-  refine ⟨avg,fun F x => conditional slotLaw F J mJ x,?_⟩
-  have gain := Lax641446Proofs.PrimaryScoreCoordinates.amplitude_signal P ss e H mH k room ρ h0 h1 large raw
+  refine ⟨avg,fun F x => Lax641446.ScoreAmplitudeBounds.conditional slotLaw F J mJ x,?_⟩
+  have gain := Lax641446.PrimaryScoreCoordinates.amplitude_signal P ss e H mH k room ρ h0 h1 large raw
   have mf : Measurable f := (measurable_of_finite indicator).comp mJ
   change _ ≤ mean (freezeLaw h) (fun u => ∑ i : Slot h,
     ∫ x, (reveal slotLaw (both (frozen u) i) (basic slotLaw (frozen u) i f) x)^2 ∂Measure.pi slotLaw)
-  simp only [tower slotLaw _ _ f mf 1 (fun v => cap (score ss e v))]
+  simp only [Lax641446.ScoreAmplitudeBounds.tower slotLaw _ _ f mf 1 (fun v => cap (score ss e v))]
   exact gain
 
 end

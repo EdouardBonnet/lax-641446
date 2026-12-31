@@ -29,7 +29,7 @@ theorem joint_keys {b k : ℕ} (C : Coding b k) (U : Scheme b C.arity) (s : Fin 
     apply Subtype.ext
     funext w
     simp [template,index,evaluate]
-    exact Lax641446Proofs.ScoreKeys.round_local _ _ _ _ _
+    exact Lax641446.ScoreKeys.round_local _ _ _ _ _
 
 /--
 ---

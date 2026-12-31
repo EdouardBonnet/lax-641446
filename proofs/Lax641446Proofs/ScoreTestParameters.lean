@@ -292,7 +292,7 @@ theorem preserving (mix lower upper bound : ℝ) (hl : 0<lower) (hu : 0≤upper)
   let T := sizes D₀
   let m := Fintype.card D₀.questions.Kˣ
   let arity := max 8 (max ((m+1)*m) (22*m))
-  obtain ⟨t,ζ,ε,ht,hζ,small,hε,choose⟩ := uniform D₀ ord₀ lower upper bound
+  obtain ⟨t,ζ,ε,ht,hζ,small,hε,choose⟩ := Lax641446.ScoreTestParameters.uniform D₀ ord₀ lower upper bound
     Lax641446.FormulaTests.tolerance hl hu (by norm_num [Lax641446.FormulaTests.tolerance])
   obtain ⟨R₀⟩ := Lax641446.PrimitiveFamily.build D₀
   have hp : 0<honest T := (honest_eq D₀ R₀) ▸ R₀.honest_pos
@@ -313,7 +313,7 @@ theorem preserving (mix lower upper bound : ℝ) (hl : 0<lower) (hu : 0≤upper)
       apply le_trans _ (le_max_right 8 _)
       exact Fin.cases (le_max_left _ _) (fun _ => le_max_right _ _) i
     exact all
-  have sampler := Lax641446Proofs.PresentedTrials.uniform_sampler M D raw hs (le_max_left _ _) fits
+  have sampler := Lax641446.PresentedTrials.uniform_sampler M D raw hs (le_max_left _ _) fits
   rw [ctx] at sampler
   obtain ⟨P,⟨seeds⟩⟩ := sampler
   obtain ⟨R⟩ := Lax641446.PrimitiveFamily.build D

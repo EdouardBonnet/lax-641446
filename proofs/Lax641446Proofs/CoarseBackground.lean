@@ -12,9 +12,9 @@ local instance namesSpace (b a : ℕ) : MeasurableSpace (Names b a) := ⊤
 local instance namesDiscrete (b a : ℕ) : DiscreteMeasurableSpace (Names b a) := ⟨fun _ => trivial⟩
 
 private instance worldPr (P : Sampler M k) (l : ℕ) (js : List Stage) : IsProbabilityMeasure (worldLaw P l js) :=
-  Lax641446Proofs.ScoreHistory.probability P l js
+  Lax641446.ScoreHistory.probability P l js
 private instance samplePr (P : Sampler M k) (l : ℕ) (s : Stage) : IsProbabilityMeasure (sampleLaw P (2^l) s.rate s.lower s.upper) :=
-  (Lax641446Proofs.PresentedTrials.distribution P _ _ _ _).1
+  (Lax641446.PresentedTrials.distribution P _ _ _ _).1
 private instance batchPr (P : Sampler M k) (l : ℕ) (s : Stage) : IsProbabilityMeasure (batchLaw P l s) := by unfold batchLaw; infer_instance
 
 /--
@@ -37,8 +37,8 @@ theorem independent (P : Sampler M k) (l : ℕ) (pre : List Stage) (s : Stage) (
   have pa : IsProbabilityMeasure α := worldPr ..
   have pb : IsProbabilityMeasure β := batchPr ..
   have pc : IsProbabilityMeasure γ := worldPr ..
-  have pn : IsProbabilityMeasure η := (Lax641446Proofs.HistoryNoise.support (M:=M) k l _ ξ pos).1
-  have cut := Lax641446Proofs.HistorySplit.independent P l pre (s::post)
+  have pn : IsProbabilityMeasure η := (Lax641446.HistoryNoise.support (M:=M) k l _ ξ pos).1
+  have cut := Lax641446.HistorySplit.independent P l pre (s::post)
   have out := (measurePreserving_prodAssoc α γ β).symm.comp ((MeasurePreserving.id α).prod (Measure.measurePreserving_swap (μ:=β) (ν:=γ)))
   have rotate := (measurePreserving_prodAssoc (α.prod γ) η β).symm.comp
     (((MeasurePreserving.id (α.prod γ)).prod (Measure.measurePreserving_swap (μ:=β) (ν:=η))).comp (measurePreserving_prodAssoc (α.prod γ) β η))
@@ -71,7 +71,7 @@ theorem lookup (old : Names b l) (pre : List Stage) (s : Stage) (post : List Sta
   let o := ending old pre t.1
   have zero : after (nextNames o t.2.1) post 0 t.2.2=start _ post t.2.2 := by cases post <;> rfl
   have step : after o (s::post) 1 t.2=actual o s t.2.1+start _ post t.2.2 := congrArg (actual o s t.2.1+·) zero
-  rw [Lax641446Proofs.HistorySplit.score old pre (s::post) 1 z.1,prefix_shift,show after (ending old pre t.1) (s::post) 1 t.2=_ from step]
+  rw [Lax641446.HistorySplit.score old pre (s::post) 1 z.1,prefix_shift,show after (ending old pre t.1) (s::post) 1 t.2=_ from step]
   funext w
   simp only [Pi.add_apply,Finset.sum_apply,background,separate,contribution,actual,Finset.mul_sum,t,o]
   abel
@@ -99,10 +99,10 @@ theorem background_m (P : Sampler M k) (old : Names b l) (pre : List Stage) (s :
   have z₁ : Measurable (fun z : Outside M k l pre s post => z.1.1) := measurable_fst.comp measurable_fst
   have z₂ : Measurable (fun z : Outside M k l pre s post => z.1.2) := measurable_snd.comp measurable_fst
   have ms : Measurable (fun z : Outside M k l pre s post => shift old pre pre.length z.1.1 (prefixNoise k l pre s post z.2)) :=
-    measurable_pi_lambda _ fun w => (Lax641446Proofs.HistoryNoise.measurable old pre pre.length w).comp
+    measurable_pi_lambda _ fun w => (Lax641446.HistoryNoise.measurable old pre pre.length w).comp
       (z₁.prodMk ((noise_m k l pre s post).comp measurable_snd))
   exact (((measurable_const (a:=B)).add ((complete_m P old pre).comp z₁)).add
-    ((Lax641446Proofs.ScoreHistory.demand_marginal P _ post).measurable.comp z₂)).add ms
+    ((Lax641446.ScoreHistory.demand_marginal P _ post).measurable.comp z₂)).add ms
 
 theorem contribution_m (P : Sampler M k) (old : Names b l) (pre : List Stage) (s : Stage) (post : List Stage) :
     Measurable (Function.uncurry (contribution (M:=M) (k:=k) old pre s post)) := by
@@ -121,7 +121,7 @@ private theorem renumber {Y : Type} [MeasurableSpace Y] (ρ : Measure Y) [IsProb
 theorem kernel_probability (P : Sampler M k) (old : Names b l) (pre : List Stage) (s : Stage) (post : List Stage)
     (B : Score b) (ξ : ℕ → ℝ) (pos : ∀ i, 0<ξ i) (n : ℕ) : IsProbabilityMeasure (kernel P old pre s post B ξ n) := by
   have ps : IsProbabilityMeasure (slotLaw P l pre s) := samplePr ..
-  have pn := (Lax641446Proofs.HistoryNoise.support (M:=M) k l (pre++s::post) ξ pos).1
+  have pn := (Lax641446.HistoryNoise.support (M:=M) k l (pre++s::post) ξ pos).1
   have pμ : IsProbabilityMeasure (outsideLaw P l pre s post ξ) := by unfold outsideLaw; infer_instance
   have py : IsProbabilityMeasure (Lax641446.DeletedBackgrounds.draws n (slotLaw P l pre s)) := by unfold Lax641446.DeletedBackgrounds.draws; infer_instance
   exact Measure.isProbabilityMeasure_map (Lax641446Proofs.DeletedBackgrounds.score_m (n:=n) _ _ (background_m P old pre s post B) (contribution_m P old pre s post)).aemeasurable
@@ -144,18 +144,26 @@ theorem marginal (P : Sampler M k) (old : Names b l) (pre : List Stage) (s : Sta
   let ρ := slotLaw P l pre s
   let η := Lax641446.DeletedBackgrounds.draws n ρ
   have ps : IsProbabilityMeasure ρ := samplePr ..
-  have pn := (Lax641446Proofs.HistoryNoise.support (M:=M) k l (pre++s::post) ξ pos).1
+  have pn := (Lax641446.HistoryNoise.support (M:=M) k l (pre++s::post) ξ pos).1
   have pμ : IsProbabilityMeasure μ := by unfold μ outsideLaw; infer_instance
   have py : IsProbabilityMeasure η := by unfold η Lax641446.DeletedBackgrounds.draws; infer_instance
   let α := background (M:=M) (k:=k) old pre s post B
   let V := contribution (M:=M) (k:=k) old pre s post
   let score := fun z : Outside M k l pre s post × (Fin n → One M k l pre) => α z.1+∑ j, V z.1 (z.2 j)
   have m : Measurable score := Lax641446Proofs.DeletedBackgrounds.score_m (n:=n) α V (background_m P old pre s post B) (contribution_m P old pre s post)
-  have base := independent P l pre s post ξ pos
+  have base := Lax641446.CoarseBackground.independent P l pre s post ξ pos
   have stage := ((MeasurePreserving.id μ).prod (renumber ρ cnt)).comp base
-  have split := (Measure.measurePreserving_swap (μ:=ρ) (ν:=η)).comp (measurePreserving_piFinSuccAbove (fun _ : Fin (n+1) => ρ) i)
-  have batch := (measurePreserving_prodAssoc μ η ρ).symm.comp ((MeasurePreserving.id μ).prod split)
-  exact ((m.measurePreserving (μ.prod η)).prod (MeasurePreserving.id ρ)).comp (batch.comp stage)
+  have split := Lax641446.DeletedBackgrounds.independent n μ ρ α V (fun _ => ())
+    (background_m P old pre s post B) (contribution_m P old pre s post) measurable_const i
+  have pk : IsFiniteMeasure (Lax641446.DeletedBackgrounds.kernel n μ ρ α V (fun _ => ())) := by
+    unfold Lax641446.DeletedBackgrounds.kernel Lax641446.DeletedBackgrounds.draws
+    infer_instance
+  have forget : MeasurePreserving Prod.fst
+      (Lax641446.DeletedBackgrounds.kernel n μ ρ α V (fun _ => ()))
+      (kernel P old pre s post B ξ n) := by
+    refine ⟨measurable_fst, ?_⟩
+    exact Measure.map_map measurable_fst (m.prodMk measurable_const)
+  exact (forget.prod (MeasurePreserving.id ρ)).comp (split.comp stage)
 
 end
 end Lax641446Proofs.CoarseBackground

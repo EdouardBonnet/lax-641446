@@ -78,13 +78,13 @@ theorem project (L : Layout) (D : Draws L.slots) :
     ∃ Q : Draws 4, ∀ {b : ℕ} (P : Presentation b) (ℓ : P.K →+ ZMod 2) (x : BitString),
       layout P=L → Sampled D x (binary P ℓ (lineTest P)) →
       Lax641446.QuestionWriters.Questions Q x P.four.law P.four.query := by
-  obtain ⟨Q,hQ⟩ := TargetWriters.transform D (rule L)
+  obtain ⟨Q,hQ⟩ := Lax641446.TargetWriters.transform D (rule L)
   refine ⟨Q,?_⟩
   rintro b P ℓ x rfl ⟨ar,d,hd,e,h,read⟩
   let := (show Nonempty (Fin (layout P).count) from ⟨⟨0,(layout P).pos⟩⟩)
   have eq := TargetWriters.uniform_joint hd e (seed P)
   change mapLaw _ e = (lineTest P).law at h
-  rw [h,law] at eq
+  rw [h,Lax641446.LineWriters.law] at eq
   refine ⟨_,Nat.mul_pos hd Fintype.card_pos,_,eq,?_⟩
   have r : Reads D x (fun s => raw (binary P ℓ (lineTest P)) (e s)) := read
   refine Eq.mp (congrArg (Reads Q x) ?_) (hQ _ _ r)

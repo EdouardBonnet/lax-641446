@@ -59,7 +59,7 @@ private theorem scores_m (E : Context M k l j js) (P : Sampler M k) : Measurable
       exact (measurable_const.prodMk measurable_fst).prodMk measurable_snd
     · simp only [batch,insertTrial,Function.update_of_ne h]; exact measurable_const
   have mn := (Lax641446Proofs.ScoreHistory.names_m E.old j).comp mb
-  have md := (Lax641446Proofs.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper).2.measurable
+  have md := (Lax641446.PresentedTrials.distribution P (2^l) j.rate j.lower j.upper).2.measurable
   apply measurable_pi_lambda
   intro w
   have mt (i : Fin j.count) : Measurable (fun z => trialScore E.old (batch z i) w) := by
@@ -75,7 +75,7 @@ private theorem scores_m (E : Context M k l j js) (P : Sampler M k) : Measurable
   have later := (measurable_of_finite (fun o : Names b (nextSize k l j) => after o js E.processed E.later w)).comp mn
   have world : Measurable (fun z : ℝ × Trial M k (2^l) => ((batch z,E.later) : World M k l (j::js))) :=
     mb.prodMk measurable_const
-  have noise : Measurable (fun z : ℝ × Trial M k (2^l) => shift E.old (j::js) E.level (batch z,E.later) E.noise w) := (Lax641446Proofs.HistoryNoise.measurable E.old (j::js) E.level w).comp (world.prodMk measurable_const)
+  have noise : Measurable (fun z : ℝ × Trial M k (2^l) => shift E.old (j::js) E.level (batch z,E.later) E.noise w) := (Lax641446.HistoryNoise.measurable E.old (j::js) E.level w).comp (world.prodMk measurable_const)
   exact (measurable_const.add (ma.add later)).add noise
 
 private theorem tag_center (P : Sampler M k) (J : ℕ) (α : ℝ) (h0 : 0≤α) (h1 : α≤1)
@@ -133,7 +133,7 @@ theorem centered (E : Context M k l j js) (P : Sampler M k) (H : Score b → Boo
     E.ordinary P H a - (∫ c, E.ordinary P H c ∂amplitude) =
       (1-j.rate)*(E.shared P H a - ∫ c, E.shared P H c ∂amplitude) := by
   exact tag_center P (2^l) j.rate j.lower j.upper (fun v z => H (E.score v z)) (mH.comp (scores_m E P))
-    (fun u v t y => congrArg H (replaced E u v t y)) a
+    (fun u v t y => congrArg H (Lax641446.HistoryAmplitudes.replaced E u v t y)) a
 
 end
 end Lax641446Proofs.HistoryAmplitudes

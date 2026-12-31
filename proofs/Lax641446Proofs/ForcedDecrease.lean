@@ -41,7 +41,7 @@ theorem point (d : Frame H j) (hp : 0<(choice H j).batch) (P : Sampler M k)
   let B := fun c => S c*v c
   let K := fun u c => s*vector (M:=M) H h t (y u) c
   let L := fun u => Lax641446.MatchedBudget.loss d h (y u)
-  have ms := (Lax641446Proofs.DeletedOrientation.stable d P h mh).1
+  have ms := (Lax641446.DeletedOrientation.stable d P h mh).1
   have my : Measurable y := (Lax641446Proofs.ForcedPathLaw.rebuild_m D P m _ ms).comp
     ((Lax641446Proofs.ForcedPathLaw.retime_m D).comp (measurable_const.prodMk measurable_id))
   have rk (c) : Regular (fun u => K u c) := ((Lax641446Proofs.GradientChain.vector_regular H P h mh t c).comp my).scale s
@@ -56,7 +56,7 @@ theorem point (d : Frame H j) (hp : 0<(choice H j).batch) (P : Sampler M k)
   have loss_eq (u) : Lax641446.ScorePathSlope.defect S K u=s*L u := by
     let z := retime D x u
     have stable : d.deleted (M:=M) h (y u)=d.deleted (M:=M) h x.1.1 :=
-      ((Lax641446Proofs.DeletedOrientation.stable d P h mh).2 x.1.2 x.1.1 (some (m,descriptor d h x.1.1,true),z.2)).1
+      ((Lax641446.DeletedOrientation.stable d P h mh).2 x.1.2 x.1.1 (some (m,descriptor d h x.1.1,true),z.2)).1
     change _=s*Lax641446.MatchedBudget.loss d h (y u)
     rw [←Lax641446Proofs.MatchedBudget.local_cost d h (y u) D.pre.length d.time,Finset.mul_sum]
     apply Finset.sum_congr rfl
@@ -68,8 +68,8 @@ theorem point (d : Frame H j) (hp : 0<(choice H j).batch) (P : Sampler M k)
     ring
   have path (u : ℝ) : HasDerivAt f (Lax641446.ScorePathSlope.derivative S B K u) u := by
     rw [deriv_eq]
-    have deriv := Lax641446Proofs.TimedSlot.derivative D x.1.2 y₀ h mh u
-    have at' (a) : Lax641446.TimedSlot.curve D x.1.2 y₀ a=y a := Lax641446Proofs.ForcedVelocity.curve D m (descriptor d h) x a
+    have deriv := Lax641446.TimedSlot.derivative D x.1.2 y₀ h mh u
+    have at' (a) : Lax641446.TimedSlot.curve D x.1.2 y₀ a=y a := Lax641446.ForcedVelocity.curve D m (descriptor d h) x a
     simp only [at'] at deriv
     exact deriv
   have rd : Regular (Lax641446.ScorePathSlope.derivative S B K) :=
@@ -79,7 +79,7 @@ theorem point (d : Frame H j) (hp : 0<(choice H j).batch) (P : Sampler M k)
   have li : IntervalIntegrable (Lax641446.ScorePathSlope.defect S K) volume 0 1 := by
     rw [show Lax641446.ScorePathSlope.defect S K=fun u => s*L u from funext loss_eq]
     exact (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).mpr ((rl.scale s).integrable time)
-  have est := Lax641446Proofs.ScorePathSlope.decrease f (cf 0) (cf 1) S B K (fun c => (unit d h x.1.1 c).1.le)
+  have est := Lax641446.ScorePathSlope.decrease f (cf 0) (cf 1) S B K (fun c => (unit d h x.1.1 c).1.le)
     speed (fun u _ => path u) si li
   rw [intervalIntegral.integral_of_le zero_le_one,show Lax641446.ScorePathSlope.defect S K=fun u => s*L u from funext loss_eq,integral_const_mul] at est
   have tm : D.pre.length=j.val := d.time
@@ -126,8 +126,8 @@ theorem decrease {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F
     simp only [before,choice,afterStage,List.getElem_cons_drop,List.take_append_drop]
   have sc : 0<s := by
     change (0:ℝ)<((choice H j).scale:ℝ)
-    exact_mod_cast (Lax641446Proofs.FundedHistory.at_stage H _ _ _ seq).scale_pos
-  have ms := (Lax641446Proofs.DeletedOrientation.stable d P h mh).1
+    exact_mod_cast (Lax641446.FundedHistory.at_stage H _ _ _ seq).scale_pos
+  have ms := (Lax641446.DeletedOrientation.stable d P h mh).1
   have my := Lax641446Proofs.ForcedPathLaw.rebuild_m D P m _ ms
   have mr (a : ℝ) : Measurable (fun x => y (retime D x a)) := my.comp ((Lax641446Proofs.ForcedPathLaw.retime_m D).comp (measurable_id.prodMk measurable_const))
   have nc := Lax641446Proofs.ForcedProjections.noise_range (H:=H) P j j h mh
@@ -150,9 +150,9 @@ theorem decrease {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F
   have joint : Regular (fun z : Lax641446.ForcedPathLaw.Sample D × ℝ => L (retime D z.1 z.2)) := rl.comp (Lax641446Proofs.ForcedPathLaw.retime_m D)
   have ra : Regular avg := Lax641446Proofs.PrimaryHistories.regular_average time joint
   have eq : (∫ x, avg x ∂μ)=∫ x, L x ∂μ := (integral_prod _ (joint.integrable (μ.prod time))).symm.trans
-    (Lax641446Proofs.PrimaryPresentations.pushed (Lax641446Proofs.ForcedPathLaw.uniform_time D P m) L rl.1)
+    (Lax641446Proofs.PrimaryPresentations.pushed (Lax641446.ForcedPathLaw.uniform_time D P m) L rl.1)
   have pt : ∀ᵐ x ∂μ, max (c x 0-c x 1) 0≤E 0 x+E 1 x+2*s*avg x := by
-    filter_upwards [Lax641446Proofs.ForcedVelocity.speed d hp P h m] with x vel
+    filter_upwards [Lax641446.ForcedVelocity.speed d hp P h m] with x vel
     exact point d hp P h mh m sc x vel
   have i0 := (re 0).integrable μ
   have i1 := (re 1).integrable μ
@@ -161,7 +161,7 @@ theorem decrease {q : ℕ} {hq : 0<q} {mix : ℝ} (Z : Construction q hq mix) (F
   simp only [Pi.add_apply] at integ
   have i01 : Integrable (fun x => E 0 x+E 1 x) μ := i0.add i1
   rw [integral_add i01 (iA.const_mul (2*s)),integral_add i0 i1,integral_const_mul,eq] at integ
-  obtain ⟨defect,ep⟩ := Lax641446Proofs.ForcedPathLaw.costs Z F h mh ν hn low d good hp m
+  obtain ⟨defect,ep⟩ := Lax641446.ForcedPathLaw.costs Z F h mh ν hn low d good hp m
   have left : (∫ x, E 0 x ∂μ)≤ s*Δ*ν := ep false
   have right : (∫ x, E 1 x ∂μ)≤ s*Δ*ν := ep true
   have last : (∫ x, L x ∂μ)≤4*Δ*ν := defect
